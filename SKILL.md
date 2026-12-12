@@ -1,6 +1,6 @@
 ---
 name: "muse_video_production"
-description: "Unified AI video production skill: pre-production (idea, script, storyboard, art direction, virtual film crew), animated short film pipeline, and video prompt engineering (generate, multi-segment stitching, frame verification). Gunakan untuk urutan produksi film animasi, pra-produksi video, naskah, storyboard, character sheet, keyframe, film animasi pendek, serial horor/misteri, iklan video, prompt video AI, generate video, menyambung klip, konsistensi karakter, dan verifikasi frame."
+description: "Unified AI video production skill: pre-production (idea, script, storyboard, art direction, virtual film crew), animated short film pipeline, and video prompt engineering (generate, multi-segment stitching, frame verification). Gunakan untuk urutan produksi film animasi, pra-produksi video, naskah, storyboard, character sheet, keyframe, film animasi pendek, serial horor/misteri, iklan video, prompt video AI, generate video, menyambung klip, konsistensi karakter, verifikasi frame, gate persetujuan, asset gate, QC video tiga lapis, video stickman/stick figure lokal, dan motion graphics/kinetic typography lokal, dan overlay hidup/living world tanpa generate AI."
 ---
 
 # Muse Video Production
@@ -53,6 +53,10 @@ itu, bukan root skill ini.
 | Film animasi pendek dari ide sampai MP4: character sheet, story bible, keyframe, mega prompt, VO, assembly | `modules/animated-short-film/` | `MODULE.md`, lalu references per tahap |
 | Prompt video, generate klip, stitching multi-segmen, konsistensi, verifikasi frame | `modules/video-prompt/` | `MODULE.md`, lalu references yang relevan saja |
 | Episode serial sederhana/harian, iklan pendek, atau revisi cepat | Jalur fast-track di bawah | `references/fast-track.md` |
+| Gate persetujuan, asset gate, QC tiga lapis | Fondasi kualitas | `references/quality-gates.md` |
+| Video stickman/stick figure dirakit lokal dengan kode | `modules/local-production/` | `MODULE.md`, lalu `stickman.md` dan `render-patterns.md` |
+| Motion graphics, kinetic typography, explainer/promo lokal | `modules/local-production/` | `MODULE.md`, lalu `motion-graphics.md` dan `render-patterns.md` |
+| Video terasa hidup, overlay living world, ambient, foley | `modules/local-production/` | `hidup-overlay.md` bersama format host-nya |
 
 Jangan memuat semua references sekaligus. Baca modul yang dipilih, lalu buka
 reference tahap yang sedang dikerjakan.
@@ -95,10 +99,13 @@ terpisah. Detail input/output/gate tiap tahap ada di
    adegan N menjadi frame awal adegan N+1.
 5. **Prompt final** (animasi + prompt video) — mega prompt per klip ditulis
    dalam format enam bagian modul prompt video.
-6. **Eksekusi klip** (prompt video) — generate per segmen. Bila targetnya
-   model eksternal (Seedance/Kling/Wan/Hailuo/Google Flow/agent lain),
-   tahap ini adalah kompilasi paket handoff memakai compiler modul
-   pra-produksi; eksekusi berbayar hanya setelah persetujuan user.
+6. **Eksekusi klip** (prompt video / produksi lokal) — ada dua cabang.
+   Cabang model AI: generate per segmen, atau kompilasi paket handoff
+   untuk model eksternal (Seedance/Kling/Wan/Hailuo/Google Flow/agent
+   lain) memakai compiler modul pra-produksi; eksekusi berbayar hanya
+   setelah persetujuan user. Cabang lokal: render dengan kode memakai
+   modul `local-production` (stickman line art dan format lokal lain)
+   bila model AI tidak tersedia atau hasil harus terkendali persis.
 7. **Verifikasi & retake** (prompt video) — ambil frame, cek karakter/
    rasio/aksi/kontinuitas. Masalah kembali ke tahap pemiliknya: karakter
    ke tahap 3–4, aksi/kamera ke tahap 5, sambungan ke tahap 9.
@@ -134,17 +141,23 @@ yang sudah ada, jalankan `scripts/scaffold_project.py <folder-proyek>`.
 
 ## Quality gates
 
-- **Sebelum generate:** brief terkunci, rasio konsisten, karakter terkunci,
-  prompt tidak mengandung aksi fisik yang mustahil.
-- **Sesudah generate:** ambil frame dan lihat hasilnya; jangan bilang
-  "aman" untuk klip yang belum diperiksa.
-- **Sebelum delivery:** durasi, resolusi, fps, stream audio, dan subtitle
-  terverifikasi; kekurangan dinyatakan apa adanya.
+Detail lengkap ada di `references/quality-gates.md`.
+
+- **Lima gate pipeline lengkap:** intake, aset & karakter, scene table,
+  produksi, QC final. User menjawab APPROVE, REVISE, atau REGENERATE;
+  pekerjaan tahap berikutnya tidak dimulai sebelum gate lolos.
+- **Fast-track memakai gate terkompresi** dalam dua titik persetujuan,
+  tetapi Asset Gate dan QC final tidak boleh dilewati.
+- **Asset Gate:** sebelum render, semua aset wajib terdaftar di
+  `ASSET_CHECKLIST.md`, berstatus ada, dan aset baru terverifikasi
+  still-nya. Render tidak dimulai selama ada aset wajib yang belum ada.
+- **QC tiga lapis, tidak digabung:** cek teknis (ffprobe), cek visual
+  (frame dilihat), cek tontonan (ritme dan kejelasan sebagai penonton).
 - **Audio:** bila agent tidak bisa mendengar hasil akhir, tandai audio,
   aksen, dan lip-sync sebagai perlu verifikasi user.
 
 ## Atribusi
 
-Skill ini menggabungkan dan mengadaptasi tiga proyek MIT. Lihat
+Skill ini menggabungkan dan mengadaptasi empat proyek MIT. Lihat
 `THIRD_PARTY_NOTICES.md` untuk penulis, repo asal, commit, dan perubahan
 yang dilakukan.

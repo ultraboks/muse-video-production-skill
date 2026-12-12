@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="540" height="960" fill="#101218"/>
+<g stroke="#5a6e82" stroke-width="2" opacity="0.65">
+<path d="M40 160 l-12 48 M110 300 l-12 48 M70 520 l-12 48 M470 240 l-12 48 M500 470 l-12 48 M455 650 l-12 48 M90 720 l-12 48"/>
+</g>
+<text x="270" y="120" font-size="46" font-weight="bold" fill="#f0ebdc" text-anchor="middle">TOK. TOK. TOK.</text>
+<rect x="175" y="190" width="190" height="560" fill="#342a26" stroke="#695848" stroke-width="7"/>
+<g fill="none" stroke="#504238" stroke-width="5">
+<rect x="205" y="245" width="130" height="135"/><rect x="205" y="425" width="130" height="135"/><rect x="205" y="605" width="130" height="105"/>
+</g>
+<circle cx="338" cy="485" r="11" fill="#bea05a"/>
+<line x1="455" y1="90" x2="455" y2="180" stroke="#786e5f" stroke-width="5"/>
+<circle cx="455" cy="205" r="25" fill="#d8b45a"/>
+<ellipse cx="238" cy="762" rx="52" ry="16" fill="#050508"/><ellipse cx="312" cy="762" rx="52" ry="16" fill="#050508"/>
+<text x="270" y="855" font-size="38" font-weight="bold" fill="#e1dccd" text-anchor="middle">Jangan Dijawab</text>
+<text x="270" y="900" font-size="24" fill="#a9a58f" text-anchor="middle">Episode 1 · Ketukan Ketiga</text>
+</svg>

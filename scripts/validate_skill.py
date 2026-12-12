@@ -15,6 +15,9 @@ REQUIRED = [
     "THIRD_PARTY_NOTICES.md",
     "references/fast-track.md",
     "references/production-sequence.md",
+    "references/quality-gates.md",
+    "templates/ASSET_CHECKLIST.md",
+    "templates/SCENE_TABLE.md",
     "modules/preproduction/MODULE.md",
     "modules/preproduction/LICENSE",
     "modules/animated-short-film/MODULE.md",
@@ -22,10 +25,19 @@ REQUIRED = [
     "modules/video-prompt/MODULE.md",
     "modules/video-prompt/LICENSE",
     "modules/video-prompt/bin/extract_frames.py",
+    "modules/local-production/MODULE.md",
+    "modules/local-production/stickman.md",
+    "modules/local-production/motion-graphics.md",
+    "modules/local-production/hidup-overlay.md",
+    "modules/local-production/render-patterns.md",
+    "modules/local-production/LICENSE",
     "templates/PROJECT_BRIEF.md",
     "templates/STORYBOARD.md",
     "templates/PROMPTS.md",
     "templates/QC_CHECKLIST.md",
+    "docs/PANDUAN.md",
+    "docs/VALIDASI.md",
+    "examples/README.md",
 ]
 
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
@@ -54,6 +66,8 @@ def main() -> int:
     docs = [root / "README.md", root / "SKILL.md"]
     docs += sorted((root / "references").glob("*.md"))
     docs += sorted((root / "templates").glob("*.md"))
+    docs += sorted((root / "docs").glob("*.md"))
+    docs += sorted((root / "examples").glob("*.md"))
     for doc in docs:
         if not doc.is_file():
             continue

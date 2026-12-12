@@ -33,6 +33,14 @@ berikutnya.
 | 9. Assembly | Animasi + Prompt video | Klip lolos + audio | MP4 final + subtitle | Resolusi/fps/durasi/stream audio terverifikasi ffprobe |
 | 10. Delivery & pelajaran | Router | MP4 final | File, caption, catatan QC, case card | Kekurangan dinyatakan, bukan disembunyikan |
 
+## Pemetaan gate kualitas
+
+Lima gate di `quality-gates.md` memetakan ke tahap di atas: G1 Intake
+(tahap 0), G2 Aset & karakter (tahap 2–3, termasuk Asset Gate), G3 Scene
+table (tahap 2–4), G4 Produksi (tahap 5–6), G5 QC final (tahap 7–10,
+QC tiga lapis). Fast-track memadatkan presentasi gate, bukan
+pemeriksaannya.
+
 ## Cabang yang sering salah urutan
 
 - **Compiler model eksternal ada di tahap 6, bukan sesudah generate.**

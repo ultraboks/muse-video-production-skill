@@ -1,12 +1,17 @@
 # Muse Video Production Skill
 
-Satu skill gabungan untuk produksi video AI dari ide sampai file final:
-pra-produksi, film animasi pendek, dan prompt engineering video dalam satu
-router yang memilih jalur paling ringan untuk tiap proyek.
+Satu skill gabungan untuk produksi video dari ide sampai file final:
+pra-produksi, film animasi pendek, prompt engineering video, dan render
+lokal (stickman, motion graphics, overlay hidup) dalam satu router yang
+memilih jalur paling ringan untuk tiap proyek.
 
-Proyek ini **terinspirasi oleh dan mengadaptasi** tiga proyek open source
-MIT — muse-video-skill, Muse-animated-short-film, dan
-muse-video-prompt-skill — lalu menyempurnakannya menjadi satu pipeline
+📖 **Panduan lengkap Bahasa Indonesia: [docs/PANDUAN.md](docs/PANDUAN.md)** —
+instalasi, memilih jalur, gate kualitas, adaptasi setup, troubleshooting.
+Hasil tiga produksi uji cabang lokal ada di [docs/VALIDASI.md](docs/VALIDASI.md).
+
+Proyek ini **terinspirasi oleh dan mengadaptasi** empat proyek open source
+MIT — muse-video-skill, Muse-animated-short-film,
+muse-video-prompt-skill, dan muse-video-skills — lalu menyempurnakannya menjadi satu pipeline
 berurutan dengan router, template, dan tooling sendiri. Ini bukan kloning
 salah satu proyek tersebut: ketiganya diposisikan sebagai modul tahap
 produksi yang berbeda, dengan aturan integrasi yang menyelesaikan tumpang
@@ -73,6 +78,24 @@ urutannya.
 - **Versi ramping**: galeri docs, otomasi GitHub, contoh proyek berat, dan
   gambar frame kasus dari repo asal tidak disertakan.
 
+## Format dan jalur
+
+| Jalur | Isi | Kapan dipakai |
+| --- | --- | --- |
+| Pipeline lengkap | Tahap 0–10: konsep sampai delivery | Film animasi, proyek multi-adegan |
+| Fast-track | Brief + scene table + gate terkompresi | Episode serial, revisi cepat |
+| Model AI | Prompt, generate, stitching, handoff eksternal | Bila model video tersedia |
+| Lokal: stickman | Line art digambar kode, kamera 2D | Cerita/edukasi/horor vertikal |
+| Lokal: motion graphics | Kinetic typography, diagram, presenter | Explainer, promo, produk |
+| Overlay hidup | Napas/kedip, ambient, foley, prop beringatan | Semua format, agar terasa hidup |
+
+## Showcase
+
+Produksi nyata yang dibuat dengan skill ini — promo motion graphic,
+promo stick figure, dan serial horor vertikal yang tayang publik — ada
+di [`examples/`](examples/README.md), lengkap dengan poster contoh dan
+catatan produksinya. Repo tetap ramping: MP4 besar tidak disimpan di git.
+
 ## Cara pakai
 
 Salin folder ini ke direktori skills agent kamu, misalnya:
@@ -88,6 +111,9 @@ Lalu minta seperti biasa, contoh:
 - "Rancang storyboard iklan produk 30 detik gaya Apple."
 - "Buatkan prompt video untuk adegan ini, lalu sambung jadi 30 detik."
 - "Siapkan paket handoff storyboard ini untuk Google Flow."
+- "/stickman cerita pos ronda, 60 detik."
+- "/motion cara kerja fitur ini, 30 detik."
+- "/hidup tambahkan ke episode ini biar terasa hidup."
 
 Untuk proyek sederhana agent memakai fast-track; untuk proyek multi-adegan
 atau brand film agent memakai pipeline pra-produksi lengkap.
@@ -99,14 +125,18 @@ muse-video-production-skill/
 ├── SKILL.md                  # Router gabungan (entry point)
 ├── references/
 │   ├── production-sequence.md # Urutan tahap 0–10 + gate
-│   └── fast-track.md         # Jalur ringan episode/video pendek
-├── templates/                # Brief, storyboard, prompt, QC, case card
+│   ├── fast-track.md         # Jalur ringan episode/video pendek
+│   └── quality-gates.md      # Gate, asset gate, QC tiga lapis
+├── templates/                # Brief, scene table, asset checklist, QC, dll.
+├── docs/PANDUAN.md           # Panduan Bahasa Indonesia
+├── examples/                 # Showcase: poster + catatan produksi nyata
 ├── scripts/                  # Scaffold proyek + validasi skill
 ├── modules/
 │   ├── preproduction/        # Virtual film crew + compiler eksternal
 │   ├── animated-short-film/  # Pipeline animasi ide → MP4
-│   └── video-prompt/         # Prompt → generate → stitch → verify
-├── THIRD_PARTY_NOTICES.md    # Atribusi tiga proyek asal
+│   ├── video-prompt/         # Prompt → generate → stitch → verify
+│   └── local-production/     # Render lokal: stickman, motion graphics
+├── THIRD_PARTY_NOTICES.md    # Atribusi proyek asal
 └── LICENSE                   # MIT
 ```
 
@@ -120,11 +150,12 @@ muse-video-production-skill/
 
 ## Kredit dan lisensi
 
-Terinspirasi oleh dan mengadaptasi tiga proyek MIT:
+Terinspirasi oleh dan mengadaptasi empat proyek MIT:
 
 - [LuoJiangYong/muse-video-skill](https://github.com/LuoJiangYong/muse-video-skill)
 - [sonlovinbot-team/Muse-animated-short-film](https://github.com/sonlovinbot-team/Muse-animated-short-film)
 - [masonmosen/muse-video-prompt-skill](https://github.com/masonmosen/muse-video-prompt-skill)
+- [bungrahman/muse-video-skills](https://github.com/bungrahman/muse-video-skills) — fondasi kualitas, format stickman, motion graphics, dan overlay hidup lokal
 
 Detail penulis, commit asal, dan perubahan ada di
 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Lisensi proyek ini MIT;

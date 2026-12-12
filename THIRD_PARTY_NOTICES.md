@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Proyek ini adalah gabungan dan adaptasi dari tiga proyek open source
+Proyek ini adalah gabungan dan adaptasi dari empat proyek open source
 berlisensi MIT. Copyright dan lisensi masing-masing penulis tetap berlaku
 untuk materi mereka; salinan lisensi ada di folder modul terkait.
 
@@ -38,11 +38,29 @@ untuk materi mereka; salinan lisensi ada di folder modul terkait.
   diganti menjadi mengikuti bahasa user dan permintaan proyek; deskripsi
   skill ditambah kata kunci Bahasa Indonesia.
 
+## 4. muse-video-skills (fondasi kualitas)
+
+- Repo: https://github.com/bungrahman/muse-video-skills
+- Copyright: © 2026 the repository owner
+- Lisensi: MIT (teks lisensi sama dengan `LICENSE` root; copyright penulis
+  asal dipertahankan di pemberitahuan ini)
+- Commit asal: `0c8f3c76b6149b6852f5cef2f4acc81ca7c18020`
+- Dipakai sebagai: sistem gate, Asset Gate, Isaac Check, Send Check, dan
+  QC tiga lapis di `references/quality-gates.md`; template
+  `templates/ASSET_CHECKLIST.md`, `templates/SCENE_TABLE.md`, dan perluasan
+  `templates/QC_CHECKLIST.md`; serta format stickman line art, motion graphics, dan overlay hidup di
+  `modules/local-production/` (salinan lisensi di folder modul itu).
+- Perubahan: aturan gate lima tahap diadaptasi menjadi gate terkompresi
+  untuk fast-track; pemeran, maskot, profil suara, path, dan webhook
+  kreator aslinya tidak ikut disertakan; skill per formatnya tidak
+  disalin sebagai skill terpisah.
+
 ## Materi baru proyek ini
 
 Router gabungan (`SKILL.md` root), urutan produksi
 (`references/production-sequence.md`), jalur fast-track
-(`references/fast-track.md`), template di `templates/`, script di
+(`references/fast-track.md`), fondasi kualitas hasil adaptasi di atas,
+template lain di `templates/`, script di
 `scripts/` root, catatan integrasi di tiap `MODULE.md`, README, dan
 penataan modul adalah materi baru proyek ini dan dilisensikan MIT; lihat
 `LICENSE`.

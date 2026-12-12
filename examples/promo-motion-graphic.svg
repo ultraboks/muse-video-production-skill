@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="540" height="960" fill="#f8faf7"/>
+<g stroke="#e3eae3"><path d="M0 120H540M0 240H540M0 360H540M0 480H540M0 600H540M0 720H540M0 840H540M90 0V960M180 0V960M270 0V960M360 0V960M450 0V960"/></g>
+<rect x="40" y="45" width="460" height="58" rx="16" fill="#ffffff" stroke="#2d373c" stroke-width="4"/>
+<circle cx="75" cy="74" r="11" fill="#f06e5a"/><circle cx="108" cy="74" r="11" fill="#f5c850"/><circle cx="141" cy="74" r="11" fill="#5ab46e"/>
+<text x="310" y="84" font-size="23" fill="#46555c" text-anchor="middle">github.com/ultraboks</text>
+<rect x="300" y="205" width="190" height="76" rx="12" fill="#fad95a"/>
+<text x="55" y="262" font-size="54" font-weight="bold" fill="#232d32">Punya ide</text>
+<text x="315" y="262" font-size="54" font-weight="bold" fill="#232d32">video?</text>
+<g font-size="27" fill="#232d32">
+<rect x="70" y="350" width="400" height="72" rx="16" fill="#2d373c"/><rect x="62" y="342" width="400" height="72" rx="16" fill="#ffffff" stroke="#2d373c" stroke-width="4"/>
+<text x="95" y="388" font-weight="bold" fill="#2d8c55">1</text><text x="140" y="388">Pra-produksi</text><text x="420" y="388" fill="#2d8c55">✓</text>
+<rect x="70" y="455" width="400" height="72" rx="16" fill="#2d373c"/><rect x="62" y="447" width="400" height="72" rx="16" fill="#ffffff" stroke="#2d373c" stroke-width="4"/>
+<text x="95" y="493" font-weight="bold" fill="#2d8c55">2</text><text x="140" y="493">Animasi</text><text x="420" y="493" fill="#2d8c55">✓</text>
+<rect x="70" y="560" width="400" height="72" rx="16" fill="#2d373c"/><rect x="62" y="552" width="400" height="72" rx="16" fill="#ffffff" stroke="#2d373c" stroke-width="4"/>
+<text x="95" y="598" font-weight="bold" fill="#2d8c55">3</text><text x="140" y="598">Prompt</text><text x="420" y="598" fill="#2d8c55">✓</text>
+<rect x="70" y="665" width="400" height="72" rx="16" fill="#2d373c"/><rect x="62" y="657" width="400" height="72" rx="16" fill="#ffffff" stroke="#2d373c" stroke-width="4"/>
+<text x="95" y="703" font-weight="bold" fill="#2d8c55">4</text><text x="140" y="703">QC tiga lapis</text><text x="420" y="703" fill="#2d8c55">✓</text>
+</g>
+<text x="270" y="835" font-size="34" font-weight="bold" fill="#232d32" text-anchor="middle">Motion Graphics Lokal</text>
+<text x="270" y="880" font-size="24" fill="#5a6a70" text-anchor="middle">Kinetic typography · diagram · CTA</text>
+</svg>

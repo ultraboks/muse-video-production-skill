@@ -15,6 +15,14 @@ Kunci sebelum menulis prompt:
 - gaya visual, palet, dan tingkat kegelapan/realisme;
 - output akhir: prompt saja, klip, atau MP4 final.
 
+## 1b. Gate terkompresi dan Asset Gate
+
+Fast-track memakai dua titik persetujuan (lihat `quality-gates.md`):
+sebelum produksi (brief + scene table ringkas + asset checklist dalam
+satu pesan) dan sebelum delivery (hasil + catatan QC). Asset Gate dan
+QC final tidak boleh dilewati: sebelum render, daftarkan aset wajib di
+`ASSET_CHECKLIST.md` dan pastikan semuanya ada serta terverifikasi.
+
 ## 2. Beat sheet
 
 Satu baris per klip:
@@ -68,7 +76,8 @@ Ambil beberapa frame dari tiap klip (helper:
 - frame akhir cukup bersih untuk menyambung ke klip berikutnya.
 
 Audio, aksen, dan lip-sync yang tidak bisa didengar agent harus ditandai
-sebagai verifikasi user.
+sebagai verifikasi user. QC dilaporkan dalam tiga cek terpisah — teknis,
+visual, tontonan — sesuai `quality-gates.md`.
 
 ## 7. Assembly dan delivery
 
