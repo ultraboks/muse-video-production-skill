@@ -1,9 +1,9 @@
 ---
 name: "muse-video-prompt-skill"
-description: "Prompt engineering workflow skill for Muse built-in video generation (Muse Video): six-part prompt templates → generation → multi-segment stitching → frame verification. Gunakan untuk prompt video AI, membuat/generate video, menyambung klip multi-segmen, konsistensi karakter, dan verifikasi frame. Muse 内置视频提示词实战：写提示词 → 生成 → 拼长片 → 抽帧验证的完整闭环。"
+description: "Prompt engineering workflow skill for Muse built-in video generation (Muse Video): six-part prompt templates → generation → multi-segment stitching → frame verification. Gunakan untuk prompt video AI, membuat/generate video, menyambung klip multi-segmen, konsistensi karakter, dan verifikasi frame. Praktik prompt video bawaan Muse: tulis prompt → generate → sambung jadi video panjang → verifikasi frame, satu alur utuh."
 ---
 
-# Muse Video Studio — 内置视频实战工作流
+# Muse Video Studio — Alur Kerja Praktik Video Bawaan
 
 > **Catatan integrasi (edisi gabungan):** modul ini memegang format prompt
 > tahap 5, eksekusi klip tahap 6, verifikasi/retake tahap 7, dan teknik
@@ -13,33 +13,33 @@ description: "Prompt engineering workflow skill for Muse built-in video generati
 > cerita atau desain karakter, hanya menerjemahkannya menjadi prompt yang
 > bisa dieksekusi dan memeriksa hasilnya.
 
-## Purpose
-Muse 内置视频（Muse Video）从提示词到成片的完整闭环：写提示词、生成、长片分段拼接、抽帧验证。不做锁脸承诺；需要锁脸的线走 Seedance 第三方。
+## Tujuan
+Alur utuh video bawaan Muse (Muse Video) dari prompt sampai hasil akhir: menulis prompt, generate, menyambung video panjang per segmen, dan verifikasi frame. Tidak menjanjikan face-lock; kebutuhan face-lock diarahkan ke Seedance pihak ketiga.
 
-## Workflow
-1. **镜头设计**（可选上游）：复杂镜头先用 `cinematic-shot-design` 做导演风格匹配与镜头决策，其输出的可执行 prompt 直接作为本流程的提示词素材。简单需求跳过。
-2. **写提示词**：按 `references/prompt-template.md` 六段式模板写；cinematic-shot-design 的输出按模板字段归位。用户定稿后原样传入 `media.generate_video`，不擅自改写、扩写。Bahasa dialog mengikuti permintaan user; jangan terapkan default bahasa/aksen dari penulis skill. Ketentuan dialog ada di `references/dialogue.md`.
-3. **生成**：纯文本优先；要用参考图时，先确认文件存在且文件名为 ASCII（中文文件名上传会被上游 400 拒绝）。能力边界见 `references/model-notes.md`。
-4. **长片（>10 秒）**：按节拍拆成多段，每段一个独立提示词；后一段用前一段的 `resume_from_snapshot_id` 接续，保证人物场景连贯；最后 ffmpeg 拼接。见 `references/stitch-workflow.md`。
-5. **验证**：每段用 `bin/extract_frames.py` 抽帧自查（脚本只调本地 ffprobe/ffmpeg，不联网、不读凭据；不想跑脚本时照模板手工抽帧即可）；正式审片用 `ai-director-video-review`（单条/多版本/连续镜头三模式，证据链 + 四级发布结论 + 最小返修）。音频、口型、动态连贯性我看不见听不见，必须明说、交用户终验。
-6. **沉淀**：每个实验写一张案例卡进 `references/cases/`（提示词要点、结果、偏差、教训）。
+## Alur Kerja
+1. **Desain shot** (upstream opsional): untuk shot yang kompleks, gunakan dulu `cinematic-shot-design` untuk pencocokan gaya sutradara dan keputusan shot; prompt yang bisa dieksekusi dari outputnya langsung menjadi bahan prompt alur ini. Kebutuhan sederhana boleh melewati langkah ini.
+2. **Tulis prompt**: tulis mengikuti template enam bagian di `references/prompt-template.md`; output cinematic-shot-design ditempatkan sesuai field template. Setelah user menetapkan versi final, kirim apa adanya ke `media.generate_video`, jangan menulis ulang atau mengembangkan sendiri. Bahasa dialog mengikuti permintaan user; jangan terapkan default bahasa/aksen dari penulis skill. Ketentuan dialog ada di `references/dialogue.md`.
+3. **Generate**: utamakan teks murni; bila memakai gambar referensi, pastikan dulu file-nya ada dan nama file-nya ASCII (nama file beraksara Mandarin akan ditolak upstream dengan error 400 saat diunggah). Batas kemampuan lihat `references/model-notes.md`.
+4. **Video panjang (>10 detik)**: pecah mengikuti beat menjadi beberapa segmen, tiap segmen satu prompt tersendiri; segmen berikutnya melanjutkan dari `resume_from_snapshot_id` segmen sebelumnya agar karakter dan adegan tetap berkesinambungan; terakhir sambung dengan ffmpeg. Lihat `references/stitch-workflow.md`.
+5. **Verifikasi**: tiap segmen diperiksa sendiri dengan mengekstrak frame memakai `bin/extract_frames.py` (script hanya memanggil ffprobe/ffmpeg lokal, tidak mengakses jaringan dan tidak membaca kredensial; bila tidak ingin menjalankan script, ekstrak frame manual mengikuti template); review resmi memakai `ai-director-video-review` (tiga mode: satu video/beberapa versi/shot berurutan, rantai bukti + kesimpulan rilis empat tingkat + perbaikan minimal). Audio, gerakan bibir, dan kesinambungan gerak tidak bisa saya lihat/dengar, jadi harus dinyatakan terus terang dan diserahkan ke user untuk pemeriksaan akhir.
+6. **Dokumentasi**: setiap eksperimen ditulis menjadi satu kartu kasus di `references/cases/` (poin penting prompt, hasil, penyimpangan, pelajaran).
 
-## 相关 Skills
-- 上游（生成前）：`cinematic-shot-design` —— 电影镜头设计与导演风格匹配，输出可执行 prompt。
-- 下游（生成后）：`ai-director-video-review` —— AI 导演审片：技术完整性、连续性、生成痕迹检查，输出发布结论与返修方案。
+## Skill Terkait
+- Upstream (sebelum generate): `cinematic-shot-design` —— desain shot sinematik dan pencocokan gaya sutradara, menghasilkan prompt yang bisa dieksekusi.
+- Downstream (setelah generate): `ai-director-video-review` —— review ala sutradara AI: kelengkapan teknis, kontinuitas, pemeriksaan jejak hasil generate, menghasilkan kesimpulan rilis dan rencana perbaikan.
 - Kedua skill terkait di atas bersifat opsional dan hanya dipakai bila benar-benar terpasang/tersedia; jangan mengklaim sudah memakainya bila tidak ada.
-- 链路见 `references/integration.md`。
+- Rantai alurnya lihat `references/integration.md`.
 
-## Output Contract
-- 成片视频文件（`workspace/prompt-experiments/<日期>/`）；长片额外交付拼接版，保留分段文件。
-- 抽帧自查结论：哪些吃进了提示词、哪些偏了、偏差原因推测。
-- 明确列出需用户终验的项（音频、口型、动态细节），不含糊。
+## Kontrak Output
+- File video hasil akhir (`workspace/prompt-experiments/<tanggal>/`); untuk video panjang, sampaikan juga versi sambungannya dan pertahankan file per segmen.
+- Kesimpulan pemeriksaan frame: bagian mana yang sesuai prompt, bagian mana yang menyimpang, dan dugaan penyebab penyimpangannya.
+- Sebutkan dengan jelas item yang perlu diperiksa akhir oleh user (audio, gerakan bibir, detail gerak), jangan samar.
 
-## Operating Rules
+## Aturan Operasional
 1. Balas dalam bahasa yang dipakai user. Bila user berbahasa Indonesia, gunakan Bahasa Indonesia santai kecuali diminta lain. (Aturan asli skill upstream yang mewajibkan Bahasa Mandarin sederhana tidak diterapkan di edisi gabungan ini.)
-2. 提示词以用户定稿为准；我写的版本先给用户看，确认后再跑。
-3. 不承诺人物锁脸、不保证参考图一定像——这是模型能力边界（见 `references/consistency.md`），动手前先说。
-4. 单条 10 秒是硬上限；用户要更长，主动给分段拼接方案，不只丢一条 10 秒。
-5. 参考图只传 ASCII 文件名；`/tmp` 是临时的，传图前先确认文件存在。
-6. 每次生成后必须抽帧看过再交付；没看过的片子不说"没问题"。
-7. 任何情况下不编造画面/声音细节——没验过的就说没验过。
+2. Prompt mengikuti versi final dari user; versi yang saya tulis ditunjukkan dulu ke user, dan baru dijalankan setelah dikonfirmasi.
+3. Jangan menjanjikan face-lock karakter dan jangan menjamin gambar referensi pasti mirip — ini batas kemampuan model (lihat `references/consistency.md`), sampaikan sebelum mulai bekerja.
+4. Satu klip 10 detik adalah batas keras; bila user ingin lebih panjang, proaktif tawarkan skema penyambungan per segmen, jangan hanya memberikan satu klip 10 detik.
+5. Gambar referensi hanya dikirim dengan nama file ASCII; `/tmp` bersifat sementara, pastikan file-nya ada sebelum mengirim gambar.
+6. Setiap hasil generate wajib diperiksa frame-nya sebelum diserahkan; video yang belum dilihat jangan dibilang "tidak ada masalah".
+7. Dalam keadaan apa pun jangan mengarang detail gambar/suara — yang belum diverifikasi katakan belum diverifikasi.

@@ -19,7 +19,7 @@ git clone https://github.com/masonmosen/muse-video-prompt-skill.git
 #   Claude Code → ~/.claude/skills/muse-video-prompt-skill/
 ```
 
-[English](#english) | [简体中文](#简体中文-1)
+[English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
 
 ## Security note
 
@@ -77,30 +77,30 @@ git clone https://github.com/masonmosen/muse-video-prompt-skill.git
 
 ---
 
-## 简体中文
+## Bahasa Indonesia
 
-做 AI 短视频最难的不是点"生成"，而是**提示词写得准、长片拼得连贯、人物不崩**。
-这个 skill 是一套为 Muse 内置视频打磨的实战工作流：
+Bagian tersulit video pendek AI bukanlah menekan tombol "generate", melainkan **prompt yang tepat sasaran, video panjang yang tersambung mulus, dan karakter yang tidak berubah**.
+Skill ini adalah alur kerja praktik yang diasah untuk video bawaan Muse:
 
-- **六段式提示词模板**：时长画幅 / 人物 / 场景 / 节拍时间轴 / 镜头语言 / 声音 / 对白 / 限制清单，另有 POV 生活流、口播、多段长片三个变体
-- **多段拼接**：单条 10 秒是硬上限？按节拍拆段，用 snapshot 接续保连贯，ffmpeg 无损拼成 30 秒+
-- **抽帧验证**：每段自动抽帧自查，哪些吃进提示词、哪些偏了，白纸黑字写清楚
-- **诚实线**：内置视频锁脸弱、参考图不一定像——动手前先说边界，不拿话术包装
-- **案例库**：每个实验沉淀一张案例卡（提示词要点 / 结果 / 偏差 / 教训），随用随长
+- **Template prompt enam bagian**: durasi dan rasio / karakter / latar / beat berurutan waktu / bahasa kamera / audio / dialog / daftar batasan, ditambah varian POV gaya hidup, talking-head, dan video panjang multi-segmen
+- **Penyambungan multi-segmen**: satu klip 10 detik adalah batas keras? Pecah mengikuti beat, lanjutkan dengan snapshot agar berkesinambungan, lalu sambung tanpa kehilangan kualitas dengan ffmpeg menjadi 30 detik+
+- **Verifikasi ekstraksi frame**: setiap segmen diekstrak frame-nya untuk diperiksa sendiri; bagian yang sesuai prompt dan yang menyimpang ditulis hitam di atas putih
+- **Garis kejujuran**: face-lock video bawaan lemah dan gambar referensi belum tentu mirip — batasnya disampaikan sebelum mulai bekerja, tidak dikemas dengan kata-kata manis
+- **Perpustakaan kasus**: setiap eksperimen didokumentasikan menjadi kartu kasus (poin penting prompt / hasil / penyimpangan / pelajaran) dan tumbuh seiring pemakaian
 
-### 和 `muse-video-skill` 的区别
+### Perbedaannya dengan `muse-video-skill`
 
-[LuoJiangYong/muse-video-skill](https://github.com/LuoJiangYong/muse-video-skill)（MIT）是优秀的**前期策划引擎**（剧本/分镜/美术 → 编译成下游模型指令），它的工程化思想（thin center + 按需加载 + 确定性脚本）是本 skill 的架构蓝本。
-本 skill 定位不同：**内置视频的实战闭环**——写完提示词直接生成、拼接、验证，全流程在一套里跑完，不依赖下游工具。
+[LuoJiangYong/muse-video-skill](https://github.com/LuoJiangYong/muse-video-skill) (MIT) adalah **mesin pra-produksi** yang sangat baik (naskah/storyboard/art direction → dikompilasi menjadi instruksi model downstream); gagasan rekayasanya (thin center + pemuatan sesuai kebutuhan + script deterministik) adalah cetak biru arsitektur skill ini.
+Posisi skill ini berbeda: **alur praktik utuh untuk video bawaan** — setelah prompt selesai ditulis, langsung generate, sambung, dan verifikasi, seluruh proses dalam satu paket tanpa bergantung pada tool downstream.
 
-### 适用与不适用
+### Cocok dan tidak cocok
 
-- ✅ 视频提示词实验、短视频生成、多段拼长片、提示词写法打磨
-- ❌ 需要强锁脸的项目 → 走 Seedance / 第三方视频模型（本 skill 会明确告诉你）
+- ✅ Eksperimen prompt video, generate video pendek, video panjang hasil penyambungan multi-segmen, mengasah cara menulis prompt
+- ❌ Proyek yang membutuhkan face-lock kuat → gunakan Seedance / model video pihak ketiga (skill ini akan menyampaikannya dengan jelas)
 
-### 安全说明
+### Catatan keamanan
 
-本 skill 只带一个 30 行的小脚本 `bin/extract_frames.py`：只调本地 `ffprobe`（读视频时长）和 `ffmpeg`（抽帧存 PNG）。不联网、不下载、不读任何账号密码，除了你指定的 PNG 不写任何文件。如果你的 agent 在安装或运行它之前问你要确认，那是它对第三方代码的常规安全检查，可以放心同意。不想跑脚本也没关系：六段式模板和 `references/` 里的手工抽帧检查完全不需要脚本。
+Skill ini hanya membawa satu script kecil 30 baris, `bin/extract_frames.py`: hanya memanggil `ffprobe` lokal (membaca durasi video) dan `ffmpeg` (mengekstrak frame menjadi PNG). Tidak mengakses jaringan, tidak mengunduh apa pun, tidak membaca akun atau kata sandi apa pun, dan selain PNG yang kamu tentukan tidak menulis file apa pun. Bila agent kamu meminta konfirmasi sebelum memasang atau menjalankannya, itu pemeriksaan keamanan rutinnya terhadap kode pihak ketiga dan aman untuk disetujui. Tidak ingin menjalankan script juga tidak masalah: template enam bagian dan pemeriksaan frame manual di `references/` sama sekali tidak membutuhkan script.
 
 ## License
 

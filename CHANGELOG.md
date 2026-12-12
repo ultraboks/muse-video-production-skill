@@ -8,6 +8,9 @@ Semantic Versioning.
 
 ### Ditambahkan
 
+- Issue 10 tahap 1: `MODULE.md` dan `CONSTITUTION.md` modul pra-produksi
+  dan video-prompt serta README video-prompt diterjemahkan ke Bahasa
+  Indonesia.
 - Jejak personal penulis upstream (nama dan path lokal) dibersihkan dari
   modul pra-produksi; validator kini juga melarangnya.
 - Eval routing `evals/routing-cases.md`: 10 prompt uji emas fast-track,
