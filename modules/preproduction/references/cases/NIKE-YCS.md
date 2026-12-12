@@ -1,41 +1,41 @@
-# You Can't Stop Us — 分屏匹配的史诗叙事
+# You Can't Stop Us — Narasi Epik dengan Kecocokan Layar Terbelah
 ---
 id: NIKE-YCS
-name: You Can't Stop Us / 你无法阻止我们
+name: You Can't Stop Us / Kamu Tidak Bisa Menghentikan Kami
 type: commercial
 year: '2020'
 director: Oscar Hudson
 primary_scene: product-demo
 secondary_scene: logo-animation
 tags:
-  - 分屏匹配
-  - 档案素材
-  - 隐喻剪辑
-  - 动态节奏
-  - 品牌精神
+  - kecocokan layar terbelah
+  - materi arsip
+  - penyuntingan metaforis
+  - ritme dinamis
+  - semangat brand
 techniques:
   narrative:
-    - 隐喻剪辑
-    - 无旁白累积
-    - 集体叙事
+    - penyuntingan metaforis
+    - akumulasi tanpa narasi suara
+    - narasi kolektif
   cinematography:
-    - 分屏匹配
-    - 档案素材
-    - 动态节奏
+    - kecocokan layar terbelah
+    - materi arsip
+    - ritme dinamis
   color:
-    - 跨时空色调统一
-    - 肤色多样性
+    - penyatuan tone lintas ruang dan waktu
+    - keberagaman warna kulit
   vfx:
-    - 分屏/画中画
-    - 动态匹配转场
+    - layar terbelah/gambar dalam gambar
+    - transisi kecocokan gerak
   sound:
-    - 动态节奏
-    - 声画对位
-    - 静默爆发
+    - ritme dinamis
+    - kontrapun suara dan gambar
+    - ledakan keheningan
   creative:
-    - 品牌精神
-    - 集体共鸣
-    - Slogan 落地
+    - semangat brand
+    - resonansi kolektif
+    - pendaratan slogan
 styles: [energetic, epic]
 scene_relations:
   extra_strong: []
@@ -43,218 +43,218 @@ scene_relations:
 ---
 
 
-## 元信息
+## Metadata
 
-| 字段 | 值 |
+| Field | Nilai |
 |------|-----|
 | ID | NIKE-YCS |
-| 名称 | You Can't Stop Us / 你无法阻止我们 |
-| 类型 | commercial |
-| 年份 | 2020 |
-| 导演/工作室 | Oscar Hudson |
-| 摄影师 | — |
-| 时长 | 1:30 |
-| 品牌/客户 | Nike |
-| 关键词 | 分屏匹配, 档案素材, 隐喻剪辑, 动态节奏, 品牌精神 |
-| 主场景 | product-demo |
-| 辅场景 | logo-animation |
-| 观看链接 | https://www.youtube.com/watch?v=WA4dDs0T7sM |
+| Nama | You Can't Stop Us / Kamu Tidak Bisa Menghentikan Kami |
+| Jenis | commercial |
+| Tahun | 2020 |
+| Sutradara/Studio | Oscar Hudson |
+| Sinematografer | — |
+| Durasi | 1:30 |
+| Brand/Klien | Nike |
+| Kata kunci | kecocokan layar terbelah, materi arsip, penyuntingan metaforis, ritme dinamis, semangat brand |
+| Adegan utama | product-demo |
+| Adegan pendukung | logo-animation |
+| Tautan tonton | https://www.youtube.com/watch?v=WA4dDs0T7sM |
 
 ---
 
-## 技法标签
+## Label Teknik
 
-- **叙事**：隐喻剪辑, 无旁白累积, 集体叙事
-- **镜头**：分屏匹配, 档案素材, 动态节奏
-- **色彩**：跨时空色调统一, 肤色多样性
-- **特效**：分屏/画中画, 动态匹配转场
-- **声音**：动态节奏, 声画对位, 静默爆发
-- **广告创意**：品牌精神, 集体共鸣, Slogan 落地
-
----
-
-## 叙事技法（→ Writer）
-
-### 隐喻剪辑：动作的普世语言
-
-- **表现**：24 名运动员、36 种运动、53 组分屏匹配——没有一个镜头是「随机」的。每一组匹配都在说同一件事：虽然我们肤色/性别/运动/国家不同，但我们做着相同的动作、流着相同的汗、有着相同的决心。
-- **手法**：核心隐喻 = 「不同的人，相同的动作 = 不同的人，相同的人性」。剪辑逻辑不是按运动类型分组（不是「所有篮球→所有足球」），而是按动作形态分组（跳 = 跳 / 挥拍 = 挥拍 / 拥抱 = 拥抱）。这让不同运动的运动员在同一个动作瞬间「相遇」。
-- **可迁移**：任何需要强调「共性 > 差异」的叙事都可以用此技法。关键步骤：
-  1. 梳理所有可用素材的动作类型（跳/跑/挥/踢/抱/跪/起）
-  2. 在动作的「顶点」（跳跃最高点/挥拍击球瞬间/拥抱最紧时）做分屏匹配
-  3. 匹配点的动作形态必须完全一致（偏差 > 5° 观众会感觉「不齐」）
-- **适用场景**：product-demo, studio-ad
-
-### 无旁白累积：用画面递增情绪
-
-- **表现**：前 1 分 15 秒只有画面+音乐，没有一句旁白。画面从单体动作 → 双人分屏 → 四人分屏 → 多人群像——镜头的「人口密度」逐渐增加。Megan Rapinoe 的旁白在第 1:15 才进入：「When things seem impossible...」
-- **手法**：情绪累积曲线 = 镜头数量 × 匹配精度。前半部分观众沉浸在「哇这个匹配太绝了」的视觉惊叹中，后半部分旁白进入时观众已经 emotionally primed，旁白的每一个词都带着前面累积的情绪重量。
-- **可迁移**：如果旁白要承载品牌价值观信息（而非产品信息），先让画面累积 30-60s 的情感基础再进入旁白。旁白进入的最佳时机 = 观众已经「看懂了」但「还没说出来」的时刻。
-- **适用场景**：product-demo, studio-ad
-
-### 集体叙事：「我们」替代「我」
-
-- **表现**：全片没有单一主角。24 名运动员没有一个被特别突出——所有人的镜头时长几乎均等（每人约 3-4 秒出镜）。品牌信息不是「Nike 让你成为冠军」，而是「我们（所有人）在一起就不可阻挡」。
-- **手法**：用剪辑的平均主义构建「集体」身份。关键约束：
-  - 任何运动员出镜 ≤ 2 次（避免明星效应）
-  - 性别比约 50/50
-  - 运动类型覆盖：主流运动（篮球/足球/网球）+ 小众运动（滑板/攀岩/轮椅篮球）
-- **可迁移**：需要传达「品牌属于所有人」时，严格控制个体出镜时长。设置硬约束：任何个体 ≤ 总时长的 5%。
-- **适用场景**：product-demo, studio-ad
+- **Narasi**: penyuntingan metaforis, akumulasi tanpa narasi suara, narasi kolektif
+- **Sinematografi**: kecocokan layar terbelah, materi arsip, ritme dinamis
+- **Warna**: penyatuan tone lintas ruang dan waktu, keberagaman warna kulit
+- **Efek visual**: layar terbelah/gambar dalam gambar, transisi kecocokan gerak
+- **Suara**: ritme dinamis, kontrapun suara dan gambar, ledakan keheningan
+- **Kreativitas iklan**: semangat brand, resonansi kolektif, pendaratan slogan
 
 ---
 
-## 镜头语言（→ DP）
+## Teknik Narasi (→ Writer)
 
-### 分屏匹配的几何精度
+### Penyuntingan Metaforis: Bahasa Universal Gerakan
 
-- **表现**：中线是可见的黑色细线——它不是被隐藏的。56 组分屏匹配中，运动员的动作在中线两侧完美对称/互补。一名篮球运动员的左臂与一名足球运动员的右腿在分屏中线处「相接」——看起来像同一个身体的延伸。
-- **技术参数**：
-  - 分屏比例：固定 50/50 垂直分割（偶有三联屏）
-  - 匹配点：动作顶点（跳跃最高点/击球瞬间/转身 180° 时）
-  - 构图约束：每个被匹配的运动员在各自半屏中的位置必须镜像对称。如果有人偏左 → 对侧的人必须偏右。
-  - 缩放匹配：不同素材的焦距/画幅不同，通过数字缩放（最高放大 120%）统一构图。
-- **可迁移**：做分屏匹配的步骤：
-  1. 建立素材库 → 标注每个镜头的「动作类型 + 动作方向 + 摄影机角度」
-  2. 匹配时优先选择相同动作类型 + 相反动作方向的素材（A 向左 → B 向右）
-  3. 分屏线置于画面的几何兴趣点（0.382/0.618 黄金分割），不一定是正中间
-- **适用场景**：product-demo, logo-animation
+- **Wujudnya**: 24 atlet, 36 cabang olahraga, 53 kelompok kecocokan layar terbelah — tidak ada satu pun shot yang “acak”. Setiap kecocokan menyampaikan hal yang sama: meskipun warna kulit/jenis kelamin/cabang olahraga/negara kami berbeda, kami melakukan gerakan yang sama, mengeluarkan keringat yang sama, dan memiliki tekad yang sama.
+- **Caranya**: Metafora intinya = “orang yang berbeda, gerakan yang sama = orang yang berbeda, kemanusiaan yang sama”. Logika penyuntingannya bukan pengelompokan berdasarkan cabang olahraga (bukan “semua basket → semua sepak bola”), melainkan berdasarkan bentuk gerakan (melompat = melompat / mengayun raket = mengayun raket / berpelukan = berpelukan). Hal ini membuat atlet dari cabang olahraga yang berbeda “bertemu” pada momen gerakan yang sama.
+- **Bisa diterapkan di tempat lain**: Teknik ini dapat digunakan untuk narasi apa pun yang perlu menekankan “kesamaan > perbedaan”. Langkah-langkah kuncinya:
+  1. Petakan jenis gerakan dari semua materi yang tersedia (melompat/berlari/mengayun/menendang/berpelukan/berlutut/bangkit)
+  2. Buat kecocokan layar terbelah pada “puncak” gerakan (titik tertinggi lompatan/momen raket memukul bola/saat pelukan paling erat)
+  3. Bentuk gerakan pada titik kecocokan harus benar-benar sama (penyimpangan > 5° akan membuat penonton merasa “tidak selaras”)
+- **Adegan yang cocok**: product-demo, studio-ad
 
-### 档案素材的统一化处理
+### Akumulasi Tanpa Narasi Suara: Menaikkan Emosi dengan Gambar
 
-- **表现**：4,000+ 小时素材来自不同年代（1990s-2020）、不同拍摄条件（专业体育转播/手机拍摄/监控录像）。Oscar Hudson 团队通过统一的后期处理让所有素材看起来属于「同一个世界」。
-- **技术参数**：
-  - 色彩统一：所有素材套用相同的 LUT（低饱和度 + 暖底色 + 暗部提灰），但保留素材原有肤色
-  - 画幅统一：所有素材裁切到 1.85:1（接近 16:9）
-  - 颗粒统一：较新的数字素材加轻微 16mm 胶片颗粒（模拟），使它们与老旧档案素材在质感上融合
-  - 运动补偿：摇晃的素材做稳定化处理（但留有 5-10% 的原生抖动以保持真实感）
-- **可迁移**：处理多来源素材的统一化公式：
-  1. 先统一画幅（裁切到目标宽高比）
-  2. 再统一色调（LUT + 暗部提灰）
-  3. 再加统一质感（颗粒/锐度）
-  4. 最后做运动稳定（适度保留原生抖动）
-  顺序不能乱——先调色再稳定 vs 先稳定再调色的结果不同。
-- **适用场景**：product-demo
+- **Wujudnya**: Selama 1 menit 15 detik pertama hanya ada gambar + musik, tanpa satu kalimat narasi suara pun. Gambar berkembang dari gerakan satu orang → layar terbelah dua orang → layar terbelah empat orang → potret kelompok banyak orang — “kepadatan populasi” shot meningkat secara bertahap. Narasi suara Megan Rapinoe baru masuk pada menit 1:15: “When things seem impossible...”
+- **Caranya**: Kurva akumulasi emosi = jumlah shot × ketepatan kecocokan. Pada paruh pertama, penonton tenggelam dalam kekaguman visual “wah, kecocokan ini luar biasa”; ketika narasi suara masuk pada paruh kedua, penonton sudah emotionally primed, sehingga setiap kata narasi membawa bobot emosi yang terakumulasi sebelumnya.
+- **Bisa diterapkan di tempat lain**: Jika narasi suara harus membawa informasi nilai brand (bukan informasi produk), biarkan gambar terlebih dahulu mengakumulasi fondasi emosional selama 30-60 detik sebelum narasi suara masuk. Momen terbaik untuk memasukkan narasi suara = saat penonton sudah “memahaminya” tetapi “belum mengatakannya”.
+- **Adegan yang cocok**: product-demo, studio-ad
 
-### 动态节奏的数学设计
+### Narasi Kolektif: “Kami” Menggantikan “Saya”
 
-- **表现**：剪辑节奏不是均匀的——它从低速（约 3s/镜头）加速到高速（约 0.8s/镜头），然后在旁白进入时降到低速（2s/镜头），再次加速至高潮（0.5s/镜），最终在 Slogan 时完全停止（3 秒黑屏+Just Do It）。
-- **技术参数**（按时间轴）：
-  - 0:00-0:20：平均 2.5s/镜头（建立视觉语言）
-  - 0:20-0:50：加速到 1.0s/镜头（分屏匹配密集段）
-  - 0:50-1:15：变速 0.5-2.0s/镜头（音乐节奏变化段）
-  - 1:15-1:25：降到 2.0s/镜头（旁白进入，给观众「呼吸」）
-  - 1:25-1:30：加速到 0.4s/镜头 → 静止（Slogan 落地）
-- **可迁移**：设计剪辑节奏曲线——不是均匀的，而是有「呼吸感」的。高潮前必有缓坡（让观众准备），爆发后必有静止（让信息落地）。参数化方案：`节奏曲线 = f(时间) = a×sin(b×时间) + c×时间`（a 控制波动幅度，b 控制波动频率，c 控制整体加速趋势）。
-- **适用场景**：product-demo, logo-animation
+- **Wujudnya**: Seluruh film tidak memiliki satu tokoh utama. Tidak ada satu pun dari 24 atlet yang ditonjolkan secara khusus — durasi kemunculan semua orang hampir sama (masing-masing tampil sekitar 3-4 detik). Pesan brand-nya bukan “Nike membuatmu menjadi juara”, melainkan “kita (semua orang) bersama-sama tidak dapat dihentikan”.
+- **Caranya**: Gunakan egalitarianisme penyuntingan untuk membangun identitas “kolektif”. Batasan-batasan kuncinya:
+  - Setiap atlet tampil ≤ 2 kali (untuk menghindari efek bintang)
+  - Rasio jenis kelamin sekitar 50/50
+  - Cakupan cabang olahraga: olahraga arus utama (basket/sepak bola/tenis) + olahraga ceruk (skateboard/panjat tebing/basket kursi roda)
+- **Bisa diterapkan di tempat lain**: Ketika perlu menyampaikan bahwa “brand ini milik semua orang”, kendalikan durasi kemunculan individu secara ketat. Tetapkan batasan keras: setiap individu ≤ 5% dari total durasi.
+- **Adegan yang cocok**: product-demo, studio-ad
 
 ---
 
-## 色彩/美术（→ Art Director）
+## Bahasa Sinematografi (→ DP)
 
-| 场景/段落 | 主色 (hex) | 辅色 (hex) | 情绪 | 设计理由 |
+### Presisi Geometris Kecocokan Layar Terbelah
+
+- **Wujudnya**: Garis tengahnya adalah garis hitam tipis yang terlihat — garis itu tidak disembunyikan. Dalam 56 kelompok kecocokan layar terbelah, gerakan para atlet di kedua sisi garis tengah simetris/saling melengkapi dengan sempurna. Lengan kiri seorang pemain basket dan kaki kanan seorang pemain sepak bola “tersambung” pada garis tengah layar terbelah — tampak seperti perpanjangan dari tubuh yang sama.
+- **Parameter teknis**:
+  - Rasio layar terbelah: pembagian vertikal tetap 50/50 (sesekali tiga layar)
+  - Titik kecocokan: puncak gerakan (titik tertinggi lompatan/momen memukul bola/saat berputar 180°)
+  - Batasan komposisi: posisi setiap atlet yang dicocokkan di masing-masing separuh layar harus simetris seperti cermin. Jika seseorang bergeser ke kiri → orang di sisi seberang harus bergeser ke kanan.
+  - Kecocokan skala: panjang fokus/rasio aspek materi yang berbeda disatukan komposisinya melalui penskalaan digital (diperbesar hingga maksimal 120%).
+- **Bisa diterapkan di tempat lain**: Langkah-langkah membuat kecocokan layar terbelah:
+  1. Bangun pustaka materi → tandai setiap shot dengan “jenis gerakan + arah gerakan + sudut kamera”
+  2. Saat mencocokkan, prioritaskan materi dengan jenis gerakan yang sama + arah gerakan yang berlawanan (A ke kiri → B ke kanan)
+  3. Letakkan garis layar terbelah pada titik minat geometris gambar (rasio emas 0,382/0,618), tidak harus tepat di tengah
+- **Adegan yang cocok**: product-demo, logo-animation
+
+### Penyeragaman Materi Arsip
+
+- **Wujudnya**: Materi berdurasi 4.000+ jam berasal dari era yang berbeda (1990-an-2020) dan kondisi pengambilan gambar yang berbeda (siaran olahraga profesional/pengambilan gambar dengan ponsel/rekaman pengawasan). Tim Oscar Hudson membuat semua materi tampak berasal dari “dunia yang sama” melalui pemrosesan pascaproduksi yang seragam.
+- **Parameter teknis**:
+  - Penyeragaman warna: semua materi diberi LUT yang sama (saturasi rendah + warna dasar hangat + bayangan yang diangkat menjadi abu-abu), tetapi warna kulit asli materi tetap dipertahankan
+  - Penyeragaman rasio aspek: semua materi dipotong menjadi 1.85:1 (mendekati 16:9)
+  - Penyeragaman grain: materi digital yang lebih baru diberi sedikit grain film 16mm (simulasi), sehingga teksturnya menyatu dengan materi arsip lama
+  - Kompensasi gerakan: materi yang goyang distabilkan (tetapi 5-10% guncangan aslinya dipertahankan untuk menjaga rasa autentik)
+- **Bisa diterapkan di tempat lain**: Rumus penyeragaman untuk memproses materi dari berbagai sumber:
+  1. Seragamkan rasio aspek terlebih dahulu (potong ke rasio aspek target)
+  2. Kemudian seragamkan tone warna (LUT + pengangkatan bayangan menjadi abu-abu)
+  3. Kemudian tambahkan tekstur yang seragam (grain/ketajaman)
+  4. Terakhir lakukan stabilisasi gerakan (pertahankan guncangan asli secukupnya)
+  Urutannya tidak boleh dibolak-balik — hasil mengoreksi warna dulu lalu menstabilkan vs menstabilkan dulu lalu mengoreksi warna akan berbeda.
+- **Adegan yang cocok**: product-demo
+
+### Desain Matematis Ritme Dinamis
+
+- **Wujudnya**: Ritme penyuntingannya tidak seragam — ritme itu berakselerasi dari kecepatan rendah (sekitar 3 detik/shot) ke kecepatan tinggi (sekitar 0,8 detik/shot), lalu turun ke kecepatan rendah saat narasi suara masuk (2 detik/shot), berakselerasi lagi menuju klimaks (0,5 detik/shot), dan akhirnya berhenti total pada slogan (3 detik layar hitam + Just Do It).
+- **Parameter teknis** (berdasarkan garis waktu):
+  - 0:00-0:20: rata-rata 2,5 detik/shot (membangun bahasa visual)
+  - 0:20-0:50: berakselerasi menjadi 1,0 detik/shot (segmen padat kecocokan layar terbelah)
+  - 0:50-1:15: kecepatan bervariasi 0,5-2,0 detik/shot (segmen perubahan ritme musik)
+  - 1:15-1:25: turun menjadi 2,0 detik/shot (narasi suara masuk, memberi penonton kesempatan “bernapas”)
+  - 1:25-1:30: berakselerasi menjadi 0,4 detik/shot → diam (pendaratan slogan)
+- **Bisa diterapkan di tempat lain**: Rancang kurva ritme penyuntingan — bukan yang seragam, melainkan yang memiliki “rasa bernapas”. Sebelum klimaks harus ada lereng landai (untuk memberi penonton persiapan), dan setelah ledakan harus ada keheningan (agar informasi mendarat). Skema parametriknya: `kurva ritme = f(waktu) = a×sin(b×waktu) + c×waktu` (a mengendalikan amplitudo fluktuasi, b mengendalikan frekuensi fluktuasi, c mengendalikan tren akselerasi secara keseluruhan).
+- **Adegan yang cocok**: product-demo, logo-animation
+
+---
+
+## Warna/Desain Produksi (→ Art Director)
+
+| Adegan/Segmen | Warna utama (hex) | Warna pendukung (hex) | Emosi | Alasan desain |
 |-----------|-----------|-----------|------|---------|
-| 全片统一底色 | `#1A1A1A` 近黑 | `#2D2D2D` 暗灰 | 史诗、严肃 | 深色背景让运动员的身体和运动服颜色「跳出来」。分屏中线也是黑色，融入背景。 |
-| 肤色暖调处理 | `#D4A574` 暖肤 | `#8B6914` 深肤 | 人性、温暖 | 肤色是画面中唯一的「暖色区」。不管原始素材的色温如何，肤色被校正到同一温区。 |
-| 运动服亮色 | `#FF6B35` Nike橙 | `#00A86B` 绿 | 能量、品牌 | Nike 的标志性橙色在多个镜头中作为服装/鞋子/配件出现——不喧宾夺主但始终存在。 |
-| 黑白档案素材 | `#B0B0B0` 中灰 | `#E0E0E0` 亮灰 | 历史、尊重 | 黑白素材保留原貌（不着色），与彩色素材并置 = 「过去和现在同在一个画面」。 |
-| Slogan 黑屏 | `#000000` 纯黑 | `#FFFFFF` 纯白 Swoosh | 权威、终结 | 90 秒的能量累积后，纯黑+白 Swoosh 像一堵墙——「不要再多说一个字，这就是答案」。 |
+| Warna dasar seragam seluruh film | `#1A1A1A` nyaris hitam | `#2D2D2D` abu-abu gelap | Epik, serius | Latar gelap membuat tubuh atlet dan warna pakaian olahraga “melompat keluar”. Garis tengah layar terbelah juga hitam, menyatu dengan latar. |
+| Perlakuan tone hangat warna kulit | `#D4A574` kulit hangat | `#8B6914` kulit gelap | Kemanusiaan, kehangatan | Warna kulit adalah satu-satunya “zona warna hangat” dalam gambar. Apa pun suhu warna materi aslinya, warna kulit dikoreksi ke zona suhu yang sama. |
+| Warna cerah pakaian olahraga | `#FF6B35` oranye Nike | `#00A86B` hijau | Energi, brand | Oranye khas Nike muncul dalam banyak shot sebagai pakaian/sepatu/aksesori — tidak mendominasi, tetapi selalu hadir. |
+| Materi arsip hitam-putih | `#B0B0B0` abu-abu sedang | `#E0E0E0` abu-abu terang | Sejarah, penghormatan | Materi hitam-putih dipertahankan apa adanya (tidak diwarnai), berdampingan dengan materi berwarna = “masa lalu dan masa kini berada dalam satu gambar yang sama”. |
+| Layar hitam slogan | `#000000` hitam pekat | `#FFFFFF` Swoosh putih pekat | Otoritas, penutup | Setelah 90 detik akumulasi energi, hitam pekat + Swoosh putih terasa seperti dinding — “jangan katakan satu kata lagi, inilah jawabannya”. |
 
-### 世界观/场景设计要点
+### Poin-Poin Desain Dunia/Adegan
 
-- **「运动场即世界」**：每个运动场地（篮球场/足球场/跑道/游泳池/街道）被当作一个「国家」，分屏线就是国界线——但运动员的动作跨越了界线。
-- **服装的色彩策略**：不统一服装颜色，让多样性成为调色板的一部分。但通过后期降低饱和、统一暗部来避免色块冲突。
-- **品牌色克制使用**：Nike Swoosh 和品牌橙色仅在约 5% 的画面中出现。大部分时间观众看到的是「运动员」而非「Nike 产品」。但在最后 3 秒 Slogan 时品牌色全力释放。
-
----
-
-## 特效语言（→ VFX）
-
-### 分屏匹配的隐藏艺术
-
-- **表现**：56 组分屏匹配中，部分匹配使用了数字合成来增强匹配精度。例如一名体操运动员的旋转与一名滑板运动员的旋转——背景被替换以统一视觉，但主体的运动完全保留。
-- **实现思路**：
-  1. 选出匹配对 → 分析动作顶点的时间差（通常在 1-3 帧内）
-  2. 微调其中一段的速度（±5%）使动作顶点精确对齐
-  3. 可能需要 roto 提取主体 + 替换背景（约 20% 的匹配需要）
-  4. 分屏线加 1-2px 黑色分隔线（故意暴露分屏，制造「两个世界在交界处相遇」的感觉）
-- **可迁移**：
-  - HyperFrames：用 CSS Grid `grid-template-columns: 1fr 1fr` + 两个独立的 `<video>` 元素 → 精确控制每个视频的 `currentTime` 实现帧对齐。
-  - ComfyUI：对于静态分屏画面，用 `LatentComposite` 或 `ImageCompositeMasked` 做精确拼接。提示词中加入 `split screen, two athletes, matching pose, center composition`。
-- **适用场景**：product-demo
-
-### 动态节奏变速
-
-- **表现**：部分匹配镜头在动作顶点处做极短暂的慢动作（约 0.2-0.3s 的 50% 速度），让观众在那一瞬间「看清楚」匹配的精度，然后立刻恢复原速。
-- **实现思路**：时间重映射（time remapping）——在动作顶点前后 0.5s 区间做速度曲线（ease-in → 50% → ease-out），其余部分 100% 速度。
-- **可迁移**：
-  - HyperFrames：用 JavaScript 控制 `<video>.playbackRate`——在关键帧位置将 rate 从 1.0 平滑过渡到 0.5 再回到 1.0。
-  - 编辑软件：Premiere Pro 的 Time Remapping 关键帧 / DaVinci Resolve 的 Retime Controls。
-- **适用场景**：product-demo, logo-animation
+- **“Lapangan olahraga adalah dunia”**: Setiap arena olahraga (lapangan basket/lapangan sepak bola/lintasan/kolam renang/jalanan) diperlakukan sebagai sebuah “negara”, dan garis layar terbelah adalah garis perbatasan — tetapi gerakan para atlet melintasi garis itu.
+- **Strategi warna kostum**: Warna kostum tidak diseragamkan, sehingga keberagaman menjadi bagian dari palet warna. Namun, saturasi diturunkan dan bayangan diseragamkan dalam pascaproduksi untuk menghindari benturan blok warna.
+- **Penggunaan warna brand yang terkendali**: Swoosh Nike dan oranye brand hanya muncul dalam sekitar 5% gambar. Sebagian besar waktu, yang dilihat penonton adalah “atlet”, bukan “produk Nike”. Namun, pada 3 detik terakhir slogan, warna brand dilepaskan sepenuhnya.
 
 ---
 
-## 声音设计（→ Sound Designer）
+## Bahasa Efek Visual (→ VFX)
 
-### 动态节奏的声画对位
+### Seni Tersembunyi Kecocokan Layar Terbelah
 
-- **表现**：音乐节奏（鼓点）与剪辑节奏不是精确 1:1 对应——而是在「接近但不完全」的关系中制造张力。鼓点落在动作顶点「之后」约 0.1-0.2 秒 → 观众的大脑会主动「补全」这个微小的时间差，从而更投入。
-- **声音层次**：音乐 (60%) > 现场环境声 (25%) > 音效 (10%) > 旁白 (5%)。现场环境声（球撞击声/呼吸声/鞋摩擦声）被保留并放大——制造「你真的在现场」的临场感。
-- **可迁移**：声画对位不要追求完美同步。故意偏移 0.1-0.2 秒（声音略微落后于画面）可以制造「音乐在回应画面」的感觉，比精确同步更有生命力。`BPM = 110`（Drumless hip-hop 节拍 + 弦乐 Padding）。
-- **适用场景**：product-demo, studio-ad
+- **Wujudnya**: Dalam 56 kelompok kecocokan layar terbelah, sebagian kecocokan menggunakan komposit digital untuk meningkatkan ketepatan kecocokan. Misalnya, putaran seorang pesenam dan putaran seorang pemain skateboard — latarnya diganti untuk menyatukan visual, tetapi gerakan subjeknya dipertahankan sepenuhnya.
+- **Gagasan implementasi**:
+  1. Pilih pasangan yang cocok → analisis selisih waktu puncak gerakan (biasanya dalam 1-3 frame)
+  2. Sesuaikan kecepatan salah satu segmen secara halus (±5%) agar puncak gerakan sejajar dengan tepat
+  3. Mungkin perlu mengekstrak subjek dengan roto + mengganti latar (sekitar 20% kecocokan memerlukannya)
+  4. Tambahkan garis pemisah hitam 1-2px pada garis layar terbelah (sengaja memperlihatkan layar terbelah, menciptakan rasa “dua dunia bertemu di perbatasan”)
+- **Bisa diterapkan di tempat lain**:
+  - HyperFrames: gunakan CSS Grid `grid-template-columns: 1fr 1fr` + dua elemen `<video>` yang independen → kendalikan `currentTime` setiap video dengan tepat untuk mewujudkan kesejajaran frame.
+  - ComfyUI: untuk gambar layar terbelah yang statis, gunakan `LatentComposite` atau `ImageCompositeMasked` untuk penyambungan yang tepat. Tambahkan `split screen, two athletes, matching pose, center composition` ke dalam prompt.
+- **Adegan yang cocok**: product-demo
 
-### 静默爆发的力量
+### Perubahan Kecepatan Ritme Dinamis
 
-- **表现**：全片最响的时刻是在 Slogan 出现之前——音乐在最后 1 秒突然收住，0.5 秒的完全静默，然后「Just Do It」出现在纯黑屏幕上。0.5 秒的静默比任何音乐都响。
-- **声音层次**：音乐戛然而止 → 绝对静默 (0.5s) → Slogan 无声字幕。此时画面上的「Just Do It」自带声音——每个观众在脑海中用自己的声音念出这句话。
-- **可迁移**：如果你的 Slogan/品牌名足够强（观众已经知道它），考虑用「静默 + 纯画面」来落地。声音的缺席 = 最大的存在感。时机参数：静默时长 ≤ 1s（超过 1s 观众会以为播放器坏了）。
-- **适用场景**：product-demo, logo-animation
-
-### 旁白的时机与重量
-
-- **表现**：Megan Rapinoe 的旁白只有 3 句话——分别在 1:15 / 1:22 / 1:28 进入。每句话之间间隔 5-7 秒，给画面充分的「回应时间」。播放声音经过轻微压缩 + 近距离麦克风效果（ASMR 般的亲密感）。
-- **声音层次**：旁白音量 = 音乐音量的 85%——不是压过音乐，而是「漂浮在音乐之上」。EQ 处理：中频提升 +3dB（200-800Hz，人声核心频段），音乐在这个频段做 -2dB 凹陷。
-- **可迁移**：旁白不要「压过音乐」——在 EQ 上给旁白留出频段空间（音乐在旁白频段做 -2dB 凹陷），音量略低于音乐 10-15%。压制感 > 喧宾夺主。
-- **适用场景**：product-demo, studio-ad
-
----
-
-## 创意策略（→ 广告片专属）
-
-### 品牌精神替代产品展示
-
-- **表现**：全片 90 秒没有展示任何 Nike 产品的特写或功能。所有产品（鞋子/衣服/装备）都「在使用中」——它们不被打断、不被凝视。Nike 不是「卖运动装备的公司」——它是「推动人类突破极限的力量」。
-- **品牌目的**：在 2020 年全球疫情 + 社会运动的背景下——传达「你们分不开我们，你们阻止不了我们」。品牌不是用口号说这句话，而是用 24 名运动员的动作证明了它。
-- **可迁移**：如果你的品牌有强烈的价值观（而非独特的产品功能），考虑完全放弃产品展示。让品牌成为「价值观的载体」而非「产品的标签」。风险：如果价值观和品牌历史关联不够深，容易显得空洞。Nike 能这样做是因为 30 年「Just Do It」的品牌资产。
-- **适用场景**：product-demo, studio-ad
-
-### 集体共鸣的剪辑设计
-
-- **表现**：广告中最动人的瞬间不是技术最复杂的匹配——而是一个戴头巾的女穆斯林击剑运动员与一名男篮球运动员在同一帧中同时「起跳」。观众在看到这个瞬间时不会想「这两个运动有什么关系」——他们会想「我们是一样的」。
-- **品牌目的**：制造一个「每个人都看到自己」的画面——不同年龄/性别/种族/信仰/运动的观众都能在广告中找到「自己的那一个运动员」。
-- **可迁移**：做「集体共鸣」型广告时，覆盖广泛的人群类型比追求视觉完美更重要。如果资源的 80% 能覆盖 80% 的目标人群，优先选择「覆盖」。
-- **适用场景**：product-demo, studio-ad
-
-### Slogan 落地的蓄力结构
-
-- **表现**：全片 90 秒的视觉和情绪能量全部蓄到最后一帧——Swoosh + Just Do It。前面的一切（53 个匹配/24 个运动员/4000 小时素材）都是为这 3 秒准备的。这是典型的「蓄力 → 爆发」广告结构。
-- **品牌目的**：不让 Slogan 只是一句口号——而是前面 87 秒累积的证据迫使观众在最后 3 秒得出的「唯一结论」。观众不是被告诉「Just Do It」——他们是自己「想」到这句话的。
-- **可迁移**：Slogan 出现前的 5 秒是「证据的最后一击」——必须是全片最浓缩、最有力的画面。Slogan 之后 0 内容（不继续展示产品/明星/网站）——让 Slogan 成为句号。
-- **适用场景**：product-demo, logo-animation
+- **Wujudnya**: Sebagian shot kecocokan melakukan gerak lambat yang sangat singkat pada puncak gerakan (sekitar 0,2-0,3 detik pada kecepatan 50%), sehingga penonton pada momen itu dapat “melihat dengan jelas” ketepatan kecocokan, lalu segera kembali ke kecepatan semula.
+- **Gagasan implementasi**: Pemetaan ulang waktu (time remapping) — buat kurva kecepatan pada rentang 0,5 detik sebelum dan sesudah puncak gerakan (ease-in → 50% → ease-out), sedangkan bagian lainnya pada kecepatan 100%.
+- **Bisa diterapkan di tempat lain**:
+  - HyperFrames: gunakan JavaScript untuk mengendalikan `<video>.playbackRate` — pada posisi keyframe, transisikan rate secara mulus dari 1.0 ke 0.5 lalu kembali ke 1.0.
+  - Perangkat lunak penyuntingan: keyframe Time Remapping di Premiere Pro / Retime Controls di DaVinci Resolve.
+- **Adegan yang cocok**: product-demo, logo-animation
 
 ---
 
-## 适用提示
+## Desain Suara (→ Sound Designer)
 
-- **最佳匹配场景**：需要传达品牌精神/价值观的广告、运动/竞技类视频、需要大量素材整合的创作、分屏/对比叙事结构。
-- **不适用场景**：需要详细产品特写的功能演示、个人化叙事（单一主角）、幽默/轻松调性的内容。
-- **引用优先级**：核心引用（分屏匹配 / 动态节奏 / 档案素材处理 / 集体叙事 / 品牌精神传递）。
+### Kontrapun Suara dan Gambar dalam Ritme Dinamis
+
+- **Wujudnya**: Ritme musik (ketukan drum) dan ritme penyuntingan tidak berkorespondensi tepat 1:1 — ketegangan justru diciptakan dalam hubungan yang “mendekati tetapi tidak sepenuhnya sama”. Ketukan drum jatuh sekitar 0,1-0,2 detik “setelah” puncak gerakan → otak penonton akan secara aktif “melengkapi” selisih waktu kecil ini, sehingga penonton menjadi lebih terlibat.
+- **Lapisan suara**: Musik (60%) > suara lingkungan di lokasi (25%) > efek suara (10%) > narasi suara (5%). Suara lingkungan di lokasi (suara bola menghantam/suara napas/suara gesekan sepatu) dipertahankan dan diperkuat — menciptakan rasa kehadiran “kamu benar-benar berada di lokasi”.
+- **Bisa diterapkan di tempat lain**: Kontrapun suara dan gambar tidak perlu mengejar sinkronisasi yang sempurna. Menggesernya secara sengaja 0,1-0,2 detik (suara sedikit tertinggal dari gambar) dapat menciptakan rasa “musik menanggapi gambar”, yang lebih hidup daripada sinkronisasi yang tepat. `BPM = 110` (ketukan hip-hop tanpa drum + padding string).
+- **Adegan yang cocok**: product-demo, studio-ad
+
+### Kekuatan Ledakan Keheningan
+
+- **Wujudnya**: Momen paling keras dalam seluruh film adalah sebelum slogan muncul — musik tiba-tiba berhenti pada 1 detik terakhir, diikuti keheningan total selama 0,5 detik, lalu “Just Do It” muncul di layar hitam pekat. Keheningan 0,5 detik itu lebih keras daripada musik apa pun.
+- **Lapisan suara**: Musik berhenti mendadak → keheningan absolut (0,5 detik) → teks slogan tanpa suara. Pada saat ini, “Just Do It” di layar membawa suaranya sendiri — setiap penonton membacakan kalimat ini dalam benaknya dengan suaranya sendiri.
+- **Bisa diterapkan di tempat lain**: Jika slogan/nama brand-mu cukup kuat (penonton sudah mengenalnya), pertimbangkan menggunakan “keheningan + gambar murni” untuk mendaratkannya. Ketidakhadiran suara = rasa kehadiran terbesar. Parameter waktunya: durasi keheningan ≤ 1 detik (lebih dari 1 detik, penonton akan mengira pemutarnya rusak).
+- **Adegan yang cocok**: product-demo, logo-animation
+
+### Waktu dan Bobot Narasi Suara
+
+- **Wujudnya**: Narasi suara Megan Rapinoe hanya terdiri dari 3 kalimat — masing-masing masuk pada 1:15 / 1:22 / 1:28. Jarak antar kalimat 5-7 detik, memberi gambar “waktu menanggapi” yang cukup. Suara yang diputar mengalami kompresi ringan + efek mikrofon jarak dekat (keintiman seperti ASMR).
+- **Lapisan suara**: Volume narasi suara = 85% volume musik — bukan menenggelamkan musik, melainkan “mengambang di atas musik”. Pemrosesan EQ: frekuensi menengah dinaikkan +3dB (200-800Hz, pita inti suara manusia), dan musik dibuat cekung -2dB pada pita frekuensi ini.
+- **Bisa diterapkan di tempat lain**: Narasi suara jangan “menenggelamkan musik” — sisakan ruang pita frekuensi untuk narasi suara pada EQ (musik dibuat cekung -2dB pada pita frekuensi narasi suara), dengan volume sedikit lebih rendah 10-15% dari musik. Rasa menekan > mencuri perhatian.
+- **Adegan yang cocok**: product-demo, studio-ad
 
 ---
 
-## 参考资源
+## Strategi Kreatif (→ khusus film iklan)
 
-- 幕后花絮：Nike 官方 "You Can't Stop Us — Behind the Scenes"（YouTube）
-- 导演访谈：Oscar Hudson 在 Directors Library 的专访
-- 技术解析文章：Frame.io "How They Edited Nike's 'You Can't Stop Us'"（详细分屏匹配流程）
-- 拉片视频：The Editing Podcast "Why Nike's Split Screen is Genius"（YouTube）
+### Semangat Brand Menggantikan Pameran Produk
+
+- **Wujudnya**: Selama 90 detik, seluruh film tidak menampilkan close-up atau fungsi produk Nike apa pun. Semua produk (sepatu/pakaian/peralatan) “sedang digunakan” — tidak dihentikan, tidak ditatap. Nike bukan “perusahaan yang menjual peralatan olahraga” — Nike adalah “kekuatan yang mendorong manusia melampaui batas”.
+- **Tujuan brand**: Dalam konteks pandemi global + gerakan sosial pada tahun 2020 — menyampaikan “kalian tidak dapat memisahkan kami, kalian tidak dapat menghentikan kami”. Brand tidak mengucapkan kalimat ini dengan slogan, melainkan membuktikannya melalui gerakan 24 atlet.
+- **Bisa diterapkan di tempat lain**: Jika brand-mu memiliki nilai yang kuat (bukan fungsi produk yang unik), pertimbangkan untuk sepenuhnya meninggalkan pameran produk. Jadikan brand sebagai “pembawa nilai”, bukan “label produk”. Risikonya: jika hubungan antara nilai dan sejarah brand tidak cukup dalam, hasilnya mudah terasa hampa. Nike dapat melakukannya karena aset brand “Just Do It” selama 30 tahun.
+- **Adegan yang cocok**: product-demo, studio-ad
+
+### Desain Penyuntingan Resonansi Kolektif
+
+- **Wujudnya**: Momen paling mengharukan dalam iklan ini bukanlah kecocokan yang paling rumit secara teknis — melainkan seorang atlet anggar Muslimah berhijab dan seorang pemain basket laki-laki yang “melompat” bersamaan dalam frame yang sama. Saat melihat momen ini, penonton tidak akan berpikir “apa hubungan kedua cabang olahraga ini” — mereka akan berpikir “kita sama”.
+- **Tujuan brand**: Menciptakan gambar di mana “setiap orang melihat dirinya sendiri” — penonton dari berbagai usia/jenis kelamin/ras/keyakinan/cabang olahraga dapat menemukan “atlet mereka sendiri” dalam iklan ini.
+- **Bisa diterapkan di tempat lain**: Saat membuat iklan jenis “resonansi kolektif”, mencakup beragam jenis orang lebih penting daripada mengejar kesempurnaan visual. Jika 80% sumber daya dapat mencakup 80% audiens target, prioritaskan “cakupan”.
+- **Adegan yang cocok**: product-demo, studio-ad
+
+### Struktur Pengisian Energi untuk Pendaratan Slogan
+
+- **Wujudnya**: Seluruh energi visual dan emosional film selama 90 detik diisi hingga frame terakhir — Swoosh + Just Do It. Semua yang ada sebelumnya (53 kecocokan/24 atlet/4.000 jam materi) adalah persiapan untuk 3 detik ini. Ini adalah struktur iklan khas “mengisi energi → meledak”.
+- **Tujuan brand**: Membuat slogan bukan sekadar slogan — melainkan “satu-satunya kesimpulan” yang dipaksakan oleh bukti yang terakumulasi selama 87 detik sebelumnya agar dicapai penonton pada 3 detik terakhir. Penonton tidak diberitahu “Just Do It” — mereka sendiri “memikirkan” kalimat ini.
+- **Bisa diterapkan di tempat lain**: 5 detik sebelum slogan muncul adalah “pukulan terakhir bukti” — harus merupakan gambar yang paling terkonsentrasi dan paling kuat dalam seluruh film. Setelah slogan, 0 konten (tidak melanjutkan pameran produk/bintang/situs web) — jadikan slogan sebagai titik penutup.
+- **Adegan yang cocok**: product-demo, logo-animation
+
+---
+
+## Petunjuk Penerapan
+
+- **Adegan yang paling cocok**: iklan yang perlu menyampaikan semangat/nilai brand, video olahraga/kompetisi, karya yang memerlukan integrasi materi dalam jumlah besar, struktur narasi layar terbelah/perbandingan.
+- **Adegan yang tidak cocok**: demonstrasi fungsi yang memerlukan close-up produk secara terperinci, narasi personal (satu tokoh utama), konten dengan nada humor/ringan.
+- **Prioritas rujukan**: rujukan inti (kecocokan layar terbelah / ritme dinamis / pemrosesan materi arsip / narasi kolektif / penyampaian semangat brand).
+
+---
+
+## Sumber Rujukan
+
+- Di balik layar: Nike resmi "You Can't Stop Us — Behind the Scenes" (YouTube)
+- Wawancara sutradara: wawancara khusus Oscar Hudson di Directors Library
+- Artikel analisis teknis: Frame.io "How They Edited Nike's 'You Can't Stop Us'" (proses kecocokan layar terbelah secara terperinci)
+- Video bedah film: The Editing Podcast "Why Nike's Split Screen is Genius" (YouTube)

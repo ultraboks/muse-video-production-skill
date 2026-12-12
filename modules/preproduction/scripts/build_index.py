@@ -47,7 +47,7 @@ CASE_TYPES = [
 def parse_scene_types_from_skill_md(skill_md_path: Path) -> list[str]:
     """Parse scene type identifiers from SKILL.md routing tree.
 
-    Reads lines matching:  │   scene-id: "中文触发词"
+    Reads lines matching:  │   scene-id: "kata pemicu"
     Falls back to hardcoded list on any failure.
     """
     hardcoded = ["studio-ad", "logo-animation", "product-demo", "sci-fi", "custom"]
@@ -60,7 +60,7 @@ def parse_scene_types_from_skill_md(skill_md_path: Path) -> list[str]:
         print("  Falling back to hardcoded SCENE_TYPES.", file=sys.stderr)
         return hardcoded
 
-    # Match lines like "                │   studio-ad:      \"广告/棚拍/TVC/品牌片\""
+    # Match lines like "                │   studio-ad:      \"iklan/studio/TVC/brand film\""
     pattern = re.compile(r'^\s*│\s{3}([a-z][a-z0-9_-]+):\s')
     scene_types = []
     for line in content.splitlines():
@@ -99,26 +99,26 @@ SCENE_TYPES = parse_scene_types_from_skill_md(_resolve_skill_md_path())
 
 
 ROLE_LABELS = {
-    "narrative": ("叙事技法", "Writer"),
-    "cinematography": ("镜头语言", "DP"),
-    "color": ("色彩/美术", "Art Director"),
-    "vfx": ("特效语言", "VFX Supervisor"),
-    "sound": ("声音设计", "Sound Designer"),
-    "creative": ("创意广告专属", "Studio-Ad, Product-Demo"),
+    "narrative": ("Teknik Naratif", "Writer"),
+    "cinematography": ("Bahasa Kamera", "DP"),
+    "color": ("Warna/Artistik", "Art Director"),
+    "vfx": ("Bahasa Efek Visual", "VFX Supervisor"),
+    "sound": ("Desain Suara", "Sound Designer"),
+    "creative": ("Khusus Iklan Kreatif", "Studio-Ad, Product-Demo"),
 }
 
-TYPE_ENUM_TABLE = """### 类型枚举
+TYPE_ENUM_TABLE = """### Enum Tipe
 
-| 缩写 | 含义 | 典型特征 |
+| Singkatan | Arti | Ciri Khas |
 |------|------|---------|
-| film | 电影 | 完整叙事弧线，2h±，多场次 |
-| commercial | 广告片 | 短时长(15s-3min)，品牌目标，强记忆点 |
-| short-film | 短片 | 15min±，完整故事，常有实验性 |
-| music-video | MV | 音乐驱动，视觉节奏优先 |
-| experimental | 实验影像 | 打破常规，技法探索，非叙事 |
-| animation | 动画 | 全CG/手绘/定格 |
-| documentary | 纪录片 | 真实素材，访谈，档案 |
-| logo-animation | LOGO动画 | 品牌标识演绎，动态图形，短时长(5s-90s)"""
+| film | Film | Busur naratif lengkap, ±2 jam, banyak adegan |
+| commercial | Iklan | Durasi pendek (15 dtk–3 mnt), tujuan brand, daya ingat kuat |
+| short-film | Film pendek | ±15 mnt, cerita lengkap, sering eksperimental |
+| music-video | Video musik | Didorong musik, ritme visual diutamakan |
+| experimental | Karya eksperimental | Mendobrak konvensi, eksplorasi teknik, non-naratif |
+| animation | Animasi | CGI penuh / gambar tangan / stop-motion |
+| documentary | Dokumenter | Materi nyata, wawancara, arsip |
+| logo-animation | Animasi logo | Pengolahan identitas brand, motion graphics, durasi pendek (5–90 dtk)"""
 
 
 # ─── Data model ───────────────────────────────────────────────────────────────
@@ -385,8 +385,8 @@ def sort_case_ids(case_ids: list[str], all_cases: list[Case]) -> list[str]:
 # ─── Table builders ───────────────────────────────────────────────────────────
 
 def build_master_registry(cases: list[Case]) -> str:
-    """§一 主注册表"""
-    headers = ["ID", "名称", "类型", "年份", "导演/工作室", "主场景", "辅场景", "核心技法标签"]
+    """§1 Registri Utama"""
+    headers = ["ID", "Nama", "Tipe", "Tahun", "Sutradara/Studio", "Scene Utama", "Scene Pendukung", "Tag Teknik Inti"]
 
     type_order = {t: i for i, t in enumerate(CASE_TYPES)}
     sorted_cases = sorted(cases, key=lambda c: (type_order.get(c.type, 99), -int(c.year) if c.year.isdigit() else 0, c.id))
@@ -399,7 +399,7 @@ def build_master_registry(cases: list[Case]) -> str:
             c.primary_scene, c.secondary_scene, key_tags,
         ])
 
-    return f"""## 一、主注册表 Master Registry
+    return f"""## 1. Registri Utama (Master Registry)
 
 {md_table(headers, rows)}
 
@@ -407,7 +407,7 @@ def build_master_registry(cases: list[Case]) -> str:
 
 
 def build_technique_tables(cases: list[Case]) -> str:
-    """§二 技法→案例映射 (6 sub-tables)"""
+    """§2 Pemetaan teknik→kasus (6 sub-tabel)"""
     # Build reverse index: role → {technique: [case_ids]}
     index: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
     for c in cases:
@@ -436,18 +436,18 @@ def build_technique_tables(cases: list[Case]) -> str:
             case_ids = tech_map[tech_name]
             rows.append([tech_name, ", ".join(sort_case_ids(case_ids, cases))])
 
-        section += md_table(["技法", "案例 ID"], rows)
+        section += md_table(["Teknik", "ID Kasus"], rows)
         sections.append(section)
 
-    return f"""## 二、技法 → 案例 Mapping
+    return f"""## 2. Pemetaan Teknik → Kasus
 
-> Agent 查询路径：用户提到某个技法 → 查此表 → 加载对应案例文件 → 读取该技法的具体拆解。
+> Jalur kueri agent: pengguna menyebut suatu teknik → cek tabel ini → muat file kasus terkait → baca bedah teknik tersebut.
 
 {chr(10).join(sections)}"""
 
 
 def build_scene_mapping(cases: list[Case]) -> str:
-    """§三 场景类型→案例映射"""
+    """§3 Pemetaan tipe scene→kasus"""
     # Collect all scene types used
     scene_index: dict[str, dict[str, list[str]]] = defaultdict(lambda: {"strong": [], "reference": []})
 
@@ -471,15 +471,15 @@ def build_scene_mapping(cases: list[Case]) -> str:
         reference = ", ".join(sort_case_ids(entry["reference"], cases)) if entry["reference"] else "—"
         rows.append([scene, strong, reference])
 
-    return f"""## 三、场景类型 → 案例 Mapping
+    return f"""## 3. Pemetaan Tipe Scene → Kasus
 
-> Agent 查询路径：用户选择/匹配到某个场景类型 → 查此表 → 加载该场景最相关的案例。
+> Jalur kueri agent: pengguna memilih/cocok dengan suatu tipe scene → cek tabel ini → muat kasus paling relevan untuk scene tersebut.
 
-{md_table(["场景类型", "强相关案例", "可参考案例"], rows)}"""
+{md_table(["Tipe Scene", "Kasus Sangat Relevan", "Kasus Referensi"], rows)}"""
 
 
 def build_style_mapping(cases: list[Case]) -> str:
-    """§四 风格/情绪→案例映射"""
+    """§4 Pemetaan gaya/mood→kasus"""
     style_index: dict[str, list[str]] = defaultdict(list)
     for c in cases:
         for s in c.styles:
@@ -488,79 +488,79 @@ def build_style_mapping(cases: list[Case]) -> str:
                 style_index[s_clean].append(c.id)
 
     if not style_index:
-        return """## 四、风格/情绪 → 案例 Mapping
+        return """## 4. Pemetaan Gaya/Mood → Kasus
 
-> 暂无风格标签数据。为案例添加 `styles:` frontmatter 字段后自动生成。"""
+> Belum ada data tag gaya. Tambahkan field frontmatter `styles:` pada kasus, lalu bagian ini dibuat otomatis."""
 
     rows = []
     for style in sorted(style_index.keys()):
         case_ids = style_index[style]
         rows.append([style, ", ".join(sort_case_ids(case_ids, cases))])
 
-    return f"""## 四、风格/情绪 → 案例 Mapping
+    return f"""## 4. Pemetaan Gaya/Mood → Kasus
 
-{md_table(["风格/情绪", "案例 ID"], rows)}"""
+{md_table(["Gaya/Mood", "ID Kasus"], rows)}"""
 
 
 def build_role_section() -> str:
-    """§五 角色维度→案例映射 (静态)"""
-    return """## 五、角色维度 → 案例 Mapping
+    """§5 Pemetaan dimensi peran→kasus (statis)"""
+    return """## 5. Pemetaan Dimensi Peran → Kasus
 
-> **默认规则**：全部案例覆盖 5 个角色维度（Writer / DP / Art Director / VFX Supervisor / Sound Designer）。
-> 具体案例推荐见 [§二 技法→案例表](#二技法--案例-mapping)，已按角色分节：
-> - 叙事技法 → Writer
-> - 镜头语言 → DP
-> - 色彩/美术方向 → Art Director
-> - 特效技法 → VFX Supervisor
-> - 声音设计 → Sound Designer
+> **Aturan default**: semua kasus mencakup 5 dimensi peran (Writer / DP / Art Director / VFX Supervisor / Sound Designer).
+> Rekomendasi kasus spesifik ada di [§2 tabel teknik→kasus](#2-pemetaan-teknik--kasus), sudah dibagi per peran:
+> - Teknik Naratif → Writer
+> - Bahasa Kamera → DP
+> - Arah Warna/Artistik → Art Director
+> - Teknik Efek Visual → VFX Supervisor
+> - Desain Suara → Sound Designer
 >
-> **「广告创意综合」维度**：仅适用于 commercial 类型。其余类型（film / short-film / experimental / animation / documentary / music-video / logo-animation）不参与此维度。"""
+> **Dimensi "sintesis kreatif iklan"**: hanya berlaku untuk tipe commercial. Tipe lain (film / short-film / experimental / animation / documentary / music-video / logo-animation) tidak ikut dimensi ini."""
 
 
 def build_sop_section(case_count: int, recent_ids: list[str]) -> str:
-    """§六 更新工作流 SOP"""
+    """§6 SOP alur pembaruan"""
     recent_str = " + ".join(recent_ids[:4]) if recent_ids else "—"
     date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
-    return f"""## 六、更新工作流 (SOP)
+    return f"""## 6. Alur Pembaruan (SOP)
 
-### 添加新案例
+### Menambah Kasus Baru
 
 ```
-1. Agent 或用户发现值得收录的作品
-2. Agent 检查 cases/ 目录是否已存在
-3. 若不存在 → 确认收录
-4. Agent 观看/研究作品 → 按 _TEMPLATE.md 格式拆解
-5. Agent 创建 references/cases/<id>.md，填写 YAML frontmatter
-6. Agent 运行 python scripts/build_index.py --check  → 校验
-7. Agent 运行 python scripts/build_index.py --write  → 自动生成 INDEX.md
+1. Agent atau pengguna menemukan karya yang layak dikoleksi
+2. Agent memeriksa apakah folder cases/ sudah ada
+3. Bila belum ada → konfirmasi pengoleksian
+4. Agent menonton/meneliti karya → membedahnya mengikuti format _TEMPLATE.md
+5. Agent membuat references/cases/<id>.md dan mengisi YAML frontmatter
+6. Agent menjalankan python scripts/build_index.py --check  → validasi
+7. Agent menjalankan python scripts/build_index.py --write  → INDEX.md dibuat otomatis
 8. git commit + push
 ```
 
-### 修改/推翻已有案例
+### Mengubah/Membatalkan Kasus yang Ada
 
 ```
-1. 指出具体问题（哪个技法分析不对、哪个角色段不准确）
-2. Agent 修改 references/cases/<id>.md（正文 + frontmatter）
-3. Agent 运行 python scripts/build_index.py --write
+1. Tunjukkan masalah spesifiknya (analisis teknik mana yang keliru, bagian peran mana yang tidak akurat)
+2. Agent mengubah references/cases/<id>.md (isi + frontmatter)
+3. Agent menjalankan python scripts/build_index.py --write
 4. git commit + push
 ```
 
-### 索引一致性检查 (自动)
+### Pemeriksaan Konsistensi Indeks (Otomatis)
 
 ```
 python scripts/build_index.py --check
 ```
-脚本自动检查：
-□ 所有案例有有效的 YAML frontmatter
-□ 必填字段完整（id / name / type / primary_scene）
-□ 无重复 case ID
-□ 技法命名一致性（自动检测相似名称）
-□ 风格标签大小写一致
+Skrip memeriksa otomatis:
+□ Semua kasus punya YAML frontmatter yang valid
+□ Field wajib lengkap (id / name / type / primary_scene)
+□ Tidak ada ID kasus duplikat
+□ Konsistensi penamaan teknik (nama mirip terdeteksi otomatis)
+□ Konsistensi huruf besar/kecil tag gaya
 
 ---
 
-*自动生成于 {date_str} | build_index.py v{VERSION} | 案例总数：{case_count}（{recent_str}）*"""
+*Dibuat otomatis pada {date_str} | build_index.py v{VERSION} | Total kasus: {case_count} ({recent_str})*"""
 
 
 # ─── Assembler ────────────────────────────────────────────────────────────────
@@ -571,11 +571,11 @@ def assemble_index(cases: list[Case], recent_ids: list[str] = None) -> str:
         recent_ids = []
 
     sections = [
-        "# 案例索引 — Case Index\n",
-        "> 影视作品 + 创意广告双轨收录。每新增一个案例 → 本文件由 `scripts/build_index.py` 自动生成。\n"
+        "# Indeks Kasus — Case Index\n",
+        "> Koleksi dua jalur: karya film/televisi + iklan kreatif. Setiap kasus baru ditambahkan → file ini dibuat otomatis oleh `scripts/build_index.py`.\n"
         ">\n"
-        "> **更新方式**：编辑案例文件的 YAML frontmatter → 运行 `python scripts/build_index.py --write`。\n"
-        "> **禁止手动编辑此文件**——所有数据来源于案例文件 frontmatter。\n",
+        "> **Cara memperbarui**: edit YAML frontmatter file kasus → jalankan `python scripts/build_index.py --write`.\n"
+        "> **Dilarang mengedit file ini manual** — semua data berasal dari frontmatter file kasus.\n",
         "---\n",
         build_master_registry(cases),
         "---\n",
@@ -644,8 +644,8 @@ def assemble_compilers_index(compilers: list[dict]) -> str:
     date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     headers = [
-        "ID", "模型族", "代表模型 ID", "状态", "默认载体",
-        "Prompt 方言", "时长", "图槽上限", "原生音频", "多镜", "适用场景", "适配文件",
+        "ID", "Keluarga Model", "ID Model Representatif", "Status", "Kanal Default",
+        "Dialek Prompt", "Durasi", "Batas Slot Gambar", "Audio Native", "Multi-shot", "Skenario Cocok", "File Adapter",
     ]
     rows = []
     for c in sorted(compilers, key=lambda x: (0 if x.get("adapter_status") == "measured" else 1, str(x.get("id", "")))):
@@ -655,7 +655,7 @@ def assemble_compilers_index(compilers: list[dict]) -> str:
             dur_str = "/".join(f"{d}s" for d in durs)
         else:
             dur_str = f"{caps.get('min_duration', '?')}–{caps.get('max_duration', '?')}s"
-        status_badge = "✅ 实测" if c.get("adapter_status") == "measured" else "📄 文档核实"
+        status_badge = "✅ Teruji" if c.get("adapter_status") == "measured" else "📄 Terverifikasi Dokumen"
         models = c.get("models") or []
         models_str = ", ".join(f"`{m}`" for m in models[:2]) + (f" (+{len(models)-2})" if len(models) > 2 else "")
         audio_str = "✅" if caps.get("supports_native_audio") else "❌"
@@ -676,34 +676,34 @@ def assemble_compilers_index(compilers: list[dict]) -> str:
             f"`references/compilers/{c['_filename']}`",
         ])
 
-    ch_headers = ["载体 ID", "定位", "适用执行方式", "规范文件"]
+    ch_headers = ["ID Kanal", "Posisi", "Cara Eksekusi yang Cocok", "File Spesifikasi"]
     ch_rows = [
-        ["`api_bundle`", "CLI / REST / SDK 工程包", "程序化批跑（Seedance / MAGI-2 / Kling / Wan / MiniMax / Veo API）", "`references/channels/api-bundle.md`"],
-        ["`studio_runbook`", "Web 创作台操作卡", "浏览器点选工作台（Google Flow / 即梦 Web / 可灵 Web / 海螺 Web）", "`references/channels/studio-runbook.md`"],
-        ["`agent_handoff`", "通用执行 Agent 交接包", "WorkBuddy / OpenClaw / Claude Code 等带本地硬盘读写能力的 Agent", "`references/channels/agent-handoff.md`"],
+        ["`api_bundle`", "Paket engineering CLI / REST / SDK", "Batch terprogram (API Seedance / MAGI-2 / Kling / Wan / MiniMax / Veo)", "`references/channels/api-bundle.md`"],
+        ["`studio_runbook`", "Kartu operasi studio web", "Workbench klik-di-browser (Google Flow / Jimeng Web / Kling Web / Hailuo Web)", "`references/channels/studio-runbook.md`"],
+        ["`agent_handoff`", "Paket serah-terima agent eksekutor umum", "Agent dengan kemampuan baca/tulis disk lokal seperti WorkBuddy / OpenClaw / Claude Code", "`references/channels/agent-handoff.md`"],
     ]
 
     return "\n".join([
-        "# 模型编译器索引 — Compilers Index",
+        "# Indeks Compiler Model — Compilers Index",
         "",
-        "> 本文件由 `scripts/build_index.py --write` 从 `references/compilers/<id>.md` 的 YAML Frontmatter 自动生成。",
-        "> **禁止手动编辑**——新增模型适配只需复制 `references/compilers/_TEMPLATE.md` 并重新运行 `build_index.py --write`。",
+        "> File ini dibuat otomatis oleh `scripts/build_index.py --write` dari YAML frontmatter `references/compilers/<id>.md`.",
+        "> **Dilarang mengedit manual** — untuk adapter model baru, cukup salin `references/compilers/_TEMPLATE.md` lalu jalankan ulang `build_index.py --write`.",
         "",
         "---",
         "",
-        "## 一、已适配模型方言矩阵",
+        "## 1. Matriks Dialek Model yang Sudah Diadaptasi",
         "",
         md_table(headers, rows),
         "",
         "---",
         "",
-        "## 二、正交交付载体（Delivery Channels）",
+        "## 2. Kanal Pengiriman Ortogonal (Delivery Channels)",
         "",
         md_table(ch_headers, ch_rows),
         "",
         "---",
         "",
-        "## 三、确定性校验与导出命令",
+        "## 3. Perintah Validasi Deterministik dan Ekspor",
         "",
         "```bash",
         "python scripts/validate_compilation.py --input <project-state.json>",
@@ -713,7 +713,7 @@ def assemble_compilers_index(compilers: list[dict]) -> str:
         "",
         "---",
         "",
-        f"*自动生成于 {date_str} | build_index.py v{VERSION} | 编译器适配器总数：{len(compilers)}*",
+        f"*Dibuat otomatis pada {date_str} | build_index.py v{VERSION} | Total adapter compiler: {len(compilers)}*",
         "",
     ])
 

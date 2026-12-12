@@ -1,302 +1,302 @@
-# _TEMPLATE.md — 案例拆解模板
+# _TEMPLATE.md — Templat Bedah Kasus
 
-> 使用说明：复制此文件为 `references/cases/<id>.md`，按模板填写。
-> 完成后运行 `python scripts/build_index.py --check && python scripts/build_index.py --write` 自动更新 INDEX.md。
+> Petunjuk penggunaan: salin file ini menjadi `references/cases/<id>.md`, lalu isi mengikuti templat.
+> Setelah selesai, jalankan `python scripts/build_index.py --check && python scripts/build_index.py --write` untuk memperbarui INDEX.md secara otomatis.
 >
-> **写作原则**：
-> - 每个角色段落用「技法名称：具体表现」的格式，让 Agent 能直接提取为角色 prompt 注入。
-> - 避免泛泛而谈（「色调很美」→ 无效）。给出可操作参数（「主色 #B85C38，强调暖橙与深蓝黑的对比」→ 有效）。
-> - 每个技法标注「适用场景」，让 Agent 知道什么时候引用这段。
-> - YAML frontmatter 中的技法名尽量简短（2-6 字），与已有案例命名保持一致（`--check` 会检测相似名称）。
+> **Prinsip penulisan**:
+> - Setiap bagian peran memakai format "nama teknik: wujud konkretnya", agar Agent bisa langsung mengekstraknya sebagai injeksi prompt peran.
+> - Hindari pernyataan generik ("tonenya indah" → tidak berguna). Berikan parameter yang bisa dieksekusi ("warna utama #B85C38, tekankan kontras oranye hangat dan biru-hitam pekat" → berguna).
+> - Setiap teknik diberi label "skenario yang cocok", agar Agent tahu kapan mengutip bagian ini.
+> - Nama teknik di YAML frontmatter usahakan singkat (2-6 kata), konsisten dengan penamaan kasus yang sudah ada (`--check` akan mendeteksi nama yang mirip).
 >
-> **Frontmatter 字段说明**：
+> **Penjelasan field frontmatter**:
 > - `type` — film / commercial / short-film / music-video / experimental / animation / documentary / logo-animation
-> - `primary_scene` / `secondary_scene` — 从 SKILL.md §路由决策树 定义的场景类型中选择。运行 `python scripts/build_index.py --list-scenes` 查看当前可用值。primary 自动视为 strong 关联，secondary 自动视为 reference。
-> - `primary_scene` / `secondary_scene` 只能从 SKILL.md 路由树定义的场景类型中选择，`--check` 会拒绝非法值。
-> - `techniques.creative` — 仅 commercial 类型填写，其他类型留 `[]`
-> - `styles` — 风格标签，格式 `[cyberpunk, epic, dreamy]`，可自由命名，`--check` 会输出已有风格
-> - `scene_relations.extra_strong/extra_reference` — 在 primary/secondary 之外的额外场景关联，通常留 `[]`
+> - `primary_scene` / `secondary_scene` — pilih dari tipe scene yang didefinisikan di SKILL.md §pohon keputusan routing. Jalankan `python scripts/build_index.py --list-scenes` untuk melihat nilai yang tersedia saat ini. primary otomatis dianggap relasi strong, secondary otomatis dianggap reference.
+> - `primary_scene` / `secondary_scene` hanya boleh dipilih dari tipe scene yang didefinisikan pohon routing SKILL.md; `--check` akan menolak nilai ilegal.
+> - `techniques.creative` — hanya diisi untuk tipe commercial, tipe lain biarkan `[]`
+> - `styles` — tag gaya, format `[cyberpunk, epic, dreamy]`, bebas dinamai; `--check` akan menampilkan gaya yang sudah ada
+> - `scene_relations.extra_strong/extra_reference` — relasi scene tambahan di luar primary/secondary, biasanya dibiarkan `[]`
 
 ***
 
-# 【案例名称】— 【一句话定位】
+# —
 
 ---
 id: SHORT-ID
-name: "作品完整名称（中文/原文）"
+name: "Nama karya lengkap (Indonesia/asli)"
 type: film
 year: 'YYYY'
-director: "导演/工作室"
+director: "Sutradara/studio"
 primary_scene: studio-ad
 secondary_scene: studio-ad
 tags:
-  - 关键词1
-  - 关键词2
+- kata kunci 1
+- kata kunci 2
 
 techniques:
-  narrative:
-    - 技法1
-    - 技法2
-  cinematography:
-    - 技法1
-    - 技法2
-  color:
-    - 技法1
-  vfx:
-    - 技法1
-  sound:
-    - 技法1
-  creative: []
+narrative:
+- teknik 1
+- teknik 2
+cinematography:
+- teknik 1
+- teknik 2
+color:
+- teknik 1
+vfx:
+- teknik 1
+sound:
+- teknik 1
+creative: []
 
 styles: []
 
 scene_relations:
-  extra_strong: []
-  extra_reference: []
+extra_strong: []
+extra_reference: []
 
 ---
 
-## 元信息
+## Meta Informasi
 
-| 字段 | 值 |
+| Field | Nilai |
 |------|-----|
-| ID | 短标识符，如 `BR2049` |
-| 名称 | 作品完整名称（中文/原文） |
-| 类型 | film / commercial / short-film / music-video / experimental / animation / documentary / logo-animation |
-| 年份 | YYYY |
-| 导演/工作室 | |
-| 摄影师 | |
-| 时长 | mm:ss |
-| 品牌/客户 | （广告片必填） |
-| 关键词 | 逗号分隔，3-5个 |
-| 主场景 | 从 SKILL.md §路由决策树 定义的场景类型中选择。运行 `build_index.py --list-scenes` 查看可用值。 |
-| 辅场景 | 同上 |
-| 观看链接 | URL（可选但强烈建议） |
+| ID | Pengenal singkat, mis. `BR2049` |
+| Nama | Nama karya lengkap (Indonesia/asli) |
+| Tipe | film / commercial / short-film / music-video / experimental / animation / documentary / logo-animation |
+| Tahun | YYYY |
+| Sutradara/Studio | |
+| Sinematografer | |
+| Durasi | mm:ss |
+| Brand/Klien | (wajib untuk iklan) |
+| Kata kunci | Dipisah koma, 3-5 buah |
+| Scene utama | Pilih dari tipe scene yang didefinisikan di SKILL.md §pohon keputusan routing. Jalankan `build_index.py --list-scenes` untuk melihat nilai yang tersedia. |
+| Scene pendukung | Sama seperti di atas |
+| Tautan tonton | URL (opsional tapi sangat disarankan) |
 
 ---
 
-## 技法标签
+## Tag Teknik
 
-> 此处为正文的技法概述（可包含详细描述）。INDEX.md 的交叉引用数据来源于上方 YAML frontmatter 的 `techniques:` 字段。
-> frontmatter 中技法名保持简短（2-6 字），此处可展开说明。
+> Bagian ini adalah ringkasan teknik dari isi (boleh memuat deskripsi rinci). Data rujukan silang INDEX.md bersumber dari field `techniques:` di YAML frontmatter di atas.
+> Nama teknik di frontmatter jaga tetap singkat (2-6 kata); di sini boleh dijabarkan.
 
-- **叙事**：
-- **镜头**：
-- **色彩**：
-- **特效**：
-- **声音**：
-- **广告创意**：（广告片专属标签）
-
----
-
-## 叙事技法（→ Writer）
-
-> 用「技法名：具体表现 + 可操作参数」的格式。每个技法一段。
-
-### 【技法名】
-
-- **表现**：（在这场戏/这个段落中具体发生了什么）
-- **手法**：（创作者用了什么技术/结构）
-- **可迁移**：（在做类似项目时可以怎么用这个技法）
-- **适用场景**：（studio-ad / sci-fi / product-demo / ...）
-
-### 【技法名】
-
-...（每个案例建议 2-4 个叙事技法）
+- **Naratif**:
+- **Kamera**:
+- **Warna**:
+- **Efek visual**:
+- **Suara**:
+- **Kreativitas iklan**: (tag khusus iklan)
 
 ---
 
-## 镜头语言（→ DP）
+## Teknik Naratif (→ Writer)
 
-> 格式同上。聚焦：机位、运动、灯光、构图、景深、画幅比。
+> Pakai format "nama teknik: wujud konkret + parameter yang bisa dieksekusi". Satu teknik satu bagian.
 
-### 【技法名】
+###
 
-- **表现**：
-- **技术参数**：（景别 / 运动方式 / 镜头焦段 / 灯光设置）
-- **可迁移**：
-- **适用场景**：
+- **Wujud**: (apa yang konkret terjadi di adegan/bagian ini)
+- **Cara**: (teknik/struktur apa yang dipakai kreator)
+- **Bisa dipindahkan**: (bagaimana teknik ini bisa dipakai di proyek serupa)
+- **Skenario yang cocok**: (studio-ad / sci-fi / product-demo /...)
 
-...（每个案例建议 3-5 个镜头技法）
+###
+
+...(setiap kasus disarankan 2-4 teknik naratif)
 
 ---
 
-## 色彩/美术（→ Art Director）
+## Bahasa Kamera (→ DP)
 
-> 格式：用表格呈现场景→色彩的对应关系。每个场景附加情绪关键词。
+> Format sama seperti di atas. Fokus: posisi kamera, gerakan, pencahayaan, komposisi, kedalaman bidang, rasio aspek.
 
-| 场景/段落 | 主色 (hex) | 辅色 (hex) | 情绪 | 设计理由 |
+###
+
+- **Wujud**:
+- **Parameter teknis**: (ukuran shot / cara bergerak / panjang fokal lensa / pengaturan cahaya)
+- **Bisa dipindahkan**:
+- **Skenario yang cocok**:
+
+...(setiap kasus disarankan 3-5 teknik kamera)
+
+---
+
+## Warna/Art (→ Art Director)
+
+> Format: gunakan tabel untuk menyajikan korespondensi scene→warna. Setiap scene disertai kata kunci emosi.
+
+| Scene/Bagian | Warna utama (hex) | Warna pendukung (hex) | Emosi | Alasan desain |
 |-----------|-----------|-----------|------|---------|
 | | `#XXXXXX` | `#XXXXXX` | | |
 
-### 世界观/场景设计要点
+### Poin desain dunia/scene
 
-- （美术风格的核心原则）
-- （道具/服装/环境的标志性元素）
-
----
-
-## 特效语言（→ VFX）
-
-### 【技法名】
-
-- **表现**：
-- **实现思路**：（CG / 实拍合成 / 粒子系统 / ...）
-- **可迁移**：
-
-...（每个案例建议 2-3 个特效技法）
+- (prinsip inti gaya art)
+- (elemen khas properti/kostum/lingkungan)
 
 ---
 
-## 声音设计（→ Sound Designer）
+## Bahasa Efek Visual (→ VFX)
 
-### 【技法名】
+###
 
-- **表现**：
-- **声音层次**：（对白 / 环境 / 音乐 / 音效的比例关系）
-- **可迁移**：
+- **Wujud**:
+- **Gagasan realisasi**: (CG / komposit live-action / sistem partikel /...)
+- **Bisa dipindahkan**:
 
-...（每个案例建议 2-3 个声音设计技法）
-
----
-
-## 创意策略（→ 广告片专属）
-
-> 仅 commercial 类型填写。聚焦：品牌信息、受众心理、记忆点设计。
-
-### 【策略名】
-
-- **表现**：
-- **品牌目的**：
-- **可迁移**：
+...(setiap kasus disarankan 2-3 teknik efek visual)
 
 ---
 
-## 适用提示
+## Desain Suara (→ Sound Designer)
 
-> Agent 加载此案例时，先读这段，快速判断是否适用于当前项目。
+###
 
-- **最佳匹配场景**：（什么时候最应该引用这个案例）
-- **不适用场景**：（什么时候不应该引用）
-- **引用优先级**：（核心引用 / 补充参考 / 特定技法借用）
+- **Wujud**:
+- **Lapisan suara**: (relasi proporsi dialog / ambience / musik / efek suara)
+- **Bisa dipindahkan**:
+
+...(setiap kasus disarankan 2-3 teknik desain suara)
 
 ---
 
-## 参考资源
+## Strategi Kreatif (→ khusus iklan)
 
-- 幕后花絮：
-- 导演访谈：
-- 技术解析文章：
-- 拉片视频：
+> Hanya diisi untuk tipe commercial. Fokus: pesan brand, psikologi audiens, desain titik ingatan.
+
+###
+
+- **Wujud**:
+- **Tujuan brand**:
+- **Bisa dipindahkan**:
+
+---
+
+## Petunjuk Kesesuaian
+
+> Saat Agent memuat kasus ini, baca bagian ini dulu untuk menilai cepat apakah cocok untuk proyek saat ini.
+
+- **Skenario paling cocok**: (kapan kasus ini paling patut dikutip)
+- **Skenario tidak cocok**: (kapan tidak patut dikutip)
+- **Prioritas rujukan**: (rujukan inti / referensi pelengkap / peminjaman teknik tertentu)
+
+---
+
+## Sumber Referensi
+
+- Di balik layar:
+- Wawancara sutradara:
+- Artikel analisis teknis:
+- Video bedah film:
 
 ***
 
-## 拉片附录（→ 精确复刻）
+## Lampiran Bedah Film (→ replikasi presisi)
 
-> **仅高质量案例填写。** 用户认定案例质量极高时，Agent 进行逐镜头深层录入。
+> **Hanya diisi untuk kasus berkualitas tinggi.** Saat pengguna menilai kualitas kasus sangat tinggi, Agent melakukan pencatatan mendalam shot demi shot.
 >
-> **分析流程**：video_analyze 两遍交叉 → 拉片表+时间码交用户确认 → ffmpeg 逐镜头抽帧 → vision_analyze 逐张验证内容-描述匹配 → 写入。
-> **关键原则**：先校准时间码再抽帧。video_analyze 的地标/建筑/运镜识别不可靠，必须 vision_analyze 逐帧核实。纠正项在对应单元格用 ★ 标注，不另写备注块。
+> **Alur analisis**: video_analyze dua lintasan saling silang → tabel bedah + timecode dikonfirmasi pengguna → ffmpeg ekstrak frame per shot → vision_analyze verifikasi satu per satu kecocokan isi-deskripsi → tulis.
+> **Prinsip kunci**: kalibrasi timecode dulu baru ekstrak frame. Pengenalan landmark/bangunan/gerakan kamera oleh video_analyze tidak bisa diandalkan; wajib diverifikasi vision_analyze per frame. Item koreksi ditandai ★ di sel terkait, tidak ditulis sebagai blok catatan terpisah.
 
-### 镜头序列总览（按场景分组）
+### Ringkasan urutan shot (dikelompokkan per scene)
 
-> 人工总览用。11列标准表格，分镜图内嵌（`![镜头N](assets/CASE-ID/frame_XX.jpg)`），不写表格下方备注块。
+> Untuk ringkasan manual. Tabel standar 11 kolom, storyboard tertanam (`![shot N](assets/CASE-ID/frame_XX.jpg)`), tidak menulis blok catatan di bawah tabel.
 
-#### 场景1: 【场景名称】（【时间码起止】）
+#### Scene 1: ()
 
-| # | 时间码 | 时长 | 景别 | 运镜 | 构图 | 色调+场景 | 角色 | 音效 | 叙事功能 | 特效 | 分镜图 |
+| # | Timecode | Durasi | Ukuran shot | Gerakan kamera | Komposisi | Tone + scene | Karakter | Efek suara | Fungsi naratif | Efek visual | Storyboard |
 |---|--------|------|------|------|------|----------|------|------|----------|------|--------|
-| 1 | 00:00–01.5 | 1.5s | 全景 | 固定 | ... | ... | ... | ... | ... | ... | ![镜头1](assets/CASE-ID/frame_01.jpg) |
+| 1 | 00:00–01.5 | 1.5s | Wide | Statis |... |... |... |... |... |... | ![shot 1](assets/CASE-ID/frame_01.jpg) |
 
-#### 场景2: ...
+#### Scene 2:...
 
-### 叙事节奏（→ Writer）
+### Ritme naratif (→ Writer)
 
-**全片节奏曲线**：（慢起→渐快→高潮停驻→干净收束）
+**Kurva ritme keseluruhan film**: (mulai lambat→makin cepat→berhenti di klimaks→penutup bersih)
 
-| 场景 | 镜头数 | 总时长 | 平均时长 | 节奏特征 |
+| Scene | Jumlah shot | Total durasi | Durasi rata-rata | Ciri ritme |
 |------|:---:|------|------|------|
-| 1 · 【名称】 | ... | ... | ... | ... |
+| 1 · |... |... |... |... |
 
-**叙事功能分布**：（引入世界观→展开奇观→情感高潮→品牌收束）
+**Distribusi fungsi naratif**: (memperkenalkan dunia→mengembangkan keajaiban→klimaks emosi→penutup brand)
 
-**转场**：（硬切/溶解/...），（有无特效转场）。
+**Transisi**: (hard cut/dissolve/...), (ada tidaknya transisi efek).
 
-### 镜头语言序列（→ DP）
+### Urutan bahasa kamera (→ DP)
 
-**运镜分布**：（固定/跟拍/推拉/摇移 各占比）
+**Distribusi gerakan kamera**: (statis/follow/push-pull/pan-tilt masing-masing berapa persen)
 
-**景别分布**：（全景/中景/特写 各多少镜头）
+**Distribusi ukuran shot**: (wide/medium/close-up masing-masing berapa shot)
 
-**构图模式**：（单主体居中/纵深对称/宽幅天际线 等，标注占比最高的核心特征）
+**Pola komposisi**: (subjek tunggal di tengah/kedalaman simetris/skyline lebar dll., tandai ciri inti dengan proporsi tertinggi)
 
-**镜头时长序列**：（列出每个镜头时长，标注最短/最长及对应内容）
+**Urutan durasi shot**: (daftar durasi tiap shot, tandai terpendek/terpanjang beserta isi terkait)
 
-**焦距与灯光**：（中长焦微距/中焦/微距 各用于什么场景，灯光色温变化曲线）
+**Fokal dan pencahayaan**: (tele menengah makro/menengah/makro masing-masing untuk scene apa, kurva perubahan suhu warna cahaya)
 
-**重复曝光**：（如有核心元素多次出现，标注每次角度+光线+角色的变化）
+**Paparan berulang**: (bila ada elemen inti yang muncul berkali-kali, catat perubahan sudut+cahaya+karakter tiap kemunculan)
 
-### 色调+场景搭建序列（→ Art Director）
+### Urutan tone + pembangunan scene (→ Art Director)
 
-| 场景 | 主色(hex) | 辅色(hex) | 色温 | 光源方向 | 核心道具 | 视觉重心 | 空间布局 |
+| Scene | Warna utama (hex) | Warna pendukung (hex) | Suhu warna | Arah sumber cahaya | Properti inti | Pusat visual | Tata ruang |
 |------|-----------|-----------|------|---------|---------|---------|---------|
-| 1·【名称】 | ... | ... | ... | ... | ... | ... | ... |
+| 1· |... |... |... |... |... |... |... |
 
-**色温变化曲线**：（数值序列，标注关键转折点）
+**Kurva perubahan suhu warna**: (urutan nilai, tandai titik balik kunci)
 
-**光源方向演进**：（柔和漫射→侧光→逆光→平面光 等）
+**Evolusi arah sumber cahaya**: (difus lembut→cahaya samping→backlight→cahaya datar dll.)
 
-**材质还原要点**：（具体材质+hex色+灯光配比）
+**Poin reproduksi material**: (material konkret + warna hex + rasio pencahayaan)
 
-**色彩策略**：（地标色保留+主题色注入 / 暖色调比例 / 色谱梯度 等）
+**Strategi warna**: (warna landmark dipertahankan + warna tema diinjeksikan / proporsi tone hangat / gradien spektrum dll.)
 
-### 角色设计序列（→ Writer + Art Director + DP + Sound）
+### Urutan desain karakter (→ Writer + Art Director + DP + Sound)
 
-> 无核心角色时标注「本片无核心角色（无对白/无旁白/无具名人物）」，列出群体出现位置即可。
+> Bila tidak ada karakter inti, tandai "film ini tidak punya karakter inti (tanpa dialog/tanpa narasi/tanpa tokoh bernama)", cukup daftar posisi kemunculan kelompok.
 
-| 镜头 | 角色出现 | 行为 | 视觉特征 | 声音线索 |
+| Shot | Kemunculan karakter | Perilaku | Ciri visual | Isyarat suara |
 |------|---------|------|---------|---------|
-| ... | ... | ... | ... | ... |
+|... |... |... |... |... |
 
-**角色功能总结**：（一句话概括角色/人群在片中的叙事作用）
+**Ringkasan fungsi karakter**: (satu kalimat merangkum peran naratif karakter/kerumunan dalam film)
 
-### 音效序列（→ Sound）
+### Urutan efek suara (→ Sound)
 
-> ⚠️ 帧抽图无法验证声音，以下基于 video_analyze 交叉验证。标注置信度。
+> ⚠️ Ekstraksi frame tidak bisa memverifikasi suara; berikut berdasarkan validasi silang video_analyze. Tandai tingkat keyakinan.
 
-| 场景 | 时间码 | 音效 | 类型 | 层次(dB) | 置信度 |
+| Scene | Timecode | Efek suara | Tipe | Lapisan (dB) | Keyakinan |
 |------|--------|------|------|---------|:---:|
-| ... | ... | ... | Foley/环境音/庆典音效 | 前景/远层 | 中 |
+|... |... |... | Foley/ambience/efek perayaan | Depan/jauh | Sedang |
 
-**声音层次架构**：（Foley/环境音/音乐 比例分配，有无旁白层）
+**Arsitektur lapisan suara**: (distribusi proporsi Foley/ambience/musik, ada tidaknya lapisan narasi)
 
-**特殊技法**：（频率分离策略 / 拟音节奏匹配 / 微缩化处理 等）
+**Teknik khusus**: (strategi pemisahan frekuensi / pencocokan ritme foley / pemrosesan miniatur dll.)
 
-### 特效序列（→ VFX）
+### Urutan efek visual (→ VFX)
 
-| 场景 | 镜头 | 特效 | 类型 | 关键技术挑战 |
+| Scene | Shot | Efek visual | Tipe | Tantangan teknis kunci |
 |------|:---:|------|------|------|
-| ... | ... | ... | ... | ... |
+|... |... |... |... |... |
 
-**特效密度曲线**：（轻→中→重 分布，标注峰值场景）
+**Kurva kepadatan efek**: (distribusi ringan→sedang→berat, tandai scene puncak)
 
-### 分镜精选帧
+### Frame pilihan storyboard
 
-| # | 对应镜头 | 时间码 | 技法要点 | 路径 |
+| # | Shot terkait | Timecode | Poin teknik | Path |
 |---|:---:|--------|---------|------|
-| 1 | 1 | 00:01.0 | （DP/AD/VFX 各自可从哪张帧提取什么信息） | assets/CASE-ID/frame_01.jpg |
+| 1 | 1 | 00:01.0 | (DP/AD/VFX masing-masing bisa mengekstrak info apa dari frame ini) | assets/CASE-ID/frame_01.jpg |
 
-> 分镜图存储于 `references/cases/assets/<CASE-ID>/`，案例文件用相对路径引用。
-> 数量按视频实际，覆盖全部核心场景和关键技法处。
-> 消费方式：DP（构图参考）→ 取景类似 frame_01；Art Director（色谱采样）→ 比文字描述准；Storyboard（image_gen reference）→ 构图像这张，主体换成用户产品，色调保持一致。
+> Storyboard disimpan di `references/cases/assets/<CASE-ID>/`, file kasus merujuknya dengan path relatif.
+> Jumlahnya sesuai video sebenarnya, mencakup semua scene inti dan titik teknik kunci.
+> Cara konsumsi: DP (referensi komposisi) → ambil frame_01 yang serupa; Art Director (sampling spektrum) → lebih akurat daripada deskripsi teks; Storyboard (referensi image_gen) → komposisi seperti ini, subjek diganti produk pengguna, tone dijaga konsisten.
 
-### 消费映射速查
+### Tabel cepat pemetaan konsumsi
 
-| 角色 | 激活阶段 | 读拉片层 | 分镜图用途 |
+| Peran | Tahap aktivasi | Baca lapisan bedah | Kegunaan storyboard |
 |------|:---:|------|------|
-| Writer | P2/P4 | §叙事节奏（时长分布/功能标记/节奏曲线） + §角色设计序列（如有角色） | 叙事转折帧 + 角色出场帧 |
-| DP | P4 | §镜头语言序列（景别/运镜/构图/焦距/灯光） + §角色设计序列（如有角色） | 取景参考帧 + 角色比例参考帧 |
-| Art Director | P3 | §色调+场景搭建序列（色调/光源/空间/道具/视觉重心/材质/色温） + §角色设计序列（如有角色） | 色谱+空间+道具+材质+光源参考帧 + 角色外观参考帧 |
-| Sound Designer | P5 | §音效序列（触发点/类型/层次）+ §角色设计序列（如有角色） | 间接——时长推节奏密度 + 角色出场推声音时机 |
-| VFX | P6 | §特效序列（类型/时机/关键技术/密度曲线） | 特效参考帧（粒子/合成/转场） |
-| Storyboard | P6 | 全量 + 分镜图 | image_gen composition reference |
+| Writer | P2/P4 | §Ritme naratif (distribusi durasi/penanda fungsi/kurva ritme) + §Urutan desain karakter (bila ada karakter) | Frame titik balik naratif + frame kemunculan karakter |
+| DP | P4 | §Urutan bahasa kamera (ukuran shot/gerakan/komposisi/fokal/cahaya) + §Urutan desain karakter (bila ada karakter) | Frame referensi framing + frame referensi proporsi karakter |
+| Art Director | P3 | §Urutan tone + pembangunan scene (tone/cahaya/ruang/properti/pusat visual/material/suhu warna) + §Urutan desain karakter (bila ada karakter) | Frame referensi spektrum+ruang+properti+material+cahaya + frame referensi tampilan karakter |
+| Sound Designer | P5 | §Urutan efek suara (titik pemicu/tipe/lapisan) + §Urutan desain karakter (bila ada karakter) | Tidak langsung — durasi menyimpulkan kepadatan ritme + kemunculan karakter menyimpulkan waktu suara |
+| VFX | P6 | §Urutan efek visual (tipe/waktu/teknik kunci/kepadatan) | Frame referensi efek (partikel/komposit/transisi) |
+| Storyboard | P6 | Keseluruhan + storyboard | Referensi komposisi image_gen |

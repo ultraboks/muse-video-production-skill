@@ -1,43 +1,43 @@
-# 花样年华 — 王家卫美学的终极标本
+# In the Mood for Love — Spesimen Pamungkas Estetika Wong Kar-wai
 ---
 id: WKW-ML
-name: 花样年华 / In the Mood for Love
+name: In the Mood for Love
 type: film
 year: '2000'
-director: 王家卫 (Wong Kar-wai)
+director: Wong Kar-wai
 primary_scene: custom
 secondary_scene: studio-ad
 tags:
-  - 港式怀旧
-  - 色彩饱和
-  - 慢快门步印
-  - 框架构图
-  - 旗袍叙事
-  - 艺术电影
+  - nostalgia Hong Kong
+  - saturasi warna
+  - step-printing rana lambat
+  - komposisi bingkai
+  - narasi cheongsam
+  - film seni
 techniques:
   narrative:
-    - 留白叙事
-    - 重复结构
-    - 未完成情感
-    - 时代背景隐喻
+    - narasi ruang kosong
+    - struktur repetisi
+    - emosi yang tak tuntas
+    - metafora latar zaman
   cinematography:
-    - 框架构图
-    - 慢快门步印
-    - 浅景深
-    - 镜面反射
-    - 极端低角度
+    - komposisi bingkai
+    - step-printing rana lambat
+    - depth of field dangkal
+    - pantulan cermin
+    - sudut sangat rendah
   color:
-    - 场景色调对照
-    - 旗袍色彩叙事
-    - 墙纸视觉密度
+    - kontras palet antaradegan
+    - narasi warna cheongsam
+    - kepadatan visual wallpaper
   vfx:
-    - 步印模拟
-    - 雨夜霓虹
-    - 烟雾氛围层
+    - simulasi step-printing
+    - neon malam hujan
+    - lapisan atmosfer asap
   sound:
-    - 音乐锚点
-    - 环境音优先
-    - 对白省略
+    - jangkar musik
+    - prioritas suara ambien
+    - penghilangan dialog
   creative:
     - —
 styles: [dreamy, intimate, melancholic, nostalgic]
@@ -47,204 +47,204 @@ scene_relations:
 ---
 
 
-## 元信息
+## Informasi Meta
 
-| 字段 | 值 |
+| Bidang | Nilai |
 |------|-----|
 | ID | WKW-ML |
-| 名称 | 花样年华 / In the Mood for Love |
-| 类型 | film |
-| 年份 | 2000 |
-| 导演/工作室 | 王家卫 (Wong Kar-wai) |
-| 摄影师 | 杜可风 (Christopher Doyle) + 李屏宾 (Mark Lee Ping-bing) |
-| 时长 | 1:38:00 |
-| 品牌/客户 | — |
-| 关键词 | 港式怀旧, 色彩饱和, 慢快门步印, 框架构图, 旗袍叙事 |
-| 主场景 | custom（艺术电影 / art-film） |
-| 辅场景 | studio-ad |
-| 观看链接 | YouTube 搜索 "In the Mood for Love trailer" |
+| Nama | In the Mood for Love |
+| Jenis | film |
+| Tahun | 2000 |
+| Sutradara/Studio | Wong Kar-wai |
+| Sinematografer | Christopher Doyle + Mark Lee Ping-bing |
+| Durasi | 1:38:00 |
+| Merek/Klien | — |
+| Kata kunci | nostalgia Hong Kong, saturasi warna, step-printing rana lambat, komposisi bingkai, narasi cheongsam |
+| Adegan utama | custom (film seni / art-film) |
+| Adegan pendukung | studio-ad |
+| Tautan tontonan | Cari di YouTube "In the Mood for Love trailer" |
 
 ---
 
-## 技法标签
+## Label Teknik
 
-- **叙事**：留白叙事, 重复结构, 未完成情感, 时代背景隐喻
-- **镜头**：框架构图, 慢快门步印, 浅景深, 镜面反射, 极端低角度
-- **色彩**：场景色调对照, 旗袍色彩叙事, 墙纸视觉密度
-- **特效**：步印模拟, 雨夜霓虹, 烟雾氛围层
-- **声音**：音乐锚点, 环境音优先, 对白省略
-- **广告创意**：—
-
----
-
-## 叙事技法（→ Writer）
-
-### 留白叙事
-
-- **表现**：全片从未让周慕云和苏丽珍接吻、上床、甚至明确说「我爱你」。两人关系的推进完全通过省略——观众看到的是一次次擦肩、在走廊里的点头、在面摊的偶遇。核心事件（两人确认配偶出轨的对话、在酒店房间共处一夜的具体内容）被故意跳过。
-- **手法**：王家卫用「省略」替代「展示」。经典好莱坞会在情感高潮处给特写+音乐推进；王家卫在高潮处切黑场或切到空镜头。观众被迫用自己的想象填补空白——这种「参与式叙事」让情感更私人化。
-- **可迁移**：产品广告中，不必展示产品的所有功能。只展示产品「被渴望」的那一刻——一只手的指尖触碰产品表面、一个眼神看向产品的方向——比完整的产品演示更有吸引力。品牌叙事中，留出「观众需要自己完成」的情感缺口，比填满所有信息更有效。
-- **适用场景**：studio-ad, custom (art-film), product-demo
-
-### 重复结构作为叙事引擎
-
-- **表现**：全片建立在「重复」之上。同一段走廊走了无数次、同一个面摊出现了 5 次、同一段 Yumeji's Theme 循环了 9 次、旗袍换了 23 套但场景只有几个。每次重复都有微小的差异——周慕云和苏丽珍每次擦肩的距离越来越近、在面摊的对话从「借报纸」到「你老公喜欢吃什么」。
-- **手法**：「重复 + 微变 = 情感进展」。在几乎相同的镜头构图、音乐、场景中，只改变一个字、一个眼神、一个手势，观众就能感受到巨大的情感位移。这是一种「减法叙事」——不需要新场景、新事件，只需在重复中累积细微变化。
-- **可迁移**：品牌广告可以建立「重复视觉母题」——LOGO 出现的角度/环境/光线每次略有不同，形成一个系列。社交媒体短视频可以在 3-5 个视频中重复同一构图/同一动作，每次改变一个细节，让观众在刷到时产生「发现差异」的快感。
-- **适用场景**：studio-ad, logo-animation, product-demo
-
-### 未完成情感
-
-- **表现**：全片的核心情感是「几乎但从未」。两人几乎牵手（手指在出租车后座几乎触碰，但没有）、几乎告白（「如果多一张船票，你会不会跟我走」→ 没有问出口）、几乎在一起（在柬埔寨吴哥窟，周慕云对着树洞说出秘密→但苏丽珍不在场）。影片结束在「未完成」上。
-- **手法**：王家卫用「接近→撤回」的情感节奏替代了传统的「建立→冲突→解决」弧线。每个情感场景都停在「即将发生但尚未发生」的时刻——观众始终处于「差一点」的张力中。
-- **可迁移**：广告可以不做「解决」——不是每个广告都需要「用了产品→问题解决→幸福生活」。可以停在「问题即将被解决的前一刻」，让观众自己完成最后一步。悬念式 CTA（Call to Action）比确定性 CTA 更有记忆点。
-- **适用场景**：studio-ad, product-demo
-
-### 时代背景隐喻（1962 香港）
-
-- **表现**：故事设定在 1962 年的香港——一个即将发生巨变的城市和时间点。逼仄的公寓、共用走廊、房东太太的监视、邻里之间的流言——这些都是 1960 年代香港底层市民生活的真实写照。人物被困在狭窄空间里，就像香港被困在殖民地和回归之间。
-- **手法**：不对时代背景做任何直接说明。没有字幕介绍「1962 年，香港」——而是通过旗袍样式、收音机里的粤曲、墙上的月份牌、邻里串门的规矩来「显示」时代。时代是「浸入式」的而非「被告知」的。
-- **可迁移**：任何需要「时代感」的项目——不必用字幕/旁白说明时间地点。用 3 个标志性道具（服装/音乐/物品）就能建立时代锚点。1962 香港 = 旗袍 + 收音机粤曲 + 墙纸花纹。
-- **适用场景**：custom (period piece), studio-ad
+- **Narasi**: narasi ruang kosong, struktur repetisi, emosi yang tak tuntas, metafora latar zaman
+- **Kamera**: komposisi bingkai, step-printing rana lambat, depth of field dangkal, pantulan cermin, sudut sangat rendah
+- **Warna**: kontras palet antaradegan, narasi warna cheongsam, kepadatan visual wallpaper
+- **Efek visual**: simulasi step-printing, neon malam hujan, lapisan atmosfer asap
+- **Suara**: jangkar musik, prioritas suara ambien, penghilangan dialog
+- **Kreativitas iklan**: —
 
 ---
 
-## 镜头语言（→ DP）
+## Teknik Narasi (→ Writer)
 
-### 框架构图：门框/窗框/镜框的偷窥视角
+### Narasi ruang kosong
 
-- **表现**：全片约 70% 的镜头中，人物被某种「框」包围——门框、窗框、走廊的柱子、镜子的边框、楼梯栏杆。摄影机常常不在同一空间内，而是隔着门/窗/走廊的转角拍摄。观众不是「旁观者」而是「偷窥者」——我们在偷看他们的生活。
-- **技术参数**：中长焦段（50-85mm），摄影机与被摄者之间永远隔着一层物理障碍（门玻璃/窗纱/走廊转角）。浅景深让前景的「框」微微虚化，但始终可见。构图原则：人物放在框的 1/3 处，框占画面 60%+ 面积，人物面积 <15%。
-- **可迁移**：产品广告可以用「框内产品」制造偷窥感——让观众感觉自己是偶然发现了这个产品，而非被推销。手机竖屏视频天然就有「框」——利用屏幕边缘做「自然画框」，产品从框的边缘探入画面。
-- **适用场景**：studio-ad, product-demo, custom (art-film)
+- **Wujudnya**: Sepanjang film, Chow Mo-wan dan Su Li-zhen tidak pernah berciuman, tidur bersama, atau bahkan secara eksplisit mengatakan "aku mencintaimu". Kemajuan hubungan mereka sepenuhnya disampaikan lewat penghilangan — yang dilihat penonton adalah pertemuan sekilas yang berulang, anggukan di koridor, dan perjumpaan tak sengaja di warung mi. Peristiwa intinya (percakapan ketika keduanya memastikan pasangan masing-masing berselingkuh, dan apa yang sebenarnya terjadi semalam di kamar hotel) sengaja dilompati.
+- **Caranya**: Wong Kar-wai memakai "penghilangan" sebagai pengganti "penampilan". Hollywood klasik akan memberi close-up + dorongan musik pada puncak emosi; Wong Kar-wai justru memotong ke layar hitam atau ke shot kosong pada momen puncaknya. Penonton dipaksa mengisi kekosongan dengan imajinasinya sendiri — "narasi partisipatif" ini membuat emosinya terasa lebih personal.
+- **Bisa dipindahkan**: Dalam iklan produk, tidak perlu menampilkan semua fungsi produk. Tampilkan saja momen ketika produk itu "diinginkan" — ujung jari yang menyentuh permukaan produk, tatapan mata ke arah produk — itu lebih menarik daripada demo produk yang lengkap. Dalam narasi merek, meninggalkan celah emosi yang "harus diselesaikan sendiri oleh penonton" lebih efektif daripada mengisi semua informasi.
+- **Adegan yang cocok**: studio-ad, custom (art-film), product-demo
 
-### 慢快门步印 (Step-Printing)
+### Struktur repetisi sebagai mesin narasi
 
-- **表现**：影片中大量「慢动作」不是常规升格（高帧率拍摄→正常播放），而是降格——以 6-8fps 拍摄，然后每帧重复印 3-4 次到 24fps。结果是：画面有明显拖影（motion blur 拖尾）、人物动作有断断续续的「卡顿」感、但情绪浓度极高。最经典的段落：苏丽珍穿着旗袍上楼，拖影让旗袍花纹变成流动的色带。
-- **技术参数**：拍摄 6fps，快门角度 360°（或 1/6s 快门速度）× 每帧印 4 次到 24fps = 每张画面曝光 1/6 秒，拖影长度为常规 24fps (1/48s) 的 8 倍。在数字时代模拟：24fps 素材 → 光流插值降到 6fps → 每帧重复 4 次 → 加 motion blur post-effect（方向模糊）。也可以用 AI 插帧工具（FlowFrames/DAIN）逆向操作。
-- **可迁移**：HyperFrames 中模拟 step-printing：在关键情绪段落将帧率降到 8fps + 加 `filter: blur(2px)` directionally + `mix-blend-mode` 叠加两帧。产品广告的情绪高潮段落（产品亮相的 3-5 秒）用 step-printing 比正常慢动作更有「记忆质感」——像是「回忆」而非「观看」。
-- **适用场景**：studio-ad, logo-animation, custom (art-film)
+- **Wujudnya**: Seluruh film dibangun di atas "repetisi". Koridor yang sama dilalui berkali-kali, warung mi yang sama muncul 5 kali, "Yumeji's Theme" yang sama berputar 9 kali, cheongsam berganti 23 setel tetapi lokasinya hanya segelintir. Setiap repetisi punya perbedaan kecil — jarak Chow Mo-wan dan Su Li-zhen setiap kali berpapasan makin dekat, percakapan di warung mi bergerak dari "pinjam koran" ke "suamimu suka makan apa".
+- **Caranya**: "Repetisi + variasi kecil = kemajuan emosi". Di dalam komposisi shot, musik, dan lokasi yang nyaris sama, cukup ubah satu kata, satu tatapan, satu gestur, dan penonton bisa merasakan pergeseran emosi yang besar. Ini adalah "narasi pengurangan" — tidak perlu lokasi baru atau peristiwa baru, cukup akumulasikan perubahan halus di dalam repetisi.
+- **Bisa dipindahkan**: Iklan merek bisa membangun "motif visual berulang" — sudut/lingkungan/cahaya kemunculan LOGO sedikit berbeda setiap kali, membentuk sebuah seri. Video pendek media sosial bisa mengulang komposisi/gerakan yang sama dalam 3-5 video, setiap kali mengubah satu detail, sehingga penonton yang menggulirnya merasakan kesenangan "menemukan perbedaannya".
+- **Adegan yang cocok**: studio-ad, logo-animation, product-demo
 
-### 浅景深人物孤立
+### Emosi yang tak tuntas
 
-- **表现**：在狭窄的走廊/房间中，人物被极浅的景深从环境中「切」出来。前景和背景都虚化到仅剩色块，只有人物的脸/手/旗袍的一部分是清晰的。这种手法让物理上「很近」的人（仅隔 50cm）看起来「很远」——强化了两人虽然近在咫尺却无法在一起的孤独感。
-- **技术参数**：大光圈（f/1.4-f/2）+ 中长焦（50-85mm）+ 近距离拍摄（1-2m）。在 HyperFrames 中模拟：CSS `filter: blur()` 分层 + 动态景深（根据人物与摄像机的「距离」参数调整模糊半径）。
-- **可迁移**：产品广告中，用浅景深把产品从杂乱环境中「提取」出来——环境虚化到只剩颜色，产品边缘锐利。这比纯色背景更有「真实场景」的说服力。
-- **适用场景**：product-demo, studio-ad
+- **Wujudnya**: Emosi inti film ini adalah "hampir, tetapi tidak pernah". Keduanya hampir bergandengan tangan (jari-jari mereka nyaris bersentuhan di jok belakang taksi, tetapi tidak jadi), hampir menyatakan cinta ("kalau ada satu tiket kapal lagi, maukah kau ikut denganku" → tidak pernah terucap), hampir bersama (di Angkor Wat, Kamboja, Chow Mo-wan membisikkan rahasianya ke lubang pohon → tetapi Su Li-zhen tidak ada di sana). Film berakhir pada keadaan "tak tuntas".
+- **Caranya**: Wong Kar-wai memakai ritme emosi "mendekat → menarik diri" sebagai pengganti busur tradisional "pembangunan → konflik → penyelesaian". Setiap adegan emosi berhenti pada momen "akan terjadi tetapi belum terjadi" — penonton selalu berada dalam ketegangan "kurang sedikit lagi".
+- **Bisa dipindahkan**: Iklan tidak harus melakukan "penyelesaian" — tidak setiap iklan membutuhkan "pakai produk → masalah selesai → hidup bahagia". Iklan bisa berhenti pada "momen tepat sebelum masalah terselesaikan", membiarkan penonton menyelesaikan langkah terakhirnya sendiri. CTA (Call to Action) yang menggantung lebih mudah diingat daripada CTA yang pasti.
+- **Adegan yang cocok**: studio-ad, product-demo
 
-### 镜面反射调度
+### Metafora latar zaman (Hong Kong 1962)
 
-- **表现**：大量关键情感场景通过镜子/玻璃反射来拍摄，而非直接拍摄人物。苏丽珍在酒店走廊的镜中倒影、两人在餐厅通过玻璃窗的反射对话、周慕云在浴室镜子中看自己。镜面让画面同时包含「真实人物」和「影像人物」——哪一个是「真的」？这呼应了影片关于「身份」和「扮演」的主题（两人在排练「如果是我老公/老婆，会怎么说」）。
-- **技术参数**：摄影机永远不对准镜子（避免穿帮），而是与镜子成 30-45° 角，拍摄镜子中的反射内容。灯光也必须避开镜面反射路线。在实践中意味着：镜子挂在侧墙，摄影机从另一侧拍，人物在镜前。
-- **可迁移**：产品广告用镜面/反射：一个镜面桌面上产品的倒影、手机屏幕反射出用户的脸、汽车后视镜中的品牌 LOGO。反射 = 「多层现实」= 增加视觉密度和解读空间。
-- **适用场景**：studio-ad, product-demo
-
-### 极端低角度
-
-- **表现**：多次使用接近地面的低角度拍摄——摄影机几乎放在走廊地板上，仰拍人物走过。这种角度让狭窄的走廊看起来更压抑（天花板压得很低），同时让人物有「纪念碑」般的重量——即使在最私密的时刻，人物也被「框」在一种庄严的仪式感中。
-- **技术参数**：摄影机高度约 30-50cm（接近脚踝高度），广角镜头（24-35mm）增加透视畸变，让走廊的线条向画面中心汇聚。人物从镜头前走过时，小腿和旗袍下摆占据前景，脸退到画面深处。
-- **可迁移**：产品广告的低角度 = 让产品看起来「巨大」和「重要」。手机放在地面上仰拍 = 手机像建筑一样宏伟。LOGO 演绎可以从地面仰角推上去。
-- **适用场景**：studio-ad, logo-animation
+- **Wujudnya**: Cerita berlatar Hong Kong tahun 1962 — sebuah kota dan titik waktu yang akan mengalami perubahan besar. Apartemen yang sempit, koridor bersama, pengawasan ibu kos, gosip antar-tetangga — semua itu adalah potret nyata kehidupan warga kelas bawah Hong Kong pada 1960-an. Para tokoh terperangkap di ruang sempit, sama seperti Hong Kong yang terperangkap di antara masa kolonial dan penyerahan kembali.
+- **Caranya**: Latar zaman tidak dijelaskan secara langsung sama sekali. Tidak ada teks pengantar "1962, Hong Kong" — zamannya "ditunjukkan" lewat gaya cheongsam, opera Kanton dari radio, kalender dinding, dan tata krama bertamu antartetangga. Zaman bersifat "imersif", bukan "diberitahukan".
+- **Bisa dipindahkan**: Untuk proyek apa pun yang membutuhkan "rasa zaman" — tidak perlu menjelaskan waktu dan tempat dengan teks/voice-over. Tiga properti ikonik (pakaian/musik/benda) saja sudah cukup untuk membangun jangkar zaman. Hong Kong 1962 = cheongsam + opera Kanton dari radio + motif wallpaper.
+- **Adegan yang cocok**: custom (period piece), studio-ad
 
 ---
 
-## 色彩/美术（→ Art Director）
+## Bahasa Kamera (→ DP)
 
-### 场景色调对照表
+### Komposisi bingkai: sudut pandang mengintip lewat kusen pintu/jendela/cermin
 
-| 场景/段落 | 主色 (hex) | 辅色 (hex) | 情绪 | 设计理由 |
+- **Wujudnya**: Dalam sekitar 70% shot film ini, tokoh dikelilingi semacam "bingkai" — kusen pintu, kusen jendela, pilar koridor, bingkai cermin, railing tangga. Kamera sering tidak berada di ruang yang sama, melainkan memotret dari balik pintu/jendela/tikungan koridor. Penonton bukan "pengamat", melainkan "pengintip" — kita sedang mengintip hidup mereka.
+- **Parameter teknis**: Lensa tele menengah (50-85mm), selalu ada satu lapisan penghalang fisik antara kamera dan subjek (kaca pintu/kasa jendela/tikungan koridor). Depth of field dangkal membuat "bingkai" di latar depan sedikit buram, tetapi selalu terlihat. Prinsip komposisi: tokoh diletakkan pada posisi 1/3 bingkai, bingkai menempati 60%+ luas gambar, luas tokoh <15%.
+- **Bisa dipindahkan**: Iklan produk bisa memakai "produk di dalam bingkai" untuk menciptakan rasa mengintip — membuat penonton merasa seolah tidak sengaja menemukan produk ini, bukan sedang dijuali. Video vertikal ponsel secara alami sudah punya "bingkai" — manfaatkan tepi layar sebagai "bingkai alami", dan biarkan produk mengintip masuk dari tepi bingkai.
+- **Adegan yang cocok**: studio-ad, product-demo, custom (art-film)
+
+### Step-printing rana lambat (Step-Printing)
+
+- **Wujudnya**: Banyak "slow motion" dalam film ini bukan overcranking biasa (memotret dengan frame rate tinggi → memutarnya normal), melainkan undercranking — memotret pada 6-8fps, lalu setiap frame dicetak ulang 3-4 kali menjadi 24fps. Hasilnya: gambar punya jejak buram yang jelas (motion blur yang memanjang), gerakan tokoh terasa tersendat-sendat, tetapi konsentrasi emosinya sangat tinggi. Adegan paling klasik: Su Li-zhen menaiki tangga dengan cheongsamnya, dan jejak buram itu mengubah motif cheongsam menjadi pita warna yang mengalir.
+- **Parameter teknis**: Memotret pada 6fps, sudut rana 360° (atau kecepatan rana 1/6 detik) × setiap frame dicetak 4 kali menjadi 24fps = setiap gambar terekspos selama 1/6 detik, panjang jejak buramnya 8 kali lipat dari 24fps biasa (1/48 detik). Simulasi di era digital: materi 24fps → interpolasi optical flow diturunkan ke 6fps → setiap frame diulang 4 kali → tambahkan efek pascaproduksi motion blur (blur berarah). Bisa juga memakai alat interpolasi frame AI (FlowFrames/DAIN) secara terbalik.
+- **Bisa dipindahkan**: Mensimulasikan step-printing di HyperFrames: pada bagian emosi kunci, turunkan frame rate ke 8fps + tambahkan `filter: blur(2px)` secara berarah + tumpuk dua frame dengan `mix-blend-mode`. Bagian puncak emosi iklan produk (3-5 detik kemunculan produk) yang memakai step-printing terasa lebih punya "tekstur ingatan" daripada slow motion biasa — seperti "mengingat", bukan "menonton".
+- **Adegan yang cocok**: studio-ad, logo-animation, custom (art-film)
+
+### Mengisolasi tokoh dengan depth of field dangkal
+
+- **Wujudnya**: Di koridor/ruang yang sempit, tokoh "dipotong" keluar dari lingkungannya oleh depth of field yang sangat dangkal. Latar depan dan latar belakang sama-sama buram hingga tersisa bidang warna, hanya wajah/tangan/sebagian cheongsam tokoh yang tajam. Teknik ini membuat orang yang secara fisik "sangat dekat" (hanya berjarak 50cm) terlihat "sangat jauh" — memperkuat rasa kesepian bahwa keduanya sedekat itu tetapi tidak bisa bersama.
+- **Parameter teknis**: Bukaan besar (f/1.4-f/2) + tele menengah (50-85mm) + jarak pemotretan dekat (1-2m). Simulasi di HyperFrames: CSS `filter: blur()` berlapis + depth of field dinamis (radius blur disesuaikan berdasarkan parameter "jarak" antara tokoh dan kamera).
+- **Bisa dipindahkan**: Dalam iklan produk, gunakan depth of field dangkal untuk "mengangkat" produk keluar dari lingkungan yang berantakan — lingkungan buram hingga tersisa warna, tepi produk tajam. Ini lebih meyakinkan sebagai "adegan nyata" daripada latar warna polos.
+- **Adegan yang cocok**: product-demo, studio-ad
+
+### Penataan pantulan cermin
+
+- **Wujudnya**: Banyak adegan emosi kunci dipotret lewat pantulan cermin/kaca, bukan dengan memotret tokohnya secara langsung. Bayangan Su Li-zhen di cermin koridor hotel, percakapan keduanya di restoran lewat pantulan jendela kaca, Chow Mo-wan menatap dirinya di cermin kamar mandi. Cermin membuat gambar sekaligus memuat "tokoh nyata" dan "tokoh bayangan" — mana yang "asli"? Ini bergema dengan tema film tentang "identitas" dan "berperan" (keduanya berlatih "kalau aku jadi suami/istrimu, apa yang akan kukatakan").
+- **Parameter teknis**: Kamera tidak pernah diarahkan lurus ke cermin (untuk menghindari bocornya kamera), melainkan membentuk sudut 30-45° terhadap cermin, memotret isi pantulannya. Pencahayaan juga harus menghindari jalur pantulan cermin. Dalam praktiknya ini berarti: cermin digantung di dinding samping, kamera memotret dari sisi lain, tokoh berada di depan cermin.
+- **Bisa dipindahkan**: Iklan produk memakai cermin/pantulan: bayangan produk di atas meja bercermin, layar ponsel yang memantulkan wajah penggunanya, LOGO merek di kaca spion mobil. Pantulan = "realitas berlapis" = menambah kepadatan visual dan ruang tafsir.
+- **Adegan yang cocok**: studio-ad, product-demo
+
+### Sudut sangat rendah
+
+- **Wujudnya**: Berkali-kali memakai sudut rendah yang mendekati tanah — kamera nyaris diletakkan di lantai koridor, memotret ke atas saat tokoh lewat. Sudut ini membuat koridor sempit terasa lebih menekan (langit-langit terasa sangat rendah), sekaligus memberi tokoh bobot bak "monumen" — bahkan pada momen paling intim, tokoh tetap "terbingkai" dalam rasa upacara yang khidmat.
+- **Parameter teknis**: Ketinggian kamera sekitar 30-50cm (mendekati tinggi mata kaki), lensa sudut lebar (24-35mm) menambah distorsi perspektif, membuat garis-garis koridor berkumpul ke tengah gambar. Saat tokoh berjalan melewati depan lensa, betis dan ujung bawah cheongsam memenuhi latar depan, wajah mundur ke kedalaman gambar.
+- **Bisa dipindahkan**: Sudut rendah dalam iklan produk = membuat produk terlihat "raksasa" dan "penting". Ponsel yang diletakkan di tanah dan dipotret ke atas = ponsel semegah bangunan. Animasi LOGO bisa didorong naik dari sudut rendah di tanah.
+- **Adegan yang cocok**: studio-ad, logo-animation
+
+---
+
+## Warna/Artistik (→ Art Director)
+
+### Tabel kontras palet antaradegan
+
+| Adegan/Bagian | Warna utama (hex) | Warna pendukung (hex) | Emosi | Alasan desain |
 |-----------|-----------|-----------|------|---------|
-| 公寓走廊 | `#3A5A4A` 冷绿 | `#1A1A1A` 深棕黑 | 压抑、被困 | 绿色=发霉的墙纸、狭窄的逃生通道。饱和度被压到极低（<20%） |
-| 面摊 | `#4A5A4A` 灰绿 | `#8B7355` 棕灰 | 日常、伪装 | 公共空间的「安全色」——两人在这里可以假装是普通邻居 |
-| 酒店走廊 | `#8B1A1A` 深红 | `#D4A84B` 暖金 | 欲望、危险 | 红色=情欲的信号，金色=禁忌的诱惑。饱和度突然升高到 60%+ |
-| 酒店房间 | `#6B2020` 暗红 | `#2A1A1A` 深棕 | 亲密、不安 | 红色退到背景（墙纸），人物的旗袍转为深蓝/深绿——欲望在环境中，不在人身上 |
-| 雨夜街头 | `#2A3A5A` 蓝灰 | `#FF6600` 霓虹橙 | 孤独、短暂 | 蓝灰=香港的雨，霓虹橙=城市中唯一的「温暖」——但这是人造的温暖 |
-| 吴哥窟 (结尾) | `#8B7355` 砂岩棕 | `#D4A84B` 金色阳光 | 释然、遗失 | 褪去所有人工色彩，回到自然材质。秘密被留在石墙的树洞里 |
-| 办公室 | `#F5F0E0` 米白 | `#4A4A4A` 深灰 | 工作、伪装 | 唯一「正常」的场景——因为这是角色「扮演正常」的地方 |
+| Koridor apartemen | `#3A5A4A` hijau dingin | `#1A1A1A` cokelat-hitam gelap | Menekan, terperangkap | Hijau = wallpaper berjamur, jalur pelarian yang sempit. Saturasi ditekan sangat rendah (<20%) |
+| Warung mi | `#4A5A4A` hijau kelabu | `#8B7355` cokelat kelabu | Keseharian, penyamaran | "Warna aman" ruang publik — di sini keduanya bisa berpura-pura menjadi tetangga biasa |
+| Koridor hotel | `#8B1A1A` merah gelap | `#D4A84B` emas hangat | Hasrat, bahaya | Merah = sinyal nafsu, emas = godaan terlarang. Saturasi tiba-tiba naik ke 60%+ |
+| Kamar hotel | `#6B2020` merah suram | `#2A1A1A` cokelat gelap | Intim, gelisah | Merah mundur ke latar (wallpaper), cheongsam tokoh berubah menjadi biru tua/hijau tua — hasrat ada di lingkungan, bukan pada orangnya |
+| Jalanan malam hujan | `#2A3A5A` biru kelabu | `#FF6600` oranye neon | Kesepian, sesaat | Biru kelabu = hujan Hong Kong, oranye neon = satu-satunya "kehangatan" di kota — tetapi ini kehangatan buatan |
+| Angkor Wat (penutup) | `#8B7355` cokelat batu pasir | `#D4A84B` cahaya matahari keemasan | Kelegaan, kehilangan | Semua warna buatan luruh, kembali ke material alami. Rahasia ditinggalkan di lubang pohon pada dinding batu |
+| Kantor | `#F5F0E0` putih krem | `#4A4A4A` kelabu gelap | Kerja, penyamaran | Satu-satunya adegan yang "normal" — karena di sinilah tokoh "berperan normal" |
 
-### 旗袍色彩叙事
+### Narasi warna cheongsam
 
-- **核心原则**：苏丽珍在片中换了 23 套旗袍，每套的颜色和花纹对应她当下的情绪状态。
-  - **蓝/绿色系旗袍**（初期，高领口）：孤独、克制、符合「好太太」的社会期待。在走廊/面摊等公共空间穿着。
-  - **红色系旗袍**（中期，渐低领口）：欲望被唤醒。在酒店/约会场景穿着。花纹变成大朵花卉——从「小碎花=规矩」到「大花=释放」。
-  - **金色/黄色系旗袍**（后期）：回忆、怀旧。在最后几次见面穿着。金色=「已经回不去的黄金时刻」。
-  - **深色/黑色系旗袍**（结局）：哀悼。去新加坡前、去吴哥窟前穿着。花纹消失，只剩纯色。
-- **可迁移**：产品广告中可以用「产品颜色随场景情绪变化」的策略——同一产品在 3 个场景中呈现 3 种配色，每种配色=一种情感状态。服装/美妆广告直接迁移旗袍色彩叙事。
-- **适用场景**：studio-ad, product-demo
+- **Prinsip inti**: Su Li-zhen berganti 23 setel cheongsam dalam film, warna dan motif setiap setelnya berkorespondensi dengan keadaan emosinya saat itu.
+  - **Cheongsam nuansa biru/hijau** (awal, kerah tinggi): kesepian, menahan diri, sesuai harapan sosial sebagai "istri yang baik". Dikenakan di ruang publik seperti koridor/warung mi.
+  - **Cheongsam nuansa merah** (tengah, kerah makin rendah): hasrat yang terbangun. Dikenakan di adegan hotel/kencan. Motifnya berubah menjadi bunga besar — dari "bunga kecil = aturan" ke "bunga besar = pelepasan".
+  - **Cheongsam nuansa emas/kuning** (akhir): ingatan, nostalgia. Dikenakan pada beberapa pertemuan terakhir. Emas = "momen keemasan yang tak bisa kembali".
+  - **Cheongsam nuansa gelap/hitam** (akhir cerita): berkabung. Dikenakan sebelum pergi ke Singapura, sebelum pergi ke Angkor Wat. Motif menghilang, tersisa warna polos.
+- **Bisa dipindahkan**: Iklan produk bisa memakai strategi "warna produk berubah mengikuti emosi adegan" — produk yang sama tampil dalam 3 skema warna di 3 adegan, setiap skema warna = satu keadaan emosi. Iklan pakaian/kecantikan bisa memindahkan narasi warna cheongsam ini secara langsung.
+- **Adegan yang cocok**: studio-ad, product-demo
 
-### 墙纸花纹的视觉密度
+### Kepadatan visual motif wallpaper
 
-- **表现**：片中的墙纸花纹极其繁复——大朵花卉、几何重复、高密度纹样。这不仅是「还原 1960 年代」，更是叙事工具：(a) 花纹的密度=情感的窒息感——花纹越密，角色越被困；(b) 花纹让画面即使在「空镜头」时也充满视觉信息，不无聊；(c) 人物穿着素色/纯色旗袍站在花纹墙前——人与环境的「图案密度差」让人物更突出。
-- **可迁移**：在 AI 生图（ComfyUI/Flux）的 prompt 中添加 `ornate wallpaper, high-density floral pattern, 1960s Hong Kong interior` 可复现这种质感。HyperFrames 中可用重复 SVG pattern 做背景。
-- **适用场景**：studio-ad, custom (period piece)
-
----
-
-## 特效语言（→ VFX）
-
-### 数字步印模拟
-
-- **表现**：原片用光学印片机做 step-printing，每帧重复印 4 次。数字时代可用 After Effects (CC Wide Time + Posterize Time) 或 DaVinci Resolve (Speed Warp + Motion Blur) 模拟。AI 工具中，可用 FlowFrames 做逆向帧插值。
-- **实现思路**：
-  1. 原始 24fps 素材 → 光流分析提取运动向量
-  2. 将帧率降到 6fps（每 4 帧取 1 帧）
-  3. 将选出的帧复制 4 次回到 24fps 时间线
-  4. 对每帧加 directional motion blur（方向=运动向量方向，长度=运动向量 × 8）
-  5. 输出：有明显拖影 + 断断续续卡顿 + 高情绪浓度的画面
-- **可迁移**：ComfyUI 提示词：`step printing effect, 6fps motion blur, dreamy blur trail, Wong Kar-wai style, slow shutter drag`。HyperFrames：用 CSS `filter: blur(3px)` + requestAnimationFrame 控制帧率降到 8fps + canvas 叠加前一帧的残影（opacity 0.3）。
-- **适用场景**：custom (art-film), studio-ad
-
-### 雨夜霓虹反射
-
-- **表现**：片中 4 场雨戏，霓虹灯光在湿漉漉的街道路面上形成长长的彩色反射。雨=情感的释放（两人唯一一次接近身体接触是在雨中）、霓虹=都市中人造的「温暖」、水面反射=现实的扭曲镜像。
-- **实现思路**：实拍：在湿地面 + 霓虹灯管 + 柔焦镜头。数字：在 Blender/C4D 中做 wet ground shader (roughness 0.1 + metallic 0) + area light 放置在地面上方 → 反射自然出现。AI 生图：`wet asphalt street at night, neon reflection on wet ground, Hong Kong 1960s, rain, Wong Kar-wai color palette`。
-- **可迁移**：任何「雨夜霓虹」场景只需 3 个元素：(1) 湿地面做镜面反射、(2) 霓虹灯管做点状光源、(3) 大光圈散景把远处灯光变成圆形光斑。HyperFrames 中用 CSS `background: linear-gradient` 做地面反射 + `box-shadow` 做霓虹 glow。
-- **适用场景**：sci-fi, studio-ad, custom (art-film)
-
-### 烟雾氛围层
-
-- **表现**：室内场景全部有淡淡的烟雾（香烟的烟、热水的水蒸气、香炉的烟）。烟雾的 3 个功能：(a) 柔化光线——让硬光变成柔光，人物的皮肤质感更柔和；(b) 增加空气的「可视性」——让光线本身成为画面元素（丁达尔效应）；(c) 时间感——烟雾缓慢飘动 = 时间流逝的可视化。
-- **实现思路**：实拍：烟机（hazer，不是 smoke machine——hazer 产生均匀的薄雾）。数字：在 AE 中用 fractal noise + 缓慢位移做体积雾。AI 生图：`volumetric haze, cigarette smoke, light rays through smoke, atmospheric particles, cinematic atmosphere`。
-- **可迁移**：棚拍广告在背景加一层 hazer → 光线的「质感」立即提升 2 个档次。HyperFrames 中用 CSS animated gradient + canvas 粒子做飘浮尘埃。
-- **适用场景**：studio-ad, sci-fi, custom (art-film)
+- **Wujudnya**: Motif wallpaper dalam film sangat rumit — bunga besar, repetisi geometris, pola berkepadatan tinggi. Ini bukan sekadar "menghidupkan kembali 1960-an", melainkan juga alat narasi: (a) kepadatan motif = rasa sesak emosi — makin padat motifnya, makin terperangkap tokohnya; (b) motif membuat gambar tetap penuh informasi visual bahkan saat "shot kosong", tidak membosankan; (c) tokoh mengenakan cheongsam polos/warna solid berdiri di depan dinding bermotif — "selisih kepadatan pola" antara manusia dan lingkungan membuat tokoh lebih menonjol.
+- **Bisa dipindahkan**: Menambahkan `ornate wallpaper, high-density floral pattern, 1960s Hong Kong interior` ke prompt pembuatan gambar AI (ComfyUI/Flux) dapat mereproduksi tekstur ini. Di HyperFrames, pattern SVG berulang bisa dipakai sebagai latar.
+- **Adegan yang cocok**: studio-ad, custom (period piece)
 
 ---
 
-## 声音设计（→ Sound Designer）
+## Bahasa Efek Visual (→ VFX)
 
-### 音乐锚点：Yumeji's Theme 的循环使用
+### Simulasi step-printing digital
 
-- **表现**：Shigeru Umebayashi 的「Yumeji's Theme」是一首 3/4 拍华尔兹，以大提琴和小提琴对话为结构。全片循环使用约 9 次，每次出现在两人「相遇/擦肩/同行」的段落。音乐的功能不是「配乐」，而是「情感锚点」——当音乐响起，观众立刻知道：这是属于他们两个人的时刻。
-- **声音层次**：音乐 (70%) > 环境音 (25%) > 对白 (5%)。在 Yumeji's Theme 播放时，环境音被压到背景，对白几乎完全消失（或用字幕替代）。音乐是「第三位主角」。
-- **可迁移**：品牌广告为产品指定一首「锚点音乐」——每次产品亮相时都是同一段音乐/同一个音色。观众在别处听到这段音乐时，会条件反射地想起这个品牌。AI 视频的 BGM 也可以学习这种「重复使用同一主题」而非「不断换音乐」的策略。
-- **适用场景**：studio-ad, logo-animation, product-demo
+- **Wujudnya**: Film aslinya memakai mesin cetak optik untuk step-printing, setiap frame dicetak ulang 4 kali. Di era digital, ini bisa disimulasikan dengan After Effects (CC Wide Time + Posterize Time) atau DaVinci Resolve (Speed Warp + Motion Blur). Di alat AI, FlowFrames bisa dipakai untuk interpolasi frame terbalik.
+- **Gagasan implementasi**:
+  1. Materi asli 24fps → analisis optical flow mengekstrak vektor gerak
+  2. Turunkan frame rate ke 6fps (ambil 1 dari setiap 4 frame)
+  3. Salin frame terpilih 4 kali kembali ke linimasa 24fps
+  4. Tambahkan directional motion blur ke setiap frame (arah = arah vektor gerak, panjang = vektor gerak × 8)
+  5. Keluaran: gambar dengan jejak buram yang jelas + tersendat-sendat + konsentrasi emosi tinggi
+- **Bisa dipindahkan**: Prompt ComfyUI: `step printing effect, 6fps motion blur, dreamy blur trail, Wong Kar-wai style, slow shutter drag`. HyperFrames: gunakan CSS `filter: blur(3px)` + requestAnimationFrame untuk mengendalikan frame rate turun ke 8fps + canvas menumpuk bayangan sisa frame sebelumnya (opacity 0.3).
+- **Adegan yang cocok**: custom (art-film), studio-ad
 
-### 环境音优先
+### Pantulan neon malam hujan
 
-- **表现**：对白不是最重要的声音。雨声、脚步声（高跟鞋在木地板上的节奏）、打字机的机械声、收音机里的粤曲——这些环境音被推到前景或与对白同等音量。这让观众「感觉」到了 1962 年的香港，而非只是「听到」故事。
-- **声音层次**：环境音 (40%) > 音乐 (35%) > 对白 (20%) > 音效 (5%)。脚步声和雨声被刻意放大，让狭窄空间中的「距离」变得可听——周慕云和苏丽珍在走廊里的远近，通过脚步声音量的变化来传达。
-- **可迁移**：AI 视频生成中，不要只用「音乐铺满」。加入环境音层（雨声/风声/城市背景音）可以 10 倍提升「沉浸感」。产品广告中，产品的机械声音（镜头对焦的咔嗒声/引擎的轰鸣/键盘的打字声）比旁白更有说服力。
-- **适用场景**：sci-fi, studio-ad, custom (art-film)
+- **Wujudnya**: Ada 4 adegan hujan dalam film, cahaya lampu neon membentuk pantulan berwarna yang panjang di permukaan jalan yang basah. Hujan = pelepasan emosi (satu-satunya kali keduanya nyaris bersentuhan secara fisik adalah di tengah hujan), neon = "kehangatan" buatan di kota, pantulan permukaan air = cermin realitas yang terdistorsi.
+- **Gagasan implementasi**: Syuting nyata: tanah basah + tabung lampu neon + lensa soft-focus. Digital: buat wet ground shader di Blender/C4D (roughness 0.1 + metallic 0) + area light diletakkan di atas tanah → pantulan muncul secara alami. Pembuatan gambar AI: `wet asphalt street at night, neon reflection on wet ground, Hong Kong 1960s, rain, Wong Kar-wai color palette`.
+- **Bisa dipindahkan**: Adegan "neon malam hujan" apa pun hanya membutuhkan 3 elemen: (1) tanah basah sebagai pantulan cermin, (2) tabung lampu neon sebagai sumber cahaya titik, (3) bokeh bukaan besar yang mengubah cahaya jauh menjadi bintik lingkaran. Di HyperFrames, gunakan CSS `background: linear-gradient` untuk pantulan tanah + `box-shadow` untuk glow neon.
+- **Adegan yang cocok**: sci-fi, studio-ad, custom (art-film)
 
-### 对白的省略和延迟
+### Lapisan atmosfer asap
 
-- **表现**：关键对话常常被音乐/环境音「盖过」。周慕云说「如果多一张船票，你会不会跟我走」——这句台词的前半句被 Yumeji's Theme 淹没，观众只看到嘴型。在酒店房间里，两人的对话被墙的另一侧传来的麻将声打断。对白总是在「即将完整但被打断」的状态。
-- **可迁移**：广告配音不需要每句话都清晰可辨。某些关键词（品牌名、核心卖点）清晰，其余可以用音乐/音效「半掩」——让观众「努力去听」比「喂到嘴边」更有参与感。ASMR 风格的广告尤其适用。
-- **适用场景**：studio-ad, product-demo
-
----
-
-## 适用提示
-
-- **最佳匹配场景**：需要「未完成的美感」「东方式含蓄」「怀旧质感」的项目。旗袍/服装品牌的叙事广告、雨夜/霓虹/狭窄空间的氛围片、需要「重复结构」的品牌系列视频。
-- **不适用场景**：快节奏信息型广告（APPLE-DB 模式）、需要明确 CTA 的行动驱动广告、搞笑/轻松的社交短视频。
-- **引用优先级**：核心引用（色彩叙事 + 框架构图 + 音乐锚点，三者同时需要时）；特定技法借用（仅需 step-printing 效果时，只看镜头语言段；仅需旗袍色彩叙事时，只看色彩/美术段）。
+- **Wujudnya**: Semua adegan interior punya asap tipis (asap rokok, uap air panas, asap dupa). Asap punya 3 fungsi: (a) melembutkan cahaya — mengubah cahaya keras menjadi cahaya lembut, tekstur kulit tokoh lebih halus; (b) menambah "keterlihatan" udara — membuat cahaya itu sendiri menjadi elemen gambar (efek Tyndall); (c) rasa waktu — asap yang melayang perlahan = visualisasi berlalunya waktu.
+- **Gagasan implementasi**: Syuting nyata: mesin kabut (hazer, bukan smoke machine — hazer menghasilkan kabut tipis yang merata). Digital: gunakan fractal noise + pergeseran perlahan di AE untuk membuat kabut volumetrik. Pembuatan gambar AI: `volumetric haze, cigarette smoke, light rays through smoke, atmospheric particles, cinematic atmosphere`.
+- **Bisa dipindahkan**: Iklan studio yang menambahkan satu lapisan hazer di latar → "tekstur" cahayanya langsung naik 2 tingkat. Di HyperFrames, gunakan CSS animated gradient + partikel canvas untuk debu melayang.
+- **Adegan yang cocok**: studio-ad, sci-fi, custom (art-film)
 
 ---
 
-## 参考资源
+## Desain Suara (→ Sound Designer)
 
-- 幕后花絮：《Wong Kar-wai: The Grandmaster of Hong Kong Cinema》(纪录片)
-- 导演访谈：YouTube 搜索 "Wong Kar-wai In the Mood for Love interview"
-- 技术解析文章："The Step-Printing Technique of Wong Kar-wai" (No Film School)
-- 拉片视频：YouTube 搜索 "In the Mood for Love cinematography analysis" (Every Frame a Painting 风格解析)
+### Jangkar musik: penggunaan berulang Yumeji's Theme
+
+- **Wujudnya**: "Yumeji's Theme" karya Shigeru Umebayashi adalah waltz 3/4, berstruktur dialog antara cello dan biola. Sepanjang film lagu ini dipakai berulang sekitar 9 kali, setiap kali muncul pada bagian ketika keduanya "bertemu/berpapasan/berjalan bersama". Fungsi musiknya bukan "musik latar", melainkan "jangkar emosi" — ketika musik berbunyi, penonton langsung tahu: ini momen milik mereka berdua.
+- **Lapisan suara**: Musik (70%) > suara ambien (25%) > dialog (5%). Saat Yumeji's Theme dimainkan, suara ambien ditekan ke latar, dialog nyaris hilang sepenuhnya (atau diganti teks). Musik adalah "tokoh utama ketiga".
+- **Bisa dipindahkan**: Iklan merek menetapkan satu "musik jangkar" untuk produk — setiap kali produk muncul, musik/warna bunyinya sama. Ketika penonton mendengar musik ini di tempat lain, mereka akan teringat merek ini secara refleks. BGM video AI juga bisa mempelajari strategi "memakai tema yang sama berulang kali" ini, alih-alih "terus berganti musik".
+- **Adegan yang cocok**: studio-ad, logo-animation, product-demo
+
+### Prioritas suara ambien
+
+- **Wujudnya**: Dialog bukan suara yang terpenting. Suara hujan, suara langkah kaki (ritme sepatu hak tinggi di lantai kayu), suara mekanis mesin tik, opera Kanton dari radio — suara ambien ini didorong ke depan atau disetarakan volumenya dengan dialog. Ini membuat penonton "merasakan" Hong Kong tahun 1962, bukan sekadar "mendengar" ceritanya.
+- **Lapisan suara**: Suara ambien (40%) > musik (35%) > dialog (20%) > efek suara (5%). Suara langkah kaki dan suara hujan sengaja diperbesar, membuat "jarak" di ruang sempit menjadi terdengar — jauh-dekatnya Chow Mo-wan dan Su Li-zhen di koridor disampaikan lewat perubahan volume suara langkah kaki.
+- **Bisa dipindahkan**: Dalam pembuatan video AI, jangan hanya memakai "musik memenuhi semuanya". Menambahkan lapisan suara ambien (suara hujan/suara angin/suara latar kota) bisa meningkatkan "rasa imersi" 10 kali lipat. Dalam iklan produk, suara mekanis produk (bunyi klik fokus lensa/deru mesin/ketukan kibor) lebih meyakinkan daripada voice-over.
+- **Adegan yang cocok**: sci-fi, studio-ad, custom (art-film)
+
+### Penghilangan dan penundaan dialog
+
+- **Wujudnya**: Percakapan kunci sering "tertutup" oleh musik/suara ambien. Chow Mo-wan mengatakan "kalau ada satu tiket kapal lagi, maukah kau ikut denganku" — separuh awal kalimat ini tenggelam oleh Yumeji's Theme, penonton hanya melihat gerak bibirnya. Di kamar hotel, percakapan keduanya terputus oleh suara mahjong dari sisi lain dinding. Dialog selalu berada dalam keadaan "akan lengkap tetapi terputus".
+- **Bisa dipindahkan**: Voice-over iklan tidak perlu setiap kalimatnya terdengar jelas. Kata kunci tertentu (nama merek, keunggulan inti) dibuat jelas, sisanya bisa "setengah tertutup" oleh musik/efek suara — membuat penonton "berusaha mendengarkan" lebih partisipatif daripada "disuapi sampai ke mulut". Iklan bergaya ASMR sangat cocok untuk ini.
+- **Adegan yang cocok**: studio-ad, product-demo
+
+---
+
+## Petunjuk Kesesuaian
+
+- **Kecocokan adegan terbaik**: Proyek yang membutuhkan "keindahan yang tak tuntas", "kehalusan khas Timur", dan "tekstur nostalgia". Iklan naratif merek cheongsam/pakaian, film atmosfer malam hujan/neon/ruang sempit, video seri merek yang membutuhkan "struktur repetisi".
+- **Adegan yang tidak cocok**: Iklan informatif berirama cepat (mode APPLE-DB), iklan penggerak aksi yang membutuhkan CTA yang jelas, video pendek sosial yang lucu/santai.
+- **Prioritas rujukan**: Rujukan inti (ketika narasi warna + komposisi bingkai + jangkar musik dibutuhkan sekaligus); peminjaman teknik tertentu (ketika hanya membutuhkan efek step-printing, lihat bagian bahasa kamera saja; ketika hanya membutuhkan narasi warna cheongsam, lihat bagian warna/artistik saja).
+
+---
+
+## Sumber Rujukan
+
+- Di balik layar: *Wong Kar-wai: The Grandmaster of Hong Kong Cinema* (film dokumenter)
+- Wawancara sutradara: Cari di YouTube "Wong Kar-wai In the Mood for Love interview"
+- Artikel analisis teknis: "The Step-Printing Technique of Wong Kar-wai" (No Film School)
+- Video bedah film: Cari di YouTube "In the Mood for Love cinematography analysis" (analisis bergaya Every Frame a Painting)

@@ -8,6 +8,9 @@ Semantic Versioning.
 
 ### Ditambahkan
 
+- Issue 11: pustaka kasus pra-produksi dikurasi dari 38 menjadi 12 kasus
+  lintas tipe/scene (sisanya tersedia di repo upstream), 12 kasus dan
+  template diterjemahkan, indeks diregenerasi berbahasa Indonesia.
 - Issue 10 tahap 2: seluruh referensi kerja non-kasus (peran kru,
   compiler model, pustaka scene, media, pipeline, channel, referensi
   video-prompt, template aset) diterjemahkan ke Bahasa Indonesia.
