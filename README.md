@@ -1,0 +1,131 @@
+# Muse Video Production Skill
+
+Satu skill gabungan untuk produksi video AI dari ide sampai file final:
+pra-produksi, film animasi pendek, dan prompt engineering video dalam satu
+router yang memilih jalur paling ringan untuk tiap proyek.
+
+Proyek ini **terinspirasi oleh dan mengadaptasi** tiga proyek open source
+MIT — muse-video-skill, Muse-animated-short-film, dan
+muse-video-prompt-skill — lalu menyempurnakannya menjadi satu pipeline
+berurutan dengan router, template, dan tooling sendiri. Ini bukan kloning
+salah satu proyek tersebut: ketiganya diposisikan sebagai modul tahap
+produksi yang berbeda, dengan aturan integrasi yang menyelesaikan tumpang
+tindih di antara mereka. Atribusi lengkap ada di
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+> A unified AI video production skill: pre-production (script, storyboard,
+> art direction, virtual film crew), animated short film pipeline, and
+> video prompt engineering (generate, stitch, verify) behind one router.
+
+## Kenapa digabung?
+
+Tiga skill asal sebenarnya mengisi tiga tahap berbeda:
+
+| Tahap | Modul | Isi |
+| --- | --- | --- |
+| Pra-produksi | `modules/preproduction/` | Konsep, naskah, storyboard, art direction, 6 peran kru virtual, quality gates, compiler untuk model video eksternal |
+| Produksi animasi | `modules/animated-short-film/` | Character sheet, story bible, keyframe, mega prompt, VO, assembly sampai MP4 |
+| Eksekusi klip | `modules/video-prompt/` | Template prompt enam bagian, generate, stitching multi-segmen, verifikasi frame |
+
+`SKILL.md` di root adalah router-nya: proyek sederhana lewat fast-track,
+proyek kompleks lewat pipeline lengkap, dan keputusan yang sudah dikunci di
+satu tahap dibawa ke tahap berikutnya tanpa ditanyakan ulang.
+
+## Urutan produksi
+
+Untuk film animasi, ketiga modul berjalan berurutan, bukan sendiri-sendiri:
+
+```text
+0 Intake
+→ 1 Konsep & naskah            (pra-produksi)
+→ 2 Storyboard & art direction (pra-produksi)
+→ 3 Character sheet & story bible (animasi)
+→ 4 Keyframe                   (animasi)
+→ 5 Prompt final               (animasi + prompt video)
+→ 6 Eksekusi klip / handoff model eksternal (prompt video)
+→ 7 Verifikasi frame & retake  (prompt video)
+→ 8 VO & audio                 (animasi)
+→ 9 Assembly & QC              (animasi + prompt video)
+→ 10 Delivery & case card
+```
+
+Detail input, output terkunci, dan gate tiap tahap ada di
+[`references/production-sequence.md`](references/production-sequence.md).
+Fast-track memadatkan tahap 1–2 menjadi brief + beat sheet tanpa melompati
+urutannya.
+
+## Penyempurnaan edisi gabungan
+
+- **Router satu pintu** dengan intake singkat dan pemilihan jalur
+  fast-track/lengkap, menggantikan tiga entry point yang tumpang tindih.
+- **Satu sumber kebenaran per keputusan**: naskah, karakter, dan prompt
+  final masing-masing dikunci sekali oleh modul pemilik tahapnya.
+- **Urutan yang dikoreksi**: compiler model eksternal berada di tahap
+  eksekusi (bukan sesudah generate), dialog lip-sync diputuskan sebelum
+  prompt, dan retake kembali ke tahap pemilik masalah.
+- **Bahasa mengikuti user** untuk balasan dan dialog, menggantikan default
+  bahasa penulis modul asal.
+- **Template siap pakai** di `templates/`: brief, storyboard, prompt final,
+  QC checklist, dan case card.
+- **Tooling sendiri** di `scripts/`: `scaffold_project.py` membuat struktur
+  folder proyek tanpa menimpa file, dan `validate_skill.py` memeriksa
+  struktur skill, frontmatter, dan tautan lokal.
+- **Versi ramping**: galeri docs, otomasi GitHub, contoh proyek berat, dan
+  gambar frame kasus dari repo asal tidak disertakan.
+
+## Cara pakai
+
+Salin folder ini ke direktori skills agent kamu, misalnya:
+
+```bash
+cp -R muse-video-production-skill ~/workspace/custom-skills/muse-video-production
+```
+
+Lalu minta seperti biasa, contoh:
+
+- "Buatkan episode horor vertikal 80 detik, cliffhanger di akhir."
+- "Saya mau buat film animasi pendek 60 detik, 9:16, bahasa Indonesia."
+- "Rancang storyboard iklan produk 30 detik gaya Apple."
+- "Buatkan prompt video untuk adegan ini, lalu sambung jadi 30 detik."
+- "Siapkan paket handoff storyboard ini untuk Google Flow."
+
+Untuk proyek sederhana agent memakai fast-track; untuk proyek multi-adegan
+atau brand film agent memakai pipeline pra-produksi lengkap.
+
+## Struktur
+
+```text
+muse-video-production-skill/
+├── SKILL.md                  # Router gabungan (entry point)
+├── references/
+│   ├── production-sequence.md # Urutan tahap 0–10 + gate
+│   └── fast-track.md         # Jalur ringan episode/video pendek
+├── templates/                # Brief, storyboard, prompt, QC, case card
+├── scripts/                  # Scaffold proyek + validasi skill
+├── modules/
+│   ├── preproduction/        # Virtual film crew + compiler eksternal
+│   ├── animated-short-film/  # Pipeline animasi ide → MP4
+│   └── video-prompt/         # Prompt → generate → stitch → verify
+├── THIRD_PARTY_NOTICES.md    # Atribusi tiga proyek asal
+└── LICENSE                   # MIT
+```
+
+## Catatan
+
+- Skill ini menyiapkan rencana, prompt, dan paket handoff; generate video
+  memakai tool/model yang tersedia di agent kamu.
+- Eksekusi model berbayar dan publikasi tetap butuh persetujuanmu.
+- Face lock dan kemiripan referensi tidak dijanjikan; verifikasi frame dan
+  cek audio akhir adalah bagian dari workflow.
+
+## Kredit dan lisensi
+
+Terinspirasi oleh dan mengadaptasi tiga proyek MIT:
+
+- [LuoJiangYong/muse-video-skill](https://github.com/LuoJiangYong/muse-video-skill)
+- [sonlovinbot-team/Muse-animated-short-film](https://github.com/sonlovinbot-team/Muse-animated-short-film)
+- [masonmosen/muse-video-prompt-skill](https://github.com/masonmosen/muse-video-prompt-skill)
+
+Detail penulis, commit asal, dan perubahan ada di
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Lisensi proyek ini MIT;
+lihat [`LICENSE`](LICENSE).

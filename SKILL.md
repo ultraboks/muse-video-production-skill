@@ -1,0 +1,150 @@
+---
+name: "muse_video_production"
+description: "Unified AI video production skill: pre-production (idea, script, storyboard, art direction, virtual film crew), animated short film pipeline, and video prompt engineering (generate, multi-segment stitching, frame verification). Gunakan untuk urutan produksi film animasi, pra-produksi video, naskah, storyboard, character sheet, keyframe, film animasi pendek, serial horor/misteri, iklan video, prompt video AI, generate video, menyambung klip, konsistensi karakter, dan verifikasi frame."
+---
+
+# Muse Video Production
+
+Skill gabungan untuk membawa ide video dari konsep sampai file final, tanpa
+memaksa semua proyek melewati pipeline terpanjang. Pilih jalur paling ringan
+yang tetap menjaga kualitas, lalu naikkan kompleksitas hanya bila proyeknya
+memang membutuhkan.
+
+## Bahasa dan aturan utama
+
+1. Balas dalam bahasa yang dipakai user. Bila user berbahasa Indonesia,
+   gunakan Bahasa Indonesia santai kecuali diminta lain.
+2. Bahasa, aksen, dan gaya dialog mengikuti permintaan proyek. Jangan
+   menerapkan default bahasa dari penulis modul upstream.
+3. Aturan di file ini menang atas aturan modul bila ada konflik. Instruksi
+   user dan aturan keselamatan sistem tetap yang tertinggi.
+4. Jangan menjanjikan *face lock*, kemiripan referensi, sinkronisasi bibir,
+   atau hasil audio yang tidak bisa diverifikasi.
+5. Jangan menjalankan model berbayar, API eksternal, atau publikasi tanpa
+   persetujuan user untuk tindakan dan biayanya. Menyiapkan prompt/paket
+   handoff tidak sama dengan mengeksekusinya.
+6. Jangan menyimpan kredensial, token, atau data pribadi di project state,
+   prompt pack, atau repo.
+
+## Intake singkat
+
+Ambil dari permintaan user dulu; tanyakan hanya yang belum jelas dan
+memengaruhi hasil:
+
+- tujuan/platform dan penonton;
+- durasi target;
+- rasio aspek (mis. 9:16, 16:9, 1:1);
+- bahasa dialog/narasi;
+- gaya visual dan referensi;
+- apakah output akhirnya cukup berupa rencana/prompt, atau harus sampai MP4.
+
+Untuk proyek sederhana, nyatakan asumsi yang masuk akal dan lanjut. Untuk
+film animasi dari nol, durasi + bahasa + rasio aspek wajib dikunci sebelum
+produksi; bila user sudah menyebutkannya, jangan tanyakan ulang.
+
+## Routing modul
+
+Path relatif di dalam sebuah modul diselesaikan relatif terhadap folder modul
+itu, bukan root skill ini.
+
+| Kebutuhan | Modul utama | File yang dibaca |
+| --- | --- | --- |
+| Pra-produksi lengkap: konsep, naskah, storyboard, art direction, virtual crew, quality gates, compiler model eksternal | `modules/preproduction/` | `MODULE.md`, lalu references yang relevan saja |
+| Film animasi pendek dari ide sampai MP4: character sheet, story bible, keyframe, mega prompt, VO, assembly | `modules/animated-short-film/` | `MODULE.md`, lalu references per tahap |
+| Prompt video, generate klip, stitching multi-segmen, konsistensi, verifikasi frame | `modules/video-prompt/` | `MODULE.md`, lalu references yang relevan saja |
+| Episode serial sederhana/harian, iklan pendek, atau revisi cepat | Jalur fast-track di bawah | `references/fast-track.md` |
+
+Jangan memuat semua references sekaligus. Baca modul yang dipilih, lalu buka
+reference tahap yang sedang dikerjakan.
+
+## Jalur fast-track (default untuk proyek sederhana)
+
+Gunakan untuk episode serial, video pendek satu ide, atau kebutuhan cepat:
+
+1. Kunci brief satu paragraf: hook, konflik/aturan, payoff/cliffhanger,
+   durasi, rasio, bahasa, gaya.
+2. Buat beat sheet ringkas per adegan/klip. Satu klip generate umumnya
+   sekitar 10 detik; jumlah klip = durasi target dibagi durasi klip,
+   dibulatkan ke atas.
+3. Kunci karakter dan visual: deskripsi karakter yang dipakai verbatim,
+   palet, pencahayaan, dan **aspect ratio lock** untuk semua referensi.
+4. Tulis prompt per klip dengan struktur modul video-prompt: durasi/rasio,
+   karakter, setting, beat bertimestamp, kamera, audio/dialog, batasan.
+5. Generate atau siapkan handoff. Jaga kontinuitas: frame akhir klip N
+   menjadi acuan frame awal klip N+1 bila formatnya bersambung.
+6. Verifikasi frame tiap klip sebelum assembly. Catat yang sesuai prompt,
+   yang meleset, dan yang harus dicek user (audio, lip-sync, detail gerak).
+7. Assembly: normalisasi resolusi/fps, sambung klip, mix VO/musik/SFX,
+   subtitle bila diminta, lalu verifikasi file final dengan ffprobe.
+
+Detailnya ada di `references/fast-track.md`.
+
+## Urutan produksi film animasi (jalur lengkap)
+
+Tiga modul berjalan berurutan sebagai satu pipeline, bukan tiga pipeline
+terpisah. Detail input/output/gate tiap tahap ada di
+`references/production-sequence.md`.
+
+0. **Intake** (router) — kunci durasi, rasio, bahasa, platform, gaya.
+1. **Konsep & naskah** (pra-produksi) — logline, struktur, beat, arah suara.
+2. **Storyboard & art direction** (pra-produksi) — shot list, palet,
+   lighting, referensi gaya.
+3. **Character sheet & story bible** (animasi) — kunci karakter verbatim
+   dan aturan kontinuitas di dalam dunia visual tahap 2.
+4. **Keyframe** (animasi) — K1..K(N+1), semua satu rasio; frame akhir
+   adegan N menjadi frame awal adegan N+1.
+5. **Prompt final** (animasi + prompt video) — mega prompt per klip ditulis
+   dalam format enam bagian modul prompt video.
+6. **Eksekusi klip** (prompt video) — generate per segmen. Bila targetnya
+   model eksternal (Seedance/Kling/Wan/Hailuo/Google Flow/agent lain),
+   tahap ini adalah kompilasi paket handoff memakai compiler modul
+   pra-produksi; eksekusi berbayar hanya setelah persetujuan user.
+7. **Verifikasi & retake** (prompt video) — ambil frame, cek karakter/
+   rasio/aksi/kontinuitas. Masalah kembali ke tahap pemiliknya: karakter
+   ke tahap 3–4, aksi/kamera ke tahap 5, sambungan ke tahap 9.
+8. **VO & audio** (animasi) — VO narator, musik, SFX, timing. Dialog yang
+   harus lip-sync sudah diputuskan di tahap 1–5 dan masuk prompt, bukan
+   ditambahkan di sini.
+9. **Assembly** (animasi + prompt video) — normalisasi, stitching, mix,
+   subtitle, verifikasi ffprobe.
+10. **Delivery & pelajaran** (router) — file final, caption, catatan QC,
+    dan case card untuk proyek berikutnya.
+
+Untuk video non-animasi, tahap 3–4 diganti kunci subjek/produk dan
+referensi visual, urutan lainnya sama. Untuk proyek sederhana, tahap 1–2
+dipadatkan menjadi brief + beat sheet (lihat fast-track); urutannya tidak
+dilompati.
+
+## Kontrak handoff antar-tahap
+
+Setiap tahap menyerahkan artefak yang bisa dipakai tahap berikutnya tanpa
+menebak ulang:
+
+- `PROJECT_BRIEF.md` — tujuan, durasi, rasio, bahasa, gaya, batasan.
+- `STORY.md` / naskah — logline, karakter, beat per adegan, dialog/VO.
+- `STORYBOARD.md` — shot list: visual, kamera, lighting, audio, durasi.
+- `PROMPTS.md` — prompt final per klip beserta urutan referensi.
+- `project-state.json` — opsional, untuk pipeline pra-produksi lengkap.
+- Folder output berisi klip per segmen, frame verifikasi, audio, dan MP4
+  final. Pertahankan file segmen walau versi sambungan sudah jadi.
+
+Template siap pakai ada di `templates/` (brief, storyboard, prompt, QC,
+case card). Untuk membuat struktur folder proyek baru tanpa menimpa file
+yang sudah ada, jalankan `scripts/scaffold_project.py <folder-proyek>`.
+
+## Quality gates
+
+- **Sebelum generate:** brief terkunci, rasio konsisten, karakter terkunci,
+  prompt tidak mengandung aksi fisik yang mustahil.
+- **Sesudah generate:** ambil frame dan lihat hasilnya; jangan bilang
+  "aman" untuk klip yang belum diperiksa.
+- **Sebelum delivery:** durasi, resolusi, fps, stream audio, dan subtitle
+  terverifikasi; kekurangan dinyatakan apa adanya.
+- **Audio:** bila agent tidak bisa mendengar hasil akhir, tandai audio,
+  aksen, dan lip-sync sebagai perlu verifikasi user.
+
+## Atribusi
+
+Skill ini menggabungkan dan mengadaptasi tiga proyek MIT. Lihat
+`THIRD_PARTY_NOTICES.md` untuk penulis, repo asal, commit, dan perubahan
+yang dilakukan.
