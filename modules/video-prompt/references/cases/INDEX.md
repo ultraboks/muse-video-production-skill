@@ -1,16 +1,16 @@
-# 案例库索引
+# Indeks Pustaka Kasus
 
-种子案例来自 2026-10-05 的内置视频提示词实验专场（side chat），每个案例一条，持续追加。
+Kasus benih berasal dari sesi eksperimen prompt video bawaan pada 2026-10-05 (side chat), satu kasus per entri, dan terus ditambah.
 
-| 日期 | 案例 | 类型 | 关键教训 |
+| Tanggal | Kasus | Jenis | Pelajaran kunci |
 |---|---|---|---|
-| 2026-10-05 | [男友视角玄关](cases-2026-10-05.md#男友视角玄关) | POV 生活流 | 参考图中文文件名上传 400；改英文名通过 |
-| 2026-10-05 | [以晴强锁脸口播](cases-2026-10-05.md#以晴强锁脸口播) | 参考图口播 | 强锁脸指令仍不像本人 → 内置锁脸弱 |
-| 2026-10-05 | [晓晓纯文本口播](cases-2026-10-05.md#晓晓纯文本口播) | 纯文本口播 | 去掉参考图后人物反而更自然 |
-| 2026-10-05 | [东京地铁](cases-2026-10-05.md#东京地铁) | 写实 9:16 | 15 秒被压缩成 10 秒；地板颜色偏差 |
-| 2026-10-05 | [竹林舞剑](cases-2026-10-05.md#竹林舞剑) | 电影风 | 动作密度高也能 hold 住；质感好 |
-| 2026-10-05 | [天台落日 POV](cases-2026-10-05.md#天台落日pov) | POV 生活流 | 弱约束下男友肩膀入镜 → 约束要写成强约束 |
-| 2026-10-05 | [北京胡同周五早晨 v1/v2](cases-2026-10-05.md#北京胡同周五早晨) | 参考图写实 | 参考图只声明参考人物；v2 开头方向反了 |
-| 2026-10-05 | [旗袍麻将 30 秒](cases-2026-10-05.md#旗袍麻将30秒) | 多段拼接 | snapshot 接续三段人物连贯；ffmpeg 无损拼接 |
+| 2026-10-05 | [POV pacar di foyer](cases-2026-10-05.md#pov-pacar-di-foyer) | POV gaya hidup | Nama file gambar referensi berbahasa Mandarin ditolak unggah 400; diganti nama Inggris lalu lolos |
+| 2026-10-05 | [Talking-head Yiqing dengan face-lock kuat](cases-2026-10-05.md#talking-head-yiqing-dengan-face-lock-kuat) | Talking-head gambar referensi | Instruksi face-lock kuat tetap tidak mirip orang aslinya → face-lock bawaan lemah |
+| 2026-10-05 | [Talking-head Xiaoxiao teks murni](cases-2026-10-05.md#talking-head-xiaoxiao-teks-murni) | Talking-head teks murni | Tanpa gambar referensi, tokohnya justru lebih natural |
+| 2026-10-05 | [Metro Tokyo](cases-2026-10-05.md#metro-tokyo) | Realistis 9:16 | 15 detik terkompresi jadi 10 detik; warna lantai meleset |
+| 2026-10-05 | [Menari pedang di hutan bambu](cases-2026-10-05.md#menari-pedang-di-hutan-bambu) | Gaya film | Kepadatan aksi tinggi tetap bisa ditahan model; tekstur bagus |
+| 2026-10-05 | [POV matahari terbenam di atap](cases-2026-10-05.md#pov-matahari-terbenam-di-atap) | POV gaya hidup | Di bawah batasan lemah bahu pacar masuk frame → batasan harus ditulis sebagai batasan kuat |
+| 2026-10-05 | [Hutong Beijing Jumat pagi v1/v2](cases-2026-10-05.md#hutong-beijing-jumat-pagi) | Realistis gambar referensi | Gambar referensi hanya dideklarasikan untuk tokoh; awal v2 arahnya terbalik |
+| 2026-10-05 | [Mahjong qipao 30 detik](cases-2026-10-05.md#mahjong-qipao-30-detik) | Stitching multi-segmen | Snapshot menyambung tiga segmen, tokoh tampak koheren; ffmpeg stitching lossless |
 
-新增案例：复制本表加一行，案例卡追加到 `cases-<日期>.md`。
+Menambah kasus: salin tabel ini dan tambah satu baris, kartu kasus ditambahkan ke `cases-<tanggal>.md`.

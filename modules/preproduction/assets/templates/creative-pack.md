@@ -1,70 +1,70 @@
 # {{project.title}} — Creative Pack
 
-> **Muse Video Skill 创作包**
-> 本文件是完整的视频前期策划产出，包含剧本、分镜、美术方向、声音设计和下游工具提示词。
-> 可导入 ComfyUI / HyperFrames / Kling / Runway 等下游工具执行制作。
+> **Paket Kreatif Muse Video Skill**
+> File ini adalah keluaran pra-produksi video yang lengkap, berisi naskah, storyboard, arahan artistik, desain suara, dan prompt tool hilir.
+> Dapat diimpor ke tool hilir seperti ComfyUI / HyperFrames / Kling / Runway untuk eksekusi produksi.
 
 ---
 
 <!--
-  模板说明：
-  - 本模板由 prompt_assembler.py 读取并填充。
-  - 完整的 Project State JSON → Creative Pack Markdown。
-  - 所有节映射到 Project State JSON 的顶层字段。
+  Keterangan template: 
+  - Template ini dibaca dan diisi oleh prompt_assembler.py.
+  - Project State JSON lengkap → Creative Pack Markdown.
+  - Semua bagian dipetakan ke field tingkat atas Project State JSON.
 -->
 
-## 1. 项目概要
+## 1. Ringkasan proyek
 
-| 项目 | 内容 |
+| Item | Isi |
 |------|------|
-| **标题** | {{project.title}} |
-| **类型** | {{project.scene_type}} |
-| **画幅** | {{project.aspect_ratio}} |
-| **预估时长** | {{project.duration_est}} |
-| **风格** | {{project.genre}} |
-| **平台** | {{project.platform}} |
-| **语种** | {{project.language}} |
+| **Judul** | {{project.title}} |
+| **Jenis** | {{project.scene_type}} |
+| **Rasio aspek** | {{project.aspect_ratio}} |
+| **Perkiraan durasi** | {{project.duration_est}} |
+| **Gaya** | {{project.genre}} |
+| **Platform** | {{project.platform}} |
+| **Bahasa** | {{project.language}} |
 
 ---
 
-## 2. 导演阐述
+## 2. Pernyataan sutradara
 
-> **Vision**：{{director_notes.vision}}
+> **Vision**: {{director_notes.vision}}
 
-| 维度 | 内容 |
+| Dimensi | Isi |
 |------|------|
-| **情绪基调** | {{director_notes.tone}} |
+| **Nada emosi** | {{director_notes.tone}} |
 
-### 创作约束
+### Batasan kreatif
 {{#each director_notes.constraints}}
 - {{this}}
 {{/each}}
 
-### 关键决策
+### Keputusan kunci
 {{#each director_notes.decisions}}
-- **Phase {{phase}}**：{{decision}}（理由：{{rationale}}）
+- **Phase {{phase}}**: {{decision}} (Alasan: {{rationale}})
 {{/each}}
 
 ---
 
-## 3. 剧本
+## 3. Naskah
 
-> **Logline**：{{script.logline}}
-> **叙事结构**：{{script.structure}}
+> **Logline**: {{script.logline}}
+> **Struktur naratif**: {{script.structure}}
 
-### 场景分解
+### Penguraian adegan
 
 {{#each script.scenes}}
 
-#### 第 {{scene_id}} 场 — {{scene_title}}（{{duration}}）
+#### {{scene_id}} Adegan — {{scene_title}} ({{duration}})
 
-**地点**：{{location}} · **时间**：{{time_of_day}}
+**Lokasi**: {{location}} · **Waktu**: {{time_of_day}}
 
-**动作**：{{action}}
+**Aksi**: {{action}}
 
-**对白**：{{dialogue}}
+**Dialog**: {{dialogue}}
 
-| 镜头 | 运镜 | 焦段 | 灯光 | 特效 | 声音 |
+| Shot | Gerakan kamera | Panjang fokal | Pencahayaan | Efek visual | Suara |
 |------|------|------|------|------|------|
 | {{camera.shot_type}} | {{camera.movement}} | {{camera.lens}} | {{camera.lighting}} | {{vfx_notes}} | {{sound_notes}} |
 
@@ -72,51 +72,51 @@
 
 ---
 
-## 4. 视觉开发
+## 4. Pengembangan visual
 
-> **视觉基调**：{{visual_dev.mood}}
+> **Nada visual**: {{visual_dev.mood}}
 
-### 色调方案
+### Skema warna
 {{#each visual_dev.palette}}
 | `{{hex}}` | **{{name}}** | {{usage}} |
 {{/each}}
 
-### 风格参考
+### Referensi gaya
 {{#each visual_dev.style_refs}}
-- **{{ref_type}}** — *{{name}}*：{{description}}
+- **{{ref_type}}** — *{{name}}*: {{description}}
 {{/each}}
 
-### 角色设定
+### Pengaturan tokoh
 {{#each visual_dev.characters}}
 
-#### {{name}}（{{role}}）
-| 项目 | 内容 |
+#### {{name}} ({{role}})
+| Item | Isi |
 |------|------|
-| **视觉特征** | {{traits}} |
-| **情绪方向** | {{mood}} |
-| **一致性要点** | {{consistency_notes}} |
-| **生图提示词** | `{{ref_image_prompt}}` |
+| **Ciri visual** | {{traits}} |
+| **Arah emosi** | {{mood}} |
+| **Poin konsistensi** | {{consistency_notes}} |
+| **Prompt generate gambar** | `{{ref_image_prompt}}` |
 
 {{/each}}
 
-### 参考图
+### Gambar referensi
 {{#each visual_dev.image_refs}}
-- `{{prompt}}` → {{generated_url}}（{{#if approved}}✅ 通过{{else}}⏳ 待审核{{/if}}）
+- `{{prompt}}` → {{generated_url}} ({{#if approved}}✅ Lolos{{else}}⏳ Menunggu tinjauan{{/if}})
 {{/each}}
 
-### 场景搭建
+### Pembangunan adegan
 {{#each visual_dev.scene_composition}}
 
 #### Scene {{scene_id}}
-| 层 | 内容 |
+| Lapisan | Isi |
 |----|------|
-| **前景** | {{spatial_layout.foreground}} |
-| **中景** | {{spatial_layout.midground}} |
-| **远景** | {{spatial_layout.background}} |
-| **核心道具** | {{#each key_props}}{{name}}（{{material}}，{{placement}}）{{/each}} |
-| **视觉重心** | 第一注视点：{{visual_focus.primary}} → 第二注视点：{{visual_focus.secondary}} → 第三注视点：{{visual_focus.tertiary}} |
-| **视线路径** | {{visual_focus.eye_path}} |
-| **深度策略** | {{depth_strategy}} |
+| **Latar depan** | {{spatial_layout.foreground}} |
+| **Latar tengah** | {{spatial_layout.midground}} |
+| **Latar jauh** | {{spatial_layout.background}} |
+| **Properti inti** | {{#each key_props}}{{name}} ({{material}}，{{placement}}){{/each}} |
+| **Pusat visual** | Titik pandang pertama: {{visual_focus.primary}} → Titik pandang kedua: {{visual_focus.secondary}} → Titik pandang ketiga: {{visual_focus.tertiary}} |
+| **Jalur pandangan** | {{visual_focus.eye_path}} |
+| **Strategi kedalaman** | {{depth_strategy}} |
 
 > {{rationale}}
 
@@ -124,110 +124,110 @@
 
 ---
 
-## 5. 摄影指导
+## 5. Arahan sinematografi
 
-| 维度 | 方向 |
+| Dimensi | Arahan |
 |------|------|
-| **摄影风格** | {{cinematography.camera_style}} |
-| **灯光哲学** | {{cinematography.lighting_philosophy}} |
-| **焦段偏好** | {{cinematography.lens_preference}} |
-| **色调调色** | {{cinematography.color_grading}} |
-| **运镜语言** | {{cinematography.movement_language}} |
+| **Gaya sinematografi** | {{cinematography.camera_style}} |
+| **Filosofi pencahayaan** | {{cinematography.lighting_philosophy}} |
+| **Preferensi panjang fokal** | {{cinematography.lens_preference}} |
+| **Grading warna** | {{cinematography.color_grading}} |
+| **Bahasa gerakan kamera** | {{cinematography.movement_language}} |
 
 ---
 
-## 6. 声音设计
+## 6. Desain suara
 
-| 维度 | 方向 |
+| Dimensi | Arahan |
 |------|------|
-| **配乐风格** | {{sound.music_style}} |
-| **参考曲目** | {{#each sound.music_refs}}{{this}}, {{/each}} |
-| **音效备注** | {{#each sound.sfx_notes}}- {{this}}\\n{{/each}} |
-| **旁白基调** | {{sound.narration_tone}} |
-| **旁白语言** | {{sound.narration_language}} |
-| **静默运用** | {{sound.silence_usage}} |
+| **Gaya musik latar** | {{sound.music_style}} |
+| **Lagu referensi** | {{#each sound.music_refs}}{{this}}, {{/each}} |
+| **Catatan efek suara** | {{#each sound.sfx_notes}}- {{this}}\\n{{/each}} |
+| **Nada narasi** | {{sound.narration_tone}} |
+| **Bahasa narasi** | {{sound.narration_language}} |
+| **Penggunaan keheningan** | {{sound.silence_usage}} |
 
 ---
 
-## 7. 视觉特效
+## 7. Efek visual
 
-| 技法 | 用途 | 涉及场景 |
+| Teknik | Kegunaan | Adegan terkait |
 |------|------|----------|
 | {{#each vfx.techniques}}{{name}} | {{usage}} | {{scene_ids}} |
 {{/each}}
 
-### 转场设计
+### Desain transisi
 {{#each vfx.transitions}}
-- 第 {{from_scene}} 场 → 第 {{to_scene}} 场：**{{type}}** — {{description}}
+- {{from_scene}} Adegan → {{to_scene}} Adegan: **{{type}}** — {{description}}
 {{/each}}
 
-### 材质清单
+### Daftar material
 {{#each vfx.materials}}
-- **{{name}}**：{{properties}}（场景 {{scene_ids}}）
+- **{{name}}**: {{properties}} (adegan {{scene_ids}})
 {{/each}}
 
 ---
 
-## 8. 分镜
+## 8. Storyboard
 
-> **总镜数**：{{_panels_count}} | **网格布局**：{{_grid_layout}}
+> **Total shot**: {{_panels_count}} | **Tata letak grid**: {{_grid_layout}}
 
 {{#each storyboard}}
 
-### Panel {{panel_id}} — 第 {{scene_id}} 场（{{layout}}）
+### Panel {{panel_id}} — {{scene_id}} Adegan ({{layout}})
 
-| 项目 | 内容 |
+| Item | Isi |
 |------|------|
-| **描述** | {{description}} |
-| **提示词** | `{{prompt}}` |
-| **生成图** | {{generated_url}} |
-| **状态** | {{#if approved}}✅{{else}}⏳{{/if}} |
+| **Deskripsi** | {{description}} |
+| **Prompt** | `{{prompt}}` |
+| **Gambar hasil generate** | {{generated_url}} |
+| **Status** | {{#if approved}}✅{{else}}⏳{{/if}} |
 
 {{/each}}
 
 ---
 
-## 9. 最终调优备注
+## 9. Catatan penyesuaian akhir
 
 {{#each tuning_notes}}
-- **[{{priority}}] {{category}}**：{{note}}
+- **[{{priority}}] {{category}}**: {{note}}
 {{/each}}
 
 ---
 
-## 10. 下游工具对接
+## 10. Integrasi tool hilir
 
-### ComfyUI 工作流
+### ComfyUI Workflow
 ```json
 {{creative_pack.comfyui_workflow}}
 ```
 
-### HyperFrames 配置
+### HyperFrames Konfigurasi
 ```json
 {{creative_pack.hyperframes_config}}
 ```
 
-### Kling 提示词
+### Kling Prompt
 {{#each creative_pack.kling_prompts}}
 - {{this}}
 {{/each}}
 
-### Runway 提示词
+### Runway Prompt
 {{#each creative_pack.runway_prompts}}
 - {{this}}
 {{/each}}
 
 ---
 
-## 元信息
+## Meta-informasi
 
-| 字段 | 值 |
+| Field | Nilai |
 |------|-----|
-| **生成时间** | {{_generated_at}} |
-| **生成工具** | Muse Video Skill — prompt_assembler.py v{{_version}} |
-| **编剧审核** | {{script._meta.director_approved}} |
-| **美术审核** | {{visual_dev._meta.director_approved}} |
-| **摄影审核** | {{cinematography._meta.director_approved}} |
-| **声音审核** | {{sound._meta.director_approved}} |
-| **特效审核** | {{vfx._meta.director_approved}} |
-| **分镜审核** | {{_storyboard_approved}} |
+| **Waktu generate** | {{_generated_at}} |
+| **Tool generate** | Muse Video Skill — prompt_assembler.py v{{_version}} |
+| **Tinjauan penulis naskah** | {{script._meta.director_approved}} |
+| **Tinjauan artistik** | {{visual_dev._meta.director_approved}} |
+| **Tinjauan sinematografi** | {{cinematography._meta.director_approved}} |
+| **Tinjauan suara** | {{sound._meta.director_approved}} |
+| **Tinjauan efek visual** | {{vfx._meta.director_approved}} |
+| **Tinjauan storyboard** | {{_storyboard_approved}} |

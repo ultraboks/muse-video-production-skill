@@ -1,8 +1,8 @@
 # Case Study Creation — Video Analysis & Candidate Discovery
 
-> **运行时依赖**：Phase 1 步骤 2.5a 参考视频拆解管线加载此文件，获取视频下载/编解码器/预处理经验。
-> 前半部分：视频获取与分析工作流（下载、编解码器处理、压缩策略、常见陷阱）
-> 后半部分：案例候选发现与筛选框架（批量 URL 识别、时长可行性分类、质量标准）
+> **Dependensi runtime**: langkah 2.5a Phase 1, pipeline pembedahan video referensi, memuat file ini untuk mendapatkan pengalaman unduh video/codec/pra-pemrosesan.
+> Paruh pertama: workflow perolehan dan analisis video (unduh, penanganan codec, strategi kompresi, jebakan umum)
+> Paruh kedua: kerangka penemuan dan penyaringan kandidat kasus (identifikasi URL massal, klasifikasi kelayakan durasi, standar kualitas)
 
 ---
 
@@ -79,13 +79,13 @@ ffmpeg -y -i "<input>" -vf "scale=1280:720" -c:v libx264 -crf 26 -c:a aac -b:a 9
 ```
 ffprobe check
     │
-    ├─ Codec = av1？
+    ├─ Codec = av1?
     │   └─ YES → ffmpeg to H.264 (CRF 26-28, scale as needed)
     │       └─ THEN check file size →
     │           ├─ <30 MB → try directly
     │           └─ >30 MB → compress further (scale=854:480, CRF 30)
     │
-    └─ Codec = H.264 / HEVC？
+    └─ Codec = H.264 / HEVC?
         └─ Check file size →
             ├─ <30 MB → try directly
             ├─ 30-50 MB → compress to 720p/CRF 26
@@ -129,8 +129,8 @@ When video_analyze is unavailable and you use ffmpeg frame extraction + vision_a
 - ❌ **Sound effects**: entirely invisible
 
 **Real session consequence (2026-06-15):**
-- IPHONE-AIR case written from frames claimed "无旁白纯视觉叙事" — but the actual video has Abidur Chowdhury's full narration track
-- IPAD-AIR-M4 case claimed "独立民谣配乐" — but actual music has prominent vocalizations ("Mmm-mmm", "Ooh-ooh")
+- IPHONE-AIR case written from frames claimed "narasi visual murni tanpa narator" — but the actual video has Abidur Chowdhury's full narration track
+- IPAD-AIR-M4 case claimed "musik folk indie" — but actual music has prominent vocalizations ("Mmm-mmm", "Ooh-ooh")
 - IPAD-AIR-M4 missed ~40% of scenes (bubble gum, balloons, dog frisbee, elevator, gaming, floating person)
 
 **Mitigation:** if you must use frame-only analysis, always supplement with YouTube metadata (description often lists narrator and music credits), and flag the case with a `<!-- TODO: video_analyze review -->` comment for later verification.
@@ -181,28 +181,28 @@ Not every video the user provides qualifies for a full case study. Classify cand
 
 | Duration | Viability | Strategy |
 |----------|-----------|----------|
-| ≥3:00 | ★★★ 理想 | Easy to reach ≥200 lines, 15+ techniques, 5 role dimensions |
-| 1:30–2:59 | ★★☆ 可行 | Achievable with thorough analysis (2 video_analyze passes) |
-| 1:00–1:29 | ★☆☆ 挑战 | May struggle for 200 lines; combine with web research on production context |
-| <1:00 (single) | ❌ 跳过 | Too short for meaningful technique extraction alone. Paired with another <1min video of same brand/formula → merge into dual-video comparative case (1 case covering both, 150-180+ lines). |
+| ≥3:00 | ★★★ Ideal | Easy to reach ≥200 lines, 15+ techniques, 5 role dimensions |
+| 1:30–2:59 | ★★☆ Layak | Achievable with thorough analysis (2 video_analyze passes) |
+| 1:00–1:29 | ★☆☆ Menantang | May struggle for 200 lines; combine with web research on production context |
+| <1:00 (single) | ❌ Lewati | Too short for meaningful technique extraction alone. Paired with another <1min video of same brand/formula → merge into dual-video comparative case (1 case covering both, 150-180+ lines). |
 
 ### Genre Classification
 
 | Category | Include? | Examples |
 |----------|----------|----------|
-| Product intro film (手机/电脑/手表发布片) | ✅ Yes | iPhone Pro intro, MacBook intro, Galaxy Unpacked |
+| Product intro film (film peluncuran ponsel/komputer/jam tangan) | ✅ Yes | iPhone Pro intro, MacBook intro, Galaxy Unpacked |
 | Product detail short (3D renders, material close-ups) | ✅ Yes | Nothing Phone industrial design b-roll |
 | Super-short product ads (<1:00, paired) | ✅ Yes (merged) | AirPods Pro 3 + MacBook Neo short → merged as APPLE-FLASH |
-| Brand/value ad (品牌价值观/教育) | ✅ Yes (adjusted framework) | Apple Education — shift weighting to narrative/emotion/brand mission |
-| Event highlight reel (发布会集锦) | ✅ Yes (adjusted framework) | Apple Sept Event Highlights — shift weighting to info density/multi-product pacing |
-| Feature-specific ad (单一功能演示) | ⚠️ Maybe | AirPods ANC demo — only if visually rich |
-| Narrative brand film (品牌故事短片) | ⚠️ Route to Round 1 | e.g. Huawei "Dream It Possible" — valid but different category than product detail |
+| Brand/value ad (nilai merek/edukasi) | ✅ Yes (adjusted framework) | Apple Education — shift weighting to narrative/emotion/brand mission |
+| Event highlight reel (highlight acara peluncuran) | ✅ Yes (adjusted framework) | Apple Sept Event Highlights — shift weighting to info density/multi-product pacing |
+| Feature-specific ad (demo satu fitur) | ⚠️ Maybe | AirPods ANC demo — only if visually rich |
+| Narrative brand film (film pendek cerita merek) | ⚠️ Route to Round 1 | e.g. Huawei "Dream It Possible" — valid but different category than product detail |
 
 ### Pitfall: Chinese corporate videos on Polyv platform are essentially inaccessible (2026-06-16 discovered)
 
-Many Chinese brands (NIO 蔚来, Xpeng, Li Auto, etc.) host their brand videos on **Polyv (保利威)** — a Chinese enterprise video platform that requires authentication and signed URLs. The video source ID is visible in the page's `__NEXT_DATA__` JSON (e.g., `"source":"b4b7a9a956d74819c29bc7d0d08de19e_b"` with `type:"Polyv"`), but the actual `.mp4` or `.m3u8` URL is never exposed to unauthenticated clients.
+Many Chinese brands (NIO, Xpeng, Li Auto, etc.) host their brand videos on **Polyv** — a Chinese enterprise video platform that requires authentication and signed URLs. The video source ID is visible in the page's `__NEXT_DATA__` JSON (e.g., `"source":"b4b7a9a956d74819c29bc7d0d08de19e_b"` with `type:"Polyv"`), but the actual `.mp4` or `.m3u8` URL is never exposed to unauthenticated clients.
 
-**Methods that failed (2026-06-16, NIO 蔚来icon设计理念):**
+**Methods that failed (2026-06-16, konsep desain ikon NIO):**
 1. Browser navigation — blocked by anti-bot detection
 2. yt-dlp on the page — unsupported URL
 3. YouTube/Bilibili search — not cross-posted
@@ -211,7 +211,7 @@ Many Chinese brands (NIO 蔚来, Xpeng, Li Auto, etc.) host their brand videos o
 6. NIO internal Next.js API — 404
 7. cobalt.tools — blocked
 
-**Recommendation:** After 2 failed attempts, report the blocker and ask the user for an alternative source (B站 link, direct download URL, local file). Do not spend more than 3 tool calls trying to crack Polyv — the platform is designed to prevent exactly this.
+**Recommendation:** After 2 failed attempts, report the blocker and ask the user for an alternative source (tautan Bilibili, direct download URL, local file). Do not spend more than 3 tool calls trying to crack Polyv — the platform is designed to prevent exactly this.
 
 Apple does NOT post standalone product intro films for Mac mini, MacBook Pro, or iPhone on YouTube as separate videos. These films exist only:
 - Embedded in **keynote recordings** (Apple Event videos, 60-120 min) — but extracting a 2-min segment is impractical for video_analyze
@@ -231,5 +231,5 @@ Each case file must meet:
 - ≥12 unique techniques (not counting duplicates merged into existing INDEX rows)
 - 5 role dimensions covered (Writer/DP/Art Director/VFX/Sound Designer)
 - Hex color codes in the color/art direction table
-- 适用提示 section with 最佳匹配/不适用/引用优先级
+- Bagian Tips penerapan dengan kecocokan terbaik/tidak cocok/prioritas rujukan
 - For commercial/advertising cases: creative strategy section required

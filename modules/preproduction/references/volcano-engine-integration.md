@@ -1,142 +1,142 @@
-# 火山引擎（方舟 Ark）视频生成 API 对接指南
+# Panduan Integrasi API Generate Video Volcengine (Ark)
 
-> 最后更新：2026-06-29 | 基于 arkcli v1.0.1 实际操作验证 + Seedream 4.5/5.0 图生图 + Seedance 2.0 4K 视频生成
+> Terakhir diperbarui: 2026-06-29 | Berdasarkan verifikasi operasi nyata arkcli v1.0.1 + image-to-image Seedream 4.5/5.0 + generate video Seedance 2.0 4K
 
-## arkcli vs LibTV 路由决策
+## Keputusan Routing arkcli vs LibTV
 
-| 场景 | 选 arkcli | 选 LibTV |
+| Skenario | Pilih arkcli | Pilih LibTV |
 |---|---|---|
-| Muse Video 精细分镜（逐镜 prompt 控制） | ✅ | ❌ 后端 Agent 会重新拆解 |
-| 一句话出片（无分镜需求） | ⚠️ 过于重量 | ✅ |
-| 需要图生视频（参考图/首帧） | ✅ `--input ref:URL` | ✅ 需先上传 OSS |
-| 批量并发多镜头 | ✅ shell 循环逐条调 | ❌ 单会话串行 |
-| 调试失败镜头 | ✅ 单镜重试 | ❌ 黑盒 |
-| 透明定价 | ✅ `arkcli pricing` | ❌ |
-| 接入零代码 | ✅ CLI 一行命令 | ✅ 3 行 Python |
-| 多模型聚合（Kling/Wan） | ❌ 仅豆包系列 | ✅ |
+| Storyboard presisi Muse Video (kontrol prompt per shot) | ✅ | ❌ Agent backend akan menguraikannya ulang |
+| Satu kalimat jadi film (tanpa kebutuhan storyboard) | ⚠️ Terlalu berat | ✅ |
+| Perlu image-to-video (gambar referensi/frame pertama) | ✅ `--input ref:URL` | ✅ Perlu unggah ke OSS dulu |
+| Batch konkuren banyak shot | ✅ Loop shell memanggil satu per satu | ❌ Satu sesi serial |
+| Debug shot yang gagal | ✅ Retry satu shot | ❌ Kotak hitam |
+| Harga transparan | ✅ `arkcli pricing` | ❌ |
+| Integrasi tanpa kode | ✅ CLI satu baris perintah | ✅ 3 baris Python |
+| Agregasi multi-model (Kling/Wan) | ❌ Hanya seri Doubao | ✅ |
 
-> **铁律**：Muse Video 管线产出分镜 → arkcli。用户说「帮我快速做一个短视频」→ LibTV。
+> **Aturan besi**: pipeline Muse Video menghasilkan storyboard → arkcli. Pengguna bilang "bantu saya cepat buat video pendek" → LibTV.
 
-## 为什么选火山引擎直连而非 LibTV
+## Mengapa Memilih Koneksi Langsung Volcengine, Bukan LibTV
 
-| 考量 | 火山直连 | LibTV（LiblibAI） |
+| Pertimbangan | Koneksi langsung Volcengine | LibTV (LiblibAI) |
 |---|---|---|
-| **Muse Video 分镜精度** | ✅ 逐镜一一对应，不改写 prompt | ❌ 后端 Agent 重新拆解，失去控制 |
-| **视频风格一致性** | ✅ 同一 seed + 模板，全片统一 | ⚠️ 后端 Agent 每次可能不同策略 |
-| **成本透明** | ✅ 按 token 计费 | ❌ 不透明 |
-| **调试** | ✅ 逐镜查看返回，失败可单镜重试 | ❌ 黑盒 |
-| **批量处理** | ✅ 并发调用 N 个镜头 | ❌ 单会话串行 |
-| **接入复杂度** | ✅ `arkcli +gen` 一行命令 | ✅ 3 行命令 |
+| **Presisi storyboard Muse Video** | ✅ Per shot satu-satu bersesuaian, tidak menulis ulang prompt | ❌ Agent backend menguraikan ulang, kehilangan kontrol |
+| **Konsistensi gaya video** | ✅ Seed yang sama + template, seluruh film seragam | ⚠️ Agent backend setiap kali mungkin memakai strategi berbeda |
+| **Transparansi biaya** | ✅ Ditagih per token | ❌ Tidak transparan |
+| **Debug** | ✅ Lihat hasil per shot, yang gagal bisa retry satu shot | ❌ Kotak hitam |
+| **Pemrosesan batch** | ✅ Panggil N shot secara konkuren | ❌ Satu sesi serial |
+| **Kompleksitas integrasi** | ✅ `arkcli +gen` satu baris perintah | ✅ 3 baris perintah |
 
-> **路由决策**：Muse Video 精细分镜管线 → 火山直连。用户说「帮我快速生成一个短视频」（无分镜需求）→ LibTV。
+> **Keputusan routing**: pipeline storyboard presisi Muse Video → koneksi langsung Volcengine. Pengguna bilang "bantu saya cepat generate video pendek" (tanpa kebutuhan storyboard) → LibTV.
 
-## 平台信息
+## Informasi Platform
 
-- **平台名称**：火山方舟（Ark）
-- **文档入口**：https://www.volcengine.com/docs/82379
-- **控制台**：https://console.volcengine.com/ark
-- **CLI 工具**（推荐）：`npm i -g @volcengine/ark-cli` → 二进制名 `arkcli`（非 `ark`）
-- **SDK**（备选）：`pip install volcenginesdkarkruntime`
-- **Base URL**：`https://ark.cn-beijing.volces.com/api/v3/`
-- **鉴权**：`arkcli auth login --no-browser`（SSO，推荐）或 AK/SK（在控制台 IAM 创建）
+- **Nama platform**: Volcengine Ark
+- **Pintu masuk dokumentasi**: https://www.volcengine.com/docs/82379
+- **Konsol**: https://console.volcengine.com/ark
+- **Tool CLI** (direkomendasikan): `npm i -g @volcengine/ark-cli` → nama binary `arkcli` (bukan `ark`)
+- **SDK** (alternatif): `pip install volcenginesdkarkruntime`
+- **Base URL**: `https://ark.cn-beijing.volces.com/api/v3/`
+- **Autentikasi**: `arkcli auth login --no-browser` (SSO, direkomendasikan) atau AK/SK (dibuat di IAM konsol)
 
-## arkcli 快速上手
+## Memulai Cepat dengan arkcli
 
-`arkcli` 是官方 CLI 工具（v0.1.17+），**一行命令搞定图片/视频生成**，消除了本指南此前建议的 ~150 行 Python 编排脚本需求。
+`arkcli` adalah tool CLI resmi (v0.1.17+), **satu baris perintah beres untuk generate gambar/video**, menghilangkan kebutuhan skrip orkestrasi Python ~150 baris yang sebelumnya disarankan panduan ini.
 
 ```bash
-# 安装
+# Instalasi
 npm i -g @volcengine/ark-cli@latest
 
-# 登录（agent/沙箱环境用 --no-browser）
+# Login (lingkungan agent/sandbox pakai --no-browser)
 arkcli auth login --no-browser
-# → 浏览器完成 SSO → 拿到 base64 授权码 →
-arkcli auth login --no-browser --code <授权码>
+# → Browser menyelesaikan SSO → dapat kode otorisasi base64 →
+arkcli auth login --no-browser --code <kode otorisasi>
 
-# 分镜图（Seedream 4.5）⚠️ 必须加 --modality image
+# Gambar storyboard (Seedream 4.5) ⚠️ wajib tambah --modality image
 arkcli +gen --model doubao-seedream-4-5-251128 --modality image --size 2048x2048 \
-  "赛博朋克城市夜景，霓虹灯雨，低角度仰拍"
+  "Pemandangan malam kota cyberpunk, hujan lampu neon, sudut rendah menengadah"
 
-# 视频生成（Seedance 2.0，同步等待）
+# Generate video (Seedance 2.0, tunggu sinkron)
 arkcli +gen --model doubao-seedance-2-0-260128 \
   --duration 10 --resolution 4k --ratio 16:9 --generate-audio --wait \
   "prompt"
 
-# 图生视频（用分镜图做首帧；本地文件通道见 §接入陷坑与已验证方案）
+# Image-to-video (pakai gambar storyboard sebagai frame pertama; kanal file lokal lihat §Jebakan Integrasi dan Solusi Terverifikasi)
 arkcli +gen --model doubao-seedance-1-5-pro-251215 \
-  --input 'first:https://<公网可达图片URL>' --duration 5 --wait \
-  "保持画面构图，镜头缓慢推进"
+  --input 'first:https://<URL gambar yang bisa diakses publik>' --duration 5 --wait \
+  "Pertahankan komposisi gambar, kamera perlahan maju mendekat"
 
-# 快速迭代用草稿模式（更快更便宜）
+# Iterasi cepat pakai mode draft (lebih cepat lebih murah)
 arkcli +gen --model doubao-seedance-1-5-pro-251215 --draft --duration 3 --wait "..."
 
-# 异步提交（不阻塞）+ 后续轮询
+# Kirim asinkron (tidak memblokir) + polling berikutnya
 arkcli +gen --model doubao-seedance-2-0-260128 --duration 5 "..."  # → task_id
-arkcli gen get <task_id>  # 下载完成后的视频
-arkcli gen list            # 查看所有异步任务
+arkcli gen get <task_id>  # Unduh video setelah selesai
+arkcli gen list            # Lihat semua tugas asinkron
 ```
 
-### arkcli 关键 flags
+### Flag Kunci arkcli
 
-| Flag | 用途 |
+| Flag | Kegunaan |
 |---|---|
-| `--model <id>` | 模型 ID（seedance-2-0 / seedance-1-5-pro / seedream-5-0） |
-| `--duration <秒>` | 视频时长 |
-| `--wait` | 阻塞直到视频生成完成 |
-| `--draft` | 草稿模式：更快更便宜，迭代用 |
-| `--input @file` | ⚠️ 参考图片/视频——`@` 前缀在 Windows 有解析 bug（v0.1.17-v1.0.1），见 §接入陷坑与已验证方案 |
-| `--input first:URL` | 首帧参考（远程 URL） |
-| `--generate-audio` | 生成同步音频 |
-| `--camera-fixed` | 锁定虚拟摄像机不动 |
-| `--save-to <dir>` | 保存目录（默认当前目录） |
-| `--seed <int>` | 固定 seed 保证可复现 |
-| `--ratio 16:9` | 画面比例 |
+| `--model <id>` | ID model (seedance-2-0 / seedance-1-5-pro / seedream-5-0) |
+| `--duration <detik>` | Durasi video |
+| `--wait` | Memblokir sampai generate video selesai |
+| `--draft` | Mode draft: lebih cepat lebih murah, untuk iterasi |
+| `--input @file` | ⚠️ Gambar/video referensi —— awalan `@` di Windows ada bug parsing (v0.1.17-v1.0.1), lihat §Jebakan Integrasi dan Solusi Terverifikasi |
+| `--input first:URL` | Referensi frame pertama (URL jarak jauh) |
+| `--generate-audio` | Generate audio sinkron |
+| `--camera-fixed` | Kunci kamera virtual agar tidak bergerak |
+| `--save-to <dir>` | Direktori penyimpanan (default direktori saat ini) |
+| `--seed <int>` | Seed tetap menjamin bisa direproduksi |
+| `--ratio 16:9` | Rasio gambar |
 
-### arkcli 其他有用命令
+### Perintah Berguna Lainnya dari arkcli
 
-| 命令 | 用途 |
+| Perintah | Kegunaan |
 |---|---|
-| `arkcli models search seedance` | 查可用 Seedance 模型版本 |
-| `arkcli pricing models` | 查当前账号定价 |
-| `arkcli usage balance` | 查免费额度/资源包余额 |
-| `arkcli usage stats --start ... --end ...` | 查用量统计 |
-| `arkcli resources list` | 列当前 profile 可用资源 |
-| `arkcli profile create` | 多项目/region 切换 |
-| `arkcli helper configure hermes` | 配置 Hermes Agent Plan 集成 |
+| `arkcli models search seedance` | Cek versi model Seedance yang tersedia |
+| `arkcli pricing models` | Cek harga akun saat ini |
+| `arkcli usage balance` | Cek kuota gratis/saldo paket sumber daya |
+| `arkcli usage stats --start ... --end ...` | Cek statistik pemakaian |
+| `arkcli resources list` | Daftar sumber daya yang tersedia untuk profile saat ini |
+| `arkcli profile create` | Beralih multi-proyek/region |
+| `arkcli helper configure hermes` | Konfigurasi integrasi Hermes Agent Plan |
 
-## 接入陷坑与已验证方案
+## Jebakan Integrasi dan Solusi Terverifikasi
 
-### ⚠️ --input @file Windows 路径 bug (v0.1.17-v1.0.1)
+### ⚠️ Bug Path Windows --input @file (v0.1.17-v1.0.1)
 
-`--input @file` 在 Windows 上将反斜杠路径转为 `file://D:\\...` URL 时解析失败（`invalid port` 错误）。**Workaround**: 用 HTTP URL 作为 --input 值（`--input "https://url/to/image.png"`）。模型可接受公网可达的 URL。也可用 Python SDK 通过 Base64 传图绕过此限制。`--input` 支持 role 前缀：`first:` / `last:` / `ref:` / `none:`。
+`--input @file` di Windows saat mengubah path backslash menjadi URL `file://D:\\...` parsingnya gagal (error `invalid port`). **Workaround**: pakai URL HTTP sebagai nilai --input (`--input "https://url/to/image.png"`). Model bisa menerima URL yang bisa diakses publik. Juga bisa memakai Python SDK lewat Base64 untuk meneruskan gambar guna menghindari batasan ini. `--input` mendukung awalan role: `first:` / `last:` / `ref:` / `none:`.
 
-> **2026-09-29 实测更新**：图侧（Seedream）本地文件通道已钉定——`--input 'ref:file://D:/<正斜杠路径>'`（两斜杠）可用，三斜杠 `file:///` 与 `@` 形式均失败；详见 `references/image-gen-routing.md` §适配：Seedream。视频侧（`first:` / `last:` / `ref:`）的本地文件形式尚未实测——暂走公网 URL 或 Files API file_id。
+> **Pembaruan teruji 2026-09-29**: kanal file lokal sisi gambar (Seedream) sudah dipatok —— `--input 'ref:file://D:/<path dengan slash miring>'` (dua slash) bisa dipakai, bentuk tiga slash `file:///` dan `@` keduanya gagal; detail lihat `references/image-gen-routing.md` §Adaptasi: Seedream. Bentuk file lokal sisi video (`first:` / `last:` / `ref:`) belum teruji —— sementara lewat URL publik atau file_id Files API.
 
-### ⚠️ --ratio 2.39:1 不支持 seedance 2.0
+### ⚠️ --ratio 2.39:1 Tidak Didukung seedance 2.0
 
-宽银幕比例 `--ratio 2.39:1` API 报 `not valid for model`。用 `--ratio 16:9` 生成后在后期合成裁剪。
+Rasio layar lebar `--ratio 2.39:1` API melaporkan `not valid for model`. Pakai `--ratio 16:9` untuk generate, lalu crop dalam compositing pascaproduksi.
 
-### ⚠️ 模型 ID 必须带版本号
+### ⚠️ ID Model Wajib Membawa Nomor Versi
 
-裸名如 `doubao-seedance-2-0` 报 `does not exist`。正确格式：`doubao-seedance-2-0-260128`、`doubao-seedance-1-5-pro-251215`、`doubao-seedream-4-5-251128`。通过 `arkcli models search <name>` 查 `primary_version` 字段或从控制台文档获取。
+Nama polos seperti `doubao-seedance-2-0` melaporkan `does not exist`. Format yang benar: `doubao-seedance-2-0-260128`, `doubao-seedance-1-5-pro-251215`, `doubao-seedream-4-5-251128`. Lewat `arkcli models search <name>` cek field `primary_version` atau dapatkan dari dokumentasi konsol.
 
-### ⚠️ Seedream 必须加 --modality image
+### ⚠️ Seedream Wajib Tambah --modality image
 
-不加此 flag → arkcli 默认走视频端点 → `model_not_found (控制面可见但数据面 not found)`。这不是模型未开通——加 `--modality image` 即通。正确 ID：`doubao-seedream-4-5-251128` / `doubao-seedream-5-0-260128`。
+Tanpa flag ini → arkcli secara default masuk endpoint video → `model_not_found (terlihat di control plane tapi not found di data plane)`. Ini bukan model belum diaktifkan —— tambahkan `--modality image` langsung tembus. ID yang benar: `doubao-seedream-4-5-251128` / `doubao-seedream-5-0-260128`.
 
-### SSO + Profile 创建（非交互终端）
+### SSO + Pembuatan Profile (Terminal Non-Interaktif)
 
-Agent 环境（非交互终端）下的完整接入流程（2026-06-21 实际跑通）：
+Alur integrasi lengkap di lingkungan Agent (terminal non-interaktif) (2026-06-21 benar-benar tembus):
 
 ```bash
-# Step 1: 获取授权 URL
+# Step 1: Dapatkan URL otorisasi
 arkcli auth login --no-browser
-# → 浏览器打开 authorize_url → 完成登录 → 复制授权码
+# → Browser membuka authorize_url → selesaikan login → salin kode otorisasi
 
-# Step 2: 提交授权码（此步 SSO 成功但项目选择在 agent 环境会失败，正常）
-arkcli auth login --no-browser --code "<授权码>"
+# Step 2: Kirim kode otorisasi (langkah ini SSO berhasil tapi pemilihan proyek di lingkungan agent akan gagal, normal)
+arkcli auth login --no-browser --code "<kode otorisasi>"
 
-# Step 3: 手动创建 Profile（绕过交互式项目选择）
+# Step 3: Buat Profile manual (hindari pemilihan proyek interaktif)
 arkcli profile create \
   --type platform \
   --project default \
@@ -144,45 +144,45 @@ arkcli profile create \
   --no-interactive \
   --set-default
 
-# 验证
+# Verifikasi
 arkcli auth status    # → logged_in: true
 arkcli profile show   # → base_url + api_key
 ```
 
-**陷阱**：
-- `--no-browser` flag 在 `login` 层，**不在** `volc-sso` 子命令层
-- SSO 后的交互式项目选择在 agent 环境必失败 → 必须手动 `profile create --no-interactive`
-- 授权码有效期仅 10 分钟
-- `+connect` 安装技能在公开版二进制中不含内嵌 skill（需内场版本）
+**Jebakan**:
+- Flag `--no-browser` ada di lapisan `login`, **bukan** di lapisan sub-perintah `volc-sso`
+- Pemilihan proyek interaktif setelah SSO di lingkungan agent pasti gagal → wajib buat manual `profile create --no-interactive`
+- Kode otorisasi hanya berlaku 10 menit
+- Skill instalasi `+connect` dalam binary versi publik tidak mengandung skill tertanam (perlu versi internal)
 
-### Seedream 尺寸下限
+### Batas Bawah Ukuran Seedream
 
-`doubao-seedream-4-5` 要求最低 **3,686,400 像素**（≈ 2048×2048）。1280×720 = 921,600 会报错：
+`doubao-seedream-4-5` mensyaratkan minimum **3.686.400 piksel** (≈ 2048×2048). 1280×720 = 921.600 akan error:
 ```
 image size must be at least 3686400 pixels
 ```
-解决：`--size 2048x2048` 或 `--size 2K`。
+Solusi: `--size 2048x2048` atau `--size 2K`.
 
-| 模型 | ID | 用途 | 备注 |
+| Model | ID | Kegunaan | Catatan |
 |---|---|---|---|
-| **Seedance 2.0** | `doubao-seedance-2-0-260128` | 视频生成（4K） | --resolution 4k，~785K tokens/4s |
-| **Seedance 1.5 Pro** | `doubao-seedance-1-5-pro-251215` | 视频生成（draft） | draft + camera_fixed 支持 |
-| **Seedream 5.5** | `doubao-seedream-5-5-261028` | 图片生成（最新主力） | ✅ 2026-12-09 实测；必须 `--modality image`，16:9 用 `2560x1440`，输出 `ark-gen.png` |
-| **Seedream 5.0** | `doubao-seedream-5-0-260128` | 图片生成 | ⚠️ 必须 --modality image |
-| **Seedream 4.5** | `doubao-seedream-4-5-251128` | 图片生成 | ⚠️ 必须 --modality image，≥2048×2048，输出 `ark-gen.jpeg` |
+| **Seedance 2.0** | `doubao-seedance-2-0-260128` | Generate video (4K) | --resolution 4k, ~785K tokens/4s |
+| **Seedance 1.5 Pro** | `doubao-seedance-1-5-pro-251215` | Generate video (draft) | draft + camera_fixed didukung |
+| **Seedream 5.5** | `doubao-seedream-5-5-261028` | Generate gambar (andalan terbaru) | ✅ 2026-12-09 teruji; wajib `--modality image`, 16:9 pakai `2560x1440`, output `ark-gen.png` |
+| **Seedream 5.0** | `doubao-seedream-5-0-260128` | Generate gambar | ⚠️ Wajib --modality image |
+| **Seedream 4.5** | `doubao-seedream-4-5-251128` | Generate gambar | ⚠️ Wajib --modality image, ≥2048×2048, output `ark-gen.jpeg` |
 
-## 计费
+## Penagihan
 
-Seedance 2.0：输入 45 元/M token，输出 45 元/M token。
+Seedance 2.0: input 45 yuan/M token, output 45 yuan/M token.
 
-**5 秒视频参考成本：**
-- 480p：~2.31 元
-- 720p：~4.97 元
-- 1080p：~12.26 元
+**Biaya referensi video 5 detik:**
+- 480p: ~2,31 yuan
+- 720p: ~4,97 yuan
+- 1080p: ~12,26 yuan
 
-新用户有免费试用额度。
+Pengguna baru punya kuota uji coba gratis.
 
-## 调用示例（Python）
+## Contoh Pemanggilan (Python)
 
 ```python
 import os
@@ -193,51 +193,51 @@ client = Ark(
     sk=os.environ["VOLC_SECRETKEY"]
 )
 
-# 图生视频（分镜关键帧 → 视频片段）
+# Image-to-video (keyframe storyboard → klip video)
 response = client.responses.create(
     model="doubao-seedance-2-0-260128",
-    input="赛博朋克城市夜景，镜头从地面缓慢上升，霓虹灯光在雨水中反射",
+    input="Pemandangan malam kota cyberpunk, kamera perlahan naik dari tanah, cahaya neon terpantul dalam air hujan",
     video={
         "duration": 5,
         "resolution": "720p",
-        "reference_image": ref_img_url  # 来自 Seedream 的分镜图
+        "reference_image": ref_img_url  # Berasal dari gambar storyboard Seedream
     }
 )
 
-# 生分镜关键帧
+# Generate keyframe storyboard
 img_response = client.images.generate(
     model="doubao-seedream-5-0-260128",
-    prompt="赛博朋克城市夜景，霓虹灯雨，低角度仰拍，16:9",
+    prompt="Pemandangan malam kota cyberpunk, hujan lampu neon, sudut rendah menengadah, 16:9",
     size="1280x720"
 )
 ```
 
-## 在 Muse Video 工作流中的位置
+## Posisi dalam Alur Kerja Muse Video
 
 ```
 Muse Video Creative Package
         │
-        ├─ Phase 7.5 模型编译 → model_compilation JSON
-        │                        (六段式 prompt + image_ref + arkcli cmd)
+        ├─ Kompilasi model Phase 7.5 → JSON model_compilation
+        │                        (prompt enam segmen + image_ref + perintah arkcli)
         │
-        ├─ Phase 6 分镜 → Seedream 5.0 生成分镜关键帧
-        │                  (替换原 image_gen 调用)
+        ├─ Storyboard Phase 6 → Seedream 5.0 generate keyframe storyboard
+        │                  (menggantikan pemanggilan image_gen semula)
         │
-        ├─ 逐镜生成 → Seedance 2.0 图生视频
-        │              (用 model_compilation 中的 arkcli 命令)
+        ├─ Generate per shot → Seedance 2.0 image-to-video
+        │              (memakai perintah arkcli dalam model_compilation)
         │
-        └─ 最终合成 → HyperFrames
+        └─ Compositing akhir → HyperFrames
 ```
 
-## Prompt Compiler 设计思路
+## Gagasan Desain Prompt Compiler
 
-Muse Video 产出的是给人读的分镜描述（含镜头语言、光影、构图），需要编译成 Seedance 能消费的格式：
+Yang dihasilkan Muse Video adalah deskripsi storyboard yang dibaca manusia (termasuk bahasa shot, cahaya-bayangan, komposisi), perlu dikompilasi menjadi format yang bisa dikonsumsi Seedance:
 
 ```json
 {
   "shot_id": "S03",
   "model": "doubao-seedance-2.0",
-  "prompt": "赛博朋克城市夜景，霓虹灯雨，低角度仰拍，镜头缓慢上升...",
+  "prompt": "Pemandangan malam kota cyberpunk, hujan lampu neon, sudut rendah menengadah, kamera perlahan naik...",
   "reference_image": "storyboard_S03.png",
   "duration": 5,
   "resolution": "720p",
@@ -245,6 +245,6 @@ Muse Video 产出的是给人读的分镜描述（含镜头语言、光影、构
 }
 ```
 
-Prompt Compiler 的职责：从 Creative Package 的分镜描述 + 导演备注 → 提取核心视觉元素 → 去掉叙事性语言 → 组装为英文/中文 prompt。关键是**不丢失 Muse Video 阶段的导演意图**。
+Tanggung jawab Prompt Compiler: dari deskripsi storyboard + catatan sutradara Creative Package → ekstrak elemen visual inti → buang bahasa naratif → rakit menjadi prompt Inggris/Mandarin. Kuncinya adalah **tidak kehilangan maksud sutradara tahap Muse Video**.
 
-> **v0.30.0 更新**：Prompt Compiler 已正式升级为 Phase 7.5 Model Compiler（见 `references/model-compiler.md`）。此处保留设计思路原文作为历史参考。
+> **Pembaruan v0.30.0**: Prompt Compiler sudah resmi ditingkatkan menjadi Model Compiler Phase 7.5 (lihat `references/model-compiler.md`). Di sini teks asli gagasan desain dipertahankan sebagai referensi historis.

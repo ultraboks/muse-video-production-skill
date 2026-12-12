@@ -1,13 +1,13 @@
-# 交付载体：API / CLI 工程包（`api_bundle`）
+# Media Pengiriman: Paket Rekayasa API / CLI (`api_bundle`)
 
-> **定位**：面向具备官方 API / CLI / SDK 的视频生成模型（Seedance 2.0/2.5、Sand.ai MAGI-2、可灵 Kling、阿里通义万相 Wan、MiniMax 海螺、Google Veo 3.1 API）。
-> **边界**：只产出可一键复制/落盘的命令文本、JSON 载荷、Python SDK 片段或脚本骨架，**绝不代执行网络请求**。
+> **Posisi**: Untuk model pembuatan video yang memiliki API / CLI / SDK resmi (Seedance 2.0/2.5, Sand.ai MAGI-2, Kling, Alibaba Tongyi Wanxiang Wan, MiniMax Hailuo, Google Veo 3.1 API).
+> **Batasan**: hanya menghasilkan teks perintah, payload JSON, cuplikan Python SDK, atau kerangka skrip yang dapat disalin/disimpan dalam sekali klik, **tidak pernah menjalankan permintaan jaringan atas nama pengguna**.
 
 ---
 
-## 1. 载体输出规范
+## 1. Spesifikasi keluaran media
 
-每个镜头在 `model_compilation.shots[].execution` 中必须写入：
+Setiap shot harus menuliskan hal berikut di `model_compilation.shots[].execution`:
 
 ```jsonc
 "execution": {
@@ -19,24 +19,24 @@
   "command_or_payload": "...",
   "output_filename": "shot_p1.mp4",
   "output_dir": "renders/s1",
-  "notes": "异步任务，需轮询 task_id 获取 MP4 URL"
+  "notes": "Tugas asinkron, perlu melakukan polling task_id untuk memperoleh URL MP4"
 }
 ```
 
 ---
 
-## 2. 本机素材路径与跨平台规则
+## 2. Path aset lokal dan aturan lintas platform
 
-1. **展示给人复制的本机路径**（HTML 资产区 / 操作说明）：优先保留 Windows 原生可读路径（如 `D:\hermes workspace\...\frames\storyboard_p1.png`），方便用户在资源管理器或文件框直接粘贴。
-2. **嵌入 CLI / `curl` / SDK 的文件路径**：
-   - `arkcli`（火山方舟）：**禁止 `@本地路径`**（Windows bug），视频侧用 Files API `file_id` 或公网 URL；
-   - `curl -F "file=@..."`（如 Sand.ai `/v1/assets`）：统一使用**正斜杠** `D:/.../file.png` 并加双引号，避免空格与反斜杠转义失败；
-   - 仅接受公网 URL 的 API（DashScope Wan / MiniMax / Kling）：`upload_steps` 明确提示先上传至 OSS / 对象存储或图床，并将 URL 回填 `file_registry[].remote_refs.public_url`。
+1. **Path lokal yang ditampilkan untuk disalin manusia** (area aset HTML / petunjuk pengoperasian): utamakan mempertahankan path asli Windows yang mudah dibaca (misalnya `D:\hermes workspace\...\frames\storyboard_p1.png`), agar pengguna mudah menempelkannya di File Explorer atau kotak file.
+2. **Path file yang disematkan dalam CLI / `curl` / SDK**:
+   - `arkcli` (Volcano Ark): **dilarang menggunakan `@path lokal`** (bug Windows), sisi video menggunakan `file_id` dari Files API atau URL publik;
+   - `curl -F "file=@..."` (misalnya Sand.ai `/v1/assets`): gunakan secara seragam **garis miring** `D:/.../file.png` dan tambahkan tanda kutip ganda, untuk menghindari kegagalan akibat spasi dan escape garis miring terbalik;
+   - API yang hanya menerima URL publik (DashScope Wan / MiniMax / Kling): `upload_steps` harus secara jelas mengingatkan untuk mengunggah lebih dulu ke OSS / penyimpanan objek atau layanan hosting gambar, lalu mengisi URL tersebut kembali ke `file_registry[].remote_refs.public_url`.
 
 ---
 
-## 3. 导出产物形态
+## 3. Bentuk artefak ekspor
 
-运行 `scripts/export_html.py --compilation` 与 `scripts/export_handoff.py --format api` 时同步产出：
-1. **交互式 HTML 编译控制台**：每镜带「📋 复制上传命令」「📋 复制生成指令」「📋 复制 Prompt」「📋 复制本机素材路径」按钮，并高亮显示 `PENDING` / 缺 URL 资产。
-2. **按镜或整批脚本骨架（可选落盘）**：如 `exports/api-bundle-<provider>.md` 或逐镜 JSON 载荷文件，方便用户审计后自行执行。
+Saat menjalankan `scripts/export_html.py --compilation` dan `scripts/export_handoff.py --format api`, hasilkan secara bersamaan:
+1. **Konsol kompilasi HTML interaktif**: setiap shot dilengkapi tombol "📋 Salin perintah unggah", "📋 Salin instruksi pembuatan", "📋 Salin Prompt", dan "📋 Salin path aset lokal", serta menyorot aset `PENDING` / yang belum memiliki URL.
+2. **Kerangka skrip per shot atau satu batch penuh (opsional disimpan ke disk)**: misalnya `exports/api-bundle-<provider>.md` atau file payload JSON per shot, agar pengguna mudah mengauditnya lalu menjalankannya sendiri.

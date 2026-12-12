@@ -1,27 +1,27 @@
-# CueShot 链路集成
+# Integrasi Rantai CueShot
 
-本 skill 与 Mason 自研的两个 CueShot skill 组成完整链路：
+Skill ini bersama dua skill CueShot buatan Mason membentuk rantai lengkap:
 
 ```
-cinematic-shot-design（生成前）
-  场景/情绪 → 导演风格匹配 → 镜头决策 → 可执行 prompt
-  （单镜头默认；2-3 镜仅用于 reveal-reaction-action 链、 confrontation、
-   有意义的环境揭示、地点/时间变化）
+cinematic-shot-design (sebelum generate)
+  adegan/emosi → pencocokan gaya sutradara → keputusan shot → prompt yang bisa dieksekusi
+  (default satu shot; 2-3 shot hanya untuk rantai reveal-reaction-action, confrontation,
+   pengungkapan lingkungan yang bermakna, perubahan lokasi/waktu)
         │
         ▼
-muse-video-prompt-skill（生成中）← 本 skill
-  六段式模板归位 → media.generate_video → 多段 snapshot 接续 → ffmpeg 拼接
+muse-video-prompt-skill (saat generate) ← skill ini
+  penempatan template enam bagian → media.generate_video → penyambungan snapshot multi-segmen → stitching ffmpeg
         │
         ▼
-ai-director-video-review（生成后）
-  single / variants / sequence 三模式
-  → 技术完整性 + 连续性 + 生成痕迹检查
-  → 发布结论（ready / post_fix / regenerate_segment / reject）
-  → 最小返修方案（定位到具体时间段，如"以 00:03.2 为参考重生成 00:04.2–00:05.8"）
+ai-director-video-review (setelah generate)
+  tiga mode single / variants / sequence
+  → pemeriksaan kelengkapan teknis + kontinuitas + jejak generate
+  → kesimpulan rilis (ready / post_fix / regenerate_segment / reject)
+  → rencana perbaikan minimal (dilokalisasi ke rentang waktu spesifik, mis. "generate ulang 00:04.2–00:05.8 dengan 00:03.2 sebagai referensi")
 ```
 
-## 衔接规则
-- cinematic-shot-design 的输出 prompt 按本 skill 六段式模板字段归位后，再交用户定稿。
-- 审片时把提示词、分镜、参考图和创作意图一起给 ai-director-video-review，避免把有意的叙事变化误判为连续性错误。
-- 返修结论若要求"局部重生成"，回到本 skill 第 3 步，只重跑该段（snapshot 接续该段的前一段）。
-- 观察与推断分离：审片报告里无法确认的不写成事实，标待确认。
+## Aturan penyambungan
+- Prompt keluaran cinematic-shot-design ditempatkan ke field template enam bagian skill ini, baru diserahkan ke user untuk difinalkan.
+- Saat review film, berikan prompt, storyboard, gambar referensi, dan niat kreatif bersama-sama ke ai-director-video-review, agar perubahan naratif yang disengaja tidak salah dinilai sebagai kesalahan kontinuitas.
+- Bila kesimpulan perbaikan meminta "generate ulang sebagian", kembali ke langkah 3 skill ini, jalankan ulang hanya segmen itu (snapshot menyambung dari segmen sebelumnya).
+- Observasi dan inferensi dipisahkan: yang tidak bisa dipastikan dalam laporan review tidak ditulis sebagai fakta, tandai menunggu konfirmasi.

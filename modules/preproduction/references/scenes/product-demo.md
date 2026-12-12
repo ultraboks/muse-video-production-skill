@@ -1,62 +1,62 @@
-# 产品演示 — Product Demo
+# Demo Produk — Product Demo
 
-> **场景特征**：产品是唯一的明星。每个镜头都在回答「这个产品能做什么」「为什么你需要它」。叙事服务于功能展示，功能展示服务于购买决策。
-> **角色激活优先级**：Writer（功能→叙事映射）> DP（产品最佳角度）> VFX（功能可视化特效）> Director（信息清晰度审核）。
+> **Karakteristik scene**: Produk adalah satu-satunya bintang. Setiap shot menjawab "produk ini bisa apa" dan "kenapa kamu membutuhkannya". Narasi melayani penampilan fitur, penampilan fitur melayani keputusan pembelian.
+> **Prioritas aktivasi role**: Writer (pemetaan fitur→narasi) > DP (sudut terbaik produk) > VFX (efek khusus visualisasi fitur) > Director (audit kejelasan informasi).
 
 ---
 
-## 场景特征
+## Karakteristik Scene
 
-| 维度 | 描述 |
+| Dimensi | Deskripsi |
 |------|------|
-| **空间** | 产品展示台 + 使用场景（棚内 + 少量外景） |
-| **时间** | 15-120s / 每个功能展示 3-8s |
-| **核心目标** | 让观众理解产品功能 → 产生购买/使用欲望 |
-| **信息载体** | 产品画面 60% + 功能标注/UI 20% + 旁白 20% |
+| **Ruang** | Panggung penampilan produk + scene penggunaan (di studio + sedikit lokasi luar) |
+| **Waktu** | 15-120s / setiap penampilan fitur 3-8s |
+| **Tujuan inti** | Membuat penonton memahami fitur produk → menimbulkan keinginan membeli/menggunakan |
+| **Pembawa informasi** | Visual produk 60% + label fitur/UI 20% + narasi 20% |
 
-### 关键差异化参数（vs 其他场景）
+### Parameter pembeda kunci (vs scene lain)
 
-| 参数 | 产品演示独有 | 其他场景对比 |
+| Parameter | Khas demo produk | Perbandingan dengan scene lain |
 |------|------------|------------|
-| **产品是唯一焦点** | 产品占画面 40-60%，背景和人都是辅助 | studio-ad 可用演员/场景做焦点，sci-fi 焦点在环境和氛围 |
-| **功能→镜头映射** | 每个功能有明确的镜头方案（一对一映射） | 其他场景以情绪/叙事为组织逻辑 |
-| **B-roll 配比公式** | 有精确的 A-roll/B-roll 配比 | studio-ad 全是 A-roll，sci-fi 无此概念 |
-| **CTA 时机** | 必须设计 CTA 的落点 | studio-ad 有 CTA 但不强制每片都有 |
-| **UI/标注叠加** | 大量使用（功能名/箭头/数据/对比） | 其他场景几乎不用 UI 标注 |
+| **Produk adalah fokus tunggal** | Produk menempati 40-60% frame, latar dan orang adalah pendukung | studio-ad bisa memakai aktor/scene sebagai fokus, sci-fi fokusnya pada lingkungan dan suasana |
+| **Pemetaan fitur→shot** | Setiap fitur punya skema shot yang jelas (pemetaan satu-satu) | Scene lain memakai emosi/narasi sebagai logika pengorganisasian |
+| **Rumus proporsi B-roll** | Ada proporsi A-roll/B-roll yang presisi | studio-ad semuanya A-roll, sci-fi tidak punya konsep ini |
+| **Waktu CTA** | Titik penempatan CTA harus didesain | studio-ad punya CTA tetapi tidak wajib ada di setiap video |
+| **Overlay UI/label** | Banyak dipakai (nama fitur/panah/data/perbandingan) | Scene lain hampir tidak memakai label UI |
 
 ---
 
-## 功能→镜头映射
+## Pemetaan Fitur→Shot
 
-### 映射原则
+### Prinsip pemetaan
 
 ```
-每个产品功能 = 1-2 个专用镜头
+Setiap fitur produk = 1-2 shot khusus
 
-功能类型 → 镜头策略：
-├─ 外观/设计 → Hero Shot（45° + 正面）+ 材质特写（微距）
-├─ 操作/交互 → 使用场景（中景，手操作产品）+ UI 屏幕特写
-├─ 效果/结果 → 前后对比（分屏或溶解转场）
-├─ 尺寸/便携 → 手持展示 + 环境参考物对比
-├─ 速度/性能 → 动态跟踪 + UI 计时器叠加
-└─ 材质/工艺 → 微距旋转展示 + 交叉偏振光去反射
+Jenis fitur → strategi shot:
+├─ Tampilan/desain → Hero Shot (45° + depan) + close-up material (makro)
+├─ Operasi/interaksi → Scene penggunaan (medium shot, tangan mengoperasikan produk) + close-up layar UI
+├─ Efek/hasil → Perbandingan sebelum-sesudah (split-screen atau transisi dissolve)
+├─ Ukuran/portabilitas → Penampilan genggam + perbandingan dengan benda referensi di lingkungan
+├─ Kecepatan/performa → Pelacakan dinamis + overlay timer UI
+└─ Material/kerajinan → Penampilan rotasi makro + cahaya polarisasi silang untuk menghilangkan pantulan
 ```
 
-### 映射表模板
+### Template tabel pemetaan
 
 ```json
 {
   "feature_shot_mapping": [
     {
-      "feature": "功能名称",
-      "feature_type": "外观/操作/效果/尺寸/速度/材质",
+      "feature": "Nama fitur",
+      "feature_type": "Tampilan/Operasi/Efek/Ukuran/Kecepatan/Material",
       "shot_count": 1,
-      "shot_type": "Hero Shot / 使用场景 / 微距特写 / 分屏对比 / 动态跟踪",
+      "shot_type": "Hero Shot / Scene penggunaan / Close-up makro / Perbandingan split-screen / Pelacakan dinamis",
       "duration_est": "4s",
-      "camera_movement": "静态 / 缓慢推轨 / 旋转",
-      "ui_overlay": "功能名 + 箭头 或 数据标注",
-      "transition_in": "硬切 / 溶解 / 匹配剪辑",
-      "transition_out": "硬切 / 功能转场 whoosh"
+      "camera_movement": "Statis / Dolly lambat / Rotasi",
+      "ui_overlay": "Nama fitur + panah atau label data",
+      "transition_in": "Hard cut / Dissolve / Match cut",
+      "transition_out": "Hard cut / Whoosh transisi fitur"
     }
   ]
 }
@@ -64,168 +64,168 @@
 
 ---
 
-## B-roll 配比公式
+## Rumus Proporsi B-roll
 
-### A-roll vs B-roll 定义
+### Definisi A-roll vs B-roll
 
-| 类型 | 定义 | 产品演示中的内容 |
+| Jenis | Definisi | Isi dalam demo produk |
 |------|------|----------------|
-| **A-roll** | 主线内容——产品在画面中 | 产品展示、功能操作、结果呈现 |
-| **B-roll** | 辅助内容——建立氛围和上下文 | 使用环境、人物反应、生活方式片段、细节装饰 |
+| **A-roll** | Isi utama — produk ada di dalam frame | Penampilan produk, operasi fitur, penyajian hasil |
+| **B-roll** | Isi pendukung — membangun suasana dan konteks | Lingkungan penggunaan, reaksi orang, potongan gaya hidup, dekorasi detail |
 
-### 配比公式
+### Rumus proporsi
 
 ```
-15s 产品演示：  A-roll 85% / B-roll 15%（几乎全是产品）
-30s 产品演示：  A-roll 70% / B-roll 30%
-60s 产品演示：  A-roll 60% / B-roll 40%
-90s+ 产品演示： A-roll 50% / B-roll 50%
+Demo produk 15s:  A-roll 85% / B-roll 15% (hampir semuanya produk)
+Demo produk 30s:  A-roll 70% / B-roll 30%
+Demo produk 60s:  A-roll 60% / B-roll 40%
+Demo produk 90s+: A-roll 50% / B-roll 50%
 
-B-roll 插入位置：
-  - 功能段之间（作为「呼吸点」）
-  - 功能对比的「使用前」状态
-  - 结尾 CTA 前的情感铺垫
+Posisi penyisipan B-roll:
+  - Di antara segmen fitur (sebagai "titik napas")
+  - Keadaan "sebelum pakai" pada perbandingan fitur
+  - Pembangunan emosi sebelum CTA penutup
 ```
 
 ---
 
-## CTA（行动号召）时机
+## Waktu CTA (Call to Action)
 
-### CTA 位置决策
+### Keputusan posisi CTA
 
 ```
-片长 → CTA 位置和数量：
+Durasi video → posisi dan jumlah CTA:
 
-15s → 1 个 CTA，结尾 12-15s
-30s → 1 个 CTA，结尾 25-30s；可选：开头 0-3s 预告 CTA
-60s → 2 个 CTA：中间 25-30s（软 CTA）+ 结尾 55-60s（硬 CTA）
+15s → 1 CTA, di penutup 12-15s
+30s → 1 CTA, di penutup 25-30s; opsional: pratinjau CTA di awal 0-3s
+60s → 2 CTA: di tengah 25-30s (CTA lembut) + di penutup 55-60s (CTA keras)
 ```
 
-### CTA 类型
+### Jenis CTA
 
-| CTA 类型 | 视觉形式 | 适用产品 |
+| Jenis CTA | Bentuk visual | Produk yang cocok |
 |---------|---------|---------|
-| **硬 CTA** | LOGO + 产品 + 文案（「立即购买」「了解更多」）+ URL/QR | 所有产品 |
-| **软 CTA** | 产品 + 一句话 tagline（无直接购买指令） | 品牌建设、高端产品 |
-| **预告 CTA** | 片头 2-3s 快速闪过一个悬念（「接下来 30 秒将改变你的 ___」） | 长演示（60s+） |
+| **CTA keras** | LOGO + produk + teks ("Beli sekarang" "Pelajari lebih lanjut") + URL/QR | Semua produk |
+| **CTA lembut** | Produk + satu kalimat tagline (tanpa perintah beli langsung) | Pembangunan brand, produk premium |
+| **CTA pratinjau** | Di awal video 2-3s kilasan cepat sebuah ketegangan ("30 detik berikutnya akan mengubah ___ kamu") | Demo panjang (60s+) |
 
 ---
 
-## 叙事模板
+## Template Narasi
 
-### 模板 1：问题-解决型（Problem-Solution）
-
-```
-结构：问题(20%) → 放大(20%) → 产品介入(30%) → 解决展示(20%) → CTA(10%)
-
-0-20%：展示「没有这个产品时」的痛苦（B-roll 为主）
-20-40%：问题放大——不只是不方便，而是「如果不解决会怎样」
-40-70%：产品出现 → 功能逐个展示（A-roll 密集段）
-70-90%：问题被解决的「美好结果」（B-roll 辅助）
-90-100%：LOGO + CTA
-
-案例引用：APPLE-DB（产品密度的功能叙事）
-```
-
-### 模板 2：功能巡礼型（Feature Tour）
+### Template 1: Tipe Masalah-Solusi (Problem-Solution)
 
 ```
-结构：HOOK(10%) → F1(20%) → F2(20%) → F3(20%) → F4(20%) → CTA(10%)
+Struktur: Masalah(20%) → Pembesaran(20%) → Produk masuk(30%) → Penampilan solusi(20%) → CTA(10%)
 
-0-10%：产品亮相（Hero Shot）
-10-30%：功能 1 展示（核心卖点）
-30-50%：功能 2 展示（差异化卖点）
-50-70%：功能 3 展示（附加价值）
-70-90%：功能 4 展示（情感连接）
-90-100%：LOGO + CTA
+0-20%: Tampilkan penderitaan "saat tidak ada produk ini" (didominasi B-roll)
+20-40%: Masalah membesar — bukan hanya tidak praktis, melainkan "apa yang terjadi jika tidak diselesaikan"
+40-70%: Produk muncul → fitur ditampilkan satu per satu (segmen padat A-roll)
+70-90%: "Hasil indah" setelah masalah terselesaikan (B-roll sebagai pendukung)
+90-100%: LOGO + CTA
 
-注意：功能优先级排序——最打动人的功能放第一位（不是最重要的，是最打动人的）
+Referensi kasus: APPLE-DB (narasi fitur dengan kepadatan produk)
 ```
 
-### 模板 3：一天生活型（Day in the Life）
+### Template 2: Tipe Tur Fitur (Feature Tour)
 
 ```
-结构：早晨(20%) → 白天(40%) → 傍晚(20%) → 夜晚(20%)
+Struktur: HOOK(10%) → F1(20%) → F2(20%) → F3(20%) → F4(20%) → CTA(10%)
 
-0-20%：早晨场景中产品的第一次使用
-20-60%：白天多个场景中产品的持续使用（蒙太奇）
-60-80%：傍晚——产品帮助用户完成一件「额外的事」
-80-100%：夜晚收尾 + 品牌落版
+0-10%: Produk tampil (Hero Shot)
+10-30%: Penampilan fitur 1 (daya jual inti)
+30-50%: Penampilan fitur 2 (daya jual pembeda)
+50-70%: Penampilan fitur 3 (nilai tambah)
+70-90%: Penampilan fitur 4 (koneksi emosi)
+90-100%: LOGO + CTA
 
-适用：随身/日用/生活方式类产品
+Catatan: Urutkan prioritas fitur — fitur yang paling menyentuh diletakkan pertama (bukan yang paling penting, melainkan yang paling menyentuh)
 ```
 
----
-
-## 角色参数
-
-> 以下参数为各角色在产品演示场景下的默认配置。Agent 在激活对应角色时，需同时参考此处的场景特定参数。
-
-### 灯光策略
-
-| 参数 | 值 |
-|------|-----|
-| 主光源策略 | 多角度小光源，产品每个面都被定义 |
-| 反差比 | 1:2-1:3 |
-| 色温 | 5600K + 产品色 accent 灯 |
-
-### 情绪曲线
-
-| 参数 | 值 |
-|------|-----|
-| 曲线形状 | V 型（问题→解决） |
-| 关键特征 | 0-30% 下坡，30% 拐点陡升，70-100% 持续高位 |
-
-### 音效密度
-
-| 参数 | 值 |
-|------|-----|
-| Foley 密度 | 高（每个功能操作） |
-| Ambience 重要性 | 低 |
-| Design SFX 用量 | 中（功能 whoosh） |
-| UI 音效 | 中-高 |
-
-### 视觉策略
-
-| 参数 | 值 |
-|------|-----|
-| 空间布局 | 中景产品居中或 1/3 处；前景禁止遮挡（产品功能必须完全可见）；背景极简——纯白/纯黑/微渐变，无分散注意力的元素 |
-| 深度策略 | 微距浅景深——产品焦点面锐利，非焦点面柔和过渡；背景虚化最大化；产品自身结构作为深度线索（边缘高光/阴影面） |
-| 核心道具类型 | 产品（绝对主角）> 操作手（仅作为尺度参考和交互展示）> 无其他道具 |
-| 色彩策略 | 产品原色主导 + 中性基底；禁止 accent 色抢产品色；全局色相偏差 ≤15°（极严格） |
-| 材质方向 | 微距级——纹理/接缝/倒角/屏幕像素必须可见；材质对比用于功能分区（玻璃屏 vs 金属框） |
-| 视觉重心优先级 | ① 当前展示的功能点 → ② 产品整体形态 → ③ 品牌 LOGO |
-| 产品占比规则 | Hero Shot ≥50% 画面；功能特写 ≥70% 画面；品牌落版 30-40% |
-
----
-
-## 提示词模板
+### Template 3: Tipe Sehari dalam Hidup (Day in the Life)
 
 ```
-[产品描述]，[功能状态] 状态，[角度] 视角，[灯光类型] 灯光，产品摄影，干净背景，[构图]，商业广告质感，[画幅比例]，8K 高清
+Struktur: Pagi(20%) → Siang(40%) → Sore(20%) → Malam(20%)
 
-示例：
-"智能手机，屏幕显示天气 App，45° 手持视角，柔光箱主光，产品摄影，纯白背景带轻微阴影，三分法构图（手机在左 1/3），商业广告质感，16:9，8K 高清"
+0-20%: Penggunaan pertama produk dalam scene pagi
+20-60%: Penggunaan produk yang berkelanjutan dalam berbagai scene siang (montase)
+60-80%: Sore — produk membantu pengguna menyelesaikan satu "hal tambahan"
+80-100%: Penutup malam + end card brand
+
+Cocok untuk: Produk bawaan/sehari-hari/gaya hidup
 ```
 
 ---
 
-## 案例引用
+## Parameter Role
 
-| 案例 ID | 可引用内容 | 引用位置 |
+> Parameter berikut adalah konfigurasi default setiap role untuk scene demo produk. Saat mengaktifkan role terkait, Agent perlu sekaligus merujuk parameter khusus scene di sini.
+
+### Strategi pencahayaan
+
+| Parameter | Nilai |
+|------|-----|
+| Strategi sumber cahaya utama | Banyak sumber cahaya kecil dari berbagai sudut, setiap sisi produk terdefinisi |
+| Rasio kontras | 1:2-1:3 |
+| Suhu warna | 5600K + lampu accent warna produk |
+
+### Kurva emosi
+
+| Parameter | Nilai |
+|------|-----|
+| Bentuk kurva | Bentuk V (masalah→solusi) |
+| Karakteristik kunci | 0-30% menurun, titik balik 30% naik tajam, 70-100% terus di posisi tinggi |
+
+### Kepadatan efek suara
+
+| Parameter | Nilai |
+|------|-----|
+| Kepadatan Foley | Tinggi (setiap operasi fitur) |
+| Pentingnya Ambience | Rendah |
+| Pemakaian Design SFX | Sedang (whoosh fitur) |
+| Efek suara UI | Sedang-tinggi |
+
+### Strategi visual
+
+| Parameter | Nilai |
+|------|-----|
+| Tata letak ruang | Produk di midground di tengah atau di posisi 1/3; foreground dilarang menghalangi (fitur produk harus terlihat sepenuhnya); latar sangat minimalis — putih polos/hitam polos/gradasi halus, tanpa elemen yang mengalihkan perhatian |
+| Strategi kedalaman | Depth of field dangkal makro — bidang fokus produk tajam, bidang non-fokus bertransisi lembut; blur latar dimaksimalkan; struktur produk itu sendiri sebagai petunjuk kedalaman (highlight tepi/sisi bayangan) |
+| Jenis properti inti | Produk (pemeran utama absolut) > tangan operator (hanya sebagai referensi skala dan penampilan interaksi) > tanpa properti lain |
+| Strategi warna | Warna asli produk mendominasi + basis netral; dilarang warna accent merebut warna produk; deviasi hue global ≤15° (sangat ketat) |
+| Arah material | Level makro — tekstur/sambungan/chamfer/piksel layar harus terlihat; kontras material dipakai untuk pembagian zona fitur (layar kaca vs bingkai logam) |
+| Prioritas pusat perhatian visual | ① Titik fitur yang sedang ditampilkan → ② Bentuk keseluruhan produk → ③ LOGO brand |
+| Aturan proporsi produk | Hero Shot ≥50% frame; close-up fitur ≥70% frame; end card brand 30-40% |
+
+---
+
+## Template Prompt
+
+```
+[Deskripsi produk], keadaan [keadaan fitur], sudut pandang [sudut], pencahayaan [jenis pencahayaan], fotografi produk, latar bersih, [komposisi], kualitas iklan komersial, [aspect ratio], HD 8K
+
+Contoh:
+"Smartphone, layar menampilkan aplikasi cuaca, sudut pandang genggam 45°, cahaya utama softbox, fotografi produk, latar putih polos dengan bayangan halus, komposisi rule of thirds (ponsel di 1/3 kiri), kualitas iklan komersial, 16:9, HD 8K"
+```
+
+---
+
+## Referensi Kasus
+
+| ID Kasus | Isi yang bisa dirujuk | Lokasi rujukan |
 |---------|-----------|---------|
-| APPLE-DB | 产品密度 + 功能叙事 + 节奏递增 | 剪辑节奏 + 功能映射 |
-| NIKE-YCS | 分屏匹配 + 隐喻剪辑 + 品牌精神 | 叙事结构 + 品牌落版 |
-| COSMOS-L | 材质渲染 + 非人类主角 + 环境叙事 | 材质展示 + 环境设计 |
+| APPLE-DB | Kepadatan produk + narasi fitur + ritme yang meningkat | Ritme editing + pemetaan fitur |
+| NIKE-YCS | Kecocokan split-screen + editing metafora + semangat brand | Struktur narasi + end card brand |
+| COSMOS-L | Render material + pemeran utama non-manusia + narasi lingkungan | Penampilan material + desain lingkungan |
 
 ---
 
-## 常见陷阱
+## Jebakan Umum
 
-| 陷阱 | 避免方法 |
+| Jebakan | Cara menghindari |
 |------|---------|
-| 功能列表式堆砌无节奏 | 用功能→镜头映射表，每个功能配独立镜头方案 |
-| A-roll 100%，无呼吸点 | 功能段之间插 B-roll（至少 15-30% 配比） |
-| CTA 突兀或缺失 | 按 CTA 位置决策表设计，硬 CTA 必须有 |
-| 产品角度单一 | 每个功能至少换一个角度（正面/45°/顶视/微距） |
-| 功能展示太快看不清 | 每个功能 3-8s，操作类功能加慢动作 |
+| Penumpukan daftar fitur tanpa ritme | Gunakan tabel pemetaan fitur→shot, setiap fitur dilengkapi skema shot tersendiri |
+| A-roll 100%, tanpa titik napas | Sisipkan B-roll di antara segmen fitur (proporsi minimal 15-30%) |
+| CTA mendadak atau hilang | Desain menurut tabel keputusan posisi CTA, CTA keras wajib ada |
+| Sudut produk tunggal | Setiap fitur minimal ganti satu sudut (depan/45°/tampak atas/makro) |
+| Penampilan fitur terlalu cepat sehingga tidak jelas | Setiap fitur 3-8s, fitur tipe operasi tambahkan slow motion |

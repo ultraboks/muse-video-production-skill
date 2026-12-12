@@ -1,23 +1,23 @@
-# 人物一致性实战策略
+# Strategi Praktis Konsistensi Tokoh
 
-> 诚实线：没有任何提示词技巧能强制平台锁脸。一致性是"纪律 + 概率"，不是保证。
+> Garis kejujuran: tidak ada teknik prompt yang bisa memaksa platform mengunci wajah. Konsistensi adalah "disiplin + probabilitas", bukan jaminan.
 
-## 有效手段（按实测有效性排序）
-1. **人物描述逐字复用**：同一段人物描述原样粘贴进每个分段 prompt，改写是变脸第一诱因。
-2. **参考图（弱）**：内置视频参考图对锁脸帮助有限（2026-10-05 以晴实验：强锁脸指令仍不像本人）。可用，但别指望。
-3. **强锁脸指令**（聊胜于无，附在提示词开头）：
+## Cara yang efektif (urut dari yang terbukti paling efektif)
+1. **Deskripsi tokoh dipakai ulang kata per kata**: paragraf deskripsi tokoh yang sama ditempel apa adanya ke prompt tiap segmen; menulis ulang adalah pemicu utama wajah berubah.
+2. **Gambar referensi (lemah)**: gambar referensi video bawaan bantuannya terbatas untuk face-lock (eksperimen Yiqing 2026-10-05: instruksi face-lock kuat tetap tidak mirip orang aslinya). Boleh dipakai, tapi jangan berharap banyak.
+3. **Instruksi face-lock kuat** (lumayan daripada tidak ada, tempel di awal prompt):
    ```
-   视频中的人物必须是参考图中的同一人。脸型、五官、眉眼间距、鼻唇比例、
-   脸部轮廓与参考图严格一致，全程不得漂移、不得变成另一张脸、不得网红脸化。
-   以参考图的人脸身份为最高优先级。
+   Tokoh dalam video harus orang yang sama dengan gambar referensi. Bentuk wajah, fitur wajah, jarak alis-mata, proporsi hidung-bibir,
+   kontur wajah harus persis sama dengan gambar referensi, sepanjang video tidak boleh bergeser, tidak boleh berubah jadi wajah lain, tidak boleh jadi wajah selebgram.
+   Identitas wajah dari gambar referensi adalah prioritas tertinggi.
    ```
-4. **参考图范围声明**：只参考声明的部分（"只参考面部特征，不参考服装配饰发型背景"），减少模型乱抄。
-5. **snapshot 接续**：多段长片用 `resume_from_snapshot_id` 链式生成（麻将 30 秒实测：三段人物连贯）。
-6. **否定式锚定**：`不要面部漂移、不要身体比例变化、不要衣服变形、不要手指畸形` 列入限制清单。
+4. **Deklarasi cakupan gambar referensi**: hanya referensikan bagian yang dideklarasikan ("hanya referensikan fitur wajah, jangan referensikan pakaian, aksesori, gaya rambut, latar"), mengurangi model menyalin sembarangan.
+5. **Penyambungan snapshot**: film panjang multi-segmen digenerate berantai dengan `resume_from_snapshot_id` (uji mahjong 30 detik: tiga segmen tokoh tampak koheren).
+6. **Penjangkaran negatif**: `jangan ada pergeseran wajah, jangan ada perubahan proporsi tubuh, jangan ada deformasi pakaian, jangan ada jari cacat` masukkan ke daftar batasan.
 
-## 升级路径（本 skill 不做，告知用户）
-- 严肃锁脸需求 → Seedance 2.0 omni-reference / 第三方视频模型（用户已有资产）。
-- 长期角色 → LoRA / FaceID（重型方案，另行评估）。
+## Jalur eskalasi (skill ini tidak mengerjakan, beri tahu user)
+- Kebutuhan face-lock serius → Seedance 2.0 omni-reference / model video pihak ketiga (aset yang sudah dimiliki user).
+- Tokoh jangka panjang → LoRA / FaceID (solusi berat, dinilai terpisah).
 
-## 话术模板（动手前说）
-> 内置视频的人物一致性是弱项：跨段可能换脸，参考图可能不像。我会用逐字复用 + snapshot 接续 + 强锁脸指令尽量稳，但不承诺 100%。要锁脸的话走 Seedance。
+## Template kalimat (ucapkan sebelum mulai)
+> Konsistensi tokoh video bawaan adalah titik lemahnya: antar-segmen wajah bisa berganti, gambar referensi bisa tidak mirip. Saya akan pakai pemakaian ulang kata per kata + penyambungan snapshot + instruksi face-lock kuat untuk menstabilkan semaksimal mungkin, tapi tidak menjanjikan 100%. Kalau mau face-lock, jalurnya Seedance.

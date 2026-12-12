@@ -1,6 +1,6 @@
 ---
 id: "minimax-hailuo"
-name: "MiniMax 海螺（Hailuo 2.3 / H3 / S2V-01）"
+name: "MiniMax Hailuo (Hailuo 2.3 / H3 / S2V-01)"
 provider: "minimax"
 models:
   - "MiniMax-Hailuo-2.3"
@@ -14,7 +14,7 @@ supported_channels:
   - "api_bundle"
   - "studio_runbook"
   - "agent_handoff"
-prompt_style: "MiniMax 15 方括号运镜指令（[Push in] 等）"
+prompt_style: "15 perintah gerakan kamera kurung siku MiniMax ([Push in], dll.)"
 capabilities:
   min_duration: 6
   max_duration: 10
@@ -33,62 +33,62 @@ capabilities:
   supports_video_ref: false
   billing_unit: "runs"
   currency: "CNY"
-best_for: "强动作张力、精确方括号语法运镜控制、首尾帧过渡与人物主体一致（S2V-01）"
+best_for: "Ketegangan aksi yang kuat, kontrol gerakan kamera presisi dengan sintaks kurung siku, transisi first/last frame, dan konsistensi subjek manusia (S2V-01)"
 ---
 
-# 模型适配：MiniMax 海螺（Hailuo 2.3 / H3 / S2V-01）
+# Adaptasi Model: MiniMax Hailuo (Hailuo 2.3 / H3 / S2V-01)
 
-> **模型族**：`MiniMax-Hailuo-2.3`（主力 I2V/T2V）｜`MiniMax-Hailuo-2.3-Fast`（快速迭代）｜`MiniMax-Hailuo-02`（首尾帧）｜`S2V-01`（主体一致）｜`MiniMax-H3`（新一代统一多模态 `content[]`）
-> **API 端点**：`POST https://api.minimax.io/v1/video_generation`（国内可用对应开放平台域名）｜轮询 `GET /v1/query/video_generation?task_id=<id>`
-> **实测状态**：📄 文档核实·未实测（2026-12-08 按官方文档整理；首镜试跑后升 ✅ 实测）
+> **Keluarga Model**: `MiniMax-Hailuo-2.3` (I2V/T2V andalan)｜`MiniMax-Hailuo-2.3-Fast` (iterasi cepat)｜`MiniMax-Hailuo-02` (first/last frame)｜`S2V-01` (konsistensi subjek)｜`MiniMax-H3` (multimodal terpadu generasi baru `content[]`)
+> **Endpoint API**: `POST https://api.minimax.io/v1/video_generation` (di Tiongkok bisa memakai domain platform terbuka yang bersesuaian)｜polling `GET /v1/query/video_generation?task_id=<id>`
+> **Status Pengujian**: 📄 Terverifikasi dokumen · belum teruji (disusun berdasarkan dokumentasi resmi pada 2026-12-08; naik ke ✅ Teruji setelah trial shot pertama)
 
 ---
 
-## 1. 硬约束与音频联动警告（关键！）
+## 1. Batasan Keras dan Peringatan Keterkaitan Audio (Kritis!)
 
-| 维度 | 硬约束 | 校验处理 |
+| Dimensi | Batasan Keras | Penanganan Validasi |
 |---|---|---|
-| **时长×分辨率强绑定** | **`1080P` 仅支持 `6` 秒**；**`768P` 支持 `6` 秒或 `10` 秒**（24 FPS） | 若编出 `1080P` + `10s`，`validate_compilation.py` 直接 **FAIL** 拦截，提示降 `768P` 或切 `6s` |
-| **Prompt 上限** | ≤ 2,000 字符 | 精炼表达，避免冗长铺垫 |
-| **参考图规格** | JPG / JPEG / PNG / WebP，≤ 20MB，短边 > 300px，宽高比 2:5–5:2 | 输出画面比例默认跟随 `first_frame_image` |
-| **原生音频** | ❌ 主力 Hailuo 2.3 / 02 / S2V 接口无原生同步音 | 若 `audio_gen.route == "native"` → 强制触发 `DEGRADED` 冲突警告，提示改走 `external`（参考 `references/audio-gen-routing.md`） |
+| **Durasi×resolusi terikat kuat** | **`1080P` hanya mendukung `6` detik**; **`768P` mendukung `6` detik atau `10` detik** (24 FPS) | Jika terkompilasi `1080P` + `10s`, `validate_compilation.py` langsung **FAIL** dan mencegat, menyarankan turun ke `768P` atau beralih ke `6s` |
+| **Batas prompt** | ≤ 2.000 karakter | Ekspresi ringkas, hindari pembuka yang bertele-tele |
+| **Spesifikasi gambar referensi** | JPG / JPEG / PNG / WebP, ≤ 20MB, sisi pendek > 300px, rasio lebar-tinggi 2:5–5:2 | Rasio gambar output secara default mengikuti `first_frame_image` |
+| **Audio native** | ❌ Antarmuka andalan Hailuo 2.3 / 02 / S2V tidak punya audio sinkron native | Jika `audio_gen.route == "native"` → wajib memicu peringatan konflik `DEGRADED`, menyarankan beralih ke `external` (lihat `references/audio-gen-routing.md`) |
 
 ---
 
-## 2. 核心特色：15 个官方方括号运镜指令映射表
+## 2. Ciri Inti: Tabel Pemetaan 15 Perintah Gerakan Kamera Kurung Siku Resmi
 
-MiniMax Hailuo 原生解析内嵌在 `prompt` 字符串中的 **15 个方括号镜头命令**。编译时必须将 DP 运镜术语转换为官方方括号指令（而非冗长自然语言）：
+MiniMax Hailuo mem-parse secara native **15 perintah kamera kurung siku** yang tertanam di string `prompt`. Saat kompilasi, istilah gerakan kamera DP wajib diubah menjadi perintah kurung siku resmi (bukan bahasa alami yang bertele-tele):
 
-| DP 术语 | MiniMax 方括号指令 | 含义 |
+| Istilah DP | Perintah Kurung Siku MiniMax | Makna |
 |---|---|---|
-| 推（推进） | `[Push in]` | 物理机位前推 |
-| 拉（拉远） | `[Pull out]` | 物理机位后拉 |
-| 急推 / 变焦推 | `[Zoom in]` | 镜头光学拉近 |
-| 变焦拉远 | `[Zoom out]` | 镜头光学拉远 |
-| 左摇 / 右摇 | `[Pan left]` / `[Pan right]` | 机位不动水平摇镜 |
-| 左横移 / 右横移 | `[Truck left]` / `[Truck right]` | 机位整体水平移动 |
-| 上升 / 下降 | `[Pedestal up]` / `[Pedestal down]` | 机位垂直升降 |
-| 上仰摇 / 下俯摇 | `[Tilt up]` / `[Tilt down]` | 镜头垂直仰俯 |
-| 跟拍 | `[Tracking shot]` | 动态跟随主体 |
-| 手持抖动 | `[Shake]` | 手持纪实微抖 |
-| 固定机位 | `[Static shot]` | 锁死三脚架不动 |
+| Push (push-in) | `[Push in]` | Posisi kamera fisik bergerak maju |
+| Pull (pull-out) | `[Pull out]` | Posisi kamera fisik bergerak mundur |
+| Push-in cepat / zoom-in | `[Zoom in]` | Lensa mendekat secara optik |
+| Zoom-out | `[Zoom out]` | Lensa menjauh secara optik |
+| Pan kiri / pan kanan | `[Pan left]` / `[Pan right]` | Kamera diam, pan horizontal |
+| Truck kiri / truck kanan | `[Truck left]` / `[Truck right]` | Posisi kamera bergerak horizontal secara keseluruhan |
+| Naik / turun | `[Pedestal up]` / `[Pedestal down]` | Kamera naik/turun vertikal |
+| Tilt up / tilt down | `[Tilt up]` / `[Tilt down]` | Lensa menengadah/menunduk vertikal |
+| Tracking | `[Tracking shot]` | Mengikuti subjek secara dinamis |
+| Guncangan handheld | `[Shake]` | Getaran mikro dokumenter handheld |
+| Kamera tetap | `[Static shot]` | Tripod terkunci diam |
 
-### 组合语法规则
-- **同时执行**：合并进同一组方括号，**最多 3 个指令**（避免物理轨道打架），如 `[Pan left, Pedestal up]`；
-- **先后衔接**：拆成多组方括号穿插在动作句子间，如 `... [Push in] She turns slowly toward the light [Static shot]`；
-- **推荐结构**：`[Subject & Action] + [Setting & Lighting] + [Bracketed Camera Command]`，并可同步把解析后的指令数组记入 `shots[].camera_control: {"brackets": ["Push in", "Tilt down"]}` 供审计。
+### Aturan Sintaks Kombinasi
+- **Eksekusi bersamaan**: gabungkan ke dalam satu kelompok kurung siku yang sama, **maksimal 3 perintah** (hindari rel fisik yang bertabrakan), misalnya `[Pan left, Pedestal up]`;
+- **Sambungan berurutan**: pecah menjadi beberapa kelompok kurung siku yang disisipkan di antara kalimat aksi, misalnya `... [Push in] She turns slowly toward the light [Static shot]`;
+- **Struktur yang direkomendasikan**: `[Subject & Action] + [Setting & Lighting] + [Bracketed Camera Command]`, dan array perintah hasil parse bisa sekaligus dicatat ke `shots[].camera_control: {"brackets": ["Push in", "Tilt down"]}` untuk audit.
 
 ---
 
-## 3. 子模型路由与多模态载荷（`api_bundle`）
+## 3. Routing Sub-Model dan Payload Multimodal (`api_bundle`)
 
-| 镜头需求 | `sub_model` | 多模态字段 |
+| Kebutuhan Shot | `sub_model` | Field Multimodal |
 |---|---|---|
-| 单首帧图生视频（`first_frame_lock`） | `MiniMax-Hailuo-2.3`（草稿用 `MiniMax-Hailuo-2.3-Fast`） | `first_frame_image`（公网 URL） |
-| 首帧 + 尾帧定向插值 | `MiniMax-Hailuo-02`（或 H3 `content[]`） | `first_frame_image` + `last_frame_image` |
-| 人物面部跨镜一致（`subject_fidelity`） | `S2V-01` | `subject_reference: [{"type": "character", "image": ["<URL>"]}]` |
+| Image-to-video first frame tunggal (`first_frame_lock`) | `MiniMax-Hailuo-2.3` (untuk draft pakai `MiniMax-Hailuo-2.3-Fast`) | `first_frame_image` (URL publik) |
+| Interpolasi terarah first frame + last frame | `MiniMax-Hailuo-02` (atau H3 `content[]`) | `first_frame_image` + `last_frame_image` |
+| Konsistensi wajah tokoh lintas shot (`subject_fidelity`) | `S2V-01` | `subject_reference: [{"type": "character", "image": ["<URL>"]}]` |
 
-### 3.1 I2V 示例（`MiniMax-Hailuo-2.3`）
+### 3.1 Contoh I2V (`MiniMax-Hailuo-2.3`)
 ```json
 {
   "model": "MiniMax-Hailuo-2.3",
@@ -99,7 +99,7 @@ MiniMax Hailuo 原生解析内嵌在 `prompt` 字符串中的 **15 个方括号�
 }
 ```
 
-### 3.2 主体一致示例（`S2V-01`）
+### 3.2 Contoh Konsistensi Subjek (`S2V-01`)
 ```json
 {
   "model": "S2V-01",
@@ -117,10 +117,10 @@ MiniMax Hailuo 原生解析内嵌在 `prompt` 字符串中的 **15 个方括号�
 
 ---
 
-## 4. 成本估算与注意事项
+## 4. Estimasi Biaya dan Hal yang Perlu Diperhatikan
 
-- **计费落点**：写入 `cost_estimate: { "unit": "runs", "amount": 1, "currency": "CNY", "approx_display": "按次计费（<sub_model> · <resolution> · <duration>s）" }`。
-- **注意事项**：
-  1. 分镜原时长若为 4s 或 5s，编译到 Hailuo 时自动向上对齐到 `6s`（并在 `_quality.warnings` 注明「时长从 4s 调整为 6s，后期裁切」）；
-  2. 首帧模式不支持额外权重多参考图（槽位上限 = 首帧 + 尾帧共 2 张），其余参考图归入 `slot_allocation.overflow`；
-  3. 仅接受公网 URL，`upload_steps[]` 提示先传图床/OSS 并更新 `remote_refs.public_url`。
+- **Titik penagihan**: ditulis ke `cost_estimate: { "unit": "runs", "amount": 1, "currency": "CNY", "approx_display": "Ditagih per run (<sub_model> · <resolution> · <duration>s)" }`.
+- **Hal yang perlu diperhatikan**:
+  1. Jika durasi asli storyboard 4s atau 5s, saat dikompilasi ke Hailuo otomatis disejajarkan naik ke `6s` (dan di `_quality.warnings` catat "durasi disesuaikan dari 4s menjadi 6s, crop di pascaproduksi");
+  2. Mode first frame tidak mendukung gambar referensi multi-weight tambahan (batas slot = first frame + last frame total 2 gambar), gambar referensi selebihnya masuk ke `slot_allocation.overflow`;
+  3. Hanya menerima URL publik; di `upload_steps[]` beri petunjuk untuk mengunggah dulu ke image host/OSS dan memperbarui `remote_refs.public_url`.

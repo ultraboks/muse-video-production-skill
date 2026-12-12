@@ -1,115 +1,115 @@
-# 生图指南 — Image Generation Guide
+# Panduan Generate Gambar — Image Generation Guide
 
-> **定位**：各场景提示词模板的中枢 + AI 生图工具的参数速查。不教「怎么用 ComfyUI」——教「怎么写出能用的 prompt」。
-> **适用工具**：ComfyUI (Flux/SDXL/SD1.5) / ChatGPT Image (GPT-4o) / Midjourney / DALL-E / NanoBanana (Google) / 即梦 (Jimeng)。以 Flux/SDXL 为基准，标注其他工具的差异。
-> **宪法约束**：本文件是交叉参考——Art Director 和各场景文档的提示词模板最终都汇聚到这里。
-> **路由与参数**：用哪个模型 / 带哪些参考图 / 什么参数 → 见 `references/image-gen-routing.md`（本指南专注「prompt 怎么写」）。
+> **Posisi**: pusat template prompt tiap skenario + referensi cepat parameter tool generate gambar AI. Bukan mengajarkan "cara memakai ComfyUI" — mengajarkan "cara menulis prompt yang bisa dipakai".
+> **Tool yang berlaku**: ComfyUI (Flux/SDXL/SD1.5) / ChatGPT Image (GPT-4o) / Midjourney / DALL-E / NanoBanana (Google) / Jimeng. Berpatokan pada Flux/SDXL, perbedaan tool lain ditandai.
+> **Batasan konstitusi**: file ini adalah referensi silang — template prompt Art Director dan tiap dokumen skenario pada akhirnya bermuara ke sini.
+> **Routing dan parameter**: model mana yang dipakai / gambar referensi apa yang dibawa / parameter apa → lihat `references/image-gen-routing.md` (panduan ini fokus pada "cara menulis prompt").
 
 ---
 
-## 工具速查
+## Referensi Cepat Tool
 
-| 工具 | 最佳用途 | Prompt 特点 | 输出分辨率 | 注意 |
+| Tool | Kegunaan terbaik | Ciri prompt | Resolusi output | Catatan |
 |------|---------|------------|-----------|------|
-| **Flux (ComfyUI)** | 电影级静帧、概念图 | 自然语言 prompt，对质感和光照理解最好 | 1024-2048px | 对人脸的理解不如 SDXL 精细 |
-| **SDXL (ComfyUI)** | 角色设计、风格化图像 | 标签式 prompt + 权重语法 | 1024×1024 | 需要 negative prompt |
-| **SD1.5 (ComfyUI)** | 快速出图、低显存 | 标签式 prompt，需要更多引导 | 512×768 | 画质上限低，角色一致性难 |
-| **Midjourney** | 创意概念、氛围图 | 自然语言 + 参数（--ar, --style） | 1024-2048px | 可控性低，适合探索方向 |
-| **DALL-E 3** | 快速验证、文字渲染 | 自然语言，文字理解最好 | 1024×1024 | 风格化能力弱于 Flux |
-| **ChatGPT Image (GPT-4o)** | 文字渲染、多轮编辑、对话式出图 | 自然语言，支持对话迭代修改，文字渲染最强 | 1024×1024 / 1024×1536 | 风格化偏保守；多轮编辑是核心优势 |
-| **Nano Banana (Google)** | 商业实拍人像三视图、产品瓶身与精准中文贴标、多参考图编辑 | 自然语言，写实感强，**中文文字渲染极佳、无水印** | 1K–4K（`gemini-nano-banana-2.1`） | 写实项目忌用 `concept art/Miyazaki` 等词防漂移 2D；内置免费通道有配额冷却 |
-| **Seedream 5.5 (火山方舟)** | 电影级实拍 VFX、流体焦散、多参考图分镜批量出图 | 中英文自然语言，支持 `ref:file://D:/...` 多图注入 | 2K–4K（16:9 推荐 `2560x1440` 无损 PNG） | 默认带右下角浅灰「AI生成」标识；批量须每镜独立目录改名 |
-| **即梦 (Jimeng/字节)** | 中文语义生图/生视频、社交媒体素材 | 中文自然语言，对中国元素理解好 | 1024-2048px | 视频生成能力突出；集成抖音生态 |
+| **Flux (ComfyUI)** | Still frame sinematik, gambar konsep | Prompt bahasa alami, pemahaman tekstur dan pencahayaan terbaik | 1024-2048px | Pemahaman wajah tidak sedetail SDXL |
+| **SDXL (ComfyUI)** | Desain karakter, gambar bergaya | Prompt gaya tag + sintaks bobot | 1024×1024 | Butuh negative prompt |
+| **SD1.5 (ComfyUI)** | Generate cepat, VRAM rendah | Prompt gaya tag, butuh lebih banyak panduan | 512×768 | Batas atas kualitas rendah, konsistensi karakter sulit |
+| **Midjourney** | Konsep kreatif, gambar suasana | Bahasa alami + parameter (--ar, --style) | 1024-2048px | Kontrolabilitas rendah, cocok untuk eksplorasi arah |
+| **DALL-E 3** | Validasi cepat, rendering teks | Bahasa alami, pemahaman teks terbaik | 1024×1024 | Kemampuan stilisasi lebih lemah dari Flux |
+| **ChatGPT Image (GPT-4o)** | Rendering teks, penyuntingan multi-putaran, generate gambar percakapan | Bahasa alami, mendukung modifikasi iteratif percakapan, rendering teks terkuat | 1024×1024 / 1024×1536 | Stilisasi cenderung konservatif; penyuntingan multi-putaran adalah keunggulan inti |
+| **Nano Banana (Google)** | Potret manusia real shoot komersial tiga tampak, badan botol produk dan label teks Mandarin presisi, penyuntingan multi-referensi | Bahasa alami, rasa realistis kuat, **rendering teks Mandarin sangat baik, tanpa watermark** | 1K–4K (`gemini-nano-banana-2.1`) | Proyek realistis hindari kata seperti `concept art/Miyazaki` untuk mencegah drift ke 2D; kanal gratis bawaan ada cooldown kuota |
+| **Seedream 5.5 (Volcengine Ark)** | VFX real shoot sinematik, kaustik fluida, generate storyboard multi-referensi secara massal | Bahasa alami Mandarin-Inggris, mendukung injeksi multi-gambar `ref:file://D:/...` | 2K–4K (16:9 disarankan `2560x1440` PNG lossless) | Secara default ada penanda abu-abu muda "AI-generated" di kanan bawah; generate massal wajib tiap shot direktori tersendiri dan ganti nama |
+| **Jimeng (Jimeng/ByteDance)** | Generate gambar/video semantik Mandarin, materi media sosial | Bahasa alami Mandarin, pemahaman elemen Tiongkok baik | 1024-2048px | Kemampuan generate video menonjol; terintegrasi ekosistem Douyin |
 
 ---
 
-## Prompt 模板
+## Template Prompt
 
-### 通用电影感模板（Flux/SDXL）
-
-```
-[主体描述], [环境], [灯光方案], [色调], [构图法], [画幅比例], [画质关键词]
-
-组成要素：
-1. 主体：什么 / 什么材质 / 什么状态 / 在做什么
-2. 环境：在哪里 / 什么天气 / 什么时间 / 什么氛围
-3. 灯光：主光源类型 + 方向 + 色温（详见 DP 的灯光方案模板）
-4. 色调：主色 hex 或颜色描述（详见 Art Director 的色调方案）
-5. 构图：构图法 + 镜头景别（详见 DP 的镜头词汇表）
-6. 画幅：16:9 / 9:16 / 1:1 / 2.39:1
-7. 画质：8K, cinematic, photorealistic, film grain, volumetric lighting
-```
-
-### 分镜图模板（每个 storyboard panel 一条）
+### Template sinematik umum (Flux/SDXL)
 
 ```
-[panel 编号]：[场景 slug]
-[主体] 在 [环境] 中，[动作]，[灯光] 来自 [方向]，[色调]，[景别]，[构图法]，[画幅比例]，电影级画面
+[deskripsi subjek], [lingkungan], [skema pencahayaan], [tone warna], [metode komposisi], [aspect ratio], [kata kunci kualitas gambar]
 
-示例：
-"Panel 03：s02_confrontation
-穿长款风衣的男性角色在巨型混凝土走廊中，侧身站立望向远方，单一橙色顶光从上方洒下产生长阴影，尘橙色+蓝黑色调，全景，三分法（人物在左1/3），2.39:1，电影级画面，volumetric dust particles"
+Elemen penyusun:
+1. Subjek: apa / bahan apa / keadaan apa / sedang melakukan apa
+2. Lingkungan: di mana / cuaca apa / waktu apa / suasana apa
+3. Pencahayaan: jenis sumber cahaya utama + arah + suhu warna (detail lihat template skema pencahayaan DP)
+4. Tone warna: hex warna utama atau deskripsi warna (detail lihat skema tone warna Art Director)
+5. Komposisi: metode komposisi + ukuran shot (detail lihat glosarium shot DP)
+6. Aspect ratio: 16:9 / 9:16 / 1:1 / 2.39:1
+7. Kualitas gambar: 8K, cinematic, photorealistic, film grain, volumetric lighting
 ```
 
-### 产品图模板
+### Template gambar storyboard (satu baris per panel storyboard)
 
 ```
-[产品名称/描述]，[材质关键词]，[角度]视角，[灯光]灯光，[背景]，产品摄影，商业广告，[画幅比例]，8K 高清
+[nomor panel]: [slug scene]
+[subjek] di dalam [lingkungan], [aksi], [pencahayaan] dari [arah], [tone warna], [ukuran shot], [metode komposisi], [aspect ratio], gambar sinematik
 
-材质关键词参考（VFX 材质库）：
-- 玻璃: glass material, caustics, transparent, refractive, clean edges
-- 金属: polished metal, chrome reflection, brushed aluminum, metallic sheen
-- 塑料: matte plastic, soft highlights, satin finish, smooth surface
-- 陶瓷: ceramic, matte glaze, subtle texture, warm white
+Contoh:
+"Panel 03: s02_confrontation
+Karakter laki-laki mengenakan trench coat panjang di dalam koridor beton raksasa, berdiri menyamping memandang ke kejauhan, satu cahaya atas oranye tunggal menyiram dari atas menghasilkan bayangan panjang, tone warna oranye debu + biru hitam, wide shot, rule of thirds (tokoh di 1/3 kiri), 2.39:1, gambar sinematik, volumetric dust particles"
 ```
 
-### 角色设计图模板
+### Template gambar produk
 
 ```
-[角色描述]，[年龄+性别]，[体型]，[发型+发色]，[服装风格]，[姿势]，[灯光]，[背景]，角色设计，概念艺术，[风格]
+[nama/deskripsi produk], [kata kunci bahan], sudut pandang [sudut], pencahayaan [pencahayaan], [latar], fotografi produk, iklan komersial, [aspect ratio], 8K HD
 
-示例：
-"25岁女性赛博朋克黑客，苗条体型，短发不对称染蓝色，穿着机能风黑色夹克+高领内搭，侧身站立查看全息投影手环，蓝色底光+品红色环境光，暗色背景，角色设计，概念艺术，cyberpunk style, character turnaround sheet"
+Referensi kata kunci bahan (pustaka bahan VFX):
+- Kaca: glass material, caustics, transparent, refractive, clean edges
+- Logam: polished metal, chrome reflection, brushed aluminum, metallic sheen
+- Plastik: matte plastic, soft highlights, satin finish, smooth surface
+- Keramik: ceramic, matte glaze, subtle texture, warm white
+```
+
+### Template gambar desain karakter
+
+```
+[deskripsi karakter], [usia+jenis kelamin], [bentuk tubuh], [gaya rambut+warna rambut], [gaya pakaian], [pose], [pencahayaan], [latar], desain karakter, seni konsep, [gaya]
+
+Contoh:
+"Perempuan hacker cyberpunk 25 tahun, bentuk tubuh ramping, rambut pendek asimetris dicat biru, mengenakan jaket hitam gaya techwear + inner turtleneck, berdiri menyamping memeriksa gelang hologram, cahaya bawah biru + cahaya lingkungan magenta, latar gelap, desain karakter, seni konsep, cyberpunk style, character turnaround sheet"
 ```
 
 ---
 
-## 参数速查
+## Referensi Cepat Parameter
 
-### Flux (ComfyUI) 推荐参数
+### Parameter yang disarankan Flux (ComfyUI)
 
-| 参数 | 推荐值 | 说明 |
+| Parameter | Nilai yang disarankan | Penjelasan |
 |------|--------|------|
-| **Steps** | 20-28 | 25 步是画质/速度平衡点 |
-| **CFG** | 3.5-5.0 | Flux 的 CFG 远低于 SDXL |
-| **Resolution** | 1024×576 (16:9) / 1024×1792 (9:16) | Flux 支持非 1:1 原生分辨率 |
-| **Sampler** | Euler / DPM++ 2M | Euler 最稳定 |
-| **Scheduler** | Simple / Beta | Simple 更快，Beta 细节稍好 |
+| **Steps** | 20-28 | 25 langkah adalah titik keseimbangan kualitas gambar/kecepatan |
+| **CFG** | 3.5-5.0 | CFG Flux jauh lebih rendah dari SDXL |
+| **Resolution** | 1024×576 (16:9) / 1024×1792 (9:16) | Flux mendukung resolusi native non-1:1 |
+| **Sampler** | Euler / DPM++ 2M | Euler paling stabil |
+| **Scheduler** | Simple / Beta | Simple lebih cepat, Beta detail sedikit lebih baik |
 
-### SDXL 推荐参数
+### Parameter yang disarankan SDXL
 
-| 参数 | 推荐值 | 说明 |
+| Parameter | Nilai yang disarankan | Penjelasan |
 |------|--------|------|
-| **Steps** | 25-40 | 高步数改善细节 |
-| **CFG** | 5-8 | 过高会过饱和/失真 |
-| **Resolution** | 1024×1024 (原生) / 896×1152 (9:16) | 非 1:1 需要 Hires fix |
-| **Sampler** | DPM++ 2M Karras / Euler A | DPM++ 细节好，Euler A 创意多 |
-| **Hires Fix** | 1.5-2x upscale + 15-20 steps | 非 1:1 画幅必须开启 |
+| **Steps** | 25-40 | Langkah tinggi memperbaiki detail |
+| **CFG** | 5-8 | Terlalu tinggi akan oversaturasi/distorsi |
+| **Resolution** | 1024×1024 (native) / 896×1152 (9:16) | Non-1:1 butuh Hires fix |
+| **Sampler** | DPM++ 2M Karras / Euler A | DPM++ detail baik, Euler A kreativitas banyak |
+| **Hires Fix** | 1.5-2x upscale + 15-20 steps | Aspect ratio non-1:1 wajib diaktifkan |
 
-### SD1.5 推荐参数
+### Parameter yang disarankan SD1.5
 
-| 参数 | 推荐值 | 说明 |
+| Parameter | Nilai yang disarankan | Penjelasan |
 |------|--------|------|
-| **Steps** | 20-30 | 30 步以上收益递减 |
-| **CFG** | 7-9 | SD1.5 需要较高 CFG |
-| **Resolution** | 512×768 (竖) / 768×512 (横) | 原生最佳分辨率 |
-| **Hires Fix** | 必须开启 | 直接生成高分辨率会多头/多肢 |
+| **Steps** | 20-30 | Di atas 30 langkah hasilnya menurun |
+| **CFG** | 7-9 | SD1.5 butuh CFG lebih tinggi |
+| **Resolution** | 512×768 (vertikal) / 768×512 (horizontal) | Resolusi native terbaik |
+| **Hires Fix** | Wajib diaktifkan | Generate resolusi tinggi langsung akan berkepala/beranggota banyak |
 
 ---
 
-## 负面提示词策略
+## Strategi Negative Prompt
 
-### 通用 Negative Prompt（SDXL/SD1.5）
+### Negative Prompt umum (SDXL/SD1.5)
 
 ```
 ugly, deformed, blurry, low quality, bad anatomy, extra limbs, 
@@ -118,42 +118,42 @@ out of frame, cropped, jpeg artifacts, bad proportions,
 duplicate, cloned face, extra fingers, mutated hands
 ```
 
-> Flux 通常不需要 negative prompt（Flux 对负面提示词不敏感）。如果 Flux 出图有问题，调整 CFG 比加负面词更有效。
+> Flux biasanya tidak butuh negative prompt (Flux tidak sensitif terhadap negative prompt). Jika hasil gambar Flux bermasalah, menyesuaikan CFG lebih efektif daripada menambah kata negatif.
 
-### 场景专属负面提示词
+### Negative prompt khusus skenario
 
-| 场景 | 追加 Negative |
+| Skenario | Tambahan Negative |
 |------|--------------|
-| 棚拍广告 | `cluttered background, harsh shadows, uneven lighting, amateur snapshot` |
-| 产品演示 | `blurry product, distorted shape, wrong color, reflection artifacts` |
-| LOGO 演绎 | `unreadable text, wrong font, messy background, low contrast` |
+| Iklan studio | `cluttered background, harsh shadows, uneven lighting, amateur snapshot` |
+| Demo produk | `blurry product, distorted shape, wrong color, reflection artifacts` |
+| Penampilan LOGO | `unreadable text, wrong font, messy background, low contrast` |
 | sci-fi | `cartoon, anime, illustration, low poly, video game graphics, unreal engine look` |
-| 角色设计 | `asymmetrical face, crossed eyes, bad hands, extra fingers, inconsistent clothing` |
+| Desain karakter | `asymmetrical face, crossed eyes, bad hands, extra fingers, inconsistent clothing` |
 
 ---
 
-## 提示词质量检查
+## Pemeriksaan Kualitas Prompt
 
-- [ ] 包含 7 要素：主体 + 环境 + 灯光 + 色调 + 构图 + 画幅 + 画质
-- [ ] 灯光有明确方向（不是 "good lighting" 而是 "key light from top-left"）
-- [ ] 色调有颜色词（不是 "nice colors" 而是 "warm amber tones"）
-- [ ] 构图有具体方法（不是 "good composition" 而是 "rule of thirds"）
-- [ ] 画质关键词 ≤ 5 个（不要堆砌 "8K, 4K, HD, high quality, ultra detailed, masterpiece"）
-- [ ] 负面提示词只针对已知问题（不要泛泛写 "bad, ugly, worst"）
-- [ ] 如果是产品图 → 产品名/材质/角度/背景都明确
-- [ ] 如果是角色 → 年龄/性别/体型/发型/服装/姿势都描述
+- [ ] Memuat 7 elemen: subjek + lingkungan + pencahayaan + tone warna + komposisi + aspect ratio + kualitas gambar
+- [ ] Pencahayaan punya arah jelas (bukan "good lighting" melainkan "key light from top-left")
+- [ ] Tone warna punya kata warna (bukan "nice colors" melainkan "warm amber tones")
+- [ ] Komposisi punya metode konkret (bukan "good composition" melainkan "rule of thirds")
+- [ ] Kata kunci kualitas gambar ≤ 5 (jangan menumpuk "8K, 4K, HD, high quality, ultra detailed, masterpiece")
+- [ ] Negative prompt hanya menyasar masalah yang diketahui (jangan asal menulis "bad, ugly, worst")
+- [ ] Jika gambar produk → nama produk/bahan/sudut/latar semuanya jelas
+- [ ] Jika karakter → usia/jenis kelamin/bentuk tubuh/gaya rambut/pakaian/pose semuanya dideskripsikan
 
 ---
 
-## Agent 注入 Prompt 段落
+## Paragraf Prompt Injeksi Agent
 
 ```
-当你需要生成 AI 图像时：
+Ketika kamu perlu generate gambar AI:
 
-1. 从对应的场景文档/角色文档中提取 prompt 模板
-2. 填充 7 要素（主体+环境+灯光+色调+构图+画幅+画质）
-3. 根据目标工具选择参数（Flux: steps=25, CFG=4 / SDXL: steps=30, CFG=6）
-4. SDXL/SD1.5 添加通用 negative prompt
-5. 调用 image_gen 工具生成
-6. 生成后检查是否符合 prompt 描述（不要假设生成成功）
+1. Ekstrak template prompt dari dokumen skenario/dokumen karakter yang bersesuaian
+2. Isi 7 elemen (subjek+lingkungan+pencahayaan+tone warna+komposisi+aspect ratio+kualitas gambar)
+3. Pilih parameter menurut tool target (Flux: steps=25, CFG=4 / SDXL: steps=30, CFG=6)
+4. SDXL/SD1.5 tambahkan negative prompt umum
+5. Panggil tool image_gen untuk generate
+6. Setelah generate periksa apakah sesuai deskripsi prompt (jangan berasumsi generate berhasil)
 ```

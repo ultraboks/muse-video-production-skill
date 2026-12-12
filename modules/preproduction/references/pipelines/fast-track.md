@@ -1,116 +1,116 @@
-# 快速管线 — Fast-Track Pipeline（3 阶段）
+# Pipeline Cepat — Fast-Track Pipeline (3 tahap)
 
-> **定位**：标准管线的加速变体。合并阶段以减少轮次和审核次数。仍遵守宪法——Director 不跳过，产出写入 Project State JSON。
-> **适用条件**：1-2 场景 / 无角色设定 / 用户催快 / 已提供完整 brief。
-> **决策阈值**：满足 ≥2 条适用条件 → 自动激活快速管线。
+> **Posisi**: Varian percepatan dari pipeline standar. Menggabungkan tahap untuk mengurangi jumlah putaran dan peninjauan. Tetap mematuhi konstitusi — Director tidak dilewati, hasil ditulis ke Project State JSON.
+> **Kondisi penggunaan**: 1-2 scene / tanpa penetapan karakter / pengguna minta cepat / brief lengkap sudah diberikan.
+> **Ambang keputusan**: memenuhi ≥2 kondisi penggunaan → pipeline cepat aktif otomatis.
 
 ---
 
-## 适用条件检测（Agent 路由用）
+## Deteksi kondisi penggunaan (untuk routing Agent)
 
 ```python
-# Agent 在路由时评估以下条件，满足 ≥2 条 → fast-track
+# Agent mengevaluasi kondisi berikut saat routing, memenuhi ≥2 → fast-track
 conditions = [
-    scene_count <= 2,                # 场景数 ≤ 2
-    not has_characters,              # 无角色设定需求
-    user_wants_fast,                 # 用户说"快点/简单点/随便搞"
-    user_provided_full_brief,        # 用户已在请求中给出了完整 brief
+    scene_count <= 2,                # jumlah scene ≤ 2
+    not has_characters,              # tidak perlu penetapan karakter
+    user_wants_fast,                 # pengguna bilang "cepat / yang simpel saja / terserah"
+    user_provided_full_brief,        # pengguna sudah memberi brief lengkap di permintaan
 ]
 ```
 
 ---
 
-## 阶段合并策略
+## Strategi penggabungan tahap
 
 ```
-标准 8 阶段:  1 → 2 → 3 → 4 → 5 → 6 → 7 → 7.5
+Standar 8 tahap:  1 → 2 → 3 → 4 → 5 → 6 → 7 → 7.5
 
-快速 3 阶段:  1 → [2+3+4 合并] → [5+6+7 合并]
+Cepat 3 tahap:    1 → [2+3+4 digabung] → [5+6+7 digabung]
 
-合并逻辑:
-  阶段A（一组产出 + 一次审核）= Phase 2+3+4 合并（Writer + Art Director + DP 并行）
-  阶段B（一组产出 + 一次审核）= Phase 5+6+7 合并（Sound + Storyboard + Assembly）
+Logika penggabungan:
+  Tahap A (satu set hasil + satu kali peninjauan) = Phase 2+3+4 digabung (Writer + Art Director + DP paralel)
+  Tahap B (satu set hasil + satu kali peninjauan) = Phase 5+6+7 digabung (Sound + Storyboard + Assembly)
 ```
 
 ---
 
-## 阶段 A：「一稿过」内容+视觉+脚本
+## Tahap A: "Sekali jadi" konten + visual + skrip
 
-| 维度 | 内容 |
+| Dimensi | Isi |
 |------|------|
-| **激活角色** | Writer + Art Director + DP（并行产出）→ Director（一次性审核） |
-| **触发条件** | Phase 1 用户确认方向后 |
-| **输入** | director_notes.vision, project.*（来自 Phase 1） |
-| **产出** | script.logline, script.synopsis, script.scenes[]（含对白+动作）, visual_dev.*（色调+风格+场景搭建）, cinematography.shot_list[]（每个场景的镜头） |
-| **Director 审核** | ✅ 审核一次（合并后审核） |
-| **Loop 规则** | 1 轮修改（不是 2 轮） |
+| **Peran aktif** | Writer + Art Director + DP (hasil paralel) → Director (peninjauan sekali) |
+| **Kondisi pemicu** | Setelah pengguna mengonfirmasi arah di Phase 1 |
+| **Input** | director_notes.vision, project.* (dari Phase 1) |
+| **Hasil** | script.logline, script.synopsis, script.scenes[] (termasuk dialog + aksi), visual_dev.* (palet warna + gaya + penataan scene), cinematography.shot_list[] (shot untuk tiap scene) |
+| **Peninjauan Director** | ✅ Ditinjau sekali (peninjauan setelah digabung) |
+| **Aturan loop** | 1 putaran revisi (bukan 2 putaran) |
 
-### 操作序列
+### Urutan operasi
 
-1. **Director 先将 vision brief 分发给 3 个角色**（一次性分发，不等结果）
-2. Writer 加载 `references/roles/writer.md` → 产出 logline + synopsis + 场景+对白
-3. Art Director 加载 `references/roles/art-director.md` → 产出色调方案 + 风格方向
-4. DP 加载 `references/roles/dp.md` → 产出镜头方案 + 灯光方向
-5. **注意**：3 个角色并行执行——他们各自只读 `director_notes.vision`，不互相等待
-6. Director 收集 3 份产出 → 一次性审核（按 director.md 审核标准）
-   - **Approve** → 进入阶段 B
-   - **Revise（1 轮）** → 标注问题，角色修改后重交 → Director 必须 approve
-   - **Reject** → 回到 Phase 1 重写 vision
+1. **Director membagikan vision brief ke 3 peran lebih dulu** (sekali bagikan, tidak menunggu hasil)
+2. Writer memuat `references/roles/writer.md` → menghasilkan logline + synopsis + scene + dialog
+3. Art Director memuat `references/roles/art-director.md` → menghasilkan skema palet warna + arah gaya
+4. DP memuat `references/roles/dp.md` → menghasilkan rancangan shot + arah pencahayaan
+5. **Catatan**: 3 peran berjalan paralel — masing-masing hanya membaca `director_notes.vision`, tidak saling menunggu
+6. Director mengumpulkan 3 hasil → meninjau sekali (menurut standar peninjauan director.md)
+   - **Approve** → masuk Tahap B
+   - **Revise (1 putaran)** → tandai masalah, peran merevisi lalu menyerahkan lagi → Director harus approve
+   - **Reject** → kembali ke Phase 1, tulis ulang vision
 
-### 并行规则
+### Aturan paralel
 
-| 规则 | 说明 |
+| Aturan | Penjelasan |
 |------|------|
-| **共享输入** | 3 个角色都只读 `director_notes.vision` + `project.*`。不读彼此产出 |
-| **冲突处理** | 若 Writer 说「亲密特写」而 DP 说「广角远景」→ Director 在审核时裁决，选其一，不改回 |
-| **独立性** | 遵循宪法原则 2：角色文件不互引，产出不互等 |
-| **工具调用** | Art Director 可在此阶段调用 `image_gen` 生成 moodboard（如果触发条件允许） |
+| **Input bersama** | Ketiga peran hanya membaca `director_notes.vision` + `project.*`. Tidak membaca hasil satu sama lain |
+| **Penanganan konflik** | Jika Writer bilang "close-up intim" sedangkan DP bilang "wide shot sudut lebar" → Director memutuskan saat peninjauan, pilih salah satu, tidak dikembalikan |
+| **Kemandirian** | Mengikuti prinsip konstitusi 2: file peran tidak saling merujuk, hasil tidak saling menunggu |
+| **Pemanggilan tool** | Art Director boleh memanggil `image_gen` di tahap ini untuk membuat moodboard (jika kondisi pemicunya mengizinkan) |
 
 ---
 
-## 阶段 B：声音+分镜+组装
+## Tahap B: Suara + storyboard + perakitan
 
-| 维度 | 内容 |
+| Dimensi | Isi |
 |------|------|
-| **激活角色** | Sound Designer + VFX → Storyboard 组装 → Director（一次性审核） |
-| **触发条件** | 阶段 A Director 审核通过 |
-| **输入** | 完整 Project State（含 script.* + visual_dev.* + cinematography.*） |
-| **产出** | sound.* + storyboard.panels[] + creative_pack（完整） |
-| **Director 审核** | ✅ 终审（合并后审核） |
-| **Loop 规则** | 1 轮修改 |
+| **Peran aktif** | Sound Designer + VFX → perakitan Storyboard → Director (peninjauan sekali) |
+| **Kondisi pemicu** | Peninjauan Director di Tahap A lolos |
+| **Input** | Project State lengkap (termasuk script.* + visual_dev.* + cinematography.*) |
+| **Hasil** | sound.* + storyboard.panels[] + creative_pack (lengkap) |
+| **Peninjauan Director** | ✅ Peninjauan akhir (peninjauan setelah digabung) |
+| **Aturan loop** | 1 putaran revisi |
 
-### 操作序列
+### Urutan operasi
 
-1. Sound Designer 读取 script.scenes[] → 产出 sound.* 方向
-2. VFX 加载 `references/roles/vfx.md` → 标注特效到 storyboard panels
-3. 组装 storyboard：为每个场景生成 1-2 个关键 panel（标准管线是 1-3 个，快速管线减半）
-4. Director 终审：全量产出是否自洽？
-   - **Approve** → 组装 Creative Pack
-   - **Revise（1 轮）** → 标注后修改重交
+1. Sound Designer membaca script.scenes[] → menghasilkan arah sound.*
+2. VFX memuat `references/roles/vfx.md` → menandai efek khusus ke storyboard panels
+3. Merakit storyboard: buat 1-2 panel kunci per scene (pipeline standar 1-3, pipeline cepat separuhnya)
+4. Director meninjau akhir: apakah seluruh hasil konsisten?
+   - **Approve** → rakit Creative Pack
+   - **Revise (1 putaran)** → tandai lalu revisi dan serahkan lagi
 
 ---
 
-## 与标准管线的差异速查
+## Perbedaan dengan pipeline standar (ringkasan cepat)
 
-| 维度 | 标准管线 | 快速管线 |
+| Dimensi | Pipeline standar | Pipeline cepat |
 |------|---------|---------|
-| 阶段数 | 8 | 3 |
-| Phase 2-4 关系 | 串行，各审一次 | 合并，并行产出，审一次 |
-| 修改轮数上限 | 2 轮 | 1 轮 |
-| 分镜 panel 数/场景 | 1-3 个 | 1-2 个 |
-| 调用 image_gen | 可选（Phase 3 + Phase 6） | 仅阶段 A 一次 |
-| 导出文件 | HTML + Excel 双格式 | 默认仅 JSON，用户要时再导出 |
-| 适用场景 | 复杂项目 | 简单需求 |
-| Director 参与度 | 每个阶段审核 | 3 次审核（Phase 1 + 阶段 A + 阶段 B） |
+| Jumlah tahap | 8 | 3 |
+| Relasi Phase 2-4 | Berurutan, masing-masing ditinjau sekali | Digabung, hasil paralel, ditinjau sekali |
+| Batas putaran revisi | 2 putaran | 1 putaran |
+| Jumlah panel storyboard/scene | 1-3 | 1-2 |
+| Pemanggilan image_gen | Opsional (Phase 3 + Phase 6) | Hanya sekali di Tahap A |
+| File ekspor | Format ganda HTML + Excel | Default hanya JSON, ekspor saat pengguna meminta |
+| Skenario penggunaan | Proyek kompleks | Kebutuhan sederhana |
+| Keterlibatan Director | Meninjau tiap tahap | 3 kali peninjauan (Phase 1 + Tahap A + Tahap B) |
 
 ---
 
-## 降级规则
+## Aturan penurunan tingkat
 
-如快速管线执行过程中出现以下情况 → **自动降级为标准管线**：
+Jika selama pipeline cepat berjalan muncul keadaan berikut → **otomatis turun ke pipeline standar**:
 
-- Director 在阶段 A 审核时发现超过 3 处需要修改 → 「创意复杂度超过快速管线能力，降级为标准管线，回到 Phase 2」
-- 用户在阶段 A 审核后说「再改一下」超过 1 次 → 降级
-- 用户中途追加需求（如「加一个角色」「再加一个场景」）→ 降级
+- Director saat meninjau Tahap A menemukan lebih dari 3 hal yang perlu direvisi → "Kompleksitas kreatif melampaui kemampuan pipeline cepat, turun ke pipeline standar, kembali ke Phase 2"
+- Pengguna setelah peninjauan Tahap A bilang "ubah lagi" lebih dari 1 kali → turun tingkat
+- Pengguna di tengah jalan menambah kebutuhan (mis. "tambah satu karakter", "tambah satu scene lagi") → turun tingkat
 
-降级时：已完成的部分保留在 Project State JSON 中（标记 `_meta.pipeline: "fast-track→default"`），从标准管线的对应阶段继续。
+Saat turun tingkat: bagian yang sudah selesai dipertahankan di Project State JSON (ditandai `_meta.pipeline: "fast-track→default"`), lanjut dari tahap yang bersesuaian di pipeline standar.

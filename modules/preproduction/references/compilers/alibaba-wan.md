@@ -1,6 +1,6 @@
 ---
 id: "alibaba-wan"
-name: "阿里通义万相 Wan（2.6 / 2.7+ · DashScope）"
+name: "Alibaba Tongyi Wanxiang Wan (2.6 / 2.7+ · DashScope)"
 provider: "alibaba-dashscope"
 models:
   - "wan2.7-i2v"
@@ -14,7 +14,7 @@ supported_channels:
   - "api_bundle"
   - "studio_runbook"
   - "agent_handoff"
-prompt_style: "Wan I2V/R2V 子路由 + characterN 位置标签 / Multi-Shot"
+prompt_style: "Sub-routing Wan I2V/R2V + label posisi characterN / Multi-Shot"
 capabilities:
   min_duration: 5
   max_duration: 15
@@ -33,40 +33,40 @@ capabilities:
   supports_video_ref: true
   billing_unit: "seconds"
   currency: "CNY"
-best_for: "中文语义理解、I2V 首尾帧与 R2V 角色参考灵活分流、原生多镜（Multi-Shot）与高性价比 API"
+best_for: "Pemahaman semantik bahasa Mandarin, pemisahan fleksibel first/last frame I2V dan referensi karakter R2V, multi-shot native (Multi-Shot), dan API yang hemat biaya"
 ---
 
-# 模型适配：阿里通义万相 Wan（2.6 / 2.7+ · DashScope）
+# Adaptasi Model: Alibaba Tongyi Wanxiang Wan (2.6 / 2.7+ · DashScope)
 
-> **模型族**：`wan2.7-i2v`（首帧/首尾帧/续写）｜`wan2.7-r2v`（多参考生视频）｜`wan2.6-*`
-> **平台**：阿里云百炼 Model Studio / DashScope｜**默认载体**：`api_bundle`（异步 REST）
-> **实测状态**：📄 文档核实·未实测（2026-12-08 按官方文档整理；首镜试跑后升 ✅ 实测）
+> **Keluarga Model**: `wan2.7-i2v` (first frame / first+last frame / kelanjutan)｜`wan2.7-r2v` (video dari multi-referensi)｜`wan2.6-*`
+> **Platform**: Alibaba Cloud Bailian Model Studio / DashScope｜**Channel Default**: `api_bundle` (REST asinkron)
+> **Status Pengujian**: 📄 Terverifikasi dokumen · belum teruji (disusun berdasarkan dokumentasi resmi pada 2026-12-08; naik ke ✅ Teruji setelah trial shot pertama)
 
 ---
 
-## 1. 核心架构特色：逐镜自动子模型路由（`sub_model`）
+## 1. Ciri Arsitektur Inti: Routing Sub-Model Otomatis per Shot (`sub_model`)
 
-通义万相 API 按任务形态拆分子模型，编译器须根据每镜的 `shot_intent` 与资产自动决定 `shots[].sub_model`：
+API Tongyi Wanxiang membagi sub-model menurut bentuk tugas; compiler harus menentukan `shots[].sub_model` secara otomatis berdasarkan `shot_intent` dan aset tiap shot:
 
-| 镜头特征 / `shot_intent` | 自动路由 `sub_model` | 关键输入字段 |
+| Ciri Shot / `shot_intent` | Routing Otomatis `sub_model` | Field Input Kunci |
 |---|---|---|
-| 有锁定首帧（或首+尾帧），重构图保真（`first_frame_lock`） | **`wan2.7-i2v`** | `first_image_url` + 可选 `last_image_url` + 可选 `audio_url` |
-| 有 1–5 张角色/产品/视频参考，需自由演绎动作（`subject_fidelity`） | **`wan2.7-r2v`** | `reference_urls[]`（≤5 混合图/视频）+ **Prompt 必须写位置标签** |
-| 纯文生无参考图（`free_generation`） | **`wan2.6-t2v`**（或万相最新 T2V） | `prompt` + 可选 `shot_type: "multi"` |
+| Ada first frame terkunci (atau first+last frame), mengutamakan fidelitas komposisi (`first_frame_lock`) | **`wan2.7-i2v`** | `first_image_url` + `last_image_url` opsional + `audio_url` opsional |
+| Ada 1–5 referensi karakter/produk/video, perlu interpretasi aksi yang bebas (`subject_fidelity`) | **`wan2.7-r2v`** | `reference_urls[]` (≤5 campuran gambar/video) + **prompt wajib menulis label posisi** |
+| Murni text-to-video tanpa gambar referensi (`free_generation`) | **`wan2.6-t2v`** (atau T2V Wanxiang terbaru) | `prompt` + `shot_type: "multi"` opsional |
 
 ---
 
-## 2. Prompt 编译方言
+## 2. Dialek Kompilasi Prompt
 
-### 2.1 R2V 强制规则：位置引用标签（`character1` / `character2`）
-当 `sub_model` 路由到 `wan2.7-r2v` / `wan2.6-r2v` 时，**所有传入 `reference_urls[]` 的参考主体必须在 Prompt 中按顺序显式点名**，否则模型会忽略对应参考图：
-- `reference_urls[0]` → Prompt 中写 `character1`（并在 `ordered_assets[0].model_slot` 记为 `character1`）；
-- `reference_urls[1]` → Prompt 中写 `character2`；
-- 示例：
+### 2.1 Aturan Wajib R2V: Label Referensi Posisi (`character1` / `character2`)
+Saat `sub_model` di-routing ke `wan2.7-r2v` / `wan2.6-r2v`, **semua subjek referensi yang dimasukkan ke `reference_urls[]` wajib disebut secara eksplisit di prompt sesuai urutannya**, jika tidak model akan mengabaikan gambar referensi terkait:
+- `reference_urls[0]` → di prompt tulis `character1` (dan catat sebagai `character1` di `ordered_assets[0].model_slot`);
+- `reference_urls[1]` → di prompt tulis `character2`;
+- Contoh:
   `character1 sits at a warm wooden cafe table sipping espresso. Slow dolly in. Cut to character2 pushing open the glass door and smiling at character1.`
 
-### 2.2 原生多镜模式（`shot_intent: "multi_shot"`）
-当多个连续短 panel 打包为单次 10–15s 生成时，在参数设置 `"shot_type": "multi"`，Prompt 采用时间戳分镜结构：
+### 2.2 Mode Multi-Shot Native (`shot_intent: "multi_shot"`)
+Saat beberapa panel pendek berurutan dikemas menjadi satu generasi 10–15s, atur parameter `"shot_type": "multi"`, dan prompt memakai struktur storyboard bertimestamp:
 ```text
 Overall visual tone: <style & lighting>.
 Shot 1 [0-4s] Wide tracking shot: character1 walking down a rain-slicked neon alley.
@@ -74,30 +74,30 @@ Shot 2 [4-8s] Close-up shot: character1 pauses and looks up, neon reflections in
 Shot 3 [8-12s] High-angle crane up revealing the cyberpunk skyline.
 ```
 
-### 2.3 I2V 运动优先模式（`prompt_mode: "motion_first"`）
-走 `wan2.7-i2v` 首帧锁定时，中/英文均可（中文项目直接输出精准中文或双语，避免文化意象翻译失真），专注描述镜头运动、物理动态与起止过渡。
+### 2.3 Mode Motion-First I2V (`prompt_mode: "motion_first"`)
+Saat memakai penguncian first frame `wan2.7-i2v`, bahasa Mandarin/Inggris sama-sama bisa (untuk proyek berbahasa Mandarin, keluarkan langsung bahasa Mandarin yang presisi atau dwibahasa, hindari distorsi terjemahan citra budaya), fokus mendeskripsikan gerakan kamera, dinamika fisik, dan transisi awal-akhir.
 
 ---
 
-## 3. 能力约束与地域端点
+## 3. Batasan Kemampuan dan Endpoint Wilayah
 
-| 维度 | 约束 | 说明 |
+| Dimensi | Batasan | Keterangan |
 |---|---|---|
-| **地域端点** | 北京 `cn-beijing` / 新加坡 `ap-southeast-1` | ⚠️ API Key 与地域强绑定，混用必报鉴权失败 |
-| **异步请求头** | **必须携带** `X-DashScope-Async: enable` | 省略则请求失败；提交返回 `task_id` 后轮询 `GET` 至 `SUCCEEDED` |
-| **分辨率写法** | **大写 `P`**：`720P` / `1080P` | 注意与 Seedance 小写 `1080p` 区分 |
-| **资产传输** | 公网可达 HTTP/HTTPS URL（推荐阿里云 OSS） | 本地文件须先上传 OSS，并登记 `file_registry[].remote_refs.oss_url` |
-| **音频输入** | `audio_url` 支持自定义音轨与多语种口型同步 | 也可开启原生音画同步 |
+| **Endpoint wilayah** | Beijing `cn-beijing` / Singapura `ap-southeast-1` | ⚠️ API Key terikat kuat ke wilayah; pemakaian campur pasti memicu kegagalan autentikasi |
+| **Header request asinkron** | **Wajib membawa** `X-DashScope-Async: enable` | Jika dihilangkan request gagal; setelah submit mengembalikan `task_id`, lakukan polling `GET` sampai `SUCCEEDED` |
+| **Penulisan resolusi** | **Huruf besar `P`**: `720P` / `1080P` | Perhatikan bedanya dengan huruf kecil `1080p` di Seedance |
+| **Transfer aset** | URL HTTP/HTTPS yang bisa diakses publik (direkomendasikan Alibaba Cloud OSS) | File lokal harus diunggah dulu ke OSS, dan didaftarkan di `file_registry[].remote_refs.oss_url` |
+| **Input audio** | `audio_url` mendukung trek audio kustom dan sinkronisasi bibir multibahasa | Sinkronisasi audio-visual native juga bisa diaktifkan |
 
 ---
 
-## 4. 执行模板（`api_bundle`）
+## 4. Template Eksekusi (`api_bundle`)
 
-### 4.1 端点与请求头
-- **北京区**：`POST https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis`（或专属工作空间域 `https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis`）
-- **Headers**：`Authorization: Bearer <DASHSCOPE_API_KEY>`、`Content-Type: application/json`、`X-DashScope-Async: enable`
+### 4.1 Endpoint dan Header Request
+- **Wilayah Beijing**: `POST https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis` (atau domain workspace khusus `https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis`)
+- **Headers**: `Authorization: Bearer <DASHSCOPE_API_KEY>`, `Content-Type: application/json`, `X-DashScope-Async: enable`
 
-### 4.2 I2V 首尾帧载荷（`wan2.7-i2v`）
+### 4.2 Payload First/Last Frame I2V (`wan2.7-i2v`)
 ```json
 {
   "model": "wan2.7-i2v",
@@ -114,7 +114,7 @@ Shot 3 [8-12s] High-angle crane up revealing the cyberpunk skyline.
 }
 ```
 
-### 4.3 R2V 多参考载荷（`wan2.7-r2v`）
+### 4.3 Payload Multi-Referensi R2V (`wan2.7-r2v`)
 ```json
 {
   "model": "wan2.7-r2v",
@@ -137,10 +137,10 @@ Shot 3 [8-12s] High-angle crane up revealing the cyberpunk skyline.
 
 ---
 
-## 5. 成本估算与陷阱
+## 5. Estimasi Biaya dan Jebakan
 
-- **计费落点**：按秒 × 分辨率计费，写入 `cost_estimate: { "unit": "seconds", "amount": <duration>, "currency": "CNY", "approx_display": "DashScope 按秒计费（<sub_model> · <resolution> · <duration>s）" }`。
-- **常见陷阱**：
-  1. R2V 传了 `reference_urls` 但 Prompt 里漏写 `character1` → 参考图不生效；
-  2. 忘记加 `X-DashScope-Async: enable` → 接口直接拒绝同步调用；
-  3. 传了本地路径而非公网/OSS URL → 下载失败（在 `upload_steps[]` 提示 OSS 上传命令）。
+- **Titik penagihan**: ditagih per detik × resolusi, ditulis ke `cost_estimate: { "unit": "seconds", "amount": <duration>, "currency": "CNY", "approx_display": "DashScope ditagih per detik (<sub_model> · <resolution> · <duration>s)" }`.
+- **Jebakan umum**:
+  1. R2V sudah memasukkan `reference_urls` tapi prompt lupa menulis `character1` → gambar referensi tidak berlaku;
+  2. Lupa menambahkan `X-DashScope-Async: enable` → antarmuka langsung menolak panggilan sinkron;
+  3. Memasukkan path lokal, bukan URL publik/OSS → unduhan gagal (beri petunjuk perintah unggah OSS di `upload_steps[]`).

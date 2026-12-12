@@ -1,184 +1,184 @@
-# 生图模型路由与适配 — Image-Gen Routing
+# Routing & Adaptasi Model Generate Gambar — Image-Gen Routing
 
-> **角色**：生图模型选择与参数适配中枢 —— 选择流程 + 适配章节（每模型一节，标题即注册）+ 参考图注入规则。首次生图前决定「用哪个模型、带哪些参考图、什么参数」。
-> **边界**：本文件定义选择与参数规范（含已验证命令模板）；实际生图调用由 Agent 在 Phase 3.5 / 6 / 7 序列中执行（调用用户配置的工具）。不持有执行逻辑。
-> **被依赖**：`pipelines/default.md`（Phase 3 步骤 4 / 3.5 / 6 步骤 5 / 7 选项 C）
-> **宪法位置**：`references/image-gen-routing.md` — 交叉关注点，放 references 根目录（镜像 `model-compiler.md` 的多模型适配模式）。
-> **最后更新**：2026-12-09 | v0.37.1
-
----
-
-## 生图模型选择（流程）
-
-> 与 Phase 7.5 视频侧 `model-compiler.md` §模型选择 同构：**先选模型，再生成**；已适配列表从本文「适配：<模型名>」章节标题解析。
-
-**触发时机**：首次生图前——通常 Phase 3.5 步骤 0；若 3.5 被跳过（image_gen 不可用或用户要求跳过），顺延至最早的生成点（Phase 3 步骤 4 / Phase 6 步骤 5）随首次生成触发。选择结果跨 Phase 复用，不重复询问（除用户主动更换）。
-
-1. **探测可用能力**（当前会话环境）：
-   - `arkcli`（`arkcli auth status` → `logged_in: true` 时可用；模型 = profile 默认 or 用户指定）
-   - ComfyUI（本地，用户声明或探测）
-   - 会话内可用生图工具（以实际环境为准）
-   - 用户指定（含自备工具）
-2. **展示候选**：≤3 个 + 「其他（告诉我模型/工具名）」+ 「帮我推荐」
-3. **询问规则**：
-   - 候选 ≥2 → **显式询问**；仅 1 个 → 告知并确认，不追问
-   - 探测不到 → 直接询问用户「你配置/打算用哪个生图工具或模型？」
-   - 「帮我推荐」→ 按项目特征推荐：本地免费优先 ComfyUI；云端质量 → Seedream；快速原型 → 轻量工具
-4. **路由**：命中「适配：<模型名>」章节 → 载入参数；**无适配章节 → 走 §未适配模型处理**
-5. **落点**：写入 Project State `image_gen.target_model`（+ `_meta.selected_phase`）
+> **Peran**: Pusat pemilihan model generate gambar dan adaptasi parameter —— alur pemilihan + bab adaptasi (satu bab per model, judul bab = registrasi) + aturan injeksi gambar referensi. Sebelum generate gambar pertama, putuskan "model apa yang dipakai, gambar referensi apa saja yang dibawa, parameter apa".
+> **Batasan**: File ini mendefinisikan spesifikasi pemilihan dan parameter (termasuk template perintah yang sudah terverifikasi); pemanggilan generate gambar yang sebenarnya dijalankan Agent dalam urutan Phase 3.5 / 6 / 7 (memanggil tool yang dikonfigurasi pengguna). File ini tidak memegang logika eksekusi.
+> **Diandalkan oleh**: `pipelines/default.md` (Phase 3 langkah 4 / 3.5 / 6 langkah 5 / 7 opsi C)
+> **Posisi konstitusi**: `references/image-gen-routing.md` — cross-cutting concern, ditaruh di root references (mencerminkan pola adaptasi multi-model `model-compiler.md`).
+> **Terakhir diperbarui**: 2026-12-09 | v0.37.1
 
 ---
 
-## 未适配模型处理
+## Pemilihan Model Generate Gambar (Alur)
 
-> 「skill 没有已有参数的 → 查对应模型文档」（2026-09-28 裁定）。
+> Isomorfik dengan sisi video Phase 7.5 `model-compiler.md` §Pemilihan Model: **pilih model dulu, baru generate**; daftar yang sudah teradaptasi di-parse dari judul bab "Adaptasi: <nama model>" di dokumen ini.
 
-1. **Agent 读取官方文档**：`web_extract` / `browser_navigate` 打开模型官方文档
-2. **提炼五要素**：模型 ID / 调用方式（CLI / API）/ 参考图输入能力（张数 / 强度参数 / 输入类型）/ 尺寸与比例限制 / 关键参数
-3. **构建临时参数集**：按提炼结果组装调用模板，标注 **「📄 文档推断·未实测」**
-4. **首案例试跑**：最小成本生成 1 张 + 用户确认后，才进入批量生成
-5. **升级路径**：试跑通过后，可在后续迭代把参数固化回本文档的新「适配」章节（标注 ✅ 实测）
+**Waktu pemicu**: sebelum generate gambar pertama —— biasanya Phase 3.5 langkah 0; jika 3.5 dilewati (image_gen tidak tersedia atau pengguna minta lewati), digeser ke titik generate paling awal (Phase 3 langkah 4 / Phase 6 langkah 5) dan dipicu bersama generate pertama. Hasil pemilihan dipakai ulang lintas Phase, tidak ditanyakan berulang (kecuali pengguna aktif mengganti).
+
+1. **Deteksi kemampuan yang tersedia** (lingkungan sesi saat ini):
+   - `arkcli` (tersedia saat `arkcli auth status` → `logged_in: true`; model = default profile atau yang ditentukan pengguna)
+   - ComfyUI (lokal, dinyatakan pengguna atau terdeteksi)
+   - Tool generate gambar yang tersedia di dalam sesi (sesuai lingkungan nyata)
+   - Yang ditentukan pengguna (termasuk tool bawaan sendiri)
+2. **Tampilkan kandidat**: ≤3 + "Lainnya (beri tahu saya nama model/tool)" + "Bantu rekomendasikan"
+3. **Aturan bertanya**:
+   - Kandidat ≥2 → **tanyakan secara eksplisit**; hanya 1 → beri tahu dan konfirmasi, jangan tanya berulang
+   - Tidak terdeteksi apa pun → langsung tanyakan ke pengguna "tool atau model generate gambar apa yang kamu konfigurasi / rencanakan pakai?"
+   - "Bantu rekomendasikan" → rekomendasikan berdasarkan karakter proyek: lokal gratis utamakan ComfyUI; kualitas cloud → Seedream; prototipe cepat → tool ringan
+4. **Routing**: cocok dengan bab "Adaptasi: <nama model>" → muat parameternya; **tidak ada bab adaptasi → masuk §Penanganan Model Belum Teradaptasi**
+5. **Titik simpan**: tulis ke Project State `image_gen.target_model` (+ `_meta.selected_phase`)
 
 ---
 
-## 参考图注入规则
+## Penanganan Model Belum Teradaptasi
 
-> 生成时从顶层 `file_registry` 选择参考图注入（用途 → 参考图映射）；本地文件形式统一 `file://D:/<正斜杠路径>`（Seedream 见 §适配；其他模型按各自章节）。
+> "Yang skill belum punya parameternya → cek dokumentasi model terkait" (keputusan 2026-09-28).
 
-| 生成用途 | 注入的参考图 | 强度建议 |
+1. **Agent membaca dokumentasi resmi**: buka dokumentasi resmi model dengan `web_extract` / `browser_navigate`
+2. **Saring lima elemen**: ID model / cara pemanggilan (CLI / API) / kemampuan input gambar referensi (jumlah / parameter kekuatan / tipe input) / batasan ukuran dan rasio / parameter kunci
+3. **Bangun set parameter sementara**: rakit template pemanggilan dari hasil saringan, tandai **"📄 Inferensi dokumentasi · belum teruji"**
+4. **Uji coba kasus pertama**: generate 1 gambar dengan biaya minimum + setelah pengguna konfirmasi, baru masuk generate batch
+5. **Jalur peningkatan**: setelah uji coba lolos, parameter bisa dibakukan pada iterasi berikutnya menjadi bab "Adaptasi" baru di dokumen ini (tandai ✅ teruji)
+
+---
+
+## Aturan Injeksi Gambar Referensi
+
+> Saat generate, pilih gambar referensi dari `file_registry` tingkat atas untuk diinjeksi (pemetaan kegunaan → gambar referensi); bentuk file lokal diseragamkan `file://D:/<path dengan slash miring>` (Seedream lihat §Adaptasi; model lain mengikuti bab masing-masing).
+
+| Kegunaan generate | Gambar referensi yang diinjeksi | Saran kekuatan |
 |---------|-------------|---------|
-| 角色概念图 | 该角色的用户参考照片（role=reference_image，weight 0.8-1.0 的角色锚）；无用户照片 → 纯文字 | 按模型能力（ComfyUI IP-Adapter 0.6-0.8） |
-| 场景 moodboard | 该场景的实景参考图（用户 / 搜索，role=reference_image） | 0.5-0.7 语义 |
-| 分镜 panel（含角色） | 角色锚 refs + 场景 refs（多参考） | 角色高 / 场景中 |
-| 分镜 panel（空镜） | 场景 refs | 0.5-0.7 语义 |
-| 产品资产图 / 道具资产图（门禁选定） | 用户提供的产品/道具素材（role=reference_image）；无 → 纯文字 | 0.5-0.7 语义 |
+| Gambar konsep karakter | Foto referensi pengguna untuk karakter itu (role=reference_image, jangkar karakter dengan weight 0.8-1.0); tidak ada foto pengguna → teks murni | Sesuai kemampuan model (ComfyUI IP-Adapter 0.6-0.8) |
+| Moodboard adegan | Gambar referensi lokasi nyata adegan itu (pengguna / pencarian, role=reference_image) | 0.5-0.7 semantik |
+| Panel storyboard (dengan karakter) | Refs jangkar karakter + refs adegan (multi-referensi) | Karakter tinggi / adegan sedang |
+| Panel storyboard (shot kosong) | Refs adegan | 0.5-0.7 semantik |
+| Gambar aset produk / gambar aset properti (dipilih lewat gate) | Material produk/properti yang disediakan pengguna (role=reference_image); tidak ada → teks murni | 0.5-0.7 semantik |
 
-- **强度映射**：`file_registry.weight` 为**视频侧**（Seedance reference_image_weight）语义；生图侧强度按各模型自己的能力参数映射（Seedream 无显式强度参数——经提示词措辞控制；ComfyUI 用 IP-Adapter weight）。**不得混用权重数值**。
-- **模型不支持参考图输入** → 降级纯文字 prompt + 显式警告「模型不支持参考图，角色/场景一致性降级」。
-- **引用纪律**：注入的 refs 适用 `references/reference-image-over-text.md`（不重述、不转述）。
-- **登记回写**：生成产物按 `pipelines/default.md` 序列登记顶层 `file_registry`（`source: "generated"`；批次 F1 起属门禁选定资产范围的产物追加 `asset` 三键，协议见 `references/reference-image-over-text.md` §资产引用协议）；本 panel 用了哪些 refs 记录到 `storyboard[].refs_used`。
+- **Pemetaan kekuatan**: `file_registry.weight` adalah semantik **sisi video** (Seedance reference_image_weight); kekuatan sisi generate gambar dipetakan menurut parameter kemampuan masing-masing model (Seedream tidak punya parameter kekuatan eksplisit —— dikendalikan lewat redaksi prompt; ComfyUI memakai IP-Adapter weight). **Nilai weight tidak boleh dicampuradukkan**.
+- **Model tidak mendukung input gambar referensi** → turunkan ke prompt teks murni + peringatan eksplisit "model tidak mendukung gambar referensi, konsistensi karakter/adegan menurun".
+- **Disiplin referensi**: refs yang diinjeksi tunduk pada `references/reference-image-over-text.md` (tidak diuraikan ulang, tidak diceritakan ulang).
+- **Tulis balik registrasi**: hasil generate didaftarkan ke `file_registry` tingkat atas menurut urutan `pipelines/default.md` (`source: "generated"`; mulai batch F1, hasil yang masuk cakupan aset pilihan gate ditambah tiga kunci `asset`, protokolnya lihat `references/reference-image-over-text.md` §Protokol Referensi Aset); refs apa saja yang dipakai panel ini dicatat ke `storyboard[].refs_used`.
 
 ---
 
-## 适配：Seedream（arkcli）
+## Adaptasi: Seedream (arkcli)
 
-> **调用工具**：`arkcli +gen --modality image`｜**实测状态**：✅ 2026-12-09 实测通过（Seedream 5.5 16:9 `2560x1440` 实拍 VFX + 多参考图注入；2026-09-29 Seedream 4.5 单/双参考实测）
+> **Tool pemanggilan**: `arkcli +gen --modality image`｜**Status teruji**: ✅ 2026-12-09 teruji lolos (Seedream 5.5 16:9 `2560x1440` VFX live-action + injeksi multi gambar referensi; 2026-09-29 Seedream 4.5 teruji referensi tunggal/ganda)
 
-### 参考图能力矩阵
+### Matriks Kemampuan Gambar Referensi
 
-| 能力 | 实测/说明 |
+| Kemampuan | Teruji/Keterangan |
 |------|----------|
-| 参考图张数 | 多张（`--input` 可重复；单/双/三参考实测可用；上限以官方文档为准） |
-| 强度参数 | 无显式参数——参考强度经提示词措辞与传入顺序控制 |
-| 输入形式 | **`ref:file://D:/<正斜杠绝对路径>`（钉定通道，含空格路径加双引号）** / 公网 URL |
-| 输出尺寸 | `--size`（最低 ≈3.69M px：`2048x2048` 1:1 / **`2560x1440` 16:9 2.5K 实测通过** / `1440x2560` 9:16） |
-| 输出格式 | **5.5 默认输出无损 PNG（`ark-gen.png`）**；4.5 默认输出 JPEG（`ark-gen.jpeg`） |
-| 水印 | 右下角默认带浅灰「AI生成」标识（后期合成或构图留边时留意） |
+| Jumlah gambar referensi | Banyak (`--input` bisa diulang; referensi tunggal/ganda/tiga teruji bisa; batas atas mengikuti dokumentasi resmi) |
+| Parameter kekuatan | Tidak ada parameter eksplisit —— kekuatan referensi dikendalikan lewat redaksi prompt dan urutan input |
+| Bentuk input | **`ref:file://D:/<path absolut dengan slash miring>` (kanal yang dipatok, path yang mengandung spasi diberi tanda kutip ganda)** / URL publik |
+| Ukuran output | `--size` (minimum ≈3.69M px: `2048x2048` 1:1 / **`2560x1440` 16:9 2.5K teruji lolos** / `1440x2560` 9:16) |
+| Format output | **5.5 secara default mengeluarkan PNG lossless (`ark-gen.png`)**; 4.5 secara default mengeluarkan JPEG (`ark-gen.jpeg`) |
+| Watermark | Sudut kanan bawah secara default ada tanda "AI-generated" abu-abu muda (perhatikan saat compositing lanjutan atau menyisakan margin komposisi) |
 
-### 参数速查
+### Referensi Cepat Parameter
 
-| 参数 | 用途 |
+| Parameter | Kegunaan |
 |------|------|
-| `--modality image` | **必须**（否则默认走视频端点） |
-| `--input "ref:file://D:/..."` | 参考图（可重复；路径含空格时用双引号） |
-| `--size 2560x1440` | 输出尺寸（16:9 实测主力：`2560x1440`；1:1：`2048x2048`） |
-| `--image-count/-n` | 多张输出（未实测） |
-| `--seed` | 可复现（未实测） |
-| `--save-to <dir>` | 输出目录（**固定文件名 `ark-gen.png` / `ark-gen.jpeg`——批量生成须独立子目录或立即改名**） |
-| `--debug` | 显示请求/响应详情 |
-| `--dry-run` | 免费预览请求构造（⚠️ 不检验真实可跑性，见下） |
+| `--modality image` | **Wajib** (kalau tidak, defaultnya masuk endpoint video) |
+| `--input "ref:file://D:/..."` | Gambar referensi (bisa diulang; saat path mengandung spasi pakai tanda kutip ganda) |
+| `--size 2560x1440` | Ukuran output (andalan teruji 16:9: `2560x1440`; 1:1: `2048x2048`) |
+| `--image-count/-n` | Output banyak gambar (belum teruji) |
+| `--seed` | Bisa direproduksi (belum teruji) |
+| `--save-to <dir>` | Direktori output (**nama file tetap `ark-gen.png` / `ark-gen.jpeg` —— generate batch wajib subdirektori terpisah atau langsung ganti nama**) |
+| `--debug` | Tampilkan detail request/respons |
+| `--dry-run` | Pratinjau gratis konstruksi request (⚠️ tidak menguji apakah benar-benar bisa jalan, lihat di bawah) |
 
-### 已实测命令（2026-12-09 · Seedream 5.5）
+### Perintah Teruji (2026-12-09 · Seedream 5.5)
 
 ```bash
 arkcli +gen --model doubao-seedream-5-5-261028 --modality image --size 2560x1440 \
-  --input "ref:file://D:/<绝对路径>/char_lin_tao_3view.jpg" \
-  --input "ref:file://D:/<绝对路径>/prod_peach_oolong_bottle.jpg" \
-  --save-to "<独立输出子目录>" \
+  --input "ref:file://D:/<path absolut>/char_lin_tao_3view.jpg" \
+  --input "ref:file://D:/<path absolut>/prod_peach_oolong_bottle.jpg" \
+  --save-to "<subdirektori output terpisah>" \
   "prompt..."
 ```
 
-### ⚠️ 陷阱（Windows）
+### ⚠️ Jebakan (Windows)
 
-- **不要用 `@路径`**（反斜杠 / 正斜杠 / 相对路径 / MSYS 路径全部失败——`invalid port` bug，v1.0.1 未修复）
-- 三斜杠 `file:///D:/...` 也不可用（打开 `/D:/...` 失败）——**必须用两斜杠 + 盘符形式 `file://D:/...`**
-- 输出固定文件名（5.5 为 `ark-gen.png`、4.5 为 `ark-gen.jpeg`）：批量生成时必须每张使用独立临时目录并立即改名
-- dry-run `validated: true` ≠ 真实可跑（`@` 形式 dry 全过、真跑全挂）
+- **Jangan pakai `@path`** (backslash / slash miring / path relatif / path MSYS semuanya gagal —— bug `invalid port`, v1.0.1 belum diperbaiki)
+- Tiga slash `file:///D:/...` juga tidak bisa dipakai (membuka `/D:/...` gagal) —— **wajib pakai bentuk dua slash + huruf drive `file://D:/...`**
+- Nama file output tetap (5.5 adalah `ark-gen.png`, 4.5 adalah `ark-gen.jpeg`): saat generate batch, setiap gambar wajib memakai direktori sementara terpisah dan langsung diganti namanya
+- dry-run `validated: true` ≠ benar-benar bisa jalan (bentuk `@` dry-run semua lolos, jalan beneran semua gagal)
 
-### 模型 ID
+### ID Model
 
-| 模型 | ID | 实测状态 & 备注 |
+| Model | ID | Status teruji & catatan |
 |------|-----|------|
-| **Seedream 5.5（最新主力）** | `doubao-seedream-5-5-261028` | ✅ 2026-12-09 实测通过（16:9 `2560x1440` 输出无损 PNG，实拍 VFX 与流体质感极强） |
-| Seedream 5.0 | `doubao-seedream-5-0-260128` | 同族（未单独实测） |
-| Seedream 4.5 | `doubao-seedream-4-5-251128` | ✅ 2026-09-29 实测通过（输出 `ark-gen.jpeg`） |
+| **Seedream 5.5 (andalan terbaru)** | `doubao-seedream-5-5-261028` | ✅ 2026-12-09 teruji lolos (16:9 `2560x1440` output PNG lossless, tekstur VFX live-action dan fluida sangat kuat) |
+| Seedream 5.0 | `doubao-seedream-5-0-260128` | Keluarga yang sama (belum teruji terpisah) |
+| Seedream 4.5 | `doubao-seedream-4-5-251128` | ✅ 2026-09-29 teruji lolos (output `ark-gen.jpeg`) |
 
 ---
 
-## 适配：Google Nano Banana（`gemini-nano-banana-2.1` / Antigravity 内置）
+## Adaptasi: Google Nano Banana (`gemini-nano-banana-2.1` / bawaan Antigravity)
 
-> **调用通道**：① Antigravity 内置 `image-generator` subagent（免配 Key）；② Google 官方 Gemini API / `gemini-api image` CLI（需 `GEMINI_API_KEY`）｜**实测状态**：✅ 2026-12-09 实测通过（角色三视图 + 产品标准瓶含精准中文贴标）
+> **Kanal pemanggilan**: ① subagent `image-generator` bawaan Antigravity (tanpa konfigurasi Key); ② Gemini API resmi Google / CLI `gemini-api image` (perlu `GEMINI_API_KEY`)｜**Status teruji**: ✅ 2026-12-09 teruji lolos (tiga tampang karakter + botol standar produk dengan label Mandarin yang presisi)
 
-### 能力矩阵
+### Matriks Kemampuan
 
-| 能力 | 实测/说明 |
+| Kemampuan | Teruji/Keterangan |
 |------|----------|
-| **推荐模型 ID** | `gemini-nano-banana-2.1`（主力）/ `gemini-3-pro-image` / `gemini-3.1-flash-lite-image` |
-| **参考图输入** | 官方 API / `gemini-api image -i <file>` 支持多图参考注入（可重复 `-i`，单文件 ≤14MB）；内置 `image-generator` 支持直接读图编辑 |
-| **输出比例与尺寸** | 支持 `16:9` / `9:16` / `1:1` / `4:3` / `3:4` 等，官方 CLI 支持 `--image-size 512..4K` |
-| **核心优势** | 商业实拍人像三视图一致性极高、**中文包装贴标渲染清晰零乱码**、**无水印** |
-| **已知约束** | ① Antigravity 内置通道有单周期免费容量限流（连续 3–4 张可能触发 `HTTP 429 RESOURCE_EXHAUSTED` 冷却 ~4h，此时切官方 `GEMINI_API_KEY` 或 Seedream 5.5 备援）；② 写实项目提示词严禁混入 `concept art / Miyazaki` 等词，否则易漂移为 2D 动画插画风 |
+| **ID model yang direkomendasikan** | `gemini-nano-banana-2.1` (andalan) / `gemini-3-pro-image` / `gemini-3.1-flash-lite-image` |
+| **Input gambar referensi** | API resmi / `gemini-api image -i <file>` mendukung injeksi referensi multi-gambar (bisa mengulang `-i`, satu file ≤14MB); `image-generator` bawaan mendukung edit dengan membaca gambar langsung |
+| **Rasio dan ukuran output** | Mendukung `16:9` / `9:16` / `1:1` / `4:3` / `3:4` dll., CLI resmi mendukung `--image-size 512..4K` |
+| **Keunggulan inti** | Konsistensi tiga tampang potret live-action komersial sangat tinggi, **render label kemasan Mandarin jernih tanpa karakter rusak**, **tanpa watermark** |
+| **Batasan yang diketahui** | ① Kanal bawaan Antigravity punya rate limit kapasitas gratis per siklus (3–4 gambar berturut-turut bisa memicu cooldown `HTTP 429 RESOURCE_EXHAUSTED` ~4 jam, saat itu pindah ke `GEMINI_API_KEY` resmi atau cadangan Seedream 5.5); ② prompt proyek realistis dilarang keras mencampur kata seperti `concept art / Miyazaki`, kalau tidak mudah bergeser jadi gaya ilustrasi animasi 2D |
 
-### 调用示例（官方 `gemini-api` CLI）
+### Contoh Pemanggilan (CLI resmi `gemini-api`)
 
 ```bash
 gemini-api image "16:9 photorealistic commercial still..." \
   -m gemini-nano-banana-2.1 \
-  -i "D:/<绝对路径>/char_lin_tao_3view.jpg" \
-  -i "D:/<绝对路径>/prod_peach_oolong_bottle.jpg" \
+  -i "D:/<path absolut>/char_lin_tao_3view.jpg" \
+  -i "D:/<path absolut>/prod_peach_oolong_bottle.jpg" \
   --aspect-ratio 16:9 --image-size 2K \
   --out "./frames/storyboard_p1.png"
 ```
 
 ---
 
-## 适配：ComfyUI（Flux / SDXL + IP-Adapter / FaceID）
+## Adaptasi: ComfyUI (Flux / SDXL + IP-Adapter / FaceID)
 
-> **调用工具**：ComfyUI 本地工作流｜**实测状态**：📄 按本仓库既有材料归纳（`media/character-consistency.md` / `media/image-gen-guide.md`）；本机未实测（需本地 GPU 环境）
+> **Tool pemanggilan**: workflow lokal ComfyUI｜**Status teruji**: 📄 Dirangkum menurut material yang sudah ada di repo ini (`media/character-consistency.md` / `media/image-gen-guide.md`); belum teruji di mesin ini (perlu lingkungan GPU lokal)
 
-### 参考图能力矩阵
+### Matriks Kemampuan Gambar Referensi
 
-| 能力 | 说明 |
-|------|------|
-| 参考图张数 | 取决于工作流（IP-Adapter 可多路） |
-| 强度参数 | IP-Adapter weight 0.6-0.8 / FaceID weight 0.8-1.0（见 `references/media/character-consistency.md`） |
-| 输入形式 | 本地文件路径（工作流 LoadImage 节点） |
-| 输出尺寸 | 1024×576 (16:9) / 1024×1792 (9:16)（Flux） |
-| 输出格式 | PNG（含工作流元数据） |
+| Kemampuan | Keterangan |
+|------|----------|
+| Jumlah gambar referensi | Tergantung workflow (IP-Adapter bisa multi-jalur) |
+| Parameter kekuatan | IP-Adapter weight 0.6-0.8 / FaceID weight 0.8-1.0 (lihat `references/media/character-consistency.md`) |
+| Bentuk input | Path file lokal (node LoadImage workflow) |
+| Ukuran output | 1024×576 (16:9) / 1024×1792 (9:16) (Flux) |
+| Format output | PNG (termasuk metadata workflow) |
 
-### 要点
+### Poin Penting
 
-- 角色一致性组合：IP-Adapter（跨镜头）+ FaceID（面部特写）（策略矩阵见 `references/media/character-consistency.md`）
-- 参数速查（Flux: steps 20-28 / CFG 3.5-5.0；SDXL: steps 25-40 / CFG 5-8）见 `references/media/image-gen-guide.md`
-- prompt 模板：使用 `media/image-gen-guide.md` 的分镜图 / 角色设计模板
-
----
-
-## 扩展指南
-
-> 新增生图模型支持时，在本文件末尾追加「适配：<模型名>」章节（章节标题即注册——选择流程自动解析）。
-
-### 必填项
-
-1. **模型标识**：模型 ID / 调用工具
-2. **参考图能力矩阵**：张数上限 / 强度参数 / 输入类型 / 尺寸下限 / 输出格式
-3. **参数速查 + 调用示例**
-4. **实测状态标注**：✅ 实测（≥1 个真实案例）或 📄 文档推断
-
-### 测试要求
-
-5. **至少 1 个实测案例**：用真实参考图生成并目检注入效果
+- Kombinasi konsistensi karakter: IP-Adapter (lintas shot) + FaceID (close-up wajah) (matriks strategi lihat `references/media/character-consistency.md`)
+- Referensi cepat parameter (Flux: steps 20-28 / CFG 3.5-5.0; SDXL: steps 25-40 / CFG 5-8) lihat `references/media/image-gen-guide.md`
+- Template prompt: pakai template gambar storyboard / desain karakter di `media/image-gen-guide.md`
 
 ---
 
-> 相关：`references/media/image-gen-guide.md`（prompt 怎么写）· `references/media/character-consistency.md`（一致性策略）· `references/free-image-sources.md`（参考图从哪来）· `references/model-compiler.md`（视频侧编译，同构路由模式）
+## Panduan Ekstensi
+
+> Saat menambah dukungan model generate gambar baru, tambahkan bab "Adaptasi: <nama model>" di akhir file ini (judul bab = registrasi —— alur pemilihan meng-parse-nya otomatis).
+
+### Item Wajib
+
+1. **Identitas model**: ID model / tool pemanggilan
+2. **Matriks kemampuan gambar referensi**: batas atas jumlah / parameter kekuatan / tipe input / batas bawah ukuran / format output
+3. **Referensi cepat parameter + contoh pemanggilan**
+4. **Penandaan status teruji**: ✅ teruji (≥1 kasus nyata) atau 📄 inferensi dokumentasi
+
+### Syarat Pengujian
+
+5. **Minimal 1 kasus teruji**: generate dengan gambar referensi nyata dan periksa efek injeksinya secara visual
+
+---
+
+> Terkait: `references/media/image-gen-guide.md` (cara menulis prompt) · `references/media/character-consistency.md` (strategi konsistensi) · `references/free-image-sources.md` (dari mana gambar referensi berasal) · `references/model-compiler.md` (kompilasi sisi video, pola routing isomorfik)

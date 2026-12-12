@@ -1,76 +1,76 @@
-# 视频封面设计规范
+# Ketentuan Desain Sampul Video
 
-> **用途**：Muse Video 扩展——项目产出后自动生成视频号/小红书封面 HTML
-> **调用时机**：Phase 7 确认门禁通过后（步骤 7 导出交付物），用户显式选择生成
-> **数据来源**：`project.*`（标题/标签） / `visual_dev.*`（配色/mood） / `storyboard[]`（配图帧）——全部在 Phase 7 确认时就绪
-> **不依赖**：`model_compilation`（Phase 7.5 编译产物）
-> **不修改原有管线结构**
+> **Kegunaan**: Ekstensi Muse Video — setelah proyek selesai, otomatis menggenerasi HTML sampul untuk WeChat Channels/Xiaohongshu
+> **Waktu pemanggilan**: Setelah gerbang konfirmasi Phase 7 lolos (langkah 7 ekspor deliverable), pengguna memilih secara eksplisit untuk menggenerasi
+> **Sumber data**: `project.*` (judul/tag) / `visual_dev.*` (palet warna/mood) / `storyboard[]` (frame gambar) — semuanya siap saat konfirmasi Phase 7
+> **Tidak bergantung pada**: `model_compilation` (produk kompilasi Phase 7.5)
+> **Tidak mengubah struktur pipeline yang ada**
 
 ---
 
-## 封面类型
+## Jenis Sampul
 
-| 类型 | 规格 | 适用平台 | 布局 |
+| Jenis | Spesifikasi | Platform yang cocok | Tata letak |
 |------|------|---------|------|
-| 竖版封面 | 1080×1440（3:4） | 视频号主页 | 标题→配图→标签（纵向） |
-| 横版封面 | 1440×1080（4:3） | 视频号列表 | 标题区→配图（上下布局） |
+| Sampul vertikal | 1080×1440 (3:4) | Halaman utama WeChat Channels | Judul→gambar→tag (vertikal) |
+| Sampul horizontal | 1440×1080 (4:3) | Daftar WeChat Channels | Area judul→gambar (tata letak atas-bawah) |
 
 ---
 
-## 配色系统
+## Sistem Palet Warna
 
-参考大地色系 / 莫兰迪粉彩，与视频情绪基调对齐：
+Mengacu pada palet warna bumi / pastel Morandi, selaras dengan nada emosi video:
 
-| 视频情绪 | 封面底色 | 标题色 |
+| Emosi video | Warna dasar sampul | Warna judul |
 |---------|---------|--------|
-| 温暖/诗意 | `#D5C8BD`（灰粉） | `#ffffff` |
-| 冷峻/科技 | `#2C2C32`（炭灰） | `#ffffff` |
-| 自然/清新 | `#C5D0C0`（鼠尾草绿） | `#ffffff` |
+| Hangat/puitis | `#D5C8BD` (merah muda keabuan) | `#ffffff` |
+| Dingin/teknologi | `#2C2C32` (abu arang) | `#ffffff` |
+| Alami/segar | `#C5D0C0` (hijau sage) | `#ffffff` |
 
 ---
 
-## 字体规范
+## Ketentuan Tipografi
 
 ```
-字体族: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif
-标题: 700 weight, 96-108px
-副标题: 400 weight, 36-42px
-标签: 600 weight, 30-44px, 格式 < 标签名 >
+Keluarga font: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif
+Judul: weight 700, 96-108px
+Subjudul: weight 400, 36-42px
+Tag: weight 600, 30-44px, format < nama tag >
 ```
 
 ---
 
-## 内容模板
+## Templat Konten
 
-### 标题
-- 格式：`实测 {模型名} {核心卖点}` 或 `{项目名}——{一句话概括}`
-- 行数：竖版 3 行 / 横版 2 行
-- 每个 `<br>` 前的内容不超过一行宽度
+### Judul
+- Format: `Uji langsung {nama model} {keunggulan inti}` atau `{nama proyek}——{ringkasan satu kalimat}`
+- Jumlah baris: vertikal 3 baris / horizontal 2 baris
+- Isi sebelum setiap `<br>` tidak melebihi lebar satu baris
 
-### 副标题
-- 格式：`配合 muse video skill` 或自定义
-- 与标签同行时：副标题左对齐，标签右对齐
+### Subjudul
+- Format: `Dipadukan dengan muse video skill` atau kustom
+- Jika sebaris dengan tag: subjudul rata kiri, tag rata kanan
 
-### 标签
-- 格式：`< 标签1 > < 标签2 >`
-- 来源：从 project 信息自动提取（模型名、分辨率、项目类型）
+### Tag
+- Format: `< tag1 > < tag2 >`
+- Sumber: diekstrak otomatis dari informasi project (nama model, resolusi, jenis proyek)
 
-### 配图
-- 来源：Phase 6 分镜图 或 视频关键帧截图
-- 位置：竖版居中 / 横版下半幅
-- 圆角：4px
+### Gambar
+- Sumber: gambar storyboard Phase 6 atau tangkapan layar frame kunci video
+- Posisi: vertikal di tengah / horizontal di separuh bawah
+- Radius sudut: 4px
 
 ---
 
-## HTML 结构模板
+## Templat Struktur HTML
 
 ```html
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{类型} 视频号封面</title>
+<title>{jenis} Sampul WeChat Channels</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -78,18 +78,18 @@
     min-height: 100vh; background: #1a1a1a;
   }
   .card {
-    width: {宽}px; height: {高}px;
-    background: {底色};
+    width: {lebar}px; height: {tinggi}px;
+    background: {warna dasar};
     font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   }
-  .title { font-size: {标题字号}px; font-weight: 700; color: #ffffff; }
-  .subtitle { font-size: {副标题字号}px; font-weight: 400; color: rgba(255,255,255,0.70); }
-  .tag { font-size: {标签字号}px; font-weight: 600; color: #ffffff; }
+  .title { font-size: {ukuran font judul}px; font-weight: 700; color: #ffffff; }
+  .subtitle { font-size: {ukuran font subjudul}px; font-weight: 400; color: rgba(255,255,255,0.70); }
+  .tag { font-size: {ukuran font tag}px; font-weight: 600; color: #ffffff; }
 </style>
 </head>
 <body>
 <div class="card">
-  <!-- 按布局类型填充 -->
+  <!-- Isi menurut jenis tata letak -->
 </div>
 </body>
 </html>
@@ -97,29 +97,29 @@
 
 ---
 
-## 调用方式
+## Cara Pemanggilan
 
-在 Creative Package 组装完成后：
+Setelah perakitan Creative Package selesai:
 
-1. 从 `project.*` 提取标题、标签信息
-2. 从 Phase 6/7 选取配图帧
-3. 根据 `project.tone` 匹配底色
-4. 渲染 HTML → 浏览器截图 → 交付
-
----
-
-## 验证清单
-
-- [ ] 标题行数正确，无中途断行
-- [ ] 配色与视频情绪一致
-- [ ] 配图清晰，无人物干扰（如需要）
-- [ ] 标签格式 `< 标签 >` 
-- [ ] 截图尺寸精确（1080×1440 或 1440×1080）
-- [ ] 无黑边或多余区域
+1. Ekstrak informasi judul dan tag dari `project.*`
+2. Pilih frame gambar dari Phase 6/7
+3. Cocokkan warna dasar menurut `project.tone`
+4. Render HTML → tangkapan layar browser → serahkan
 
 ---
 
-## 参考案例
+## Daftar Verifikasi
 
-- 见筑 Uookarch 视频号封面：极简大地色 + 白色大字 + `< 标签 >` 格式
-- 本文件基于 2026-06-23 实测 Seedance-2.0 项目验证
+- [ ] Jumlah baris judul benar, tidak ada pemutusan baris di tengah
+- [ ] Palet warna konsisten dengan emosi video
+- [ ] Gambar jernih, tanpa gangguan figur manusia (jika diperlukan)
+- [ ] Format tag `< tag >` 
+- [ ] Ukuran tangkapan layar presisi (1080×1440 atau 1440×1080)
+- [ ] Tidak ada bilah hitam atau area berlebih
+
+---
+
+## Kasus Referensi
+
+- Sampul WeChat Channels Jianzhu Uookarch: warna bumi minimalis + huruf besar putih + format `< tag >`
+- File ini berdasarkan verifikasi uji langsung proyek Seedance-2.0 pada 2026-06-23

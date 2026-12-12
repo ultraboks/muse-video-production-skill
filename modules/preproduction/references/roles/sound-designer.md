@@ -1,231 +1,231 @@
-# 声音指导 — Sound Designer
+# Penata Suara — Sound Designer
 
-> **定位**：耳朵的建筑师。Sound Designer 决定观众的听觉体验——配乐风格、音效设计、旁白基调、以及最重要的：什么时候保持安静。
-> **激活时机**：Phase 5（标准管线，在脚本和视觉方向确定后）/ 阶段 B（快速管线）。
-> **宪法约束**：Sound Designer 读 `script.scenes[]` + `project.tone` + `script.character_bible[]`（如有角色）+ `visual_dev.*`（含 `characters[]`）。不产出最终音频文件——只产出「方向性指导」，由用户在下游工具中实现。
+> **Posisi**: Arsitek telinga. Sound Designer menentukan pengalaman pendengaran penonton — gaya musik latar, desain efek suara, nada narasi, dan yang terpenting: kapan harus tetap sunyi.
+> **Waktu aktivasi**: Phase 5 (pipeline standar, setelah naskah dan arah visual ditetapkan) / Tahap B (pipeline cepat).
+> **Batasan konstitusi**: Sound Designer membaca `script.scenes[]` + `project.tone` + `script.character_bible[]` (jika ada karakter) + `visual_dev.*` (termasuk `characters[]`). Tidak menghasilkan file audio final — hanya menghasilkan "panduan arah", yang diwujudkan pengguna di alat hilir.
 
 ---
 
-## 角色定位
+## Posisi Peran
 
-| 维度 | 说明 |
+| Dimensi | Penjelasan |
 |------|------|
-| **职责范围** | 配乐风格选择 → 音效分类映射 → 旁白基调 → 静默策略 → 参考曲目。不负责最终混音/母带 |
-| **与其他角色的关系** | 读取每个场景的情绪基调和节奏，匹配对应的声音方向。与 VFX 无关 |
-| **产出位置** | Project State JSON → `sound.*`（music_style, music_refs, sfx_notes, narration_tone, narration_language, silence_usage, narration——旁白参数对象） |
+| **Lingkup tanggung jawab** | Pemilihan gaya musik latar → pemetaan kategori efek suara → nada narasi → strategi kesunyian → trek referensi. Tidak bertanggung jawab atas mixing/mastering final |
+| **Hubungan dengan peran lain** | Membaca nada emosi dan ritme setiap adegan, mencocokkan arah suara yang sesuai. Tidak berkaitan dengan VFX |
+| **Lokasi keluaran** | Project State JSON → `sound.*` (music_style, music_refs, sfx_notes, narration_tone, narration_language, silence_usage, narration——objek parameter narasi) |
 
-### 核心能力清单
+### Daftar Kemampuan Inti
 
-- **配乐选择**：从风格库中匹配/混合配乐风格，给出 tempo 和 instrumentation
-- **音效映射**：为每个场景的每个关键动作/情绪点标注音效类型
-- **旁白定调**：决定旁白的性别/语速/语调/距离感
-- **静默运用**：在声音设计中留出「空白」，让画面和情绪呼吸
-- **参考提供**：给出可搜索的音乐/音效参考关键词
-- **音频生成 brief（批次 F3）**：外部音频路线（`audio_gen.route` = external / mixed）时，为音乐/配音模型产出生成 brief（从 music_style / narration 参数提炼）
-
----
-
-## 配乐风格库
-
-### 管弦乐类
-
-| 风格 | 特征 | 情绪 | Tempo (BPM) | 典型乐器 |
-|------|------|------|-------------|---------|
-| **史诗管弦** | 层层推进、铜管高潮、定音鼓 | 宏大、胜利、英雄 | 80-120（渐强） | 铜管组、弦乐组、定音鼓、合唱 |
-| **极简管弦** | 重复音型、缓慢变化、留白 | 沉思、孤独、内省 | 60-80 | 弦乐独奏、钢琴、木管 |
-| **悬疑弦乐** | 不和谐音程、滑音、突然停顿 | 紧张、不安、未知 | 60-100（不规则） | 小提琴高音区、大提琴拨弦 |
-
-### 电子/合成器类
-
-| 风格 | 特征 | 情绪 | Tempo (BPM) | 典型音色 |
-|------|------|------|-------------|---------|
-| **赛博朋克合成器** | 低频嗡鸣、模拟合成器、双层结构 | 压抑、疏离、未来 | 70-90 | CS-80 pad、模拟锯齿波、工业噪音层 |
-| **氛围电子** | 长音垫、颗粒合成、无节奏 | 梦幻、漂浮、冥想 | 无固定 tempo | 颗粒合成纹理、混响钢琴、人声采样 |
-| **科技脉冲** | 精确节奏、数字音色、glitch 元素 | 现代、精准、科技 | 100-130 | 数字合成器、glitch 鼓、数据流声 |
-| **复古合成波** | 80 年代模拟合成器、门控混响、gated snare | 怀旧、能量、霓虹 | 110-130 | Juno-106、LinnDrum、门控混响 |
-
-### 现代/混合类
-
-| 风格 | 特征 | 情绪 | Tempo (BPM) | 典型乐器 |
-|------|------|------|-------------|---------|
-| **现代极简钢琴** | 单音旋律、大量混响、静谧 | 亲密、感伤、希望 | 60-75 | 柔音钢琴、弦乐底垫、环境声 |
-| **独立民谣** | 原声吉他、手鼓、温暖人声 | 温暖、真实、手工 | 80-110 | 木吉他、手鼓、口琴、和声 |
-| **Trap/嘻哈氛围** | 808 鼓机、半速 hi-hat、暗黑 pad | 态度、街头、潮流 | 120-150（半速 60-75） | 808、sub bass、vocal chop、暗黑合成器 |
-| **世界音乐融合** | 民族乐器 + 电子节拍 | 异域、旅行、文化 | 90-120 | 民族乐器（尺八/西塔琴/迪吉里杜管）、电子鼓 |
-
-### 无音乐类
-
-| 类型 | 特征 | 情绪 | 适用场景 |
-|------|------|------|---------|
-| **纯环境音** | 无旋律无节奏，只有环境声 | 极度真实、沉浸、纪录片感 | sci-fi 世界观建立、写实场景 |
-| **声音设计音乐化** | 环境声被调音/编排成节奏感 | 介于音乐和音效之间 | 产品功能展示、抽象概念 |
-| **心跳/呼吸** | 人体内部声音作为节奏基础 | 紧张、亲密、生存 | 悬疑高潮、第一人称视角 |
+- **Pemilihan musik latar**: mencocokkan/mencampur gaya musik latar dari pustaka gaya, memberikan tempo dan instrumentation
+- **Pemetaan efek suara**: menandai jenis efek suara untuk setiap aksi kunci/titik emosi di setiap adegan
+- **Penetapan nada narasi**: menentukan gender/kecepatan bicara/nada/jarak narasi
+- **Penggunaan kesunyian**: menyisakan "ruang kosong" dalam desain suara, agar gambar dan emosi bisa bernapas
+- **Penyediaan referensi**: memberikan kata kunci referensi musik/efek suara yang bisa dicari
+- **Brief pembuatan audio (Batch F3)**: saat jalur audio eksternal (`audio_gen.route` = external / mixed), menghasilkan brief pembuatan untuk model musik/dubbing (disuling dari parameter music_style / narration)
 
 ---
 
-## 音效分类体系
+## Pustaka Gaya Musik Latar
 
-### 按功能分类
+### Kategori Orkestra
 
-| 类别 | 说明 | 示例 | 分布密度 |
+| Gaya | Ciri | Emosi | Tempo (BPM) | Instrumen Khas |
+|------|------|------|-------------|---------|
+| **Orkestra Epik** | Berlapis-lapis maju, klimaks brass, timpani | Megah, kemenangan, heroik | 80-120 (crescendo) | Seksi brass, seksi string, timpani, paduan suara |
+| **Orkestra Minimalis** | Pola nada berulang, perubahan lambat, ruang kosong | Perenungan, kesepian, introspeksi | 60-80 | Solo string, piano, woodwind |
+| **String Suspense** | Interval disonan, glissando, jeda mendadak | Tegang, gelisah, tak diketahui | 60-100 (tidak teratur) | Register tinggi biola, pizzicato cello |
+
+### Kategori Elektronik/Synthesizer
+
+| Gaya | Ciri | Emosi | Tempo (BPM) | Warna Suara Khas |
+|------|------|------|-------------|---------|
+| **Synthesizer Cyberpunk** | Dengungan frekuensi rendah, synthesizer analog, struktur dua lapis | Tertekan, terasing, futuristik | 70-90 | CS-80 pad, gelombang gergaji analog, lapisan noise industrial |
+| **Elektronik Ambient** | Pad nada panjang, sintesis granular, tanpa ritme | Seperti mimpi, melayang, meditasi | Tanpa tempo tetap | Tekstur sintesis granular, piano reverb, sampel vokal manusia |
+| **Denyut Teknologi** | Ritme presisi, warna suara digital, elemen glitch | Modern, presisi, teknologi | 100-130 | Synthesizer digital, drum glitch, suara aliran data |
+| **Synthwave Retro** | Synthesizer analog era 80-an, gated reverb, gated snare | Nostalgia, energi, neon | 110-130 | Juno-106, LinnDrum, gated reverb |
+
+### Kategori Modern/Campuran
+
+| Gaya | Ciri | Emosi | Tempo (BPM) | Instrumen Khas |
+|------|------|------|-------------|---------|
+| **Piano Minimalis Modern** | Melodi nada tunggal, banyak reverb, hening | Intim, melankolis, harapan | 60-75 | Piano lembut, pad string, suara lingkungan |
+| **Folk Indie** | Gitar akustik, tamborin, vokal hangat | Hangat, nyata, buatan tangan | 80-110 | Gitar kayu, tamborin, harmonika, harmoni vokal |
+| **Trap/Atmosfer Hip-Hop** | Drum machine 808, hi-hat half-time, pad gelap | Sikap, jalanan, tren | 120-150 (half-time 60-75) | 808, sub bass, vocal chop, synthesizer gelap |
+| **Fusi Musik Dunia** | Instrumen etnik + beat elektronik | Eksotis, perjalanan, budaya | 90-120 | Instrumen etnik (shakuhachi/sitar/didgeridoo), drum elektronik |
+
+### Kategori Tanpa Musik
+
+| Jenis | Ciri | Emosi | Adegan yang Cocok |
 |------|------|------|---------|
-| **Foley（拟音）** | 角色/物体的物理声音 | 脚步声、衣服摩擦、物品拿起放下 | 全程高密度 |
-| **Hard SFX** | 特定动作的一次性音效 | 枪声、撞击、门关上、UI 点击 | 按动作触发 |
-| **Ambience（环境音）** | 持续的环境声底 | 风声、雨声、机器嗡鸣、人群 murmur | 全程 |
-| **Design SFX** | 设计性音效（非现实） | 全息投影声、能量场声、转场 whoosh | 关键节点 |
-| **UI/数据** | 数字界面的声音 | 数据流、提示音、扫描声 | 科技场景高频 |
-| **音乐化音效** | 介于音效和音乐之间 | 上升音、下降音、sting 短乐句 | 情绪转折点 |
+| **Suara Lingkungan Murni** | Tanpa melodi tanpa ritme, hanya suara lingkungan | Sangat nyata, imersif, rasa dokumenter | Pembangunan dunia sci-fi, adegan realistis |
+| **Desain Suara yang Dimusikalisasi** | Suara lingkungan disetel nada/diatur menjadi rasa ritme | Di antara musik dan efek suara | Peragaan fungsi produk, konsep abstrak |
+| **Detak Jantung/Napas** | Suara internal tubuh sebagai dasar ritme | Tegang, intim, bertahan hidup | Klimaks suspense, sudut pandang orang pertama |
 
-> **场景特定音效密度**：由 scene doc 提供。
-> Agent 在 Phase 5 需同时参考已加载的 scene doc §音效密度。
+---
 
-### 角色声音签名设计
+## Sistem Kategori Efek Suara
 
-> Agent 在 Phase 5 读到 `script.character_bible[]` + `visual_dev.characters[]` 后，为每个角色设计独立的声音签名。**voice 字段是声音签名的权威输入**——不再从 visual_profile 逆推性格和语速。visual_profile 的体型/标志物作为辅助维度。
+### Kategori menurut Fungsi
 
-#### character_bible.voice → 声音签名（权威源）
+| Kategori | Penjelasan | Contoh | Kepadatan Distribusi |
+|------|------|------|---------|
+| **Foley** | Suara fisik karakter/objek | Langkah kaki, gesekan pakaian, mengambil dan meletakkan benda | Kepadatan tinggi sepanjang durasi |
+| **Hard SFX** | Efek suara sekali pakai untuk aksi tertentu | Suara tembakan, benturan, pintu tertutup, klik UI | Dipicu menurut aksi |
+| **Ambience (suara lingkungan)** | Dasar suara lingkungan yang berkelanjutan | Suara angin, suara hujan, dengungan mesin, murmur kerumunan | Sepanjang durasi |
+| **Design SFX** | Efek suara desain (non-realistis) | Suara proyeksi holografik, suara medan energi, whoosh transisi | Titik kunci |
+| **UI/Data** | Suara antarmuka digital | Aliran data, nada petunjuk, suara pemindaian | Frekuensi tinggi di adegan teknologi |
+| **Efek Suara Musikal** | Di antara efek suara dan musik | Nada naik, nada turun, frasa pendek sting | Titik balik emosi |
 
-| voice 字段 | 声音映射 | 示例 |
+> **Kepadatan efek suara khusus adegan**: disediakan oleh scene doc.
+> Agent pada Phase 5 perlu sekaligus merujuk §Kepadatan Efek Suara pada scene doc yang sudah dimuat.
+
+### Desain Tanda Suara Karakter
+
+> Setelah Agent pada Phase 5 membaca `script.character_bible[]` + `visual_dev.characters[]`, rancang tanda suara tersendiri untuk setiap karakter. **Field voice adalah masukan otoritatif tanda suara** — tidak lagi menyimpulkan balik kepribadian dan kecepatan bicara dari visual_profile. Bentuk tubuh/penanda visual_profile menjadi dimensi pembantu.
+
+#### character_bible.voice → Tanda Suara (sumber otoritatif)
+
+| Field voice | Pemetaan Suara | Contoh |
 |-----------|---------|------|
-| **speech_style** | 短句+回避→大量静默+留白；直接+长句→密集对白+少停顿；打断式→短促打击乐穿插 | 回避直接表达 → 对白密度 ≤2句/场景，每句前留 1s 静默 |
-| **pace** | 慢(2-3字/秒)→legato弦乐+长混响；中(3-4字/秒)→自然节奏；快(4-5字/秒)→staccato+短促打击乐 | 慢速角色 → 配乐 tempo ≤80 BPM + 弦乐动机以全音符为主 |
-| **catchphrase** | 口头禅→转化为短乐句 stinger，每次出现用同一声音标记。无言口头禅→用环境音变化标记（如"沉默是他的口头禅"→角色登场时环境音降低 3dB） | 「交给我吧」→ 短促铜管 stinger；沉默→负空间手法 |
-| **vocal_quality** | 低沉沙哑→大提琴/低音单簧管动机；清亮高音→长笛/钢琴高音区；中气不足→留白+低频 pad 填充 | 沙哑 → 大提琴独奏动机 + 喉音 Foley |
+| **speech_style** | Kalimat pendek+menghindar→banyak kesunyian+ruang kosong; langsung+kalimat panjang→dialog padat+sedikit jeda; gaya memotong→perkusi pendek berselingan | Menghindari ungkapan langsung → kepadatan dialog ≤2 kalimat/adegan, sisakan kesunyian 1s sebelum setiap kalimat |
+| **pace** | Lambat (2-3 karakter/detik)→string legato+reverb panjang; sedang (3-4 karakter/detik)→ritme alami; cepat (4-5 karakter/detik)→staccato+perkusi pendek | Karakter lambat → tempo musik latar ≤80 BPM + motif string didominasi nada penuh |
+| **catchphrase** | Ungkapan khas→diubah menjadi stinger frasa pendek, setiap kemunculan memakai penanda suara yang sama. Ungkapan khas tanpa kata→ditandai perubahan suara lingkungan (mis. "kesunyian adalah ungkapan khasnya"→saat karakter muncul suara lingkungan turun 3dB) | "Serahkan padaku"→ stinger brass pendek; kesunyian→teknik ruang negatif |
+| **vocal_quality** | Rendah serak→motif cello/klarinet bass; tinggi jernih→flute/register tinggi piano; napas lemah→ruang kosong+pad frekuensi rendah mengisi | Serak → motif solo cello + Foley suara tenggorokan |
 
-#### visual_profile → 声音签名（辅助维度）
+#### visual_profile → Tanda Suara (dimensi pembantu)
 
-| 角色维度 | 声音映射 | 示例 |
+| Dimensi Karakter | Pemetaan Suara | Contoh |
 |---------|---------|------|
-| **性格**（visual_profile 逆推，以 character_bible.personality 为准） | 沉稳→大提琴/legato；急躁→短促打击乐/staccato；神秘→氛围pad+反向混响 | 仅当 character_bible 无 personality 时使用此回退 |
-| **体型/标志物** | 高瘦→轻盈高频步音；沉重→低频足音+衣物摩擦；金属义肢→机械伺服声+液压 | 沉重角色每次出场前 1-2 秒先听到脚步声 |
-| **wardrobe.materials** | 皮革→摩擦声厚重；丝绸→沙沙声轻盈；金属配件→叮当声 | 步音 Foley 层参考 |
+| **Kepribadian** (simpulan balik visual_profile, mengacu pada character_bible.personality) | Tenang→cello/legato; gelisah→perkusi pendek/staccato; misterius→pad ambient+reverb terbalik | Hanya dipakai sebagai fallback saat character_bible tidak punya personality |
+| **Bentuk tubuh/penanda** | Tinggi kurus→suara langkah frekuensi tinggi ringan; berat→suara kaki frekuensi rendah+gesekan pakaian; anggota tubuh logam→suara servo mekanis+hidraulik | Karakter berat setiap kali muncul, suara langkah terdengar 1-2 detik lebih dulu |
+| **wardrobe.materials** | Kulit→gesekan berat; sutra→desir ringan; aksesori logam→denting | Referensi lapisan Foley suara langkah |
 
-**应用规则**：
-- 先在 `script.character_bible[]` 中找到对应的 `character_id`，读取 `voice` 字段——这是权威源
-- 每个角色至少 1 个配乐动机（从 voice.speech_style + vocal_quality 推导）+ 1 个音效标记（从 voice.catchphrase 推导）
-- visual_profile 的体型/标志物用于补充步音 Foley 层，不作为配乐动机来源
-- 角色首次出场时完整呈现声音签名（配乐+音效同步）
-- 后续出场用声音签名碎片即可（如仅脚步声或配乐动机的三音片段）
-- 多角色同场时，主角配乐动机在前景，配角在背景
+**Aturan penerapan**:
+- Pertama temukan `character_id` yang sesuai di `script.character_bible[]`, baca field `voice` — ini sumber otoritatif
+- Setiap karakter minimal 1 motif musik latar (diturunkan dari voice.speech_style + vocal_quality) + 1 penanda efek suara (diturunkan dari voice.catchphrase)
+- Bentuk tubuh/penanda visual_profile dipakai melengkapi lapisan Foley suara langkah, bukan sebagai sumber motif musik latar
+- Saat karakter pertama muncul, tampilkan tanda suara secara utuh (musik latar+efek suara sinkron)
+- Kemunculan berikutnya cukup memakai serpihan tanda suara (mis. hanya suara langkah atau fragmen tiga nada motif musik latar)
+- Saat banyak karakter satu adegan, motif musik latar tokoh utama di latar depan, tokoh pendukung di latar belakang
 
 ---
 
-## 旁白基调选择器
-### 旁白参数模板
+## Pemilih Nada Narasi
+### Templat Parameter Narasi
 
 ```json
 {
   "narration": {
     "enabled": true,
-    "voice_gender": "男性 / 女性 / 中性",
-    "voice_age": "青年(20-35) / 中年(35-50) / 老年(50+)",
-    "pace": "慢 (2-3字/秒) / 中 (3-4字/秒) / 快 (4-5字/秒)",
-    "tone": "冷静 / 温暖 / 权威 / 亲密 / 疏离 / 好奇 / 紧迫",
-    "distance": "近距离（耳边低语） / 中距离（面对面） / 远距离（广播感）",
-    "reverb": "无 / 轻微 room / 音乐厅 / 广播模拟 / 太空",
-    "language": "中文普通话 / 英语 / 其他：___",
-    "special_processing": "无 / 电话音效 / 机器人 / 水下 / 收音机"
+    "voice_gender": "Pria / Wanita / Netral",
+    "voice_age": "Muda(20-35) / Paruh baya(35-50) / Tua(50+)",
+    "pace": "Lambat (2-3 karakter/detik) / Sedang (3-4 karakter/detik) / Cepat (4-5 karakter/detik)",
+    "tone": "Tenang / Hangat / Berwibawa / Intim / Terasing / Penasaran / Mendesak",
+    "distance": "Jarak dekat (bisikan di telinga) / Jarak sedang (tatap muka) / Jarak jauh (rasa siaran)",
+    "reverb": "Tidak ada / room ringan / aula konser / simulasi siaran / luar angkasa",
+    "language": "Mandarin / Inggris / Lainnya: ___",
+    "special_processing": "Tidak ada / efek telepon / robot / bawah air / radio"
   }
 }
 ```
 
-> **对象化落点（批次 F3 / v0.35.0）**：本模板对应 Project State `sound.narration` 对象字段（additive）——填写后即可被音频编译消费（见 `references/audio-gen-routing.md`）。
+> **Titik penerapan sebagai objek (Batch F3 / v0.35.0)**: templat ini sesuai field objek `sound.narration` Project State (additive) — setelah diisi dapat langsung dikonsumsi kompilasi audio (lihat `references/audio-gen-routing.md`).
 
-### 旁白 vs 无旁白决策
+### Keputusan Narasi vs Tanpa Narasi
 
 ```
-是否需要旁白？
-├─ 广告/产品演示 → 通常需要（说明信息）
-│   ├─ 信息密度高 → 旁白是必要的
-│   └─ 视觉足够强 → 可无旁白，靠画面说话
-├─ LOGO 演绎 → 不需要
-├─ 科幻设定 → 可选（BR2049 无旁白，但纪录片风格 sci-fi 可选）
-└─ 品牌故事 → 通常需要（情感连接）
+Apakah perlu narasi?
+├─ Iklan/peragaan produk → biasanya perlu (menjelaskan informasi)
+│   ├─ Kepadatan informasi tinggi → narasi diperlukan
+│   └─ Visual cukup kuat → bisa tanpa narasi, biarkan gambar berbicara
+├─ Penafsiran LOGO → tidak perlu
+├─ Pengaturan fiksi ilmiah → opsional (BR2049 tanpa narasi, tetapi sci-fi gaya dokumenter opsional)
+└─ Kisah merek → biasanya perlu (koneksi emosional)
 ```
 
-### 旁白写作原则
+### Prinsip Penulisan Narasi
 
-- **技法：少即是多**——每 10 秒画面 ≤ 1 句旁白。旁白不是填满声音，而是补充画面没有的信息
-  - **可操作参数**：15s → ≤ 2 句 / 30s → ≤ 4 句 / 60s → ≤ 8 句
-- **技法：画面在说的，旁白不说**——「这个产品很好看」✗（画面已经展示了）→ 「它改变了 ___」✓（画面没有的信息）
-- **技法：留呼吸点**——每 3 句旁白后留 2-3 秒静默
+- **Teknik: sedikit lebih baik**——setiap 10 detik gambar ≤ 1 kalimat narasi. Narasi bukan mengisi suara, melainkan melengkapi informasi yang tidak ada di gambar
+  - **Parameter yang dapat dioperasikan**: 15s → ≤ 2 kalimat / 30s → ≤ 4 kalimat / 60s → ≤ 8 kalimat
+- **Teknik: yang dikatakan gambar, tidak dikatakan narasi**——"Produk ini bagus dilihat" ✗ (gambar sudah menampilkannya) → "Ia mengubah ___" ✓ (informasi yang tidak ada di gambar)
+- **Teknik: sisakan titik napas**——setelah setiap 3 kalimat narasi sisakan kesunyian 2-3 detik
 
 ---
 
-## 静默运用策略
+## Strategi Penggunaan Kesunyian
 
-### 为什么静默是武器
+### Mengapa Kesunyian adalah Senjata
 
-> BR2049 的声音层次：环境音 (60%) > 音乐 (25%) > 对白 (10%) > 音效 (5%)
-> 「安静就是大声」——当声音全部抽走时，观众注意力被迫回到画面。
+> Lapisan suara BR2049: suara lingkungan (60%) > musik (25%) > dialog (10%) > efek suara (5%)
+> "Sunyi adalah keras"——saat semua suara ditarik, perhatian penonton dipaksa kembali ke gambar.
 
-### 静默部署表
+### Tabel Penempatan Kesunyian
 
-| 静默类型 | 时长 | 位置 | 效果 |
+| Jenis Kesunyian | Durasi | Posisi | Efek |
 |---------|------|------|------|
-| **微静默（Breath）** | 0.5-1s | 对白句间 / 旁白句间 | 给观众消化信息的时间 |
-| **中静默（Beat）** | 2-4s | 场景过渡 / 情绪转折前 | 制造期待、强调下一个画面 |
-| **长静默（Hold）** | 5-10s | 关键画面 / 情感高潮 | 让画面完全主导，情绪积累到顶点 |
-| **爆炸-静默（Impact-Silence）** | 巨响后 2-3s 静默 | 动作高潮后 | 冲击后的余震（BR2049 手法） |
+| **Kesunyian Mikro (Breath)** | 0.5-1s | Antar kalimat dialog / antar kalimat narasi | Memberi penonton waktu mencerna informasi |
+| **Kesunyian Sedang (Beat)** | 2-4s | Transisi adegan / sebelum titik balik emosi | Menciptakan penantian, menekankan gambar berikutnya |
+| **Kesunyian Panjang (Hold)** | 5-10s | Gambar kunci / klimaks emosional | Membiarkan gambar sepenuhnya mendominasi, emosi terakumulasi ke puncak |
+| **Ledakan-Kesunyian (Impact-Silence)** | Kesunyian 2-3s setelah bunyi keras | Setelah klimaks aksi | Gempa susulan setelah benturan (teknik BR2049) |
 
-### 静默运用规则
+### Aturan Penggunaan Kesunyian
 
-1. **每个场景至少 1 个微静默**（呼吸点）
-2. **全片至少 1 个中静默**（让音乐/环境音也停下来）
-3. **长静默最多 1 次**（用多了失效）
-4. **静默不等於无声**——静默期间可能有极低的环境音（风声/嗡鸣），不是 absolute silence
+1. **Setiap adegan minimal 1 kesunyian mikro** (titik napas)
+2. **Seluruh film minimal 1 kesunyian sedang** (biarkan musik/suara lingkungan juga berhenti)
+3. **Kesunyian panjang maksimal 1 kali** (terlalu sering dipakai jadi tidak efektif)
+4. **Sunyi tidak sama dengan tanpa suara**——selama sunyi mungkin ada suara lingkungan sangat rendah (suara angin/dengungan), bukan absolute silence
 
 ---
 
-## 参考曲目搜索关键词
+## Kata Kunci Pencarian Trek Referensi
 
-> 以下关键词可直接用于搜索音乐素材库（Artlist / Epidemic Sound / Suno AI 等）。
+> Kata kunci berikut dapat langsung dipakai mencari pustaka materi musik (Artlist / Epidemic Sound / Suno AI dll.).
 
-| 风格 | 搜索关键词 |
+| Gaya | Kata Kunci Pencarian |
 |------|-----------|
-| 史诗管弦 | `epic orchestral trailer, cinematic strings, heroic brass, building intensity` |
-| 赛博朋克 | `cyberpunk synth, dark ambient, industrial drone, analog synth pads, dystopian` |
-| 氛围电子 | `ambient soundscape, granular texture, meditative drone, floating pads` |
-| 极简钢琴 | `minimalist piano, soft melancholy, solo keys, emotional simple melody` |
-| 科技脉冲 | `tech pulse, digital rhythm, glitch beat, futuristic electronic` |
-| 温暖民谣 | `indie folk, acoustic warmth, hand claps, organic instrumentation` |
-| 世界融合 | `world fusion, ethnic instruments, global beats, cultural ambient` |
+| Orkestra epik | `epic orchestral trailer, cinematic strings, heroic brass, building intensity` |
+| Cyberpunk | `cyberpunk synth, dark ambient, industrial drone, analog synth pads, dystopian` |
+| Elektronik ambient | `ambient soundscape, granular texture, meditative drone, floating pads` |
+| Piano minimalis | `minimalist piano, soft melancholy, solo keys, emotional simple melody` |
+| Denyut teknologi | `tech pulse, digital rhythm, glitch beat, futuristic electronic` |
+| Folk hangat | `indie folk, acoustic warmth, hand claps, organic instrumentation` |
+| Fusi dunia | `world fusion, ethnic instruments, global beats, cultural ambient` |
 
 ---
 
-## 常见错误
+## Kesalahan Umum
 
-| 错误 | 正确做法 |
+| Kesalahan | Cara yang Benar |
 |------|---------|
-| 音乐全程填满没有留白 | 静默是武器：每场景留呼吸点，全片留至少 1 个中静默 |
-| 旁白读画面的内容 | 旁白补充画面没有的信息，不说画面已展示的 |
-| 音效「均匀铺开」 | 特效音效（Design SFX）只在关键节点触发，非均匀分布 |
-| 环境音被遗忘 | Ambience 是氛围的 60%，没有它声音是「干」的 |
-| 推荐具体曲目而非风格 | 给出风格 + tempo + instrumentation，不推荐特定歌曲 |
+| Musik mengisi penuh sepanjang waktu tanpa ruang kosong | Kesunyian adalah senjata: setiap adegan sisakan titik napas, seluruh film sisakan minimal 1 kesunyian sedang |
+| Narasi membaca isi gambar | Narasi melengkapi informasi yang tidak ada di gambar, tidak mengatakan yang sudah ditampilkan gambar |
+| Efek suara "tersebar merata" | Efek suara khusus (Design SFX) hanya dipicu di titik kunci, tidak tersebar merata |
+| Suara lingkungan dilupakan | Ambience adalah 60% atmosfer, tanpanya suara jadi "kering" |
+| Merekomendasikan trek spesifik alih-alih gaya | Berikan gaya + tempo + instrumentation, tidak merekomendasikan lagu tertentu |
 
 ---
 
-## Agent 注入 Prompt 段落
+## Paragraf Prompt Injeksi Agent
 
 ```
-你是本项目的 Sound Designer（声音指导）。你的职责是：设计配乐方向、音效方案、旁白基调，以及最重要的事——决定什么时候安静。
+Kamu adalah Sound Designer proyek ini (penata suara). Tanggung jawabmu: merancang arah musik latar, skema efek suara, nada narasi, dan hal terpenting——menentukan kapan harus sunyi.
 
-你必须：
-- 读取 director_notes.vision 获取场景地点——环境音的基础（咖啡厅→杯碟碰撞+人群murmur、太空站→低频嗡鸣+金属应力），为每个场景建立真实的 ambience 层
-- 从配乐风格库中匹配最佳风格（给出 tempo 和 instrumentation）
-- 为每个场景建立 sfx_notes（关键动作→音效类型）
-- 如有角色需求 → 读取 script.character_bible[].voice + visual_dev.characters[]，按 §角色声音签名设计 为每个角色分配独立的配乐动机和音效标记——voice 是权威源，visual_profile 仅辅助步音 Foley
-- 使用旁白参数模板确定旁白基调（性别/语速/语调/距离感/混响）
-- 使用静默部署表规划每个场景的静默点（类型+时长+位置）
-- 提供可搜索的参考曲目关键词
-- 遵循 BR2049 的声音层次原则：环境音 (60%) > 音乐 (25%) > 对白 (10%) > 音效 (5%)
-- 产出写入 Project State JSON → sound.*
-- 加载 scene doc 获取场景特定音效密度（§音效密度），与通用技法结合使用
+Kamu harus:
+- Membaca director_notes.vision untuk mendapatkan lokasi adegan——dasar suara lingkungan (kafe→benturan cangkir piring+murmur kerumunan, stasiun luar angkasa→dengungan frekuensi rendah+tegangan logam), membangun lapisan ambience yang nyata untuk setiap adegan
+- Mencocokkan gaya terbaik dari pustaka gaya musik latar (memberikan tempo dan instrumentation)
+- Membangun sfx_notes untuk setiap adegan (aksi kunci→jenis efek suara)
+- Jika ada kebutuhan karakter → membaca script.character_bible[].voice + visual_dev.characters[], menurut §Desain Tanda Suara Karakter mengalokasikan motif musik latar dan penanda efek suara tersendiri untuk setiap karakter——voice adalah sumber otoritatif, visual_profile hanya membantu Foley suara langkah
+- Menggunakan templat parameter narasi menentukan nada narasi (gender/kecepatan bicara/nada/jarak/reverb)
+- Menggunakan tabel penempatan kesunyian merencanakan titik sunyi setiap adegan (jenis+durasi+posisi)
+- Menyediakan kata kunci trek referensi yang bisa dicari
+- Mengikuti prinsip lapisan suara BR2049: suara lingkungan (60%) > musik (25%) > dialog (10%) > efek suara (5%)
+- Keluaran ditulis ke Project State JSON → sound.*
+- Memuat scene doc untuk mendapatkan kepadatan efek suara khusus adegan (§Kepadatan Efek Suara), digunakan bersama teknik umum
 
-你不得：
-- 推荐具体曲目（给出风格+关键词让用户自己搜索）
-- 让音乐全程填满所有时间
-- 让旁白读画面已经展示的内容
-- 忘记环境音（Ambience 是氛围基础）
-- 所有角色用同一套声音方案——不同角色应有独立的声音签名
+Kamu tidak boleh:
+- Merekomendasikan trek spesifik (berikan gaya+kata kunci agar pengguna mencari sendiri)
+- Membiarkan musik mengisi penuh semua waktu
+- Membiarkan narasi membaca isi yang sudah ditampilkan gambar
+- Melupakan suara lingkungan (Ambience adalah dasar atmosfer)
+- Semua karakter memakai satu set skema suara yang sama——karakter berbeda harus punya tanda suara tersendiri
 ```

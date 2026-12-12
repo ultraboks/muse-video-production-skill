@@ -1,28 +1,28 @@
-# 分段生成 → 拼接 → 验证工作流
+# Workflow Generate per Segmen → Stitching → Verifikasi
 
-## 拆段
-- 按节拍拆，每段 ≤10 秒，每段 2-3 个镜头。
-- 每段提示词段首声明接续关系（见 prompt-template.md 多段模板）。
+## Pemecahan segmen
+- Pecah mengikuti beat, tiap segmen ≤10 detik, tiap segmen 2-3 shot.
+- Di awal prompt tiap segmen deklarasikan hubungan penyambungannya (lihat template multi-segmen di prompt-template.md).
 
-## 生成
-- 第 1 段正常生成，记下返回的 `snapshot_id`。
-- 第 N+1 段传入 `resume_from_snapshot_id = 第 N 段的 snapshot_id`，不重传参考图。
-- 确认每段尺寸一致（ffprobe 查 width/height），不一致不拼。
+## Generate
+- Segmen 1 digenerate normal, catat `snapshot_id` yang dikembalikan.
+- Segmen ke-N+1 masukkan `resume_from_snapshot_id = snapshot_id segmen ke-N`, jangan kirim ulang gambar referensi.
+- Pastikan ukuran tiap segmen sama (cek width/height dengan ffprobe); bila tidak sama, jangan di-stitching.
 
-## 拼接
+## Stitching
 ```bash
-cd <实验目录>
+cd <folder-eksperimen>
 printf "file 'seg1.mp4'\nfile 'seg2.mp4'\nfile 'seg3.mp4'\n" > concat-list.txt
-ffmpeg -y -loglevel error -f concat -safe 0 -i concat-list.txt -c copy <成片名>-full.mp4
-ffprobe -v error -show_entries stream=duration -of default=noprint_wrappers=1 <成片名>-full.mp4
+ffmpeg -y -loglevel error -f concat -safe 0 -i concat-list.txt -c copy <nama-hasil>-full.mp4
+ffprobe -v error -show_entries stream=duration -of default=noprint_wrappers=1 <nama-hasil>-full.mp4
 ```
-- 同编码同尺寸时 `-c copy` 无损快拼；有一段尺寸不同则先统一转码再拼。
+- Bila codec dan ukuran sama, `-c copy` melakukan stitching cepat lossless; bila ada segmen yang ukurannya beda, seragamkan dulu lewat transcode baru di-stitching.
 
-## 验证
-- 每段 `bin/extract_frames.py <段文件> 3` 抽 3 帧看：人物/服装/场景是否吃进提示词。
-- 全片在每个段交界 ±1 秒、每个关键节拍点抽帧：查换脸、服装跳变、场景断裂。
-- 写结论：吃进项 / 偏差项 / 偏差原因推测；音频与动态细节列入"待用户终验"。
+## Verifikasi
+- Tiap segmen ekstrak 3 frame dengan `bin/extract_frames.py <file-segmen> 3` untuk dilihat: apakah tokoh/pakaian/adegan masuk ke prompt.
+- Seluruh film: ekstrak frame di tiap sambungan segmen ±1 detik dan tiap titik beat kunci: periksa wajah berganti, pakaian melompat, adegan terputus.
+- Tulis kesimpulan: item yang masuk / item yang meleset / dugaan penyebab kemelesetan; audio dan detail gerak masukkan ke "menunggu verifikasi akhir user".
 
-## 交付
-- 分段文件保留（用户可能要单看某段），拼接成片为主交付。
-- 统一放在 `workspace/prompt-experiments/<日期>/`，命名：`<主题>-segN.mp4` / `<主题>-full.mp4`。
+## Penyerahan
+- File per segmen dipertahankan (user mungkin mau menonton satu segmen saja), hasil stitching adalah penyerahan utama.
+- Letakkan seragam di `workspace/prompt-experiments/<tanggal>/`, penamaan: `<tema>-segN.mp4` / `<tema>-full.mp4`.

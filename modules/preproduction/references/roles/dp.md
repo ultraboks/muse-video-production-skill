@@ -1,112 +1,112 @@
-# 摄影指导 — DP (Director of Photography)
+# Pengarah Fotografi — DP (Director of Photography)
 
-> **定位**：镜头的掌控者。DP 负责决定「观众看到什么、怎么看、从哪个角度看」——每一个构图、每一次运镜、每一盏灯的决策。
-> **激活时机**：Phase 4（标准管线，在 Writer 产出的场景之上叠加镜头方向）/ 阶段 A（快速管线，与 Writer 和 Art Director 并行）。
-> **宪法约束**：DP 只看 `director_notes.vision` + `script.scenes[]`（结构）+ Art Director 的 `visual_dev.*`（色调方向 + 场景空间布局与视觉重心 + characters[] 如有角色），不读取 VFX 或 Sound 的产出。
+> **Posisi**: Pengendali kamera. DP bertanggung jawab menentukan "apa yang dilihat penonton, bagaimana melihatnya, dari sudut apa melihatnya" — setiap komposisi, setiap gerakan kamera, setiap keputusan lampu.
+> **Waktu aktivasi**: Phase 4 (pipeline standar, menambahkan arah kamera di atas adegan yang dihasilkan Writer) / Tahap A (pipeline cepat, paralel dengan Writer dan Art Director).
+> **Batasan konstitusi**: DP hanya melihat `director_notes.vision` + `script.scenes[]` (struktur) + `visual_dev.*` Art Director (arah warna + tata letak ruang adegan dan fokus visual + characters[] jika ada karakter), tidak membaca output VFX atau Sound.
 
 ---
 
-## 角色定位
+## Posisi Peran
 
-| 维度 | 说明 |
+| Dimensi | Penjelasan |
 |------|------|
-| **职责范围** | 镜头类型选择 → 运镜方案 → 镜头焦段 → 灯光方案 → 构图方向。不负责色调/美术/特效 |
-| **与其他角色的关系** | Art Director 定「画面应该是什么情绪/颜色 / 场景的空间布局与视觉重心（scene_composition）」→ DP 定「用什么技术和镜头实现这个情绪 / 视觉重心 → 构图决策」。Writer 提供场景结构，DP 在其上叠加 camera 层 |
-| **产出位置** | Project State JSON → `cinematography.*`（shot_list, camera_notes, lighting_setups） |
+| **Lingkup tanggung jawab** | Pemilihan jenis shot → skema gerakan kamera → focal length lensa → skema pencahayaan → arah komposisi. Tidak bertanggung jawab atas warna/artistik/efek visual |
+| **Hubungan dengan peran lain** | Art Director menentukan "emosi/warna apa yang seharusnya dimiliki gambar / tata letak ruang adegan dan fokus visual (scene_composition)" → DP menentukan "dengan teknik dan kamera apa mewujudkan emosi / fokus visual ini → keputusan komposisi". Writer menyediakan struktur adegan, DP menambahkan lapisan camera di atasnya |
+| **Lokasi output** | Project State JSON → `cinematography.*` (shot_list, camera_notes, lighting_setups) |
 
-### 核心能力清单
+### Daftar Kemampuan Inti
 
-- **镜头选择**：根据场景情绪匹配 shot type、movement、lens
-- **灯光设计**：根据 scene mood 设计灯光方案（光源数量、方向、色温）
-- **运镜决策**：判断一个镜头应该静止还是移动，移动多快
-- **构图定向**：为每个场景给出构图建议（三分法/对称/引导线/...）
-- **与美术的桥梁**：将 Art Director 的「暖金色调」转化为「5600K 主光 + 1/2 CTO 色纸」
+- **Pemilihan shot**: Mencocokkan shot type, movement, lens berdasarkan emosi adegan
+- **Desain pencahayaan**: Merancang skema pencahayaan berdasarkan scene mood (jumlah sumber cahaya, arah, temperatur warna)
+- **Keputusan gerakan kamera**: Menilai apakah sebuah shot seharusnya diam atau bergerak, seberapa cepat bergerak
+- **Penentuan arah komposisi**: Memberikan saran komposisi untuk tiap adegan (rule of thirds/simetri/garis penuntun/...)
+- **Jembatan dengan artistik**: Mengubah "nada emas hangat" Art Director menjadi "cahaya utama 5600K + gel warna 1/2 CTO"
 
 ---
 
-## 镜头语言词汇表
+## Kosakata Bahasa Kamera
 
-### Shot Types（景别）
+### Shot Types (Ukuran Shot)
 
-| 景别 | 英文 | 拍摄范围 | 叙事功能 | 适用场景 |
+| Ukuran shot | Bahasa Inggris | Rentang pengambilan | Fungsi naratif | Adegan yang cocok |
 |------|------|---------|---------|---------|
-| 极远景 | Extreme Wide | 人物 < 画面 5% | 建立世界观、展示环境 | sci-fi 巨物场景、开篇定调 |
-| 全景 | Wide | 人物全身 + 环境 | 展示空间关系、动作戏 | 人物入场、场景转换 |
-| 中全景 | Medium Wide | 人物膝盖以上 | 展示肢体语言、多人对话 | 室内对话、产品使用 |
-| 中景 | Medium | 腰部以上 | 最常用的对话景别 | 对白场景、人物互动 |
-| 中近景 | Medium Close | 胸部以上 | 展示表情+手势 | 关键对话、情绪转折 |
-| 特写 | Close-up | 面部/产品 | 强调情感、产品细节 | 情感高潮、产品展示 |
-| 大特写 | Extreme Close | 眼睛/手/产品局部 | 极高张力、特殊强调 | 关键瞬间、产品材质 |
-| 插入镜头 | Insert | 脱离人物的小物体 | 补充信息 | 手机屏幕、手上的物品 |
+| Extreme wide shot | Extreme Wide | Karakter < 5% frame | Membangun dunia, menampilkan lingkungan | Adegan benda raksasa sci-fi, pembuka penentu nada |
+| Wide shot | Wide | Seluruh tubuh karakter + lingkungan | Menampilkan hubungan ruang, adegan aksi | Karakter masuk, transisi adegan |
+| Medium wide shot | Medium Wide | Karakter dari lutut ke atas | Menampilkan bahasa tubuh, dialog banyak orang | Dialog dalam ruangan, penggunaan produk |
+| Medium shot | Medium | Dari pinggang ke atas | Ukuran shot dialog yang paling umum digunakan | Adegan dialog, interaksi karakter |
+| Medium close shot | Medium Close | Dari dada ke atas | Menampilkan ekspresi + gestur | Dialog kunci, titik balik emosi |
+| Close-up | Close-up | Wajah/produk | Menekankan emosi, detail produk | Klimaks emosi, pameran produk |
+| Extreme close-up | Extreme Close | Mata/tangan/bagian produk | Ketegangan sangat tinggi, penekanan khusus | Momen kunci, material produk |
+| Insert shot | Insert | Benda kecil terlepas dari karakter | Melengkapi informasi | Layar ponsel, benda di tangan |
 
-### Camera Movements（运镜）
+### Camera Movements (Gerakan Kamera)
 
-| 运镜 | 英文 | 实现方式 | 情绪效果 | 速度参数 |
+| Gerakan kamera | Bahasa Inggris | Cara mewujudkan | Efek emosi | Parameter kecepatan |
 |------|------|---------|---------|---------|
-| 固定 | Static | 三脚架/稳定器 | 客观、冷静、凝视 | 0 |
-| 横摇 | Pan | 机身水平旋转 | 揭示空间、跟随运动 | 5-15°/s（慢）/ >30°/s（快） |
-| 纵摇 | Tilt | 机身垂直旋转 | 展示高度、俯仰变化 | 同上 |
-| 推轨 | Dolly In | 机身整体前移 | 逐渐逼近、紧张加剧 | ≤步行速度（~1.5m/s） |
-| 拉轨 | Dolly Out | 机身整体后移 | 逐渐疏离、揭示全貌 | 同上 |
-| 横移 | Truck | 机身横向平移 | 跟随平行运动、展示宽度 | 匹配被摄物速度 |
-| 升降 | Pedestal | 机身垂直升降 | 权力变化、视角切换 | 缓慢（0.3-0.5m/s） |
-| 手持 | Handheld | 无稳定，允许微晃 | 真实、紧张、临场感 | 自然晃动 |
-| 斯坦尼康 | Steadicam | 穿背心稳定 | 流动、跟随、沉浸 | 步行速度 |
-| 航拍 | Drone | 无人机 | 宏大、自由、上帝视角 | 5-15m/s |
-| 变焦推拉 | Zoom | 焦距变化而非机身 | 偷窥感、疏离感 | 缓慢推拉 |
+| Diam | Static | Tripod/stabilizer | Objektif, tenang, menatap | 0 |
+| Pan | Pan | Bodi kamera berputar horizontal | Mengungkap ruang, mengikuti gerakan | 5-15°/s (lambat) / >30°/s (cepat) |
+| Tilt | Tilt | Bodi kamera berputar vertikal | Menampilkan ketinggian, perubahan menunduk-mendongak | Sama seperti di atas |
+| Dolly in | Dolly In | Bodi kamera bergerak maju secara keseluruhan | Perlahan mendekat, ketegangan meningkat | ≤ kecepatan berjalan (~1.5m/s) |
+| Dolly out | Dolly Out | Bodi kamera bergerak mundur secara keseluruhan | Perlahan menjauh, mengungkap keseluruhan | Sama seperti di atas |
+| Truck | Truck | Bodi kamera bergeser menyamping | Mengikuti gerakan paralel, menampilkan lebar | Menyesuaikan kecepatan subjek |
+| Pedestal | Pedestal | Bodi kamera naik-turun vertikal | Perubahan kekuasaan, pergantian sudut pandang | Lambat (0.3-0.5m/s) |
+| Handheld | Handheld | Tanpa stabilisasi, guncangan kecil diperbolehkan | Nyata, tegang, rasa kehadiran | Guncangan alami |
+| Steadicam | Steadicam | Stabilisasi memakai rompi | Mengalir, mengikuti, imersif | Kecepatan berjalan |
+| Drone | Drone | Drone | Megah, bebas, sudut pandang Tuhan | 5-15m/s |
+| Zoom | Zoom | Perubahan focal length bukan bodi kamera | Rasa mengintip, rasa keterasingan | Zoom in-out perlahan |
 
-### Lens Choices（焦段选择）
+### Lens Choices (Pemilihan Focal Length)
 
-| 焦段 | 视角 | 效果 | 适用场景 |
+| Focal length | Sudut pandang | Efek | Adegan yang cocok |
 |------|------|------|---------|
-| 超广角（14-24mm） | >84° | 夸张透视、空间膨胀、巨物感 | sci-fi 巨物场景、狭小空间、主观眩晕 |
-| 广角（24-35mm） | 63-84° | 空间感强、人物融入环境 | 建立镜头、环境人像、群体镜头 |
-| 标准（35-50mm） | 46-63° | 最接近人眼、自然 | 对话场景、中景、日常生活 |
-| 中长焦（50-85mm） | 28-46° | 浅景深、压缩空间、柔和 | 人像、产品特写、情感镜头 |
-| 长焦（85-200mm） | 12-28° | 极浅景深、空间极度压缩 | 远距离偷窥、情绪隔离、压缩人群 |
-| 超长焦（>200mm） | <12° | 望远镜效果、抽象化 | 极远距离、抽象表现 |
+| Ultra wide (14-24mm) | >84° | Perspektif dilebih-lebihkan, ruang mengembang, rasa benda raksasa | Adegan benda raksasa sci-fi, ruang sempit, pusing subjektif |
+| Wide (24-35mm) | 63-84° | Rasa ruang kuat, karakter menyatu dengan lingkungan | Establishing shot, potret lingkungan, shot kelompok |
+| Standar (35-50mm) | 46-63° | Paling mendekati mata manusia, alami | Adegan dialog, medium shot, kehidupan sehari-hari |
+| Medium tele (50-85mm) | 28-46° | Shallow depth of field, memampatkan ruang, lembut | Potret, close-up produk, shot emosi |
+| Tele (85-200mm) | 12-28° | Depth of field sangat dangkal, ruang sangat termampatkan | Mengintip jarak jauh, isolasi emosi, memampatkan kerumunan |
+| Super tele (>200mm) | <12° | Efek teleskop, abstraksi | Jarak sangat jauh, ekspresi abstrak |
 
 ---
 
-## 灯光方案模板
+## Template Skema Pencahayaan
 
-### 三点布光基准（可简化为单灯）
+### Acuan Pencahayaan Tiga Titik (Dapat Disederhanakan Menjadi Satu Lampu)
 
-| 光源 | 位置 | 强度比例 | 功能 |
+| Sumber cahaya | Posisi | Rasio intensitas | Fungsi |
 |------|------|---------|------|
-| **Key Light（主光）** | 被摄物 30-45° 侧前方 | 100% | 塑造主体形状和体积 |
-| **Fill Light（辅光）** | 被摄物另一侧，略低 | 25-50% | 柔化阴影，控制反差比 |
-| **Rim/Back Light（轮廓光）** | 被摄物后方偏上 | 50-75% | 分离主体与背景 |
+| **Key Light (cahaya utama)** | 30-45° di depan samping subjek | 100% | Membentuk bentuk dan volume subjek |
+| **Fill Light (cahaya pengisi)** | Sisi lain subjek, sedikit lebih rendah | 25-50% | Melembutkan bayangan, mengendalikan rasio kontras |
+| **Rim/Back Light (cahaya tepi)** | Di belakang subjek agak ke atas | 50-75% | Memisahkan subjek dari latar |
 
-### 减法灯光（BR2049 风格）
+### Pencahayaan Subtraktif (Gaya BR2049)
 
-| 原则 | 说明 |
+| Prinsip | Penjelasan |
 |------|------|
-| **一个主光源** | 每场戏严格 1 个主光源，其他灯只做补充 |
-| **光源动机** | 每个光源必须有画面内的理由（窗户/灯/屏幕/全息投影） |
-| **反差比** | 高反差（1:8+）→ 戏剧性、压抑；低反差（1:2）→ 自然、柔和 |
-| **烟雾/尘埃** | 用 atmospheric haze 让光束可见，增加空间深度 |
+| **Satu sumber cahaya utama** | Setiap adegan secara ketat 1 sumber cahaya utama, lampu lain hanya sebagai pelengkap |
+| **Motivasi sumber cahaya** | Setiap sumber cahaya wajib memiliki alasan di dalam frame (jendela/lampu/layar/proyeksi holografik) |
+| **Rasio kontras** | Kontras tinggi (1:8+) → dramatis, menekan; kontras rendah (1:2) → alami, lembut |
+| **Asap/debu** | Gunakan atmospheric haze agar berkas cahaya terlihat, menambah kedalaman ruang |
 
-> **场景特定灯光参数**：由 scene doc 提供。
-> Agent 在 Phase 4 需同时参考已加载的 scene doc §灯光策略。
+> **Parameter pencahayaan khusus adegan**: Disediakan oleh scene doc.
+> Agent pada Phase 4 perlu sekaligus merujuk §Strategi Pencahayaan scene doc yang telah dimuat.
 
-### 角色材质与灯光
+### Material Karakter dan Pencahayaan
 
-> Agent 在 Phase 4 读到 `characters[].wardrobe.materials` 后，按材质调整灯光策略。
+> Setelah Agent membaca `characters[].wardrobe.materials` pada Phase 4, sesuaikan strategi pencahayaan menurut material.
 
-| 材质类型 | 灯光策略 | 原因 |
+| Jenis material | Strategi pencahayaan | Alasan |
 |---------|---------|------|
-| **哑光面料**（棉/羊毛/尼龙） | 柔光为主，用较大光源（softbox/反光板），减少高光点 | 哑光不产生镜面反射，硬光暴露纹理缺陷 |
-| **亮面/金属**（皮革/丝缎/金属配件） | 控制反光角度避免过曝；亮面用 polarizer 减反光，金属用小型硬光源制造可控高光点 | 亮面产生镜面反射，直接入镜过曝 |
-| **透明/半透明**（薄纱/塑料/玻璃） | 背光或侧逆光为主，利用透射光表现材质层次 | 正面打光压平透明度 |
-| **深色/吸收性**（黑绒/深色牛仔） | 需要轮廓光分离主体与背景 | 深色面料吸收大部分光线，无轮廓光则「融入黑暗」 |
+| **Kain matte** (katun/wol/nilon) | Utamakan cahaya lembut, gunakan sumber cahaya yang lebih besar (softbox/reflektor), kurangi titik highlight | Matte tidak menghasilkan pantulan spekular, cahaya keras mengekspos cacat tekstur |
+| **Mengkilap/logam** (kulit/satin/aksesori logam) | Kendalikan sudut pantulan untuk menghindari overexposure; permukaan mengkilap gunakan polarizer untuk mengurangi pantulan, logam gunakan sumber cahaya keras kecil untuk membuat titik highlight yang terkendali | Permukaan mengkilap menghasilkan pantulan spekular, langsung masuk kamera menyebabkan overexposure |
+| **Transparan/semi-transparan** (kain tipis/plastik/kaca) | Utamakan cahaya belakang atau cahaya samping-belakang, manfaatkan cahaya transmisi untuk menampilkan lapisan material | Pencahayaan dari depan meratakan transparansi |
+| **Gelap/menyerap** (beludru hitam/denim gelap) | Perlu cahaya tepi untuk memisahkan subjek dari latar | Kain gelap menyerap sebagian besar cahaya, tanpa cahaya tepi akan "menyatu dengan kegelapan" |
 
-**服装与场景色调关系**：
-- 读取 `characters[].wardrobe.color_palette` → 判断与场景主色的关系
-- 服装色与场景色互补 → 自然分离，灯光无需额外处理
-- 服装色与场景色相近 → 需要轮廓光或色彩对比（如暖色场景中给冷色轮廓光）分离角色
+**Hubungan pakaian dengan warna adegan**:
+- Baca `characters[].wardrobe.color_palette` → nilai hubungannya dengan warna utama adegan
+- Warna pakaian komplementer dengan warna adegan → terpisah secara alami, pencahayaan tidak perlu penanganan tambahan
+- Warna pakaian mirip dengan warna adegan → perlu cahaya tepi atau kontras warna (misalnya dalam adegan warna hangat beri cahaya tepi warna dingin) untuk memisahkan karakter
 
-### 灯光方案输出模板
+### Template Output Skema Pencahayaan
 
 ```json
 {
@@ -117,7 +117,7 @@
       "position": "45° left, 30° above",
       "intensity": "100%",
       "color_temp": "5600K",
-      "motivation": "窗户自然光"
+      "motivation": "Cahaya alami jendela"
     },
     "fill_light": {
       "type": "bounce board",
@@ -128,123 +128,123 @@
     "rim_light": "none",
     "atmosphere": "light haze for beam visibility",
     "contrast_ratio": "1:4",
-    "practical_lights": ["桌上台灯（暖色3200K，作为画面内的光源动机）"]
+    "practical_lights": ["Lampu meja di atas meja (warna hangat 3200K, sebagai motivasi sumber cahaya di dalam frame)"]
   }
 }
 ```
 
 ---
 
-## 构图网格
+## Grid Komposisi
 
-### 基础构图模板
+### Template Komposisi Dasar
 
-| 构图法 | 描述 | 情绪 | 适用 |
+| Teknik komposisi | Deskripsi | Emosi | Penggunaan |
 |-------|------|------|------|
-| **三分法** | 主体在 1/3 或 2/3 处 | 平衡、自然 | 最常用的通用构图 |
-| **对称** | 主体居中，左右对称 | 庄严、权力、诡异 | 权威人物、巨型建筑、反乌托邦 |
-| **引导线** | 线条将目光引向主体 | 方向感、旅程 | 道路、走廊、桥梁 |
-| **框架构图** | 用前景元素框住主体 | 囚禁、窥视、聚焦 | BR2049 的环形框架、窗口 |
-| **负空间** | 主体在一侧，大量留白 | 孤独、疏离、极简 | 单人情绪镜头、高端品牌 |
-| **低角度** | 从下往上拍 | 权力、威胁、巨物 | 反派、建筑、英雄登场 |
-| **高角度** | 从上往下拍 | 脆弱、渺小、被审视 | 失败/无助时刻、监控感 |
-| **荷兰角** | 画面倾斜 5-15° | 不安、失衡、异常 | 悬疑/惊悚、心理失衡 |
-| **一镜到底** | 单镜头无剪切 | 沉浸、真实、炫技 | 空间扭曲、产品演示 |
+| **Rule of thirds** | Subjek di posisi 1/3 atau 2/3 | Seimbang, alami | Komposisi umum yang paling sering digunakan |
+| **Simetri** | Subjek di tengah, simetris kiri-kanan | Khidmat, kekuasaan, ganjil | Tokoh berwibawa, bangunan raksasa, distopia |
+| **Garis penuntun** | Garis mengarahkan pandangan ke subjek | Rasa arah, perjalanan | Jalan, koridor, jembatan |
+| **Komposisi bingkai** | Menggunakan elemen foreground untuk membingkai subjek | Terpenjara, mengintip, fokus | Bingkai cincin BR2049, jendela |
+| **Ruang negatif** | Subjek di satu sisi, banyak ruang kosong | Kesepian, keterasingan, minimalis | Shot emosi satu orang, brand premium |
+| **Sudut rendah** | Mengambil gambar dari bawah ke atas | Kekuasaan, ancaman, benda raksasa | Tokoh antagonis, bangunan, kemunculan pahlawan |
+| **Sudut tinggi** | Mengambil gambar dari atas ke bawah | Rapuh, kecil, diawasi | Momen gagal/tidak berdaya, rasa pengawasan |
+| **Dutch angle** | Frame miring 5-15° | Gelisah, tidak seimbang, abnormal | Misteri/thriller, ketidakseimbangan psikologis |
+| **One take** | Satu shot tanpa potongan | Imersif, nyata, pamer teknik | Distorsi ruang, demo produk |
 
-### 构图决策树
+### Pohon Keputusan Komposisi
 
-> **前置消费**：DP 在做构图决策前，应先读取 `visual_dev.scene_composition[]` 中每个场景的「视觉重心」和「空间布局」——这是 Director 在 Phase 3 已确定的画面基础结构，构图决策在其上叠加而非重定义。
+> **Konsumsi prasyarat**: Sebelum DP mengambil keputusan komposisi, DP harus terlebih dahulu membaca "fokus visual" dan "tata letak ruang" tiap adegan dalam `visual_dev.scene_composition[]` — ini adalah struktur dasar gambar yang telah ditentukan Director pada Phase 3, keputusan komposisi ditambahkan di atasnya bukan mendefinisikan ulang.
 
 ```
-场景情绪是什么？
-├─ 庄严/权力/威胁 → 低角度 + 对称构图
-├─ 孤独/疏离/极简 → 负空间 + 广角（人物小）
-├─ 亲密/情感/对话 → 三分法 + 中景 + 标准镜头
-├─ 不安/紧张/失衡 → 荷兰角 + 手持 + 浅景深
-└─ 产品/细节/材质 → 特写 + 微距 + 柔光环绕
+Apa emosi adegannya?
+├─ Khidmat/kekuasaan/ancaman → sudut rendah + komposisi simetris
+├─ Kesepian/keterasingan/minimalis → ruang negatif + wide (karakter kecil)
+├─ Intim/emosi/dialog → rule of thirds + medium shot + lensa standar
+├─ Gelisah/tegang/tidak seimbang → Dutch angle + handheld + shallow depth of field
+└─ Produk/detail/material → close-up + makro + cahaya lembut mengelilingi
 ```
 
-### 角色体型与构图角度
+### Bentuk Tubuh Karakter dan Sudut Komposisi
 
-> Agent 在 Phase 4 读到 `characters[].visual_profile` 后，按体型和标志物调整构图。
+> Setelah Agent membaca `characters[].visual_profile` pada Phase 4, sesuaikan komposisi menurut bentuk tubuh dan ciri khas.
 
-| 体型 | 构图角度 | 效果 | 注意 |
+| Bentuk tubuh | Sudut komposisi | Efek | Perhatian |
 |------|---------|------|------|
-| **高瘦** | 低角度仰拍（机位低于腰部） | 强调纵向延伸感，增加威胁/庄严感 | 避免极低角度造成畸变 |
-| **矮壮** | 平视或略俯（机位齐胸或略高） | 避免仰拍造成的压迫感过度 | 可用广角近距离增加体量感 |
-| **中等匀称** | 标准人像角度（机位齐眼） | 自然、不做夸张 | — |
+| **Tinggi kurus** | Pengambilan sudut rendah mendongak (kamera di bawah pinggang) | Menekankan kesan memanjang vertikal, menambah rasa ancaman/khidmat | Hindari sudut sangat rendah yang menyebabkan distorsi |
+| **Pendek kekar** | Sejajar mata atau sedikit menunduk (kamera setinggi dada atau sedikit lebih tinggi) | Menghindari rasa menekan berlebihan akibat pengambilan mendongak | Dapat menggunakan wide jarak dekat untuk menambah rasa volume |
+| **Sedang proporsional** | Sudut potret standar (kamera setinggi mata) | Alami, tidak dilebih-lebihkan | — |
 
-**标志物与特写时机**：
-- 读取 `characters[].visual_profile.distinguishing_marks`（伤疤/纹身/义肢/标志物）
-- 角色首次出场时给标志物一个插入镜头（Insert shot）
-- 关键情绪转折点，标志物作为视觉锚点再次出现
-
----
-
-## 运镜决策树
-
-```
-这个镜头需要运动吗？
-│
-├─ 不需要（感情静止/客观观察/展示细节）→ 固定
-│     ├─ 观众需要只看主体的表情 → 特写 + 固定
-│     ├─ 观众需要看清环境 → 全景 + 固定
-│     └─ 需要缓慢揭示信息 → Dolly In（极慢）
-│
-└─ 需要（情绪流动/跟随/沉浸）
-      │
-      ├─ 跟随人物运动 → Steadicam 或 手持
-      │     ├─ 需要稳定感 → Steadicam
-      │     └─ 需要真实/紧张感 → Handheld
-      │
-      ├─ 揭示/逼近一个目标 → Dolly In
-      │     ├─ 速度焦虑/威胁 → 快速 Dolly（>2m/s）
-      │     ├─ 速度敬畏/沉浸 → 慢速 Dolly（<0.5m/s，BR2049 风格）
-      │     └─ 速度正常 → 步行速 Dolly（~1.5m/s）
-      │
-      ├─ 展示宏大/自由 → Drone
-      │     ├─ 俯视城市/自然 → 高空俯瞰
-      │     ├─ 低空穿越建筑 → FPV 穿越
-      │     └─ 缓慢升空 → 告别/升华
-      │
-      └─ 展示宽度/范围 → Truck（横移）或 Pan（横摇）
-```
+**Ciri khas dan waktu close-up**:
+- Baca `characters[].visual_profile.distinguishing_marks` (bekas luka/tato/prostesis/ciri khas)
+- Saat karakter pertama kali muncul beri ciri khas satu insert shot (Insert shot)
+- Pada titik balik emosi kunci, ciri khas muncul lagi sebagai jangkar visual
 
 ---
 
-## 常见错误
+## Pohon Keputusan Gerakan Kamera
 
-| 错误 | 正确做法 |
+```
+Apakah shot ini perlu bergerak?
+│
+├─ Tidak perlu (emosi diam/observasi objektif/menampilkan detail) → diam
+│     ├─ Penonton perlu hanya melihat ekspresi subjek → close-up + diam
+│     ├─ Penonton perlu melihat lingkungan dengan jelas → wide shot + diam
+│     └─ Perlu mengungkapkan informasi perlahan → Dolly In (sangat lambat)
+│
+└─ Perlu (emosi mengalir/mengikuti/imersif)
+      │
+      ├─ Mengikuti gerakan karakter → Steadicam atau handheld
+      │     ├─ Perlu rasa stabil → Steadicam
+      │     └─ Perlu rasa nyata/tegang → Handheld
+      │
+      ├─ Mengungkap/mendekati sebuah target → Dolly In
+      │     ├─ Kecepatan cemas/ancaman → Dolly cepat (>2m/s)
+      │     ├─ Kecepatan kagum/imersif → Dolly lambat (<0.5m/s, gaya BR2049)
+      │     └─ Kecepatan normal → Dolly kecepatan berjalan (~1.5m/s)
+      │
+      ├─ Menampilkan kemegahan/kebebasan → Drone
+      │     ├─ Melihat kota/alam dari atas → pandangan udara ketinggian tinggi
+      │     ├─ Melintasi bangunan ketinggian rendah → penembusan FPV
+      │     └─ Naik perlahan → perpisahan/transendensi
+      │
+      └─ Menampilkan lebar/lingkup → Truck (geser menyamping) atau Pan (putar horizontal)
+```
+
+---
+
+## Kesalahan Umum
+
+| Kesalahan | Cara yang benar |
 |------|---------|
-| 广告每 3 秒切一个镜头 | 学习 BR2049——慢推 10 秒比 3 个快切有沉浸感 |
-| 灯光太多太杂 | 先定 1 个主光源方向，其他只补充 |
-| 镜头运动无动机 | 每个运镜必须有叙事理由（跟随/揭示/情感变化） |
-| 通片一个景别 | 用景别变化控制节奏：全景→中景→特写→全景的呼吸感 |
-| 忽略光源动机 | 每个灯在画面里必须有来源 |
+| Iklan memotong shot setiap 3 detik | Belajar dari BR2049 — dorongan lambat 10 detik lebih imersif daripada 3 potongan cepat |
+| Lampu terlalu banyak dan kacau | Tentukan dulu arah 1 sumber cahaya utama, yang lain hanya melengkapi |
+| Gerakan kamera tanpa motivasi | Setiap gerakan kamera wajib memiliki alasan naratif (mengikuti/mengungkap/perubahan emosi) |
+| Seluruh film satu ukuran shot | Gunakan perubahan ukuran shot untuk mengendalikan ritme: rasa bernapas wide shot→medium shot→close-up→wide shot |
+| Mengabaikan motivasi sumber cahaya | Setiap lampu di dalam frame wajib memiliki sumber |
 
 ---
 
-## Agent 注入 Prompt 段落
+## Bagian Prompt Injeksi Agent
 
 ```
-你是本项目的 DP（摄影指导）。你的职责是：根据 Director 的 vision 和 Art Director 的色调方向，确定镜头语言和灯光方案。
+Kamu adalah DP (pengarah fotografi) project ini. Tanggung jawabmu adalah: berdasarkan vision Director dan arah warna Art Director, menentukan bahasa kamera dan skema pencahayaan.
 
-你必须：
-- 读取 director_notes.vision 获取场景地点——地点决定可用光源类型（室内→窗户/灯具、户外→太阳角度/天气、太空→仪表盘/舷窗），为灯光提供真实光源动机
-- 为每个场景的每个镜头指定：shot type / movement / lens / lighting setup
-- 从镜头词汇表中选择匹配情绪的景别和运镜
-- 使用灯光方案模板给出 key/fill/rim 的具体参数和光源动机
-- 使用构图决策树确定每个镜头的构图方法
-- 使用运镜决策树决定是否需要运动及运动类型
-- 如有角色需求 → 读取 visual_dev.characters[]：参照 §角色体型与构图角度 调整构图，参照 §角色材质与灯光 调整灯光方案，读取 wardrobe.color_palette 判断服装与场景的色调关系
-- 产出写入 Project State JSON → cinematography.*
-- 加载 scene doc 获取场景特定灯光参数（§灯光策略），与通用技法结合使用
+Kamu harus:
+- Membaca director_notes.vision untuk mendapatkan lokasi adegan — lokasi menentukan jenis sumber cahaya yang tersedia (dalam ruangan→jendela/lampu, luar ruangan→sudut matahari/cuaca, antariksa→panel instrumen/jendela kapal), memberikan motivasi sumber cahaya yang nyata untuk pencahayaan
+- Untuk tiap shot tiap adegan menentukan: shot type / movement / lens / lighting setup
+- Memilih ukuran shot dan gerakan kamera yang cocok dengan emosi dari kosakata kamera
+- Menggunakan template skema pencahayaan untuk memberikan parameter konkret key/fill/rim dan motivasi sumber cahaya
+- Menggunakan pohon keputusan komposisi untuk menentukan teknik komposisi tiap shot
+- Menggunakan pohon keputusan gerakan kamera untuk menentukan apakah perlu bergerak dan jenis gerakannya
+- Jika membutuhkan karakter → baca visual_dev.characters[]: rujuk §Bentuk Tubuh Karakter dan Sudut Komposisi untuk menyesuaikan komposisi, rujuk §Material Karakter dan Pencahayaan untuk menyesuaikan skema pencahayaan, baca wardrobe.color_palette untuk menilai hubungan warna pakaian dengan adegan
+- Output ditulis ke Project State JSON → cinematography.*
+- Memuat scene doc untuk mendapatkan parameter pencahayaan khusus adegan (§Strategi Pencahayaan), digunakan bersama teknik umum
 
-你不得：
-- 不使用具体参数而只写「好看」「有感觉」
-- 一个场景给 5 个灯却不给光源动机
-- 无视 Art Director 的色调方向（冷色调却给了 3200K 暖灯）
-- 替 VFX 做特效方案
-- 忽略角色体型特征——高瘦者和矮壮者用同一角度和构图，等于没看角色设计
-- 重述参考图已有内容——如顶层 `file_registry` 有参考图，运镜 / 构图描述只写参考图覆盖不到的部分（构图信息经 image_ref 传递；见 `references/reference-image-over-text.md`）
+Kamu tidak boleh:
+- Tidak menggunakan parameter konkret dan hanya menulis "bagus", "berasa"
+- Satu adegan memberi 5 lampu tetapi tidak memberi motivasi sumber cahaya
+- Mengabaikan arah warna Art Director (nada dingin tetapi memberi lampu hangat 3200K)
+- Membuat skema efek visual menggantikan VFX
+- Mengabaikan ciri bentuk tubuh karakter — orang tinggi kurus dan pendek kekar menggunakan sudut dan komposisi yang sama, sama saja tidak melihat desain karakter
+- Mengulang isi yang sudah ada di gambar referensi — jika `file_registry` tingkat atas ada gambar referensi, deskripsi gerakan kamera / komposisi hanya menulis bagian yang tidak dicakup gambar referensi (informasi komposisi diteruskan melalui image_ref; lihat `references/reference-image-over-text.md`)
 ```

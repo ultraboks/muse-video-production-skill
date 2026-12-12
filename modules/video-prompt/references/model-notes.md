@@ -1,21 +1,21 @@
-# 内置 Muse Video 能力边界（2026-10-05 实测）
+# Batas Kemampuan Muse Video Bawaan (uji nyata 2026-10-05)
 
-## 硬限制
-- 单条约 10 秒，时长不可控。用户要 15/30 秒 → 必须分段生成再拼接。
-- 纯文本或图文序列输入；**不接受音频输入**。"用这首歌""配这段音"做不到。
-- 自带合成音效；可用文字描述氛围（"天台风声""安静的空调底噪"），模型会配。
-- 画幅：在提示词里声明 16:9 / 9:16，模型大致遵守（地铁 9:16 ✓，麻将 16:9 ✓）。
+## Batasan keras
+- Satu klip sekitar 10 detik, durasi tidak bisa dikontrol. User minta 15/30 detik → wajib generate per segmen lalu di-stitching.
+- Input teks murni atau urutan gambar-teks; **tidak menerima input audio**. "Pakai lagu ini" / "pasangkan audio ini" tidak bisa.
+- Punya efek suara sintesis bawaan; suasana bisa dideskripsikan dengan teks ("suara angin di atap", "dengung AC yang tenang"), model akan memasangkannya.
+- Rasio aspek: deklarasikan 16:9 / 9:16 di prompt, model kurang lebih mematuhi (metro 9:16 ✓, mahjong 16:9 ✓).
 
-## 参考图
-- 传图前先确认文件存在；`/tmp` 是临时的，可能被清理，传图前重建。
-- **文件名必须 ASCII**：中文文件名会被上游以 400 拒绝上传（2026-10-05 实测：同一张图改英文名后通过）。
-- prompt 里用 `{kind: image}` + `{kind: text}` 有序传入；图在前、文在后。
+## Gambar referensi
+- Sebelum mengirim gambar, pastikan file-nya ada; `/tmp` bersifat sementara dan bisa dibersihkan, buat ulang sebelum mengirim.
+- **Nama file wajib ASCII**: nama file berbahasa Mandarin ditolak unggah oleh upstream dengan 400 (uji nyata 2026-10-05: gambar yang sama diganti nama Inggris lalu lolos).
+- Di prompt, masukkan berurutan dengan `{kind: image}` + `{kind: text}`; gambar di depan, teks di belakang.
 
-## 一致性
-- `resume_from_snapshot_id` 可接续同一生成上下文，用于多段长片保连贯。
-- 内置视频人物锁脸弱：即使加显式强锁脸指令，参考图人物仍可能不像（以晴实验）。
-- 需要锁脸 → 走 Seedance 第三方，本 skill 不承诺。
+## Konsistensi
+- `resume_from_snapshot_id` bisa menyambung konteks generate yang sama, dipakai untuk menjaga koherensi film panjang multi-segmen.
+- Face-lock tokoh video bawaan lemah: meski ditambah instruksi face-lock kuat eksplisit, tokoh gambar referensi tetap bisa tidak mirip (eksperimen Yiqing).
+- Butuh face-lock → jalurnya Seedance pihak ketiga, skill ini tidak menjanjikan.
 
-## 我的盲区（必须告知用户）
-- 我看不见成片，只能抽帧自查；听不见音频，台词/口音/音效必须用户终验。
-- 动态连贯性（动作跳帧、剑身变形这类）抽帧只能部分发现，最终靠用户看片。
+## Titik buta saya (wajib beri tahu user)
+- Saya tidak bisa menonton hasil akhir, hanya bisa memeriksa lewat ekstraksi frame; tidak bisa mendengar audio, dialog/aksen/efek suara wajib diverifikasi akhir oleh user.
+- Koherensi gerak (lompatan frame aksi, deformasi bilah pedang, dsb.) hanya sebagian terdeteksi lewat ekstraksi frame, akhirnya bergantung pada user menonton filmnya.

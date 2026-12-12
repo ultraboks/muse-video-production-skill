@@ -1,6 +1,6 @@
 ---
 id: "<compiler-id>"
-name: "<模型族显示名>"
+name: "<nama tampilan keluarga model>"
 provider: "<provider-slug>"
 models:
   - "<model-id-1>"
@@ -11,11 +11,11 @@ supported_channels:
   - "api_bundle"
   - "studio_runbook"
   - "agent_handoff"
-prompt_style: "<方言标签，如：六段式 / 导演式 / 方括号运镜>"
+prompt_style: "<label dialek, misalnya: enam bagian / ala sutradara / gerakan kamera kurung siku>"
 capabilities:
   min_duration: 4
   max_duration: 10
-  durations: []                # 若仅接受离散时长（如 [4, 6, 8]），填此项；连续整数范围留空
+  durations: []                # jika hanya menerima durasi diskret (misalnya [4, 6, 8]), isi item ini; untuk rentang detik bulat kontinu, kosongkan
   resolutions: ["720p", "1080p"]
   aspect_ratios: ["16:9", "9:16", "1:1"]
   max_image_refs: 3
@@ -30,69 +30,69 @@ capabilities:
   supports_video_ref: false
   billing_unit: "seconds"      # tokens | seconds | credits | runs
   currency: "USD"              # CNY | USD | CREDITS
-best_for: "<一句话适用场景>"
+best_for: "<skenario penggunaan dalam satu kalimat>"
 ---
 
-# 模型适配：<模型名>
+# Adaptasi Model: <nama model>
 
-> **模型 ID**：`<model-id-1>`｜**默认载体**：`api_bundle`｜**实测状态**：📄 文档核实·未实测（首镜试跑通过后升 ✅ 实测）
-> **官方文档**：`<official-docs-url>`
+> **ID Model**: `<model-id-1>`｜**Channel Default**: `api_bundle`｜**Status Pengujian**: 📄 Terverifikasi dokumen · belum teruji (naik ke ✅ Teruji setelah trial shot pertama lolos)
+> **Dokumentasi Resmi**: `<official-docs-url>`
 
 ---
 
-## 1. 能力边界与硬约束
+## 1. Batas Kemampuan dan Batasan Keras
 
-| 维度 | 约束 | 备注 |
+| Dimensi | Batasan | Catatan |
 |---|---|---|
-| 时长 | `min_duration`–`max_duration`s | 离散档位或连续秒数 |
-| 分辨率 | `resolutions` | 区分大小写与分辨率×时长绑定规则 |
-| 画面比例 | `aspect_ratios` | 不支持比例时的降级方案（如 16:9 + 后期裁切） |
-| 参考资产上限 | 图 ≤N / 视频 ≤N / 音频 ≤N | 超出走 `slot_allocation.overflow` |
-| 原生音频 | 支持 / 不支持 | 不支持且 `audio_gen.route == "native"` 时必须触发 DEGRADED 警告 |
+| Durasi | `min_duration`–`max_duration`s | Tingkat diskret atau detik kontinu |
+| Resolusi | `resolutions` | Perhatikan sensitivitas huruf besar/kecil dan aturan pengikatan resolusi×durasi |
+| Rasio gambar | `aspect_ratios` | Solusi penurunan (fallback) saat rasio tidak didukung (misalnya 16:9 + crop pascaproduksi) |
+| Batas aset referensi | Gambar ≤N / Video ≤N / Audio ≤N | Kelebihan masuk ke `slot_allocation.overflow` |
+| Audio native | Didukung / tidak didukung | Jika tidak didukung dan `audio_gen.route == "native"`, peringatan DEGRADED wajib dipicu |
 
 ---
 
-## 2. Prompt 编译方言
+## 2. Dialek Kompilasi Prompt
 
-### 2.1 全量视觉模式（`prompt_mode: "full_visual"`）
-- 无锁定首帧时使用。说明从 Project State IR 到本模型 Prompt 的段落结构、顺序与字数上限。
-- 保留 Narrative Anchor 情绪锚点词；字幕**绝不进**视频 Prompt。
+### 2.1 Mode Visual Penuh (`prompt_mode: "full_visual"`)
+- Digunakan saat tidak ada first frame terkunci. Jelaskan struktur paragraf, urutan, dan batas jumlah kata dari Project State IR ke prompt model ini.
+- Pertahankan kata jangkar emosi Narrative Anchor; subtitle **jangan pernah masuk** ke prompt video.
 
-### 2.2 运动优先模式（`prompt_mode: "motion_first"`）
-- 当 `shot_intent == "first_frame_lock"` 且 `first_frame_ref` 已锁定时使用。
-- 聚焦运镜轨迹、速度/节奏、主体物理变化与画面锁定声明，避免重复描述首帧已有外观。
-
----
-
-## 3. 镜头运动映射规则
-
-- 说明本模型使用自然语言运镜、方括号指令、还是结构化 `camera_control` JSON。
-- 若直接复用 `references/model-compiler.md` 通用镜头翻译表，注明差异覆盖项即可。
+### 2.2 Mode Motion-First (`prompt_mode: "motion_first"`)
+- Digunakan saat `shot_intent == "first_frame_lock"` dan `first_frame_ref` sudah terkunci.
+- Fokus pada lintasan gerakan kamera, kecepatan/ritme, perubahan fisik subjek, dan pernyataan penguncian gambar; hindari mengulang deskripsi penampilan yang sudah ada di first frame.
 
 ---
 
-## 4. 多模态引用与子模型路由
+## 3. Aturan Pemetaan Gerakan Kamera
 
-| Muse Video 槽位 | 本模型字段/槽位 | 说明 |
+- Jelaskan apakah model ini memakai gerakan kamera bahasa alami, perintah kurung siku, atau JSON `camera_control` terstruktur.
+- Jika langsung memakai ulang tabel terjemahan kamera umum di `references/model-compiler.md`, cukup catat item perbedaan yang menimpa (override).
+
+---
+
+## 4. Referensi Multimodal dan Routing Sub-Model
+
+| Slot Muse Video | Field/Slot Model Ini | Keterangan |
 |---|---|---|
-| `first_frame_ref` | `<field>` | 首帧构图锚 |
-| `last_frame_ref` | `<field>` | 尾帧（如有） |
-| `image_refs[]` | `<field>` | 按优先级排序；说明是否支持权重或需在 Prompt 中位置回指 |
-| `video_ref` / `audio_ref` | `<field>` | 如支持 |
+| `first_frame_ref` | `<field>` | Jangkar komposisi first frame |
+| `last_frame_ref` | `<field>` | Last frame (jika ada) |
+| `image_refs[]` | `<field>` | Diurutkan berdasarkan prioritas; jelaskan apakah mendukung weight atau perlu penyebutan posisi kembali di prompt |
+| `video_ref` / `audio_ref` | `<field>` | Jika didukung |
 
 ---
 
-## 5. 执行载体模板（`execution`）
+## 5. Template Channel Eksekusi (`execution`)
 
-### 5.1 API / CLI 载体（`api_bundle`）
-- 鉴权方式、端点、资产上传前置步骤（带本地路径规则）与生成请求模板。
+### 5.1 Channel API / CLI (`api_bundle`)
+- Cara autentikasi, endpoint, langkah prasyarat unggah aset (dengan aturan path lokal), dan template request generasi.
 
-### 5.2 非 API 载体（`studio_runbook` / `agent_handoff`，如适用）
-- 说明在网页工作台或通用 Agent 中如何映射本模型的特有概念与参数。
+### 5.2 Channel Non-API (`studio_runbook` / `agent_handoff`, jika berlaku)
+- Jelaskan bagaimana konsep dan parameter khas model ini dipetakan di studio web atau agent umum.
 
 ---
 
-## 6. 成本估算公式与已知陷阱
+## 6. Rumus Estimasi Biaya dan Jebakan yang Diketahui
 
-- 给出 `cost_estimate` 计算规则（`unit` / `currency` / `approx_display`）。
-- 列出已知 API / 平台陷阱与 Windows 路径注意事项。
+- Berikan aturan perhitungan `cost_estimate` (`unit` / `currency` / `approx_display`).
+- Daftarkan jebakan API / platform yang diketahui dan hal-hal yang perlu diperhatikan soal path Windows.

@@ -1,6 +1,6 @@
 ---
 id: "google-flow-veo"
-name: "Google Flow (Omni 1.2 Flash / Veo 3.1)（双轨：工作台操作卡 + API）"
+name: "Google Flow (Omni 1.2 Flash / Veo 3.1) (dua jalur: kartu operasi studio + API)"
 provider: "google-flow"
 models:
   - "google-flow-omni1.2-flash"
@@ -14,7 +14,7 @@ supported_channels:
   - "studio_runbook"
   - "api_bundle"
   - "agent_handoff"
-prompt_style: "Flow / Veo 电影导演式英文叙事"
+prompt_style: "Narasi bahasa Inggris ala sutradara film Flow / Veo"
 capabilities:
   min_duration: 4
   max_duration: 8
@@ -33,80 +33,80 @@ capabilities:
   supports_video_ref: true
   billing_unit: "credits"
   currency: "CREDITS"
-best_for: "电影级光影质感、浏览器端批量入库 + 首帧锁定/参考图兜底 + SceneBuilder 导演精修，或 Gemini/Vertex Veo 3.1 API 批跑"
+best_for: "Kualitas cahaya sinematik, ingest batch di browser + penguncian first frame / fallback gambar referensi + penyempurnaan ala sutradara di SceneBuilder, atau batch run API Gemini/Vertex Veo 3.1"
 ---
 
-# 模型适配：Google Flow (Omni 1.2 Flash / Veo 3.1)（双轨适配）
+# Adaptasi Model: Google Flow (Omni 1.2 Flash / Veo 3.1) (adaptasi dua jalur)
 
-> **双轨定位**：
-> - **轨 A（默认）：`studio_runbook` — Google Flow Web 创作台操作卡**（纯云端 Web 应用，无本地文件直读能力；输出 Step 0 批量入库清单 + 逐镜首帧锁定/参考图兜底一键复制卡 + SceneBuilder 衔接卡，全部自带本机绝对路径）。
-> - **轨 B：`api_bundle` — Veo 3.1 / Omni API（Gemini API / Vertex AI `google-genai` SDK）**，面向自动化批跑。
-> **实测状态**：✅ Flow Web 轨已全链路实测出片（2026-12-09《桃韵奇境》S01 1080p 实拍出片验证：Omni 1.2 Flash 12 点/4s 精确计费、首帧与角色卡互斥、参考图生视频 1:1 构图保真 + 角色绑定、对话助手零反问指令头、1080p 已高清重塑直出）；轨 B API 仍为 📄 文档核实。
+> **Posisi dua jalur**:
+> - **Jalur A (default): `studio_runbook` — kartu operasi studio kreasi Google Flow Web** (aplikasi Web murni cloud, tanpa kemampuan baca file lokal langsung; output daftar ingest batch Step 0 + kartu salin satu klik penguncian first frame / fallback gambar referensi per shot + kartu penghubung SceneBuilder, semuanya dilengkapi path absolut lokal).
+> - **Jalur B: `api_bundle` — API Veo 3.1 / Omni (Gemini API / Vertex AI SDK `google-genai`)**, untuk batch run otomatis.
+> **Status Pengujian**: ✅ Jalur Flow Web sudah teruji ujung ke ujung sampai menghasilkan film (2026-12-09, verifikasi hasil produksi nyata S01 1080p "Taoyun Qijing": penagihan presisi Omni 1.2 Flash 12 Credits/4s, first frame dan kartu karakter saling eksklusif, video dari gambar referensi fidelitas komposisi 1:1 + pengikatan karakter, kepala perintah tanpa pertanyaan balik untuk asisten percakapan, output langsung 1080p yang sudah di-upscale HD); jalur B API masih 📄 terverifikasi dokumen.
 
 ---
 
-## 1. 能力边界与硬约束（含 2026-12-09 Flow 实拍成片校准）
+## 1. Batas Kemampuan dan Batasan Keras (termasuk kalibrasi film hasil produksi nyata Flow 2026-12-09)
 
-| 维度 | 约束 | 实测结论与备注 |
+| Dimensi | Batasan | Kesimpulan Uji Nyata dan Catatan |
 |---|---|---|
-| **单次时长** | 离散档位 **`4s` / `6s` / `8s`** | 超过 8s 的镜头须拆镜或在 SceneBuilder / API 中走 **Extend** 延长 |
-| **分辨率与升频（实测）** | **Omni 1.2 Flash 原生 `720p` / `360p`**，下载菜单直接内置 **`1080p 已高清重塑`**（实测 `1920×1080, 24fps, ~10 Mbps`）及 `4K 升级` | 对话指令统一请求 `720p`，成片后在右上角下载菜单直接选 `1080p 已高清重塑` 下载，且高清重塑能顺手洗掉原图角落的微弱 AI 印记 |
-| **实测精确计费** | **Omni 1.2 Flash `3 Credits / 秒`**（实测 4s 720p = **12 Credits**，6s ≈ 18 Credits） | 1080p 高清重塑下载不额外二次扣点；4K 升级需对应套餐 |
-| **画面比例** | **`16:9`**（横屏电影） / **`9:16`**（竖屏短视频） | 不支持 1:1 / 4:3 / 21:9（需按 16:9 或 9:16 生成后裁切） |
-| **首帧 vs 参考图/角色卡互斥（实测关键！）** | **首帧图生视频不支持同时绑定角色卡或额外参考图**；但 **参考图生视频（Omni 1.2 Flash）支持分镜图 + 角色卡 + 产品图同传（总附图数 ≤ 3 张，含分镜图本身）** | **实测黄金打法（S01 10/10 一次过）**：将核心主角建入左侧「角色」资产，全片分镜图与产品图批量拖入「库」→ 对话框同时附 `分镜图 + 角色卡 (+ 产品图)`（总计 ≤3 项），走 **参考图生视频模式** 并在 Prompt 前加零反问控制头，实测可实现近 1:1 构图锁定 + 角色/产品一致性双赢！仅需第 0 帧像素绝对无缝衔接时才用纯单张首帧模式 |
-| **本地文件交互（实测）** | **纯云端 Web 应用，无原生桌面 App** | Flow 对话助手受浏览器安全沙盒限制**无法读取 `D:\...` 本地路径**；Step 0 须一次性全选 `frames/` 全部素材拖入中间画布或左侧「库」，角色三视图建入左侧「角色」 |
-| **原生音画同步** | ✅ 实测输出 AAC 48kHz 立体声 | 外部配乐项目在 Prompt 末尾注明 `no background music` 即可获得干净克制的自然环境音（实测 S01 均值 -34.3 dB，含精准猫叫与风声，无杂乱配乐） |
+| **Durasi sekali generasi** | Tingkat diskret **`4s` / `6s` / `8s`** | Shot yang melebihi 8s harus dipecah atau diperpanjang lewat **Extend** di SceneBuilder / API |
+| **Resolusi dan upscaling (teruji)** | **Omni 1.2 Flash native `720p` / `360p`**, menu unduhan langsung berisi bawaan **`1080p sudah di-upscale HD`** (teruji `1920×1080, 24fps, ~10 Mbps`) dan `upgrade 4K` | Perintah percakapan seragam meminta `720p`; setelah film jadi, di menu unduhan kanan atas langsung pilih `1080p sudah di-upscale HD` untuk mengunduh, dan upscale HD sekalian bisa menghapus tanda AI samar di sudut gambar asli |
+| **Penagihan presisi teruji** | **Omni 1.2 Flash `3 Credits / detik`** (teruji 4s 720p = **12 Credits**, 6s ≈ 18 Credits) | Unduhan upscale HD 1080p tidak memotong Credits kedua kalinya; upgrade 4K memerlukan paket yang bersesuaian |
+| **Rasio gambar** | **`16:9`** (film horizontal) / **`9:16`** (video pendek vertikal) | Tidak mendukung 1:1 / 4:3 / 21:9 (perlu dibuat dalam 16:9 atau 9:16 lalu di-crop) |
+| **First frame vs gambar referensi/kartu karakter saling eksklusif (kunci teruji!)** | **Video dari first frame tidak mendukung pengikatan kartu karakter atau gambar referensi tambahan secara bersamaan**; tetapi **video dari gambar referensi (Omni 1.2 Flash) mendukung pengiriman bersama gambar storyboard + kartu karakter + gambar produk (total gambar terlampir ≤ 3, termasuk gambar storyboard itu sendiri)** | **Cara emas teruji (S01 10/10 sekali lolos)**: bangun tokoh utama inti ke aset "Karakter" di sebelah kiri, seret batch seluruh gambar storyboard dan gambar produk ke "Pustaka" → di kotak percakapan lampirkan bersama `gambar storyboard + kartu karakter (+ gambar produk)` (total ≤3 item), pakai **mode video dari gambar referensi** dan tambahkan kepala kontrol tanpa pertanyaan balik di depan prompt; teruji bisa mewujudkan penguncian komposisi mendekati 1:1 + konsistensi karakter/produk sekaligus! Mode first frame gambar tunggal murni hanya dipakai saat sambungan mulus absolut piksel frame ke-0 benar-benar dibutuhkan |
+| **Interaksi file lokal (teruji)** | **Aplikasi Web murni cloud, tanpa App desktop native** | Asisten percakapan Flow dibatasi sandbox keamanan browser sehingga **tidak bisa membaca path lokal `D:\...`**; pada Step 0, pilih semua materi `frames/` sekali jalan lalu seret ke kanvas tengah atau "Pustaka" di sebelah kiri, dan bangun tiga tampilan karakter ke "Karakter" di sebelah kiri |
+| **Sinkronisasi audio-visual native** | ✅ Output teruji AAC 48kHz stereo | Untuk proyek musik latar eksternal, di akhir prompt catat `no background music` untuk mendapatkan suara lingkungan alami yang bersih dan terkendali (teruji rata-rata S01 -34,3 dB, berisi suara kucing dan angin yang presisi, tanpa musik latar yang berantakan) |
 
 ---
 
-## 2. Prompt 编译方言（电影导演英文叙事）
+## 2. Dialek Kompilasi Prompt (narasi bahasa Inggris ala sutradara film)
 
-Veo 3.1 / Flow 对**连贯自然电影英语**响应最佳（无需 XML 标签，避免堆砌生图关键词）：
+Veo 3.1 / Flow merespons paling baik terhadap **bahasa Inggris sinematik yang alami dan koheren** (tidak perlu label XML, hindari menumpuk kata kunci pembuatan gambar):
 
-### 2.1 全量视觉模式（`Ingredients to Video` / `Text to Video`）
-推荐句式结构：
+### 2.1 Mode Visual Penuh (`Ingredients to Video` / `Text to Video`)
+Struktur kalimat yang direkomendasikan:
 `[Shot type & camera movement] of [Subject & subtle emotion/Narrative Anchor] [performing Action] in [Scene/Environment]. [Lighting & color cause]. [Lens/texture aesthetic]. [Audio cue if native].`
 
-- 示例：
+- Contoh:
   `A slow dolly-in medium close-up of a craftsman examining a translucent red plastic flip-flop on a matte charcoal workbench. Warm 3200K tungsten softbox light catches the ridged texture while shallow depth of field softens the background. Cinematic 35mm film texture, crisp studio foley of plastic flexing, no background music.`
 
-### 2.2 运动优先模式（`Frames to Video`，锁定 Start Frame）
-当选择 `Frames to Video` 且传入 `first_frame_ref` 时：
-- 重点描写**从起始帧到结束状态之间的物理过渡与镜头运动**，避免重绘画面主体；
-- 若同时传入 `last_frame_ref`，明确交代中段动作路径（例如 `Smoothly transition from the wide silhouette to the sunlit macro texture as the camera glides forward at an even pace.`）。
+### 2.2 Mode Motion-First (`Frames to Video`, mengunci Start Frame)
+Saat memilih `Frames to Video` dan memasukkan `first_frame_ref`:
+- Fokuskan deskripsi pada **transisi fisik dan gerakan kamera antara frame awal dan keadaan akhir**, hindari menggambar ulang subjek gambar;
+- Jika `last_frame_ref` juga dimasukkan, jelaskan dengan gamblang jalur aksi di bagian tengah (misalnya `Smoothly transition from the wide silhouette to the sunlit macro texture as the camera glides forward at an even pace.`).
 
 ---
 
-## 3. 轨 A：Google Flow Web 工作台操作卡（`studio_runbook`，默认）
+## 3. Jalur A: Kartu Operasi Studio Google Flow Web (`studio_runbook`, default)
 
-遵循 `references/channels/studio-runbook.md` 三段实测动线：
-1. **Step 0 · 批量拖库 + 角色建档（10 秒入场）**：
-   - 将主角三视图建入左侧 **「角色」** 资产（获得跨镜角色一致性绑定）；
-   - 打开 `frames/` 目录全选剩余分镜图与产品/氛围图，一次性拖拽到 Flow 画布或左侧 **「库」**；
-   - `export_html.py` / `export_handoff.py` 同步列出全局参考资产抽屉与单图绝对路径复制按钮。
-2. **Step 1..N · 逐镜卡片（零反问一键直发 Flow 对话助手）**：
-   - **默认主通道（有分镜图 + 角色/产品参考）→ 参考图生视频（`Reference to Video · Omni 1.2 Flash`）**：附 `分镜图 + 角色卡 (+ 产品图)`，**总附图数 ≤ 3 项**；
-   - **纯首帧通道（仅单张分镜图，无额外参考）→ 首帧图生视频（`Frames to Video`）**；
-   - **零反问控制头**：控制台 Tab 3 默认提供 **「📋 复制 Flow 对话指令（含模式/时长/比例/Prompt）」**（自动在英文 Prompt 前拼接模式、模型、构图锁定、时长、16:9、720p、生成数量 1 个，贴入 Flow 对话框后直接回车不触发反问；同时保留「仅复制纯英文 Prompt」按钮）；首次扣点弹窗可点 **`✓ 在项目中一律批准`** 提速；
-   - 出片后点击右上角下载 → 直接选 **`1080p 已高清重塑`** 保存至建议输出路径。
-3. **Step 末尾 · SceneBuilder 拼装卡**：
-   - 在 `model_compilation.shot_chain` 中按镜标明 `Hard Cut` / `Extend`（>8s 续拍） / `Jump To`（场景无缝跳转）策略。
+Ikuti alur gerak teruji tiga tahap di `references/channels/studio-runbook.md`:
+1. **Step 0 · Seret batch ke pustaka + bangun arsip karakter (masuk dalam 10 detik)**:
+   - Bangun tiga tampilan tokoh utama ke aset **"Karakter"** di sebelah kiri (mendapatkan pengikatan konsistensi karakter lintas shot);
+   - Buka direktori `frames/`, pilih semua gambar storyboard dan gambar produk/suasana yang tersisa, seret sekali jalan ke kanvas Flow atau **"Pustaka"** di sebelah kiri;
+   - `export_html.py` / `export_handoff.py` secara sinkron mencantumkan laci aset referensi global dan tombol salin path absolut gambar tunggal.
+2. **Step 1..N · Kartu per shot (kirim langsung satu klik tanpa pertanyaan balik ke asisten percakapan Flow)**:
+   - **Jalur utama default (ada gambar storyboard + referensi karakter/produk) → video dari gambar referensi (`Reference to Video · Omni 1.2 Flash`)**: lampirkan `gambar storyboard + kartu karakter (+ gambar produk)`, **total gambar terlampir ≤ 3 item**;
+   - **Jalur first frame murni (hanya satu gambar storyboard, tanpa referensi tambahan) → video dari first frame (`Frames to Video`)**;
+   - **Kepala kontrol tanpa pertanyaan balik**: Tab 3 konsol secara default menyediakan **"📋 Salin perintah percakapan Flow (termasuk mode/durasi/rasio/prompt)"** (otomatis menyambungkan mode, model, penguncian komposisi, durasi, 16:9, 720p, jumlah generasi 1 di depan prompt bahasa Inggris; tempel ke kotak percakapan Flow lalu langsung Enter tanpa memicu pertanyaan balik; tombol "hanya salin prompt bahasa Inggris murni" juga dipertahankan); pada popup pemotongan Credits pertama, bisa klik **`✓ Setujui selalu di proyek ini`** untuk mempercepat;
+   - Setelah film keluar, klik unduh di kanan atas → langsung pilih **`1080p sudah di-upscale HD`** dan simpan ke path output yang disarankan.
+3. **Step terakhir · Kartu perakitan SceneBuilder**:
+   - Di `model_compilation.shot_chain`, tandai per shot strategi `Hard Cut` / `Extend` (lanjutkan shot >8s) / `Jump To` (lompat scene tanpa sambungan).
 
 ---
 
-## 4. 轨 B：Veo 3.1 API 模板（`api_bundle` · `google-genai` SDK）
+## 4. Jalur B: Template API Veo 3.1 (`api_bundle` · SDK `google-genai`)
 
-当用户选择 `delivery_channel: "api_bundle"` 时，写入 `execution`（`format: "python_sdk"`）：
+Saat pengguna memilih `delivery_channel: "api_bundle"`, tulis ke `execution` (`format: "python_sdk"`):
 
 ```python
 import time
 from google import genai
 from google.genai import types
 
-client = genai.Client()  # 读取环境变量 GEMINI_API_KEY
+client = genai.Client()  # membaca variabel lingkungan GEMINI_API_KEY
 
 operation = client.models.generate_videos(
-    model="veo-3.1-generate-001",  # 快速预览可用 veo-3.1-fast-generate-001
+    model="veo-3.1-generate-001",  # untuk pratinjau cepat bisa memakai veo-3.1-fast-generate-001
     prompt="<compiled_prompt>",
     config=types.GenerateVideosConfig(
         negative_prompt="blurry, distorted, watermark, on-screen text, subtitles",
@@ -124,15 +124,15 @@ video = operation.response.generated_videos[0]
 client.files.download(file=video.video)
 video.video.save("renders/s1/shot_p1.mp4")
 ```
-> 如需传入首帧/参考图（Ingredients-to-Video / First & Last Frame），按 `google-genai` SDK 的 `image` / `reference_images` 参数传入本地加载的 `types.Image.from_file(location=r"D:\...\storyboard_p1.png")`（`execution.upload_steps[]` 标明本机绝对路径）。
+> Jika perlu memasukkan first frame/gambar referensi (Ingredients-to-Video / First & Last Frame), masukkan `types.Image.from_file(location=r"D:\...\storyboard_p1.png")` yang dimuat lokal lewat parameter `image` / `reference_images` SDK `google-genai` (di `execution.upload_steps[]` tandai path absolut lokal).
 
 ---
 
-## 5. 成本估算与注意事项
+## 5. Estimasi Biaya dan Hal yang Perlu Diperhatikan
 
-- **Flow 轨实测计费（Omni 1.2 Flash）**：`cost_estimate: { "unit": "credits", "amount": <duration * 3>, "currency": "CREDITS", "approx_display": "~<duration*3> Flow Credits (Omni 1.2 Flash 720p + 1080p 重塑)" }`（实测 4s = 12 Credits，6s ≈ 18 Credits）；
-- **Veo API 轨计费**：`cost_estimate: { "unit": "seconds", "amount": <duration>, "currency": "USD", "approx_display": "Veo 3.1 API 按秒计费（<duration>s）" }`；
-- **注意事项**：
-  1. 原脚本若含 5s 或 10s 镜头：5s 建议对齐 `6s`（后期裁 1s），10s 建议拆为 `6s + 4s Extend` 或 2 个独立镜头；
-  2. Reference-to-Video 总附图数（含分镜图本身）严格控制在 **≤ 3 项**；优先保留「当前镜分镜图 + 角色卡 + 产品图」（氛围图已烘焙进分镜图时可省略）；
-  3. 下载时统一选 **`1080p 已高清重塑`**（4K 升级需高阶订阅）。
+- **Penagihan teruji jalur Flow (Omni 1.2 Flash)**: `cost_estimate: { "unit": "credits", "amount": <duration * 3>, "currency": "CREDITS", "approx_display": "~<duration*3> Flow Credits (Omni 1.2 Flash 720p + upscale 1080p)" }` (teruji 4s = 12 Credits, 6s ≈ 18 Credits);
+- **Penagihan jalur API Veo**: `cost_estimate: { "unit": "seconds", "amount": <duration>, "currency": "USD", "approx_display": "API Veo 3.1 ditagih per detik (<duration>s)" }`;
+- **Hal yang perlu diperhatikan**:
+  1. Jika naskah asli berisi shot 5s atau 10s: 5s disarankan disejajarkan ke `6s` (crop 1s di pascaproduksi), 10s disarankan dipecah menjadi `6s + 4s Extend` atau 2 shot terpisah;
+  2. Total gambar terlampir Reference-to-Video (termasuk gambar storyboard itu sendiri) kendalikan ketat di **≤ 3 item**; prioritaskan mempertahankan "gambar storyboard shot saat ini + kartu karakter + gambar produk" (gambar suasana bisa dihilangkan saat sudah terpanggang ke gambar storyboard);
+  3. Saat mengunduh, seragam pilih **`1080p sudah di-upscale HD`** (upgrade 4K memerlukan langganan tingkat lebih tinggi).

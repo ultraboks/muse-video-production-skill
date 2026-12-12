@@ -11,7 +11,7 @@ default_channel: "api_bundle"
 supported_channels:
   - "api_bundle"
   - "agent_handoff"
-prompt_style: "MAGI-2 导演式六要素（含原声指示）"
+prompt_style: "Enam elemen ala sutradara MAGI-2 (termasuk petunjuk suara asli)"
 capabilities:
   min_duration: 4
   max_duration: 30
@@ -30,77 +30,77 @@ capabilities:
   supports_video_ref: true
   billing_unit: "seconds"
   currency: "USD"
-best_for: "4–30s 电影感长镜、原生对白/声景同步、支持原生与 Ark 兼容双 API 接入"
+best_for: "Shot panjang sinematik 4–30s, sinkronisasi dialog/soundscape native, mendukung akses dua API: native dan kompatibel Ark"
 ---
 
-# 模型适配：Sand.ai MAGI-2
+# Adaptasi Model: Sand.ai MAGI-2
 
-> **模型 ID**：`magi-2`｜**默认载体**：`api_bundle`｜**实测状态**：📄 文档核实·未实测（2026-12-08 按官方文档整理；首镜试跑后升 ✅ 实测）
-> **官方文档**：https://platform.sand.ai/docs/get-started/
-> **双通道亮点**：除原生 API（`https://api.sand.ai`）外，Sand.ai 官方提供 **Ark SDK 兼容端点**（`https://api.sand.ai/compatible/ark/api/v3`），已接入火山方舟的工作流可平滑复用。
+> **ID Model**: `magi-2`｜**Channel Default**: `api_bundle`｜**Status Pengujian**: 📄 Terverifikasi dokumen · belum teruji (disusun berdasarkan dokumentasi resmi pada 2026-12-08; naik ke ✅ Teruji setelah trial shot pertama)
+> **Dokumentasi Resmi**: https://platform.sand.ai/docs/get-started/
+> **Sorotan dua jalur**: selain API native (`https://api.sand.ai`), Sand.ai secara resmi menyediakan **endpoint kompatibel Ark SDK** (`https://api.sand.ai/compatible/ark/api/v3`), sehingga workflow yang sudah terhubung ke Volcengine Ark bisa dipakai ulang dengan mulus.
 
 ---
 
-## 1. 能力边界与硬约束
+## 1. Batas Kemampuan dan Batasan Keras
 
-| 维度 | 约束 | 备注 |
+| Dimensi | Batasan | Catatan |
 |---|---|---|
-| **时长** | `4`–`30` 秒（整数秒） | 支持单镜长叙事或按时间戳多镜连续演绎 |
-| **分辨率** | **仅 `1080p`**（25 FPS, MP4 H.264） | 不可传 `720p` / `4k`；省略默认 `1080p` |
-| **画面比例** | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` / `21:9` | `aspectRatio` 必填，原生支持电影宽屏 `21:9` |
-| **多模态 `parts[]`** | 1–21 项（按输入顺序） | 必含恰好 1 个 `text` 块 + ≤10 个 `reference_image` + ≤5 个 `reference_video`（及可选参考音频） |
-| **原生音频** | ✅ 默认开启（`generateAudio: true`） | 对白、环境音效与配乐同步生成；纯视觉/外部配乐项目显式设 `generateAudio: false` |
-| **Prompt 上限** | 最高 15,000 字符 | 支持 `enhancePrompt`（自动扩写开关）与 `seed`（固定整数可复现，`-1` 随机） |
+| **Durasi** | `4`–`30` detik (detik bulat) | Mendukung narasi panjang satu shot atau penampilan multi-shot berurutan bertimestamp |
+| **Resolusi** | **Hanya `1080p`** (25 FPS, MP4 H.264) | Tidak bisa memasukkan `720p` / `4k`; jika dihilangkan, default `1080p` |
+| **Rasio gambar** | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` / `21:9` | `aspectRatio` wajib diisi, mendukung native layar lebar sinematik `21:9` |
+| **Multimodal `parts[]`** | 1–21 item (sesuai urutan input) | Wajib berisi tepat 1 blok `text` + ≤10 `reference_image` + ≤5 `reference_video` (dan audio referensi opsional) |
+| **Audio native** | ✅ Aktif secara default (`generateAudio: true`) | Dialog, efek suara lingkungan, dan musik latar dibuat sinkron; untuk proyek murni visual/musik eksternal, atur eksplisit `generateAudio: false` |
+| **Batas prompt** | Maksimal 15.000 karakter | Mendukung `enhancePrompt` (sakelar ekspansi otomatis) dan `seed` (bilangan bulat tetap bisa direproduksi, `-1` acak) |
 
 ---
 
-## 2. Prompt 编译方言（导演式顺序）
+## 2. Dialek Kompilasi Prompt (urutan ala sutradara)
 
-### 2.1 全量视觉模式（`prompt_mode: "full_visual"`）
-MAGI-2 推荐采用自然连贯的**导演式六要素顺序**：
+### 2.1 Mode Visual Penuh (`prompt_mode: "full_visual"`)
+MAGI-2 direkomendasikan memakai **urutan enam elemen ala sutradara** yang alami dan koheren:
 **Subject → Scene / Environment → Action → Lighting → Camera Movement → Sound Description**
 
-- **Subject + Action**：保留 Narrative Anchor 情绪锚点词；有参考图时直接指代画面主体，不文字重述面部细节。
-- **Camera**：直接复用 `references/model-compiler.md` 通用镜头运动英文翻译表。
-- **Sound Description（关键优势）**：
-  - 当 `audio_gen.route == "native"` 时，把精确对白放入英文双引号（如 `She whispers, "Are you still awake?"`），显式写出环境音效（`rain tapping on window glass, distant traffic hum`）；不需要配乐时写明 `no background music`。
-  - 当 `audio_gen.route` 为 `external` / `none` 时，API 设 `"generateAudio": false`，Prompt 末尾不写配乐描述。
+- **Subject + Action**: pertahankan kata jangkar emosi Narrative Anchor; saat ada gambar referensi, rujuk langsung subjek di gambar, jangan ulangi detail wajah dalam teks.
+- **Camera**: pakai langsung tabel terjemahan bahasa Inggris gerakan kamera umum di `references/model-compiler.md`.
+- **Sound Description (keunggulan kunci)**:
+  - Saat `audio_gen.route == "native"`, masukkan dialog yang presisi ke dalam tanda kutip ganda bahasa Inggris (misalnya `She whispers, "Are you still awake?"`), tuliskan efek suara lingkungan secara eksplisit (`rain tapping on window glass, distant traffic hum`); saat tidak butuh musik latar, tuliskan dengan jelas `no background music`.
+  - Saat `audio_gen.route` adalah `external` / `none`, atur API `"generateAudio": false`, dan di akhir prompt jangan tulis deskripsi musik latar.
 
-### 2.2 运动优先模式（`prompt_mode: "motion_first"`）
-当 `shot_intent == "first_frame_lock"` 且传入首帧参考图时：
-- 开头明确锁定语句：`Keep the exact framing, subject, lighting, and composition of the reference image.`
-- 紧跟精确运镜轨迹、物理变化与节奏控制，不重绘外观。
+### 2.2 Mode Motion-First (`prompt_mode: "motion_first"`)
+Saat `shot_intent == "first_frame_lock"` dan gambar referensi first frame dimasukkan:
+- Awali dengan kalimat penguncian yang jelas: `Keep the exact framing, subject, lighting, and composition of the reference image.`
+- Langsung ikuti dengan lintasan gerakan kamera yang presisi, perubahan fisik, dan kontrol ritme, tanpa menggambar ulang penampilan.
 
 ---
 
-## 3. 多模态引用与资产上传通道
+## 3. Referensi Multimodal dan Jalur Unggah Aset
 
-MAGI-2 原生接口使用**两步资产机制**（与火山 Files API 同构，无需公网图床）：
+Antarmuka native MAGI-2 memakai **mekanisme aset dua langkah** (isomorfik dengan Volcengine Files API, tidak perlu image host publik):
 
-| Muse Video 槽位 | MAGI-2 原生映射 | 说明 |
+| Slot Muse Video | Pemetaan Native MAGI-2 | Keterangan |
 |---|---|---|
-| `first_frame_ref` | `parts[]` 第 1 张 `reference_image`（或网关首帧字段 `image`） | 在 `text` 中注明保留首帧构图；排序最靠前权重最高 |
-| `last_frame_ref` | 尾帧参考图（网关 `last_image` / 末位 `reference_image`） | 仅在需要首尾插值时启用 |
-| `image_refs[]` | `parts[]` 中 `{"type": "reference_image", "image": {"assetId": "<ID>"}}` | 最多 10 张，按 `ordered_assets[]` 优先级顺序排列 |
-| `video_ref` | `parts[]` 中 `{"type": "reference_video", "video": {"assetId": "<ID>"}}` | 最多 5 段，用于动作节奏或风格延续 |
+| `first_frame_ref` | `reference_image` pertama di `parts[]` (atau field first frame gateway `image`) | Di `text` catat untuk mempertahankan komposisi first frame; urutan paling depan weight-nya paling tinggi |
+| `last_frame_ref` | Gambar referensi last frame (gateway `last_image` / `reference_image` posisi terakhir) | Hanya diaktifkan saat interpolasi first/last frame dibutuhkan |
+| `image_refs[]` | `{"type": "reference_image", "image": {"assetId": "<ID>"}}` di `parts[]` | Maksimal 10 gambar, diurutkan berdasarkan prioritas `ordered_assets[]` |
+| `video_ref` | `{"type": "reference_video", "video": {"assetId": "<ID>"}}` di `parts[]` | Maksimal 5 klip, untuk ritme aksi atau kelanjutan gaya |
 
 ---
 
-## 4. 执行模板（`api_bundle`）
+## 4. Template Eksekusi (`api_bundle`)
 
-### Step 1 · 资产上传前置命令（写入 `execution.upload_steps[]`）
-> Windows 下 `curl -F "file=@..."` 路径统一使用正斜杠并加双引号（如 `D:/.../storyboard_p1.png`）。
+### Step 1 · Perintah Prasyarat Unggah Aset (tulis ke `execution.upload_steps[]`)
+> Di Windows, path `curl -F "file=@..."` seragam memakai garis miring dan tanda kutip ganda (misalnya `D:/.../storyboard_p1.png`).
 
 ```bash
-# 上传本地参考图 → 获取数字 assetId
+# Unggah gambar referensi lokal → dapatkan assetId numerik
 ASSET_ID_1=$(curl -fsS "https://api.sand.ai/v1/assets" \
   -H "Authorization: Bearer $SAND_API_KEY" \
   -F "file=@D:/<project_root>/frames/storyboard_p1.png" \
   | python -c "import json,sys; print(json.load(sys.stdin)['id'])")
 ```
 
-### Step 2 · 原生生成请求（`POST https://api.sand.ai/v2/generations`）
-写入 `execution.command_or_payload`（`format: "http_json"` 或 `cli`）：
+### Step 2 · Request Generasi Native (`POST https://api.sand.ai/v2/generations`)
+Tulis ke `execution.command_or_payload` (`format: "http_json"` atau `cli`):
 
 ```json
 {
@@ -126,25 +126,25 @@ ASSET_ID_1=$(curl -fsS "https://api.sand.ai/v1/assets" \
 }
 ```
 
-### 备选通道 · Ark SDK 兼容端点
-如果团队已有 `volcenginesdkarkruntime` 批跑脚本，只需切换 `base_url` 与 `api_key`：
+### Jalur Alternatif · Endpoint Kompatibel Ark SDK
+Jika tim sudah punya skrip batch run `volcenginesdkarkruntime`, cukup ganti `base_url` dan `api_key`:
 ```python
 import os
 from volcenginesdkarkruntime import Ark
 
 client = Ark(
     base_url="https://api.sand.ai/compatible/ark/api/v3",
-    api_key=os.environ["SAND_API_KEY"],
+api_key=<redacted>
 )
 ```
 
 ---
 
-## 5. 成本估算与已知注意事项
+## 5. Estimasi Biaya dan Hal yang Diketahui Perlu Diperhatikan
 
-- **计费落点**：写入 `cost_estimate: { "unit": "seconds", "amount": <duration>, "currency": "USD", "approx_display": "按秒计费（1080p / <N>s，以 Sand.ai 控制台定价为准）" }`。
-- **已知注意事项**：
-  1. `resolution` 仅支持 `1080p`（如需 4K 终片需后期超分或改用 Seedance 2.5 / Kling 4.0）；
-  2. `parts[]` 中**必须且只能有 1 个** `type: "text"` 项；
-  3. 精细控制分镜时建议关闭 `"enhancePrompt": false`，避免平台自动扩写改掉导演的灯光/运镜指令；
-  4. `audio_gen.route != "native"` 时务必显式写 `"generateAudio": false`（因平台默认 `true`）。
+- **Titik penagihan**: ditulis ke `cost_estimate: { "unit": "seconds", "amount": <duration>, "currency": "USD", "approx_display": "Ditagih per detik (1080p / <N>s, mengacu pada harga di konsol Sand.ai)" }`.
+- **Hal yang diketahui perlu diperhatikan**:
+  1. `resolution` hanya mendukung `1080p` (jika butuh film akhir 4K, perlu super-resolusi pascaproduksi atau beralih ke Seedance 2.5 / Kling 4.0);
+  2. Di `parts[]` **wajib dan hanya boleh ada 1** item `type: "text"`;
+  3. Saat mengontrol storyboard secara detail, disarankan mematikan `"enhancePrompt": false`, hindari ekspansi otomatis platform mengubah perintah pencahayaan/gerakan kamera sutradara;
+  4. Saat `audio_gen.route != "native"`, wajib tuliskan eksplisit `"generateAudio": false` (karena default platform `true`).

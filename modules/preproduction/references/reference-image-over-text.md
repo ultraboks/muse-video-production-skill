@@ -1,143 +1,143 @@
-# 参考图优于文字描述 — Reference Image Over Text
+# Gambar Referensi Lebih Utama daripada Deskripsi Teks — Reference Image Over Text
 
-> **角色**：参考图引用链的权威源 —— 全管线引用纪律 + 编译器检测规则。用户提供的参考照片（角色外观、场景实景）中的视觉信息，不应在 Project State 或 prompt 中用大段文字重新描述；参考图直接对接下游工具（Seedance reference_image），文字层只负责参考图覆盖不到的部分（构图 / 色调 / 运镜 / 氛围）。
-> **被依赖**：roles/art-director.md（步骤 0）· roles/dp.md
-> **宪法位置**：`references/reference-image-over-text.md` — 交叉关注点，放 references 根目录。
-> **最后更新**：2026-09-29 | v0.33.0
+> **Peran**: Sumber otoritatif rantai referensi gambar referensi —— disiplin referensi seluruh pipeline + aturan deteksi compiler. Informasi visual dalam foto referensi yang disediakan pengguna (penampilan karakter, lokasi nyata adegan) tidak boleh dideskripsikan ulang dengan teks panjang lebar di Project State atau prompt; gambar referensi langsung disambungkan ke tool hilir (Seedance reference_image), lapisan teks hanya menangani bagian yang tidak tercakup gambar referensi (komposisi / tone warna / gerakan kamera / suasana).
+> **Diandalkan oleh**: roles/art-director.md (langkah 0) · roles/dp.md
+> **Posisi konstitusi**: `references/reference-image-over-text.md` — cross-cutting concern, ditaruh di root references.
+> **Terakhir diperbarui**: 2026-09-29 | v0.33.0
 
 ---
 
-## 全管线执行纪律
+## Disiplin Eksekusi Seluruh Pipeline
 
-> 参考图是**数据**，不是**元数据**：登记进顶层 `file_registry`，各阶段按逻辑名引用，不转述。
+> Gambar referensi adalah **data**, bukan **metadata**: didaftarkan ke `file_registry` tingkat atas, setiap tahap mereferensikannya dengan nama logis, tidak menceritakannya ulang.
 
-| Phase | 角色 | 纪律 |
+| Phase | Peran | Disiplin |
 |-------|------|------|
-| 1 | Director | 用户提供参考照片 → 登记顶层 `file_registry`（logical_name → local_path / role / source） |
-| 3 | Art Director | **步骤 0**：检查 `file_registry` —— 有参考图仅引用 file_id / local_path，不重述外观特征 |
-| 4 | DP | 运镜 / 构图描述不重述参考图已有内容（构图信息经 image_ref 传递） |
-| 6 | Storyboard | panel prompt 只写参考图**没有**的（构图 / 运镜 / 色调 / 氛围）；参考图用 file_id / 占位符引用 |
-| 7.5 | Model Compiler | 引用 `file_registry` 的 file_id → `image_ref_N`；如 compiled_prompt 重复描述参考图已有特征 → 追加 `_quality` 警告 |
+| 1 | Director | Pengguna menyediakan foto referensi → daftarkan ke `file_registry` tingkat atas (logical_name → local_path / role / source) |
+| 3 | Art Director | **Langkah 0**: periksa `file_registry` —— jika ada gambar referensi, hanya referensikan file_id / local_path, tidak menguraikan ulang ciri penampilan |
+| 4 | DP | Deskripsi gerakan kamera / komposisi tidak menguraikan ulang isi yang sudah ada di gambar referensi (informasi komposisi diteruskan lewat image_ref) |
+| 6 | Storyboard | Prompt panel hanya menulis yang **tidak ada** di gambar referensi (komposisi / gerakan kamera / tone warna / suasana); gambar referensi direferensikan dengan file_id / placeholder |
+| 7.5 | Model Compiler | Referensikan file_id `file_registry` → `image_ref_N`; jika compiled_prompt mendeskripsikan ulang ciri yang sudah ada di gambar referensi → tambahkan peringatan `_quality` |
 
-### 编译器检测规则（Phase 7.5）
+### Aturan Deteksi Compiler (Phase 7.5)
 
-- `compiled_prompt` 中出现参考图已有视觉特征的文字重述 → `_quality.warnings` 追加：「image_ref_N 已含 [该特征]，prompt 重复描述 → 建议删除」
-- 干跑清单已含「所有 image_ref file_id 在 file_registry 中可查」（见 `references/model-compiler.md` §干跑验证清单）
+- Dalam `compiled_prompt` muncul penguraian ulang lewat teks atas ciri visual yang sudah ada di gambar referensi → tambahkan ke `_quality.warnings`: "image_ref_N sudah mengandung [ciri tersebut], prompt mendeskripsikannya berulang → disarankan hapus"
+- Daftar dry-run sudah mengandung "semua file_id image_ref bisa dicari di file_registry" (lihat `references/model-compiler.md` §Daftar Validasi Dry-Run)
 
 ---
 
-## 资产引用协议（批次 F1 / v0.33.0）
+## Protokol Referensi Aset (Batch F1 / v0.33.0)
 
-> 参考图与生图产物按「资产」分类登记，统一引用。登记落点＝顶层 `file_registry` 条目的 `asset` 三键（asset_type / asset_id / is_canonical）；生成门禁与登记动作见 `pipelines/default.md`（Phase 3.5 步骤 0.5 / 3.5 · Phase 6 步骤 5b）。
+> Gambar referensi dan hasil generate gambar didaftarkan terklasifikasi sebagai "aset", direferensikan secara seragam. Titik simpan registrasi = tiga kunci `asset` pada entri `file_registry` tingkat atas (asset_type / asset_id / is_canonical); gate generate dan aksi registrasi lihat `pipelines/default.md` (Phase 3.5 langkah 0.5 / 3.5 · Phase 6 langkah 5b).
 
-| 资产类型 | `asset_type` | `asset_id` 规范 | 代表图（canonical）生成形式 | 登记阶段 |
+| Tipe aset | `asset_type` | Spesifikasi `asset_id` | Bentuk generate gambar representatif (canonical) | Phase registrasi |
 |---------|--------------|----------------|---------------------------|---------|
-| 关键人物形象 | `character` | `char_<character_id>` | 三视图（先行；正/侧/背 或 面部+全身+特征拼版） | Phase 3.5（门禁选定） |
-| 产品主体 | `product` | `prod_<slug>` | 三视图、顶视图等 | Phase 3.5（门禁选定） |
-| 关键分镜 | `key_shot` | `shot_p<panel_id>` | 分镜 panel 生成图 | Phase 6 步骤 5b |
-| 关键道具 | `prop` | `prop_<slug>` | 预留（暂不主动生成） | 预留 |
-| 音频资产 | `audio` | `audio_<slug>` | 音乐 / 配音 / 音效产物（按路线生成后登记——见 `audio-gen-routing.md`） | Phase 5 后（按路线） |
+| Citra tokoh kunci | `character` | `char_<character_id>` | Tiga tampang (didahulukan; depan/samping/belakang atau gabungan wajah+seluruh badan+ciri) | Phase 3.5 (dipilih lewat gate) |
+| Subjek produk | `product` | `prod_<slug>` | Tiga tampang, tampang atas, dll. | Phase 3.5 (dipilih lewat gate) |
+| Storyboard kunci | `key_shot` | `shot_p<panel_id>` | Gambar hasil generate panel storyboard | Phase 6 langkah 5b |
+| Properti kunci | `prop` | `prop_<slug>` | Dicadangkan (sementara tidak aktif di-generate) | Dicadangkan |
+| Aset audio | `audio` | `audio_<slug>` | Hasil musik / voice-over / efek suara (didaftarkan setelah di-generate menurut rute —— lihat `audio-gen-routing.md`) | Setelah Phase 5 (menurut rute) |
 
-- **canonical 优先级**：用户原照 > 生成图——生成图不得顶替用户原照充当 `image_ref`；每资产至多 1 张 canonical。
-- **枚举可扩展**：以上为「分开枚举、不全部罗列」的起始集合，新增按 additive 方式扩展（schema enum 追加）。
-- **回退解析（双轨兼容）**：条目无 `asset` 键 → 按既有命名约定解析（`char_*_concept` / `mood_sc*` / `first_frame_p*` / 用户自定义逻辑名），行为与 v0.32.x 一致。
-- **引用纪律**：资产引用同适用本文件 §全管线执行纪律（不重述、不转述）；搜索来源资产保留 credit / origin_url。
+- **Prioritas canonical**: foto asli pengguna > gambar hasil generate —— gambar hasil generate tidak boleh menggantikan foto asli pengguna sebagai `image_ref`; setiap aset paling banyak 1 canonical.
+- **Enum bisa diperluas**: di atas adalah himpunan awal "enum terpisah, tidak didaftar semuanya", penambahan baru diperluas secara additive (tambahkan ke schema enum).
+- **Resolusi fallback (kompatibilitas dua jalur)**: entri tidak punya kunci `asset` → resolve menurut konvensi penamaan yang sudah ada (`char_*_concept` / `mood_sc*` / `first_frame_p*` / nama logis kustom pengguna), perilakunya sama dengan v0.32.x.
+- **Disiplin referensi**: referensi aset juga tunduk pada §Disiplin Eksekusi Seluruh Pipeline di file ini (tidak diuraikan ulang, tidak diceritakan ulang); aset dari sumber pencarian mempertahankan credit / origin_url.
 
 ---
 
-## 为什么
+## Mengapa
 
-1. **文字描述是信息损失**。一张 200KB 的照片包含数百万像素的精确信息，文字最多捕捉几十个粗略特征。用文字重新描述参考图 = 故意降低信息精度。
-2. **AI 模型消费参考图比消费文字描述更准确**。Seedance 的 `reference_image_weight=0.9` 比 prompt 中的「深琥珀色圆眼、粉红色小鼻头」更可靠。
-3. **用户提供参考图就是为了省去文字描述**。用户花时间找/拍参考图，Agent 不应该再花更多 token 去描述它。
+1. **Deskripsi teks adalah kehilangan informasi**. Satu foto 200KB mengandung informasi presisi jutaan piksel, teks paling banyak menangkap puluhan ciri kasar. Mendeskripsikan ulang gambar referensi dengan teks = sengaja menurunkan presisi informasi.
+2. **Model AI mengonsumsi gambar referensi lebih akurat daripada mengonsumsi deskripsi teks**. `reference_image_weight=0.9` Seedance lebih bisa diandalkan daripada "mata bulat amber gelap, ujung hidung kecil merah muda" dalam prompt.
+3. **Pengguna menyediakan gambar referensi justru untuk menghemat deskripsi teks**. Pengguna sudah menghabiskan waktu mencari/memotret gambar referensi, Agent tidak seharusnya menghabiskan lebih banyak token lagi untuk mendeskripsikannya.
 
-## 正确做法
+## Cara yang Benar
 
-### 角色参考（猫、人物等）
+### Referensi Karakter (Kucing, Tokoh, dll.)
 
 ```json
-// ✅ 对——只引用文件，不描述特征
+// ✅ Benar —— hanya referensikan file, tidak mendeskripsikan ciri
 {
-  "traits": "参照用户原始照片 080ffe6c...jpg",
-  "ref_image_prompt": "参照原始照片",
-  "consistency_notes": "原始照片直接作为Seedance reference_image(weight=0.9)"
+  "traits": "Mengacu pada foto asli pengguna 080ffe6c...jpg",
+  "ref_image_prompt": "Mengacu pada foto asli",
+  "consistency_notes": "Foto asli langsung dijadikan Seedance reference_image (weight=0.9)"
 }
 
-// ❌ 错——大段文字重新描述参考图已有内容
+// ❌ Salah —— teks panjang lebar mendeskripsikan ulang isi yang sudah ada di gambar referensi
 {
-  "traits": "纯白长毛波斯系猫，深琥珀色大圆眼，粉红色小鼻头，圆脸娃娃脸，小圆耳带长长耳饰毛，丰厚白色围脖毛，体型半矮胖圆圆。穿浅蓝白相间洛丽塔裙（裙身浅蓝#B0C4DE，领口白色荷叶边）..."
+  "traits": "Kucing ras Persia berbulu panjang putih bersih, mata bulat besar amber gelap, ujung hidung kecil merah muda, wajah bulat seperti bayi, telinga bulat kecil dengan bulu hiasan telinga yang panjang, bulu kerah putih tebal, tubuh agak pendek gemuk membulat. Memakai gaun lolita biru muda-putih (badan gaun biru muda #B0C4DE, kerah renda putih)..."
 }
 ```
 
-### 场景参考（地标、窗外景色等）
+### Referensi Adegan (Landmark, Pemandangan di Luar Jendela, dll.)
 
 ```json
-// ✅ 对——引用文件路径 + 构图/色调描述
+// ✅ Benar —— referensikan path file + deskripsi komposisi/tone warna
 {
-  "prompt": "韦斯安德森对称构图。猫背影坐于车厢座椅，望向车窗外。窗外景色参照用户广州天际参考图。车厢3200K暖光vs窗外5500K日光。PUDONG-CAT马卡龙色谱。"
+  "prompt": "Komposisi simetris Wes Anderson. Kucing tampak dari belakang duduk di kursi gerbong, menatap ke luar jendela kereta. Pemandangan di luar jendela mengacu pada gambar referensi langit Guangzhou pengguna. Cahaya hangat 3200K di dalam gerbong vs cahaya matahari 5500K di luar jendela. Spektrum warna macaron PUDONG-CAT."
 }
 
-// ❌ 错——重新描述参考图中的建筑
+// ❌ Salah —— mendeskripsikan ulang bangunan dalam gambar referensi
 {
-  "prompt": "窗外广州日落天际线——广州塔银灰塔身居中偏左，猎德大桥红色拱形跨江，东西塔分立两侧，金色斜阳打亮CBD群楼，天空淡蓝到橙粉渐变..."
+  "prompt": "Di luar jendela garis langit matahari terbenam Guangzhou —— badan menara Guangzhou Tower abu-abu perak di tengah agak ke kiri, jembatan lengkung merah Liede Bridge membentang menyeberangi sungai, menara timur dan barat berdiri di kedua sisi, matahari keemasan menyinari deretan gedung CBD, langit bergradasi biru muda ke oranye-merah muda..."
 }
 ```
 
-## Prompt 分工表
+## Tabel Pembagian Kerja Prompt
 
-| 内容来源 | 放哪里 | 不放哪里 |
-|---------|--------|---------|
-| 猫的外观 | 参考图文件 → Seedance `reference_image` | ❌ characters[].traits 大段文字 |
-| 窗外景色 | 参考图文件 → 文件引用 | ❌ prompt 中逐一描述建筑 |
-| 桥的结构 | 参考图文件 → 文件引用 | ❌ scene_composition 中逐一描述拱圈/拉索 |
-| 构图/对称/中轴 | ✅ prompt / camera_notes | — |
-| 色调/色温 | ✅ palette / lighting | — |
-| 运镜/景别 | ✅ shot_list | — |
-| 氛围/情绪 | ✅ mood / visual_cause | — |
+| Sumber isi | Ditaruh di mana | Tidak ditaruh di mana |
+|---------|--------|--------|
+| Penampilan kucing | File gambar referensi → Seedance `reference_image` | ❌ Teks panjang lebar characters[].traits |
+| Pemandangan di luar jendela | File gambar referensi → referensi file | ❌ Mendeskripsikan bangunan satu per satu dalam prompt |
+| Struktur jembatan | File gambar referensi → referensi file | ❌ Mendeskripsikan lengkungan/kabel satu per satu dalam scene_composition |
+| Komposisi/simetri/sumbu tengah | ✅ prompt / camera_notes | — |
+| Tone warna/temperatur warna | ✅ palette / lighting | — |
+| Gerakan kamera/ukuran shot | ✅ shot_list | — |
+| Suasana/emosi | ✅ mood / visual_cause | — |
 
-## 例外
+## Pengecualian
 
-以下情况可以用文字补充描述：
-- 参考图中**没有**的元素（如「车门指示灯显示'欢迎来到广州'」）
-- 参考图中**需要改变**的元素（如 PUDONG-CAT 案例中「窗外从上海陆家嘴换为广州珠江新城」——只需说「参照用户广州天际参考图」，不需要列出建筑名）
-- 参考图本身的**构图建议**（如「参照PUDONG-CAT S2构图——猫背坐座椅看窗外」）
+Keadaan berikut boleh memakai teks untuk melengkapi deskripsi:
+- Elemen yang **tidak ada** dalam gambar referensi (mis. "lampu indikator pintu kereta menampilkan 'Selamat datang di Guangzhou'")
+- Elemen dalam gambar referensi yang **perlu diubah** (mis. dalam kasus PUDONG-CAT "di luar jendela diganti dari Lujiazui Shanghai menjadi Zhujiang New Town Guangzhou" —— cukup katakan "mengacu pada gambar referensi langit Guangzhou pengguna", tidak perlu mendaftar nama bangunan)
+- **Saran komposisi** gambar referensi itu sendiri (mis. "mengacu pada komposisi PUDONG-CAT S2 —— kucing duduk membelakangi kamera di kursi menatap ke luar jendela")
 
-## Seedance Prompt 中的参考图引用
+## Referensi Gambar Referensi dalam Prompt Seedance
 
-> **规则**：在 Seedance 六段式 prompt 中，引用参考图内容时使用占位符 `image_ref_N`（与 `--extra-body` 中的 `image_url` 顺序对应），而非重新描述参考图中的内容。
+> **Aturan**: dalam prompt enam segmen Seedance, saat mereferensikan isi gambar referensi gunakan placeholder `image_ref_N` (bersesuaian dengan urutan `image_url` dalam `--extra-body`), bukan mendeskripsikan ulang isi dalam gambar referensi.
 
-### 示例
+### Contoh
 
 ```text
-// ✅ 对——使用占位符引用参考图
-Subject: image_ref_1中的白猫（用户原始照片），穿浅蓝白洛丽塔裙，
-背影端坐于暖色列车座椅上。
+// ✅ Benar —— gunakan placeholder untuk mereferensikan gambar referensi
+Subject: kucing putih dalam image_ref_1 (foto asli pengguna), memakai gaun lolita biru muda-putih,
+tampak dari belakang duduk tegak di kursi kereta berwarna hangat.
 
-Scene: 车窗外景色参照image_ref_2（用户广州日落天际线参考图）。
-车厢内构图与氛围参照image_ref_3（PUDONG-CAT案例S2车厢构图）。
+Scene: Pemandangan di luar jendela kereta mengacu pada image_ref_2 (gambar referensi garis langit matahari terbenam Guangzhou pengguna).
+Komposisi dan suasana di dalam gerbong mengacu pada image_ref_3 (komposisi gerbong kasus PUDONG-CAT S2).
 
-// ❌ 错——重新描述参考图中已有的猫特征和窗外建筑
-Subject: 纯白长毛波斯系猫，深琥珀色大圆眼，粉红色小鼻头...
-Scene: 窗外广州塔银灰塔身居中偏左，猎德大桥红色拱形跨江...
+// ❌ Salah —— mendeskripsikan ulang ciri kucing dan bangunan di luar jendela yang sudah ada dalam gambar referensi
+Subject: kucing ras Persia berbulu panjang putih bersih, mata bulat besar amber gelap, ujung hidung kecil merah muda...
+Scene: Di luar jendela badan menara Guangzhou Tower abu-abu perak di tengah agak ke kiri, jembatan lengkung merah Liede Bridge membentang menyeberangi sungai...
 ```
 
-### 占位符映射表（必须与 --extra-body 顺序一致）
+### Tabel Pemetaan Placeholder (Wajib Sama dengan Urutan --extra-body)
 
-| 占位符 | 用途 | 文件 | weight |
+| Placeholder | Kegunaan | File | weight |
 |--------|------|------|--------|
-| `image_ref_1` | 角色锚定 | 用户猫原照 | 0.9 |
-| `image_ref_2` | 场景氛围 | 窗外天际参考 | 0.6 |
-| `image_ref_3` | 构图风格 | PUDONG-CAT 案例帧 | 0.4 |
+| `image_ref_1` | Penjangkaran karakter | Foto asli kucing pengguna | 0.9 |
+| `image_ref_2` | Suasana adegan | Referensi langit di luar jendela | 0.6 |
+| `image_ref_3` | Gaya komposisi | Frame kasus PUDONG-CAT | 0.4 |
 
-## 教训来源
+## Sumber Pelajaran
 
-> 教训来源：2026-06-30 猫游广州项目 Phase 7.5。用户审查 prompt 时指出「提示词没看到有说直接参考照片里的猫，构图也没看到参考已有的」。修正为 `image_ref_N` 占位符后通过。
+> Sumber pelajaran: proyek Kucing Berwisata ke Guangzhou 2026-06-30 Phase 7.5. Saat meninjau prompt, pengguna menunjukkan "di prompt tidak terlihat dikatakan langsung mengacu pada kucing dalam foto, komposisinya juga tidak terlihat mengacu pada yang sudah ada". Setelah diperbaiki menjadi placeholder `image_ref_N`, lolos.
 
-2026-06-30 猫游广州项目。用户在 Phase 3/3.5/6 多次纠正 Agent 对参考图的文字描述：
-- 「猫特征不赘述直接传下游」
-- 「不需要额外大段提取已有真实参考的场景/人物/对象本身的文字特征」
-- 「车窗外的描述也直接引用参考图片，提示词主要描述画面构图、色调、运镜等，参考图有的不需要再赘述」
+Proyek Kucing Berwisata ke Guangzhou 2026-06-30. Pengguna berulang kali mengoreksi deskripsi teks Agent atas gambar referensi di Phase 3/3.5/6:
+- "Ciri kucing tidak usah diuraikan panjang lebar, langsung diteruskan ke hilir"
+- "Tidak perlu ekstra menggekstrak dengan teks panjang ciri adegan/tokoh/objek nyata yang referensinya sudah ada itu sendiri"
+- "Deskripsi di luar jendela kereta juga langsung referensikan gambar referensi, prompt terutama mendeskripsikan komposisi gambar, tone warna, gerakan kamera, dll., yang sudah ada di gambar referensi tidak perlu diuraikan lagi"
 
 ---
 
-> 相关：`references/free-image-sources.md`（免版权图源 —— 搜索获取的实景图同走本引用纪律）。
+> Terkait: `references/free-image-sources.md` (sumber gambar bebas hak cipta —— gambar lokasi nyata yang diperoleh lewat pencarian juga tunduk pada disiplin referensi ini).

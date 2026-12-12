@@ -1,88 +1,88 @@
-# 棚拍广告 — Studio Ad
+# Iklan Studio — Studio Ad
 
-> **场景特征**：受控环境下的品牌视觉叙事。灯光、构图、道具、演员调度——一切都可控，每个像素都是设计出来的。
-> **角色激活优先级**：DP（灯光+机位）> Art Director（色调+道具）> Director（审核节奏和信息传达）。
+> **Karakteristik scene**: Narasi visual brand dalam lingkungan terkontrol. Pencahayaan, komposisi, properti, pengarahan aktor — semuanya bisa dikontrol, setiap piksel adalah hasil desain.
+> **Prioritas aktivasi role**: DP (pencahayaan+posisi kamera) > Art Director (nuansa warna+properti) > Director (audit ritme dan penyampaian informasi).
 
 ---
 
-## 场景特征
+## Karakteristik Scene
 
-| 维度 | 描述 |
+| Dimensi | Deskripsi |
 |------|------|
-| **空间** | 受控棚内 / 有限场景数（通常 1-3 个棚景） / 可完全操控灯光 |
-| **时间** | 15-90s / 精确到帧的节奏控制 |
-| **核心目标** | 传递品牌信息 + 创造记忆点（不是讲完整故事） |
-| **信息载体** | 画面 70% + 旁白/对白 20% + 文字/LOGO 10% |
+| **Ruang** | Di dalam studio terkontrol / jumlah scene terbatas (biasanya 1-3 set studio) / pencahayaan bisa dimanipulasi sepenuhnya |
+| **Waktu** | 15-90s / pengendalian ritme presisi hingga frame |
+| **Tujuan inti** | Menyampaikan informasi brand + menciptakan titik memori (bukan menceritakan kisah utuh) |
+| **Pembawa informasi** | Visual 70% + narasi/dialog 20% + teks/LOGO 10% |
 
-### 关键差异化参数（vs 其他场景）
+### Parameter pembeda kunci (vs scene lain)
 
-| 参数 | 棚拍广告独有 | 其他场景对比 |
+| Parameter | Khas iklan studio | Perbandingan dengan scene lain |
 |------|------------|------------|
-| **灯光可控度** | 100%（棚内光线完全可设计） | sci-fi 靠 CG 模拟，product-demo 常用自然光 |
-| **机位选择** | 360° 自由（无空间限制） | product-demo 受限产品角度，sci-fi 靠 CG 虚拟摄影机 |
-| **演员调度** | 核心要素（有真人角色） | product-demo 通常只有手/操作者，sci-fi 以 CG 角色为主 |
-| **道具** | 全部可控，是设计元素 | sci-fi 全 CG，product-demo 以产品本身为唯一道具 |
-| **节奏** | 精确到帧（广告标准） | sci-fi 由叙事驱动，LOGO 演绎由动态驱动 |
+| **Tingkat kontrol pencahayaan** | 100% (cahaya di dalam studio sepenuhnya bisa didesain) | sci-fi mengandalkan simulasi CG, product-demo sering memakai cahaya alami |
+| **Pilihan posisi kamera** | Bebas 360° (tanpa batas ruang) | product-demo terbatas sudut produk, sci-fi mengandalkan kamera virtual CG |
+| **Pengarahan aktor** | Elemen inti (ada karakter manusia sungguhan) | product-demo biasanya hanya tangan/operator, sci-fi didominasi karakter CG |
+| **Properti** | Semuanya bisa dikontrol, adalah elemen desain | sci-fi semuanya CG, product-demo menjadikan produk itu sendiri satu-satunya properti |
+| **Ritme** | Presisi hingga frame (standar iklan) | sci-fi digerakkan narasi, animasi LOGO digerakkan gerakan |
 
 ---
 
-## 灯光方案
+## Skema Pencahayaan
 
-> 棚拍广告的灯光是最重要的技术决策。ART DIRECTOR 定色调方向，DP 在此模板上实现。
+> Pencahayaan iklan studio adalah keputusan teknis terpenting. ART DIRECTOR menentukan arah nuansa warna, DP mewujudkannya di atas template ini.
 
-### 机位-灯光模板
+### Template posisi kamera-pencahayaan
 
 ```
-棚拍场景通用机位布局：
+Tata letak posisi kamera umum scene studio:
 
-        背景（可更换背景板/绿幕）
+        Latar (papan latar yang bisa diganti/green screen)
         ┌──────────────────┐
         │                  │
-        │   [产品/演员]    │
+        │   [Produk/Aktor] │
         │                  │
         └──────────────────┘
          ↑               ↑
       [Rim Light]    [Rim Light]
-     (后侧上 45°)    (后侧上 45°)
+     (belakang samping atas 45°)    (belakang samping atas 45°)
                    
                    
-    [Key Light] ————→ 被摄物 ←———— [Fill Light]
-   (侧前 30-45°)       ↑         (对侧，柔光)
+    [Key Light] ————→ Subjek ←———— [Fill Light]
+   (depan samping 30-45°)       ↑         (sisi berlawanan, cahaya lembut)
                    
-                   [摄影机]
-              (正前方或微侧)
+                   [Kamera]
+              (tepat di depan atau sedikit menyamping)
 ```
 
-### 灯光配置模板
+### Template konfigurasi pencahayaan
 
 ```json
 {
   "lighting_setup": {
-    "style": "减法灯光 / 三点布光 / 高调 / 低调",
+    "style": "Pencahayaan subtraktif / Pencahayaan tiga titik / High-key / Low-key",
     "key_light": {
-      "type": "大型柔光箱 (4x6ft) 或 蝴蝶布+聚光灯",
-      "position": "被摄物侧前 30-45°，略高于被摄物",
-      "color_temp": "5600K（日光）或 3200K（暖调）",
+      "type": "Softbox besar (4x6ft) atau kain kupu-kupu+spotlight",
+      "position": "Depan samping subjek 30-45°, sedikit di atas subjek",
+      "color_temp": "5600K (cahaya siang) atau 3200K (nuansa hangat)",
       "intensity": "100%"
     },
     "fill_light": {
-      "type": "反光板 或 低功率柔光箱",
-      "position": "被摄物对侧，略低于 key light",
-      "intensity": "25-50%（控制反差比）"
+      "type": "Reflektor atau softbox berdaya rendah",
+      "position": "Sisi berlawanan subjek, sedikit di bawah key light",
+      "intensity": "25-50% (mengontrol rasio kontras)"
     },
     "rim_light": {
-      "type": "小型聚光灯 + 蜂巢",
-      "position": "被摄物后侧上 45°，左右各一个",
+      "type": "Spotlight kecil + honeycomb",
+      "position": "Belakang samping atas subjek 45°, satu di kiri dan satu di kanan",
       "intensity": "50-75%",
-      "note": "作用：分离主体与背景。深色产品必加，白色背景可省略"
+      "note": "Fungsi: memisahkan subjek dari latar. Produk gelap wajib ditambah, latar putih boleh dihilangkan"
     },
     "background_light": {
-      "type": "散射光 / 彩色 LED 洗墙",
-      "purpose": "均匀照亮背景 或 创造渐变效果",
-      "note": "如果背景是品牌色，需要与品牌色精确匹配"
+      "type": "Cahaya difus / cuci dinding LED berwarna",
+      "purpose": "Menerangi latar secara merata atau menciptakan efek gradasi",
+      "note": "Jika latar adalah warna brand, perlu cocok presisi dengan warna brand"
     },
     "practical_lights": [
-      "画面内的光源（台灯/屏幕/霓虹灯管），作为光源动机"
+      "Sumber cahaya di dalam frame (lampu meja/layar/tabung neon), sebagai motivasi sumber cahaya"
     ]
   }
 }
@@ -90,59 +90,59 @@
 
 ---
 
-## 机位模板
+## Template Posisi Kamera
 
-### 产品广告标准机位
+### Posisi kamera standar iklan produk
 
-| 机位 | 角度 | 景别 | 功能 | 占全片比例 |
+| Posisi kamera | Sudut | Ukuran shot | Fungsi | Proporsi dari keseluruhan video |
 |------|------|------|------|-----------|
-| **Hero Shot** | 正面微俯 | 中景-特写 | 产品最佳角度，最重要的镜头 | 25-30% |
-| **45° 展示** | 45° 侧前方 | 中景 | 展示产品的厚度和侧面设计 | 15-20% |
-| **细节特写** | 微距正前方 | 大特写/插入 | 材质、工艺、关键功能 | 20-25% |
-| **使用场景** | 正面/微侧 | 中景-全景 | 产品在「被使用」中 | 15-20% |
-| **品牌落版** | 正面居中 | — | LOGO + 产品 + CTA | 5-10% |
+| **Hero Shot** | Depan sedikit dari atas | Medium shot-close-up | Sudut terbaik produk, shot terpenting | 25-30% |
+| **Penampilan 45°** | Depan samping 45° | Medium shot | Menampilkan ketebalan dan desain sisi produk | 15-20% |
+| **Close-up detail** | Makro tepat di depan | Extreme close-up/insert | Material, kerajinan, fitur kunci | 20-25% |
+| **Scene penggunaan** | Depan/sedikit menyamping | Medium shot-long shot | Produk sedang "digunakan" | 15-20% |
+| **End card brand** | Depan di tengah | — | LOGO + produk + CTA | 5-10% |
 
 ---
 
-## 道具清单模板
+## Template Daftar Properti
 
 ```markdown
-### 道具需求
+### Kebutuhan properti
 
-| 道具 | 类型 | 数量 | 用途 | 获取方式 |
+| Properti | Jenis | Jumlah | Kegunaan | Cara mendapatkan |
 |------|------|------|------|---------|
-| [产品] | 主角 | 1-3（不同颜色/角度） | 拍摄主体 | 客户提供 or 3D 模型 |
-| [背景道具] | 氛围 | N | 建立场景氛围 | 素材库 or CG |
-| [手持道具] | 交互 | 1-3 | 演员/手模型持握 | 实物 or CG |
-| [灯光道具] | 光源 | N | 画面内的光源动机 | 实物 |
+| [Produk] | Pemeran utama | 1-3 (warna/sudut berbeda) | Subjek pemotretan | Disediakan klien atau model 3D |
+| [Properti latar] | Suasana | N | Membangun suasana scene | Pustaka aset atau CG |
+| [Properti genggam] | Interaksi | 1-3 | Digenggam aktor/model tangan | Benda nyata atau CG |
+| [Properti pencahayaan] | Sumber cahaya | N | Motivasi sumber cahaya di dalam frame | Benda nyata |
 ```
 
 ---
 
-## 演员调度模板
+## Template Pengarahan Aktor
 
 ```json
 {
   "talent": {
-    "count": "1-3 人（少即是多——棚拍广告不是群像剧）",
+    "count": "1-3 orang (sedikit lebih baik — iklan studio bukan drama ansambel)",
     "roles": [
       {
-        "type": "产品使用者",
-        "action": "使用/操作/展示产品",
-        "focus": "手和产品的关系，脸不是重点",
-        "wardrobe": "中性/简约，不抢产品注意力"
+        "type": "Pengguna produk",
+        "action": "Menggunakan/mengoperasikan/menampilkan produk",
+        "focus": "Hubungan tangan dan produk, wajah bukan fokus",
+        "wardrobe": "Netral/sederhana, tidak merebut perhatian dari produk"
       },
       {
-        "type": "品牌代言人",
-        "action": "直接对视镜头，传递品牌信息",
-        "focus": "面部表情 + 眼神 + 肢体语言",
-        "wardrobe": "品牌色调或对比色"
+        "type": "Duta brand",
+        "action": "Menatap langsung ke kamera, menyampaikan informasi brand",
+        "focus": "Ekspresi wajah + tatapan mata + bahasa tubuh",
+        "wardrobe": "Nuansa warna brand atau warna kontras"
       }
     ],
     "direction_notes": [
-      "演员的视线方向：看产品 > 看镜头 > 看远方。看镜头的时长 ≤ 20%",
-      "动作速度比正常慢 20%（广告视觉需要「被看清」）",
-      "避免快速眨眼/吞咽等小动作（特写会被放大）"
+      "Arah tatapan aktor: melihat produk > melihat kamera > melihat kejauhan. Durasi melihat kamera ≤ 20%",
+      "Kecepatan gerakan 20% lebih lambat dari normal (visual iklan perlu 'terlihat jelas')",
+      "Hindari gerakan kecil seperti berkedip cepat/menelan (close-up akan membesarkannya)"
     ]
   }
 }
@@ -150,77 +150,77 @@
 
 ---
 
-## 角色参数
+## Parameter Role
 
-> 以下参数为各角色在棚拍广告场景下的默认配置。Agent 在激活对应角色时，需同时参考此处的场景特定参数。
+> Parameter berikut adalah konfigurasi default setiap role untuk scene iklan studio. Saat mengaktifkan role terkait, Agent perlu sekaligus merujuk parameter khusus scene di sini.
 
-### 灯光策略
+### Strategi pencahayaan
 
-| 参数 | 值 |
+| Parameter | Nilai |
 |------|-----|
-| 主光源策略 | 大柔光源（柔光箱/蝴蝶布），干净清爽 |
-| 反差比 | 1:2-1:4 |
-| 色温 | 5600K 日光平衡 |
+| Strategi sumber cahaya utama | Sumber cahaya lembut besar (softbox/kain kupu-kupu), bersih dan segar |
+| Rasio kontras | 1:2-1:4 |
+| Suhu warna | Keseimbangan cahaya siang 5600K |
 
-### 情绪曲线
+### Kurva emosi
 
-| 参数 | 值 |
+| Parameter | Nilai |
 |------|-----|
-| 曲线形状 | 慢起→渐强→峰终 |
-| 关键特征 | 0-40% 铺垫，40-80% 加速，最后 20% 直冲品牌 |
+| Bentuk kurva | Mulai lambat→makin kuat→puncak di akhir |
+| Karakteristik kunci | 0-40% pembangunan, 40-80% mempercepat, 20% terakhir langsung menuju brand |
 
-### 音效密度
+### Kepadatan efek suara
 
-| 参数 | 值 |
+| Parameter | Nilai |
 |------|-----|
-| Foley 密度 | 中（产品操作关键） |
-| Ambience 重要性 | 中 |
-| Design SFX 用量 | 低 |
-| UI 音效 | 低 |
+| Kepadatan Foley | Sedang (operasi produk adalah kunci) |
+| Pentingnya Ambience | Sedang |
+| Pemakaian Design SFX | Rendah |
+| Efek suara UI | Rendah |
 
-### 视觉策略
+### Strategi visual
 
-| 参数 | 值 |
+| Parameter | Nilai |
 |------|-----|
-| 空间布局 | 中景为主（产品/演员占画面 40-60%）；前景可选——虚化品牌色元素做自然画框 or 无前景（极简）；背景可控——纯色/渐变/品牌色洗墙 |
-| 深度策略 | 浅景深分层（前景虚化/中景锐利/背景柔焦）；光源前后错落制造空间纵深；避免大气透视（棚内无雾） |
-| 核心道具类型 | 产品主体（英雄道具）> 手持交互道具 > 背景氛围道具；背景道具饱和度必须低于产品色 |
-| 色彩策略 | 品牌色 + 中性基底（白/灰/黑）；accent 色 ≤1 个；全局色相偏差 ≤20°（严格） |
-| 材质方向 | 产品材质必须清晰可见（哑光/亮面/金属/玻璃）→ 灯光方案需针对性调整；背景道具材质不抢注意力 |
-| 视觉重心优先级 | ① 产品（Hero Shot 占 40-60% 画面）→ ② 品牌 LOGO/文字 → ③ 演员表情/手部动作 |
-| 空间情绪 | 受控/干净/精确——每个像素都被设计，无随机元素 |
+| Tata letak ruang | Didominasi midground (produk/aktor menempati 40-60% frame); foreground opsional — elemen warna brand yang blur sebagai bingkai alami atau tanpa foreground (sangat minimalis); latar bisa dikontrol — warna polos/gradasi/cuci dinding warna brand |
+| Strategi kedalaman | Pelapisan depth of field dangkal (foreground blur/midground tajam/latar soft focus); sumber cahaya depan-belakang berselang-seling menciptakan kedalaman ruang; hindari perspektif atmosferik (di dalam studio tidak ada kabut) |
+| Jenis properti inti | Tubuh produk (properti hero) > properti interaksi genggam > properti suasana latar; saturasi properti latar harus lebih rendah dari warna produk |
+| Strategi warna | Warna brand + basis netral (putih/abu-abu/hitam); warna accent ≤1; deviasi hue global ≤20° (ketat) |
+| Arah material | Material produk harus terlihat jelas (matte/glossy/logam/kaca) → skema pencahayaan perlu disesuaikan secara khusus; material properti latar tidak merebut perhatian |
+| Prioritas pusat perhatian visual | ① Produk (Hero Shot menempati 40-60% frame) → ② LOGO/teks brand → ③ Ekspresi aktor/gerakan tangan |
+| Emosi ruang | Terkontrol/bersih/presisi — setiap piksel didesain, tanpa elemen acak |
 
 ---
 
-## 提示词模板
+## Template Prompt
 
-> Agent 在为棚拍广告场景生成 image_gen prompt 时使用此模板。
+> Agent menggunakan template ini saat menghasilkan prompt image_gen untuk scene iklan studio.
 
 ```
-[产品描述]，[材质]，[角度] 视角，[灯光风格] 灯光，[色调]，[背景风格] 背景，[构图法] 构图，商业广告摄影，[画幅比例]，8K 高清，摄影棚质感
+[Deskripsi produk], [material], sudut pandang [sudut], pencahayaan [gaya pencahayaan], [nuansa warna], latar [gaya latar], komposisi [metode komposisi], fotografi iklan komersial, [aspect ratio], HD 8K, kualitas studio foto
 
-示例：
-"白色陶瓷咖啡杯，哑光表面，45° 侧前方视角，柔光箱主光 + 暖金色反光板辅光，琥珀色 + 奶油色调，极简白色背景，三分法构图（杯子在右 1/3），商业广告摄影，16:9，8K 高清，摄影棚质感，产品摄影"
+Contoh:
+"Cangkir kopi keramik putih, permukaan matte, sudut pandang depan samping 45°, cahaya utama softbox + cahaya pendukung reflektor emas hangat, nuansa amber + krem, latar putih sangat minimalis, komposisi rule of thirds (cangkir di 1/3 kanan), fotografi iklan komersial, 16:9, HD 8K, kualitas studio foto, fotografi produk"
 ```
 
 ---
 
-## 案例引用
+## Referensi Kasus
 
-| 案例 ID | 可引用内容 | 引用位置 |
+| ID Kasus | Isi yang bisa dirujuk | Lokasi rujukan |
 |---------|-----------|---------|
-| APPLE-WH | 超现实转场 + 单镜头错觉 + 色彩情绪 | 运镜方案 + 转场设计 |
-| APPLE-DB | 产品密度 + 高速剪辑 + 极简旁白 | 剪辑节奏 + 旁白策略 |
-| BR2049 | 单一光源原则 + 减法灯光 | 灯光方案 |
+| APPLE-WH | Transisi sureal + ilusi satu shot + emosi warna | Skema gerakan kamera + desain transisi |
+| APPLE-DB | Kepadatan produk + editing kecepatan tinggi + narasi sangat minimalis | Ritme editing + strategi narasi |
+| BR2049 | Prinsip sumber cahaya tunggal + pencahayaan subtraktif | Skema pencahayaan |
 
 ---
 
-## 常见陷阱
+## Jebakan Umum
 
-| 陷阱 | 避免方法 |
+| Jebakan | Cara menghindari |
 |------|---------|
-| 灯光太多太杂（棚拍的典型病） | 先定 1 个主光源，其他只补充。参考 BR2049 的减法灯光 |
-| 机位全是正面 | 45° 展示面至少占 15%，细节特写至少占 20% |
-| 道具喧宾夺主 | 背景道具的饱和度必须低于产品色 |
-| 演员表演过度 | 动作速度比正常慢 20%，眼神看产品的时间 > 看镜头 |
-| 产品在画面中太小 | Hero Shot 中产品应占画面 40-60% |
+| Pencahayaan terlalu banyak dan berantakan (penyakit khas pemotretan studio) | Tetapkan dulu 1 sumber cahaya utama, yang lain hanya melengkapi. Rujuk pencahayaan subtraktif BR2049 |
+| Posisi kamera semuanya dari depan | Sisi penampilan 45° minimal menempati 15%, close-up detail minimal menempati 20% |
+| Properti merebut perhatian pemeran utama | Saturasi properti latar harus lebih rendah dari warna produk |
+| Akting aktor berlebihan | Kecepatan gerakan 20% lebih lambat dari normal, waktu tatapan melihat produk > melihat kamera |
+| Produk terlalu kecil dalam frame | Dalam Hero Shot produk seharusnya menempati 40-60% frame |

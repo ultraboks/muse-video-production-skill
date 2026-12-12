@@ -1,55 +1,55 @@
-# {{project.title}} — 分镜
+# {{project.title}} — Storyboard
 
-> **场景类型**：`{{project.scene_type}}` | **时长**：`{{project.duration_est}}` | **画幅**：`{{project.aspect_ratio}}`
-> **网格布局**：{{_grid_layout}}（{{_panels_count}} 格）
+> **Jenis adegan**: `{{project.scene_type}}` | **Durasi**: `{{project.duration_est}}` | **Rasio aspek**: `{{project.aspect_ratio}}`
+> **Tata letak grid**: {{_grid_layout}} ({{_panels_count}} panel)
 
 ---
 
 <!--
-  模板说明：
-  - 本模板由 storyboard_grid.py 读取并填充。
-  - 支持 2×3（6 格）或 3×3（9 格）两种网格布局。
-  - 每个 panel 映射到 Project State JSON 的 storyboard[] 数组。
-  - _grid_layout 和 _panels_count 由脚本注入。
+  Keterangan template: 
+  - Template ini dibaca dan diisi oleh storyboard_grid.py.
+  - Mendukung dua tata letak grid: 2×3 (6 panel) atau 3×3 (9 panel).
+  - Tiap panel dipetakan ke array storyboard[] pada Project State JSON.
+  - _grid_layout dan _panels_count disuntikkan oleh skrip.
 -->
 
-## 画面网格
+## Grid gambar
 
 {{#each storyboard}}
 
-### 【Panel {{panel_id}}】— 第 {{scene_id}} 场
+### [Panel {{panel_id}}]— {{scene_id}} Adegan
 
-| 项目 | 内容 |
+| Item | Isi |
 |------|------|
-| **景别** | {{layout}} |
-| **画面描述** | {{description}} |
+| **Ukuran shot** | {{layout}} |
+| **Deskripsi gambar** | {{description}} |
 
-#### AI 生成提示词
+#### Prompt generate AI
 ```
 {{prompt}}
 ```
 
-#### 技术备注
-| 项目 | 内容 |
+#### Catatan teknis
+| Item | Isi |
 |------|------|
-| **镜头备注** | {{camera_notes}} |
-| **特效备注** | {{vfx_notes}} |
-| **关联角色** | {{character_ids}} |
-| **参考图** | {{generated_url}} |
-| **状态** | {{#if approved}}✅ 已审核{{else}}⏳ 待审核{{/if}} |
+| **Catatan shot** | {{camera_notes}} |
+| **Catatan efek visual** | {{vfx_notes}} |
+| **Tokoh terkait** | {{character_ids}} |
+| **Gambar referensi** | {{generated_url}} |
+| **Status** | {{#if approved}}✅ Sudah ditinjau{{else}}⏳ Menunggu tinjauan{{/if}} |
 
-| **审核版本** | {{_meta.revision}} |
-| **导演审核** | {{_meta.director_approved}} |
+| **Versi tinjauan** | {{_meta.revision}} |
+| **Persetujuan sutradara** | {{_meta.director_approved}} |
 
 ---
 
 {{/each}}
 
-## 元信息
+## Meta-informasi
 
-| 字段 | 值 |
+| Field | Nilai |
 |------|-----|
-| **总镜数** | {{_panels_count}} |
-| **网格布局** | {{_grid_layout}} |
-| **生成时间** | {{_generated_at}} |
-| **生成工具** | Muse Video Skill — storyboard_grid.py v{{_version}} |
+| **Total shot** | {{_panels_count}} |
+| **Tata letak grid** | {{_grid_layout}} |
+| **Waktu generate** | {{_generated_at}} |
+| **Tool generate** | Muse Video Skill — storyboard_grid.py v{{_version}} |

@@ -8,6 +8,9 @@ Semantic Versioning.
 
 ### Ditambahkan
 
+- Issue 10 tahap 2: seluruh referensi kerja non-kasus (peran kru,
+  compiler model, pustaka scene, media, pipeline, channel, referensi
+  video-prompt, template aset) diterjemahkan ke Bahasa Indonesia.
 - Issue 10 tahap 1: `MODULE.md` dan `CONSTITUTION.md` modul pra-produksi
   dan video-prompt serta README video-prompt diterjemahkan ke Bahasa
   Indonesia.

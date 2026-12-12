@@ -1,6 +1,6 @@
 ---
 id: "seedance"
-name: "Seedance 2.0 / 2.5（火山方舟）"
+name: "Seedance 2.0 / 2.5 (Volcengine Ark)"
 provider: "volcengine"
 models:
   - "doubao-seedance-2-0-260128"
@@ -12,7 +12,7 @@ supported_channels:
   - "api_bundle"
   - "agent_handoff"
   - "studio_runbook"
-prompt_style: "六段式 / 多幕叙事"
+prompt_style: "Enam bagian / narasi multi-babak"
 capabilities:
   min_duration: 4
   max_duration: 30
@@ -31,112 +31,112 @@ capabilities:
   supports_video_ref: true
   billing_unit: "tokens"
   currency: "CNY"
-best_for: "强角色/产品一致性、原生音画同步、4K 精出与长镜多幕叙事"
+best_for: "Konsistensi karakter/produk yang kuat, sinkronisasi audio-visual native, output akhir 4K, dan narasi multi-babak dalam shot panjang"
 ---
 
-# 模型适配：Seedance 2.0 / 2.5（火山方舟 Ark）
+# Adaptasi Model: Seedance 2.0 / 2.5 (Volcengine Ark)
 
-> **模型 ID**：`doubao-seedance-2-0-260128`（✅ 2026-06-23 实测通过 10s 4K 三幕）｜`doubao-seedance-2.5`（📄 文档核实·未实测）
-> **文档**：https://www.volcengine.com/docs/82379/2291680 ｜ 平台接入细节见 `references/volcano-engine-integration.md`
-> **默认载体**：`api_bundle`（`arkcli` / Ark Python SDK）；也可配合 `agent_handoff`（WorkBuddy）或即梦 Web `studio_runbook`。
+> **ID Model**: `doubao-seedance-2-0-260128` (✅ lolos uji nyata 2026-06-23, 10s 4K tiga babak)｜`doubao-seedance-2.5` (📄 terverifikasi dokumen · belum teruji)
+> **Dokumentasi**: https://www.volcengine.com/docs/82379/2291680 ｜ detail integrasi platform lihat `references/volcano-engine-integration.md`
+> **Channel Default**: `api_bundle` (`arkcli` / Ark Python SDK); bisa juga dipadukan dengan `agent_handoff` (WorkBuddy) atau `studio_runbook` Jimeng Web.
 
 ---
 
-## 1. 版本能力分档（2.0 vs 2.5）
+## 1. Tingkatan Kemampuan per Versi (2.0 vs 2.5)
 
-| 能力 | Seedance 2.0 (`doubao-seedance-2-0-260128`) | Seedance 2.5 (`doubao-seedance-2.5`) |
+| Kemampuan | Seedance 2.0 (`doubao-seedance-2-0-260128`) | Seedance 2.5 (`doubao-seedance-2.5`) |
 |---|---|---|
-| **实测状态** | ✅ 实测通过 | 📄 文档核实·未实测 |
-| **时长** | 4–12s（实测 4–10s，硬下限 4s） | **4–30s**（支持单镜长叙事或 N:1 多镜合一） |
-| **分辨率** | `480p` / `720p` / `1080p` / `4k`（实测 `4k` 有效，拒绝 `2160p`/`3840x2160`/`1440p`） | `480p` / `720p` / `1080p` / `4k`（4K 支持 10-bit 色深） |
-| **草稿模式** | 1.5 Pro 支持 `--draft` | **4K `draft_mode: true`**（先跑 480p 快速审分镜再升 4K 终渲） |
-| **比例** | `16:9` / `9:16` / `1:1` / `4:3` / `3:4`（⚠️ 拒绝 `2.39:1`，需 16:9 后期裁切） | 新增 `21:9` 与 `adaptive` 自适应 |
-| **多模态引用上限** | 每镜最多 **5 张** `image_ref`（5 槽分配算法）+ `first_frame` / `last_frame` / `video_ref` / `audio_ref` | 总参考资产最高 **50 个**（图 ≤30 / 视频 ≤10 / 音频 ≤10），突破 5 槽上限 |
-| **Prompt 上限** | 推荐六段式精炼英文 | 支持最高 20,000 字符，支持多幕/多镜时间段叙事 |
-| **原生音画同步** | ✅ `--generate-audio` | ✅ `generate_audio: true`（对白 / 音效 / 配乐同步） |
+| **Status pengujian** | ✅ Lolos uji nyata | 📄 Terverifikasi dokumen · belum teruji |
+| **Durasi** | 4–12s (teruji 4–10s, batas bawah keras 4s) | **4–30s** (mendukung narasi panjang satu shot atau multi-shot N:1 jadi satu) |
+| **Resolusi** | `480p` / `720p` / `1080p` / `4k` (teruji `4k` valid, menolak `2160p`/`3840x2160`/`1440p`) | `480p` / `720p` / `1080p` / `4k` (4K mendukung kedalaman warna 10-bit) |
+| **Mode draft** | 1.5 Pro mendukung `--draft` | **4K `draft_mode: true`** (jalankan dulu 480p untuk meninjau storyboard dengan cepat, lalu naik ke render akhir 4K) |
+| **Rasio** | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` (⚠️ menolak `2.39:1`, perlu 16:9 lalu crop pascaproduksi) | Menambah `21:9` dan `adaptive` adaptif |
+| **Batas referensi multimodal** | Tiap shot maksimal **5 gambar** `image_ref` (algoritma alokasi 5 slot) + `first_frame` / `last_frame` / `video_ref` / `audio_ref` | Total aset referensi hingga **50** (gambar ≤30 / video ≤10 / audio ≤10), menembus batas 5 slot |
+| **Batas prompt** | Direkomendasikan bahasa Inggris ringkas enam bagian | Mendukung hingga 20.000 karakter, mendukung narasi multi-babak/multi-shot per rentang waktu |
+| **Sinkronisasi audio-visual native** | ✅ `--generate-audio` | ✅ `generate_audio: true` (dialog / efek suara / musik latar sinkron) |
 
-> **版本约束提醒**：当 `target_model == "doubao-seedance-2-0-260128"` 时，仍按 **5 槽上限** 和 **4–12s** 执行严格校验；切至 `doubao-seedance-2.5` 后放开至 30s 与扩展槽位。
+> **Pengingat batasan versi**: saat `target_model == "doubao-seedance-2-0-260128"`, tetap lakukan validasi ketat berdasarkan **batas 5 slot** dan **4–12s**; setelah beralih ke `doubao-seedance-2.5`, longgarkan hingga 30s dan slot yang diperluas.
 
 ---
 
-## 2. Prompt 编译模板
+## 2. Template Kompilasi Prompt
 
-### 2.1 全量视觉模式（六段式，无锁定首帧或强风格演绎）
-Seedance 推荐结构：**Subject → Action → Scene → Camera → Lighting → Style**
+### 2.1 Mode Visual Penuh (enam bagian, tanpa first frame terkunci atau interpretasi gaya yang kuat)
+Struktur yang direkomendasikan Seedance: **Subject → Action → Scene → Camera → Lighting → Style**
 
 ```xml
-<Subject>核心主体描述（含 Narrative Anchor 情绪锚点）</Subject>
-<Action>主体的动作与细节</Action>
-<Scene>场景与环境</Scene>
-<Camera>镜头运动与景别</Camera>
-<Lighting>光影条件（visual_cause 优先）</Lighting>
-<Style>艺术风格</Style>
+<Subject>Deskripsi subjek inti (termasuk jangkar emosi Narrative Anchor)</Subject>
+<Action>Aksi subjek dan detailnya</Action>
+<Scene>Scene dan lingkungan</Scene>
+<Camera>Gerakan kamera dan ukuran shot</Camera>
+<Lighting>Kondisi cahaya (visual_cause diprioritaskan)</Lighting>
+<Style>Gaya artistik</Style>
 ```
 
-| 段 | 源字段 | 编译规则 |
+| Bagian | Field Sumber | Aturan Kompilasi |
 |---|---|---|
-| Subject | `script.scenes[].action` 主体 + `visual_dev.characters[].traits` | 提取角色外观特征；有参考原照时只写服装/状态差异，不重述面部；情绪锚点词必保留至本段末尾 |
-| Action | `script.scenes[].action` 动作部分 | 保留动作动词与时间副词，保持叙事张力 |
-| Scene | `script.scenes[].location` + `visual_dev.scene_composition` | 空间前中远景 + 关键道具 + 时间 |
-| Camera | `script.scenes[].camera` + `cinematography` | 经 `references/model-compiler.md` 通用镜头翻译表转英文（固定镜头加 `--camera-fixed`） |
-| Lighting | `script.scenes[].camera.lighting` + `visual_dev.palette[].visual_cause` | `visual_cause` 优先（光向/色温/强度） |
-| Style | `visual_dev.style_direction` + `visual_dev.mood` | 1–2 句视觉风格概括 |
+| Subject | Subjek `script.scenes[].action` + `visual_dev.characters[].traits` | Ekstrak ciri penampilan karakter; saat ada foto referensi asli, hanya tulis perbedaan kostum/keadaan, jangan ulangi wajah; kata jangkar emosi wajib dipertahankan di akhir bagian ini |
+| Action | Bagian aksi `script.scenes[].action` | Pertahankan kata kerja aksi dan kata keterangan waktu, jaga ketegangan naratif |
+| Scene | `script.scenes[].location` + `visual_dev.scene_composition` | Foreground, midground, background ruang + properti kunci + waktu |
+| Camera | `script.scenes[].camera` + `cinematography` | Diterjemahkan ke bahasa Inggris lewat tabel terjemahan kamera umum `references/model-compiler.md` (untuk shot tetap tambahkan `--camera-fixed`) |
+| Lighting | `script.scenes[].camera.lighting` + `visual_dev.palette[].visual_cause` | `visual_cause` diprioritaskan (arah cahaya/suhu warna/intensitas) |
+| Style | `visual_dev.style_direction` + `visual_dev.mood` | Ringkasan gaya visual 1–2 kalimat |
 
-### 2.2 运动优先模式（`prompt_mode: "motion_first"`，首帧锁定 I2V）
-当 `shot_intent == "first_frame_lock"` 且 `first_frame_ref` 存在时，不重复描述首帧已有外观，压缩为三段结构化运动指令：
+### 2.2 Mode Motion-First (`prompt_mode: "motion_first"`, I2V penguncian first frame)
+Saat `shot_intent == "first_frame_lock"` dan `first_frame_ref` ada, jangan ulangi deskripsi penampilan yang sudah ada di first frame; padatkan menjadi perintah gerakan terstruktur tiga bagian:
 ```xml
 <Camera>Exact lens movement, constant speed, starting from the first-frame composition.</Camera>
 <Rhythm>Pacing, hold duration, emotional cadence; no unwanted acceleration.</Rhythm>
 <Subject>Preserve the first-frame subject and environment unchanged; specify only the intended physical motion.</Subject>
 ```
 
-### 2.3 Seedance 2.5 多镜合一模式（`shot_intent: "multi_shot"`）
-多个短 panel 打包为一个 10–30s 请求时（`panel_ids: [1, 2, 3]`），使用分幕时间戳写法：
+### 2.3 Mode Multi-Shot Jadi Satu Seedance 2.5 (`shot_intent: "multi_shot"`)
+Saat beberapa panel pendek dikemas menjadi satu request 10–30s (`panel_ids: [1, 2, 3]`), gunakan penulisan timestamp per babak:
 ```text
 [0-4s] Shot 1: ...
 [4-9s] Shot 2: Cut to ...
 [9-15s] Shot 3: ...
 ```
-默认建议：商业精修项目优先 **1:1 逐镜编译**（方便单镜重试）；节奏紧、预算敏感的连贯动作戏可选 **N:1 多镜打包**。
+Saran default: proyek penyempurnaan komersial prioritaskan **kompilasi per shot 1:1** (memudahkan retry shot tunggal); adegan aksi berkesinambungan yang ritmenya ketat dan sensitif anggaran bisa memilih **pengemasan multi-shot N:1**.
 
 ---
 
-## 3. 多模态引用映射与槽位分配
+## 3. Pemetaan Referensi Multimodal dan Alokasi Slot
 
-### 标签映射
-| 标签 | 用途 | Muse Video 来源 |
+### Pemetaan Label
+| Label | Kegunaan | Sumber Muse Video |
 |---|---|---|
-| `first_frame_ref` | 起始画面构图锚 | `file_registry["first_frame_p<panel_id>"]` |
-| `last_frame_ref` | 结束画面锚 | 下一镜首帧或 `last_frame_p<panel_id>` |
-| `image_ref_1..N` | 角色 / 产品 / 场景 / 风格参考 | 顶层 `file_registry`（优先 `asset.is_canonical: true`） |
-| `video_ref` | 上一镜视频产出 → 跨镜风格继承 | `shot_chain` 上一镜输出 |
-| `audio_ref` | 音频驱动口型 / 节奏 | Phase 5 参考音频 |
+| `first_frame_ref` | Jangkar komposisi gambar awal | `file_registry["first_frame_p<panel_id>"]` |
+| `last_frame_ref` | Jangkar gambar akhir | First frame shot berikutnya atau `last_frame_p<panel_id>` |
+| `image_ref_1..N` | Referensi karakter / produk / scene / gaya | `file_registry` tingkat atas (prioritaskan `asset.is_canonical: true`) |
+| `video_ref` | Output video shot sebelumnya → pewarisan gaya lintas shot | Output shot sebelumnya di `shot_chain` |
+| `audio_ref` | Audio menggerakkan bibir / ritme | Audio referensi Phase 5 |
 
-### Seedance 2.0 5 槽分配算法（2.5 可沿用优先级顺序并放宽槽数）
+### Algoritma Alokasi 5 Slot Seedance 2.0 (2.5 bisa memakai urutan prioritas yang sama dan melonggarkan jumlah slot)
 
-| 策略 | 触发条件 | P0 | P1 | P2 | P3 | P4 |
+| Strategi | Kondisi Pemicu | P0 | P1 | P2 | P3 | P4 |
 |---|---|---|---|---|---|---|
-| `character_driven` | `director_notes.has_characters = true` | 角色锚点（≤2，weight 0.8–1.0） | `first_frame_ref` | 场景 mood（0.5–0.7） | 风格参考（0.4–0.5） | 道具/服装（canonical prop，0.5） |
-| `product_driven` | `project.scene_type = product-demo` | 产品参考（0.9） | `first_frame_ref` | 场景 mood（0.6） | 品牌风格（0.4） | 材质特写（0.5） |
-| `graphic_driven` | `project.scene_type = logo-animation` | `first_frame_ref` | 风格参考（0.4） | 材质参考（0.5） | 空 | 空 |
+| `character_driven` | `director_notes.has_characters = true` | Jangkar karakter (≤2, weight 0.8–1.0) | `first_frame_ref` | Mood scene (0.5–0.7) | Referensi gaya (0.4–0.5) | Properti/kostum (canonical prop, 0.5) |
+| `product_driven` | `project.scene_type = product-demo` | Referensi produk (0.9) | `first_frame_ref` | Mood scene (0.6) | Gaya brand (0.4) | Close-up material (0.5) |
+| `graphic_driven` | `project.scene_type = logo-animation` | `first_frame_ref` | Referensi gaya (0.4) | Referensi material (0.5) | Kosong | Kosong |
 
-超出上限的参考图统一写入 `slot_allocation.overflow`，供用户按需手动替换。
+Gambar referensi yang melebihi batas seragam ditulis ke `slot_allocation.overflow`, untuk diganti manual oleh pengguna sesuai kebutuhan.
 
-### 角色一致性核心纪律（2026-06-23 实测验证）
-- **禁止**用 Seedream 以用户照片重绘角色图来替代原照充当 `image_ref`。
-- **正确**：用户原照直接作为 `image_ref`（`role: reference_image`, `weight: 0.9`）；若换装，在 Prompt 明确写 `The character does NOT wear the clothes from the reference image — instead, ...`。
-- 场景 mood 图走无人物空镜（`weight: 0.6`）；Phase 6 分镜图走 `first_frame` 通道，不与角色原照冲突。
+### Disiplin Inti Konsistensi Karakter (terverifikasi uji nyata 2026-06-23)
+- **Dilarang** memakai Seedream untuk menggambar ulang gambar karakter dari foto pengguna sebagai pengganti foto asli untuk dijadikan `image_ref`.
+- **Yang benar**: foto asli pengguna langsung dijadikan `image_ref` (`role: reference_image`, `weight: 0.9`); jika berganti kostum, di prompt tuliskan dengan jelas `The character does NOT wear the clothes from the reference image — instead, ...`.
+- Gambar mood scene memakai shot kosong tanpa tokoh (`weight: 0.6`); gambar storyboard Phase 6 memakai jalur `first_frame`, tidak bertabrakan dengan foto asli karakter.
 
 ---
 
-## 4. 执行命令模板（`api_bundle`）
+## 4. Template Perintah Eksekusi (`api_bundle`)
 
-### 4.1 Seedance 2.0 — `arkcli`（Windows 安全路径）
-> ⚠️ `--input @本地文件` 在 Windows（v0.1.17–v1.0.1）存在 `invalid port` 路径解析 bug，**禁止使用**。始终走 **Files API `file_id` + `--extra-body`** 或公网 URL。
+### 4.1 Seedance 2.0 — `arkcli` (path aman Windows)
+> ⚠️ `--input @file-lokal` di Windows (v0.1.17–v1.0.1) punya bug parsing path `invalid port`, **dilarang digunakan**. Selalu pakai **Files API `file_id` + `--extra-body`** atau URL publik.
 
 ```bash
-# Step 1: 经火山 Files API 上传本地参考图获取 file_id（file_registry 保留 local_path 备份，数小时内有效）
-# Step 2: 生成命令（写入 execution.command_or_payload，同时镜像到 legacy arkcli_command）
+# Step 1: unggah gambar referensi lokal lewat Volcengine Files API untuk mendapatkan file_id (file_registry mempertahankan cadangan local_path, berlaku dalam beberapa jam)
+# Step 2: perintah generasi (tulis ke execution.command_or_payload, sekaligus cerminkan ke legacy arkcli_command)
 arkcli +gen \
   --model doubao-seedance-2-0-260128 \
   --duration {shot.duration} --resolution {shot.resolution} --ratio {project.aspect_ratio} \
@@ -149,17 +149,17 @@ arkcli +gen \
   }' \
   --force --wait "{compiled_prompt}"
 ```
-- `--force` 必须携带（`--extra-body` 字段可能不在 arkcli 本地 schema 校验中）。
-- 若 `audio_gen.route` 为 `external` 或 `none`，去掉 `--generate-audio`。
+- `--force` wajib dibawa (field `--extra-body` mungkin tidak ada dalam validasi schema lokal arkcli).
+- Jika `audio_gen.route` adalah `external` atau `none`, hilangkan `--generate-audio`.
 
-### 4.2 Seedance 2.5 — Ark Python SDK（含 `draft_mode` 与长镜参数）
+### 4.2 Seedance 2.5 — Ark Python SDK (termasuk `draft_mode` dan parameter shot panjang)
 ```python
 import os
 from volcenginesdkarkruntime import Ark
 
 client = Ark(
     base_url="https://ark.cn-beijing.volces.com/api/v3",
-    api_key=os.environ["ARK_API_KEY"],
+api_key=<redacted>
 )
 
 task = client.videos.create(
@@ -169,7 +169,7 @@ task = client.videos.create(
     resolution="{shot.resolution}",    # 480p | 720p | 1080p | 4k
     aspect_ratio="{project.aspect_ratio}",
     generate_audio={true_or_false},
-    draft_mode={true_for_preview},     # 4K 工作流建议先 true 480p 预演再 false 终渲
+    draft_mode={true_for_preview},     # workflow 4K disarankan true dulu untuk pratinjau 480p, lalu false untuk render akhir
     reference_images=["{file_id_or_url_1}", "{file_id_or_url_2}"],
 )
 print("Submitted task_id:", task.id)
@@ -177,20 +177,20 @@ print("Submitted task_id:", task.id)
 
 ---
 
-## 5. 跨镜一致性（`video_ref` 链）与成本参考
+## 5. Konsistensi Lintas Shot (rantai `video_ref`) dan Referensi Biaya
 
-### `video_ref` 链
-相邻镜头在 `shot_chain` 中记录 `S01 → S02 (video_ref=S01)`，要求链上相邻镜头**分辨率一致**（2.0 与 2.5 均支持；1.5 Pro 不支持）。
+### Rantai `video_ref`
+Shot yang berdekatan dicatat di `shot_chain` sebagai `S01 → S02 (video_ref=S01)`, dengan syarat shot yang berdekatan dalam rantai **resolusinya konsisten** (2.0 dan 2.5 sama-sama mendukung; 1.5 Pro tidak mendukung).
 
-### 成本估算（Seedance 2.0 实测基准，45 元/M tokens）
+### Estimasi Biaya (patokan uji nyata Seedance 2.0, 45 yuan/M tokens)
 
-| resolution | 最短时长 | tokens/4s | 5s 参考成本 (CNY) | 相对成本 | 建议用途 |
+| resolution | Durasi Terpendek | tokens/4s | Biaya Referensi 5s (CNY) | Biaya Relatif | Penggunaan yang Disarankan |
 |---|---|---|---|---|---|
-| `4k` | 4s | ~785,700 | ~49 元 | 4× | 最终出片（2.5 配合 `draft_mode` 省费） |
-| `1080p` | 4s | ~196,425 | ~12.26 元 | 1× | 分镜迭代 / 主力输出 |
-| `720p` | 4s | ~98,000 | ~4.97 元 | 0.5× | 快速原型 |
-| `480p` | 4s | ~49,000 | ~2.31 元 | 0.25× | 极速草稿 |
+| `4k` | 4s | ~785.700 | ~49 yuan | 4× | Output film akhir (2.5 dipadukan `draft_mode` untuk hemat biaya) |
+| `1080p` | 4s | ~196.425 | ~12,26 yuan | 1× | Iterasi storyboard / output andalan |
+| `720p` | 4s | ~98.000 | ~4,97 yuan | 0,5× | Prototipe cepat |
+| `480p` | 4s | ~49.000 | ~2,31 yuan | 0,25× | Draft super cepat |
 
-### 4K 分辨率实测表
-- ✅ `4k`（输出 3840×2160 HEVC）
-- ❌ `2160p` / `3840x2160` / `1440p`（API 直接拒绝）
+### Tabel Uji Nyata Resolusi 4K
+- ✅ `4k` (output 3840×2160 HEVC)
+- ❌ `2160p` / `3840x2160` / `1440p` (API langsung menolak)

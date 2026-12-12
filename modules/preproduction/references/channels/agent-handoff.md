@@ -1,68 +1,68 @@
-# 交付载体：通用 Agent 交接包（`agent_handoff`）
+# Media Pengiriman: Paket Serah Terima Agent Umum (`agent_handoff`)
 
-> **定位**：面向具备本地文件读写与视频生成能力的**通用桌面/执行 Agent**（如 **WorkBuddy**、OpenClaw、Claude Code 等）。
-> **核心理念**：把真实项目中经多次实测打磨出的分场任务书规范（源自 `guangdong-slipper` 实战经验）产品化为**一键复制的标准化交接包**，自带本机素材绝对路径、落盘目录、命名契约、通道优先级与完成回执要求。
-
----
-
-## 1. 为什么通用 Agent 需要独立交接规范？
-
-实测（WorkBuddy 跑片多轮迭代）发现 4 个与直连 API 截然不同的核心特征：
-1. **直接读取本机硬盘**：不需要先传云端 OSS/Files API，直接给**完整本机绝对路径**最稳；
-2. **多通道黑盒路由**：通用 Agent 内部常同时接入首帧通道与多参考通道——必须每镜显式标明优先级意图（`首帧保真` vs `角色/产品还原`），由其选对通道；
-3. **通常无数字权重参数**：用**参考图有序列表（① 最强 → ② 次之 → ③ 辅助）**替代 `weight: 0.9`；
-4. **单次上下文与并发上限**：15–20 镜一次性贴给执行 Agent 容易漏镜或截断——默认**按场（Scene）分包**（每包建议 3–5 镜），同时支持整片单包。
+> **Posisi**: Untuk **Agent desktop/eksekusi umum** yang mampu membaca dan menulis file lokal serta menghasilkan video (misalnya **WorkBuddy**, OpenClaw, Claude Code, dan sejenisnya).
+> **Konsep inti**: Mengubah spesifikasi brief tugas per adegan, yang telah diasah lewat banyak pengujian nyata pada proyek sesungguhnya (berasal dari pengalaman praktik `guangdong-slipper`), menjadi **paket serah terima terstandar yang dapat disalin dalam sekali klik**, lengkap dengan path absolut aset di komputer lokal, direktori penyimpanan, kontrak penamaan, prioritas kanal, dan persyaratan tanda terima penyelesaian.
 
 ---
 
-## 2. 交接包标准结构（可直接一键复制粘贴）
+## 1. Mengapa Agent umum memerlukan spesifikasi serah terima tersendiri?
 
-由 `scripts/export_handoff.py --format agent` 确定性生成，并在 HTML 控制台提供「📋 一键复制整场任务书」按钮：
+Pengujian nyata (beberapa putaran iterasi pembuatan video dengan WorkBuddy) menemukan 4 karakteristik inti yang sangat berbeda dari API langsung:
+1. **Membaca hard disk lokal secara langsung**: tidak perlu mengunggah lebih dulu ke OSS/Files API cloud; memberikan **path absolut lokal yang lengkap** adalah cara paling stabil;
+2. **Perutean kotak hitam multikanal**: Agent umum biasanya terhubung secara internal ke kanal frame pertama dan kanal multireferensi sekaligus — setiap shot harus menandai secara eksplisit maksud prioritasnya (`kesetiaan frame pertama` vs `pemulihan karakter/produk`), agar Agent memilih kanal yang tepat;
+3. **Umumnya tanpa parameter bobot numerik**: gunakan **daftar gambar referensi terurut (① terkuat → ② berikutnya → ③ pendukung)** sebagai pengganti `weight: 0.9`;
+4. **Batas konteks sekali jalan dan konkurensi**: menempelkan 15–20 shot sekaligus ke Agent eksekusi mudah menyebabkan shot terlewat atau terpotong — secara default **dibagi per adegan (Scene)** (setiap paket disarankan 3–5 shot), sekaligus mendukung satu paket untuk seluruh film.
+
+---
+
+## 2. Struktur standar paket serah terima (dapat langsung disalin dan ditempel dalam sekali klik)
+
+Dihasilkan secara deterministik oleh `scripts/export_handoff.py --format agent`, dan disediakan tombol "📋 Salin brief tugas satu adegan penuh" di konsol HTML:
 
 ```markdown
-# <执行Agent名> 任务包 · S<场次>（<场次标题>）
+# Paket Tugas <Nama Agent Eksekusi> · S<nomor adegan> (<judul adegan>)
 
-> 用法：切换至「生成视频」模式 → 直接粘贴下方整段即可。
-> 输出目录：`D:\<project_root>\renders\s<scene>\`
+> Cara pakai: beralih ke mode "Hasilkan Video" → langsung tempel seluruh blok di bawah ini.
+> Direktori keluaran: `D:\<project_root>\renders\s<scene>\`
 
 ---
 
-请生成以下 <N> 条镜头视频（一条一条单独生成，不要拼接成一条）：
+Mohon hasilkan <N> video shot berikut (hasilkan satu per satu secara terpisah, jangan digabungkan menjadi satu):
 
-**通用要求（全部镜头适用）**：
-- 比例 <aspect_ratio> ｜ 分辨率 <resolution> ｜ 输出 MP4（H.264）｜ 无水印、画面上不要任何文字
-- 音频要求：<静音输出，音频由后期独立制作 / 生成原生同步音频>
-- 不要剪辑、不要调色、不要擅自加转场或音轨：保留原始输出
-- 每条镜头已标注优先级：「首帧保真」→ 优先走首帧锁定通道；「主体/产品还原」→ 优先走多参考通道
-- 参考图按优先级顺序传入：第 1 张影响最强（若支持权重则按括号内建议值；不支持则按顺序表达优先级）
-- 输出文件请严格命名为 `shot_p1.mp4`、`shot_p2.mp4`... 并放入目录：
+**Persyaratan umum (berlaku untuk semua shot)**:
+- Rasio <aspect_ratio> ｜ Resolusi <resolution> ｜ Keluaran MP4 (H.264) ｜ Tanpa watermark, jangan ada teks apa pun pada gambar
+- Persyaratan audio: <keluaran senyap, audio dibuat terpisah pada tahap pascaproduksi / hasilkan audio sinkron bawaan>
+- Jangan mengedit, jangan melakukan color grading, jangan menambahkan transisi atau trek audio atas inisiatif sendiri: pertahankan keluaran aslinya
+- Setiap shot telah ditandai prioritasnya: "kesetiaan frame pertama" → utamakan kanal penguncian frame pertama; "pemulihan subjek/produk" → utamakan kanal multireferensi
+- Gambar referensi dimasukkan menurut urutan prioritas: gambar ke-1 berpengaruh paling kuat (jika bobot didukung, gunakan nilai saran dalam tanda kurung; jika tidak didukung, nyatakan prioritas melalui urutan)
+- Mohon beri nama file keluaran secara ketat sebagai `shot_p1.mp4`, `shot_p2.mp4`... dan letakkan di direktori:
   `D:\<project_root>\renders\s<scene>\`
-  （若无法自定义文件名，请集中放入该目录并在回复中告知实际文件名映射）
+  (jika nama file tidak dapat disesuaikan, mohon kumpulkan semuanya di direktori tersebut dan beri tahu pemetaan nama file sebenarnya dalam balasan)
 
 ---
 
-## 镜头 1 → `shot_p1.mp4`（时长 5 秒）｜优先级：**首帧保真**
+## Shot 1 → `shot_p1.mp4` (durasi 5 detik)｜Prioritas: **kesetiaan frame pertama**
 
-- **首帧图**：`D:\<project_root>\frames\storyboard_p1.png`
-- **参考图（按优先级排序）**：
-  1. `D:\<project_root>\frames\storyboard_p1.png`（首帧构图锚）
-  2. `D:\<project_root>\reference\ref_product.jpg`（产品外观基准，建议权重 0.9）
-  3. `D:\<project_root>\frames\mood_sc1.png`（氛围光影基准，建议权重 0.6）
+- **Gambar frame pertama**: `D:\<project_root>\frames\storyboard_p1.png`
+- **Gambar referensi (diurutkan menurut prioritas)**:
+  1. `D:\<project_root>\frames\storyboard_p1.png` (jangkar komposisi frame pertama)
+  2. `D:\<project_root>\reference\ref_product.jpg` (acuan tampilan produk, bobot yang disarankan 0.9)
+  3. `D:\<project_root>\frames\mood_sc1.png` (acuan suasana cahaya dan bayangan, bobot yang disarankan 0.6)
 
-**视频提示词（运动优先 / 全量视觉）**：
+**Prompt video (prioritas gerakan / visual lengkap)**:
 ```
 <compiled_prompt>
 ```
 
 ---
 
-**完成后请回复**：全部镜头的实际文件名、保存路径与生成状态（成功/失败/重试建议）。
+**Setelah selesai mohon balas**: nama file sebenarnya, path penyimpanan, dan status pembuatan (berhasil/gagal/saran percobaan ulang) untuk semua shot.
 ```
 
 ---
 
-## 3. 路径与护栏纪律
+## 3. Disiplin path dan pagar pengaman
 
-- **本机绝对路径自动解析**：由 `export_handoff.py` 与 `export_html.py` 根据 `model_compilation.project_root`（或自动探测的 repo/项目根目录）将相对路径转为真实存在的本机 Windows 绝对路径；若目标文件在磁盘上不存在，显式标 `⚠️ 文件未找到`，绝不静默输出坏路径。
-- **严禁输出字幕文案进视频 Prompt**：字幕统一走 `model_compilation.subtitles[]` 后期烧录；任务书通用要求中强制写入「画面上不要任何文字」。
-- **与指定模型方言可组合**：若 WorkBuddy 明确底层跑 Seedance 2.5 / 可灵 / 海螺，可加载对应 `references/compilers/<model>.md` 生成方言 Prompt，再用本载体包装成可粘贴任务书；若不关心底层模型，直接搭配 `references/compilers/generic-agent.md`。
+- **Resolusi otomatis path absolut lokal**: `export_handoff.py` dan `export_html.py` mengubah path relatif menjadi path absolut Windows lokal yang benar-benar ada, berdasarkan `model_compilation.project_root` (atau akar repo/proyek yang terdeteksi otomatis); jika file target tidak ada di disk, tandai secara eksplisit dengan `⚠️ File tidak ditemukan`, jangan pernah mengeluarkan path rusak secara diam-diam.
+- **Dilarang keras mengeluarkan teks subtitle ke dalam Prompt video**: subtitle seluruhnya melalui pembakaran pada tahap pascaproduksi lewat `model_compilation.subtitles[]`; dalam persyaratan umum brief tugas wajib ditulis "jangan ada teks apa pun pada gambar".
+- **Dapat dikombinasikan dengan dialek model tertentu**: jika WorkBuddy secara jelas menjalankan Seedance 2.5 / Kling / Hailuo di lapisan bawahnya, muat `references/compilers/<model>.md` yang bersangkutan untuk menghasilkan Prompt dialek, lalu bungkus dengan media ini menjadi brief tugas yang dapat ditempel; jika model lapisan bawah tidak dipedulikan, langsung padukan dengan `references/compilers/generic-agent.md`.

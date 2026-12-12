@@ -1,173 +1,173 @@
-# 科幻设定 — Sci-Fi
+# Latar Fiksi Ilmiah — Sci-Fi
 
-> **场景特征**：构建一个不存在的世界，并让观众相信它。核心挑战不是「做得多炫」，而是「世界的规则感」——科技、环境、社会必须自洽。
-> **角色激活优先级**：Art Director（世界观构建）> VFX（科技特效语言）> DP（巨物美学+特殊灯光）> Writer（世界观驱动的叙事）。
+> **Karakteristik scene**: Membangun dunia yang tidak ada, dan membuat penonton memercayainya. Tantangan intinya bukan "seberapa keren dibuat", melainkan "rasa aturan dunia" — teknologi, lingkungan, dan masyarakat harus konsisten dengan dirinya sendiri.
+> **Prioritas aktivasi role**: Art Director (pembangunan worldbuilding) > VFX (bahasa efek khusus teknologi) > DP (estetika benda raksasa+pencahayaan khusus) > Writer (narasi yang digerakkan worldbuilding).
 
 ---
 
-## 场景特征
+## Karakteristik Scene
 
-| 维度 | 描述 |
+| Dimensi | Deskripsi |
 |------|------|
-| **空间** | 虚构世界——城市/星球/太空站/虚拟空间。无物理限制，全凭想象力 |
-| **时间** | 不限 / 通常 60s+（世界观需要时间建立） |
-| **核心目标** | 让观众相信这个世界的存在 + 在其中推进故事 |
-| **信息载体** | 环境/氛围 50% + 角色 25% + 科技/特效 15% + 对白 10% |
+| **Ruang** | Dunia fiktif — kota/planet/stasiun luar angkasa/ruang virtual. Tanpa batas fisik, sepenuhnya bergantung imajinasi |
+| **Waktu** | Tidak terbatas / biasanya 60s+ (worldbuilding butuh waktu untuk dibangun) |
+| **Tujuan inti** | Membuat penonton memercayai keberadaan dunia ini + mendorong cerita di dalamnya |
+| **Pembawa informasi** | Lingkungan/suasana 50% + karakter 25% + teknologi/efek khusus 15% + dialog 10% |
 
-### 关键差异化参数（vs 其他场景）
+### Parameter pembeda kunci (vs scene lain)
 
-| 参数 | sci-fi 独有 | 其他场景对比 |
+| Parameter | Khas sci-fi | Perbandingan dengan scene lain |
 |------|------------|------------|
-| **世界是虚构的** | 所有视觉元素都需要「发明」并保持自洽 | 其他场景基于现实世界，只需美化 |
-| **科技一致性** | 必须有科技规则，不能随意（今天全息投影明天复古打字机，除非这是设定） | 产品演示只需要展示产品科技 |
-| **异化美感** | 「不像地球」是核心美学目标 | studio-ad 追求「更美的地球」，product-demo 追求「清晰可见」 |
-| **粒子氛围必要性** | 粒子是营造「活的世界」的必须元素 | 棚拍广告粒子是可选的，产品演示通常不用 |
-| **尺度游戏** | 巨物 vs 微物的尺度对比是 sci-fi 标志性视觉 | 其他场景尺度保持日常比例 |
+| **Dunia adalah fiktif** | Semua elemen visual perlu "diciptakan" dan dijaga konsisten dengan dirinya sendiri | Scene lain berdasarkan dunia nyata, hanya perlu diperindah |
+| **Konsistensi teknologi** | Harus ada aturan teknologi, tidak bisa sembarangan (hari ini proyeksi hologram besok mesin tik retro, kecuali itu memang latarnya) | Demo produk hanya perlu menampilkan teknologi produk |
+| **Estetika alienasi** | "Tidak seperti Bumi" adalah tujuan estetika inti | studio-ad mengejar "Bumi yang lebih indah", product-demo mengejar "terlihat jelas" |
+| **Kebutuhan suasana partikel** | Partikel adalah elemen wajib untuk menciptakan "dunia yang hidup" | Pada iklan studio partikel bersifat opsional, demo produk biasanya tidak memakainya |
+| **Permainan skala** | Kontras skala benda raksasa vs benda mungil adalah visual khas sci-fi | Scene lain menjaga skala pada proporsi sehari-hari |
 
 ---
 
-## 世界观规则模板
+## Template Aturan Worldbuilding
 
-> ART DIRECTOR 负责世界观构建（详见 `references/roles/art-director.md` 世界观构建模板）。**scene_composition 是基础层**：先产每个场景的通用空间布局/核心道具/视觉重心/深度策略，再在上层叠加 sci-fi 科技规则和异化美感参数。此处聚焦 sci-fi 场景独有的科技规则和一致性检查。
+> ART DIRECTOR bertanggung jawab atas pembangunan worldbuilding (lihat template pembangunan worldbuilding di `references/roles/art-director.md`). **scene_composition adalah lapisan dasar**: hasilkan dulu tata letak ruang umum/properti inti/pusat perhatian visual/strategi kedalaman setiap scene, lalu di lapisan atasnya tambahkan aturan teknologi sci-fi dan parameter estetika alienasi. Bagian ini berfokus pada aturan teknologi dan pemeriksaan konsistensi yang khas scene sci-fi.
 
-### 科技水平声明（必填）
+### Deklarasi level teknologi (wajib diisi)
 
 ```json
 {
   "tech_level": {
-    "era": "近未来(20-50年) / 远未来(100-500年) / 极远未来(1000年+) / 另类历史 / 平行宇宙",
-    "defining_tech": "这个世界最关键的 1-3 个技术（如：全息投影 + AI 意识上传 + 反重力）",
-    "tech_visibility": "科技外显（到处是屏幕和线缆）/ 科技内隐（看起来像自然）/ 混合",
-    "power_source": "所有科技的能源从哪来？",
-    "transportation": "人怎么移动？",
-    "communication": "人怎么沟通？",
-    "medical": "人怎么治疗/延长寿命？"
+    "era": "Masa depan dekat (20-50 tahun) / Masa depan jauh (100-500 tahun) / Masa depan sangat jauh (1000 tahun+) / Sejarah alternatif / Alam semesta paralel",
+    "defining_tech": "1-3 teknologi paling kunci di dunia ini (mis.: proyeksi hologram + unggah kesadaran AI + antigravitasi)",
+    "tech_visibility": "Teknologi tampak keluar (di mana-mana layar dan kabel) / Teknologi tersembunyi (terlihat seperti alam) / Campuran",
+    "power_source": "Dari mana energi semua teknologi berasal?",
+    "transportation": "Bagaimana manusia berpindah?",
+    "communication": "Bagaimana manusia berkomunikasi?",
+    "medical": "Bagaimana manusia berobat/memperpanjang umur?"
   }
 }
 ```
 
-### 科技一致性检查清单
+### Daftar periksa konsistensi teknologi
 
-> 每个 sci-fi 项目必须通过此清单。Agent 在构建世界观时逐项核对。
+> Setiap proyek sci-fi harus lolos daftar periksa ini. Agent memeriksa satu per satu saat membangun worldbuilding.
 
-- [ ] **能源自洽**：所有科技有统一的能源逻辑（不能说「飞行器用核能，但手机还是锂电池」）
-- [ ] **信息载体一致**：全息投影无处不在？还是 AR 眼镜？还是纸质？选一个主导形式
-- [ ] **没有「魔法科技」**：每个科技元素必须有世界内的解释（不需要说原理，但要说「因为 ___ 所以 ___」）
-- [ ] **建筑与科技匹配**：如果世界有反重力技术 → 建筑不应该是盒子形；如果世界能源匮乏 → 建筑应该低矮/地下
-- [ ] **角色与科技的关系**：角色习惯了科技（不惊叹），还是科技是稀缺的（角色敬畏）？
-- [ ] **没有无意中的复古**：除非是设定（另类历史），否则不能今天全息投影、明天打字机
+- [ ] **Energi konsisten dengan dirinya sendiri**: Semua teknologi punya logika energi yang terpadu (tidak bisa bilang "kendaraan terbang pakai tenaga nuklir, tapi ponsel masih baterai litium")
+- [ ] **Pembawa informasi konsisten**: Proyeksi hologram di mana-mana? Atau kacamata AR? Atau kertas? Pilih satu bentuk dominan
+- [ ] **Tidak ada "teknologi sihir"**: Setiap elemen teknologi harus punya penjelasan di dalam dunia (tidak perlu menjelaskan prinsipnya, tetapi harus bisa bilang "karena ___ maka ___")
+- [ ] **Bangunan cocok dengan teknologi**: Jika dunia punya teknologi antigravitasi → bangunan tidak seharusnya berbentuk kotak; jika dunia kekurangan energi → bangunan seharusnya rendah/di bawah tanah
+- [ ] **Hubungan karakter dengan teknologi**: Apakah karakter sudah terbiasa dengan teknologi (tidak takjub), atau teknologi langka (karakter kagum)?
+- [ ] **Tidak ada retro yang tidak disengaja**: Kecuali memang latarnya (sejarah alternatif), tidak boleh hari ini proyeksi hologram, besok mesin tik
 
 ---
 
-## 异化美感参数
+## Parameter Estetika Alienasi
 
-### 「不像地球」的视觉策略
+### Strategi visual "tidak seperti Bumi"
 
-| 策略 | 实现方式 | 示例 |
+| Strategi | Cara mewujudkan | Contoh |
 |------|---------|------|
-| **天空不是蓝色** | 改变天空颜色（橙色/紫色/绿色/永远黑夜/多个月亮） | BR2049 洛杉矶的尘橙天空 |
-| **尺度失常** | 建筑/物体 — 极大或极小。人在画面中占比 < 5% | BR2049 的巨型建筑 |
-| **地平线不同** | 弯曲地平线（太空站）/ 垂直城市（无地平线）/ 完全平坦 | COSMOS-L 的异星草原 |
-| **重力异常** | 漂浮物 / 垂直水流 / 反常建筑形态 | — |
-| **光不是从上方来的** | 底光为主 / 多方向光源 / 生物光 / 无影 | BR2049 华莱士总部的金色水面底光 |
-| **永远有东西在飘** | 粒子氛围是必须的——灰烬/雪/尘埃/花粉/数据粒子 | BR2049 的全片粒子系统 |
-| **植物是陌生的** | 人造发光植物 / 巨型变异 / 金属质感 / 无植物 | BR2049 的枯树 + 全息花 |
+| **Langit bukan biru** | Ubah warna langit (oranye/ungu/hijau/selalu malam/banyak bulan) | Langit oranye debu Los Angeles di BR2049 |
+| **Skala tidak wajar** | Bangunan/benda — sangat besar atau sangat kecil. Proporsi manusia dalam frame < 5% | Bangunan raksasa di BR2049 |
+| **Cakrawala berbeda** | Cakrawala melengkung (stasiun luar angkasa) / kota vertikal (tanpa cakrawala) / sepenuhnya datar | Padang rumput planet asing di COSMOS-L |
+| **Gravitasi abnormal** | Benda melayang / aliran air vertikal / bentuk bangunan yang tidak wajar | — |
+| **Cahaya tidak datang dari atas** | Cahaya dari bawah sebagai utama / sumber cahaya banyak arah / cahaya biologis / tanpa bayangan | Cahaya dari bawah permukaan air keemasan di markas Wallace BR2049 |
+| **Selalu ada sesuatu yang melayang** | Suasana partikel adalah wajib — abu/salju/debu/serbuk sari/partikel data | Sistem partikel sepanjang film BR2049 |
+| **Tumbuhan terasa asing** | Tumbuhan buatan yang menyala / mutasi raksasa / tekstur logam / tanpa tumbuhan | Pohon kering + bunga hologram di BR2049 |
 
-### 异化美感强度控制
-
-```
-强度 1（轻度异化）：地球的未来版。天空还是蓝的，但建筑更高，多一点霓虹。
-  → 适用：近未来品牌广告、可穿戴设备
-
-强度 2（中度异化）：明显不是地球，但参考了地球。天空是橙色的，建筑是倒金字塔。
-  → 适用：赛博朋克广告、创意短片
-
-强度 3（重度异化）：完全陌生的世界。天空是紫色的，重力只有一半，植物会发光。
-  → 适用：纯科幻短片、概念片、世界构建练习
-```
-
----
-
-## 角色参数
-
-> 以下参数为各角色在科幻场景下的默认配置。Agent 在激活对应角色时，需同时参考此处的场景特定参数。
-
-### 灯光策略
-
-| 参数 | 值 |
-|------|-----|
-| 主光源策略 | 底光/侧光为主，多色温混用，硬光源 |
-| 反差比 | 1:8-1:16 |
-| 色温 | 混合（霓虹冷+环境暖） |
-
-### 情绪曲线
-
-| 参数 | 值 |
-|------|-----|
-| 曲线形状 | 波浪型 |
-| 关键特征 | 多次起伏，每一浪的峰比前一浪更高 |
-
-### 音效密度
-
-| 参数 | 值 |
-|------|-----|
-| Foley 密度 | 中 |
-| Ambience 重要性 | 极高（世界观重要组成） |
-| Design SFX 用量 | 高（全息/能量场） |
-| UI 音效 | 高 |
-
-### 视觉策略
-
-| 参数 | 值 |
-|------|-----|
-| 空间布局 | 远景为主（巨物/城市/异星），人物 < 画面 5%；前景粒子层（灰烬/尘埃/数据粒子）框画面；中景通常空旷 |
-| 深度策略 | 大气透视（远景色偏冷偏淡）+ 尺度对比（极小人物 vs 极大建筑） |
-| 核心道具类型 | 全息投影 / 巨型建筑 / 异常光源（底光/生物光）/ 科技装置 |
-| 色彩策略 | 主色冷（钛银/冰蓝/钢青），辅色暖单点（尘橙/霓虹品红作为 accent）；色相偏差可放宽至 45° |
-| 材质方向 | 金属/混凝土/玻璃为主；强调磨损感——锈迹/灰尘/涂鸦/扫描线不完美 |
-| 视觉重心优先级 | ① 巨物/光源 → ② 人物 → ③ 粒子氛围 |
-| 异化美感强度默认 | 中度（2/3）——明显不是地球但参考了地球 |
-
----
-
-## 提示词模板
-
-### 科幻世界观建立镜头
+### Pengendalian intensitas estetika alienasi
 
 ```
-[世界观描述]，[天气/大气] 天气，[天空颜色] 天空，[建筑风格] 建筑，[巨型/日常] 尺度，[粒子类型] 漂浮颗粒，[颜色] 色调，科幻电影感，宽画幅，[画幅比例]，8K 高清，电影级渲染
+Intensitas 1 (alienasi ringan): Versi masa depan Bumi. Langit masih biru, tetapi bangunan lebih tinggi, sedikit lebih banyak neon.
+  → Cocok untuk: Iklan brand masa depan dekat, perangkat wearable
 
-示例：
-"赛博朋克未来城市，酸雨蒙蒙，尘橙色天空，巨构粗野主义建筑，人在画面中占比<3%，灰烬粒子漂浮，橙黑对比色调，科幻电影感，超宽画幅，2.39:1，8K 高清，电影级渲染，volumetric lighting, atmospheric perspective"
-```
+Intensitas 2 (alienasi sedang): Jelas bukan Bumi, tetapi merujuk pada Bumi. Langit berwarna oranye, bangunan berbentuk piramida terbalik.
+  → Cocok untuk: Iklan cyberpunk, film pendek kreatif
 
-### 科技元素特写
-
-```
-[科技对象]，[材质]，[发光类型]，[使用状态]，[环境交互]，科幻科技，[画幅比例]，电影级特写
-
-示例：
-"全息投影手环，透明玻璃+金属拉丝，冰蓝色边缘光，指关节触发投影的瞬间，空气中投射出半透明数据界面带轻微扫描线，科幻科技，16:9，电影级特写，holographic glow, scanlines, chromatic aberration"
+Intensitas 3 (alienasi berat): Dunia yang sepenuhnya asing. Langit berwarna ungu, gravitasi hanya separuh, tumbuhan bisa menyala.
+  → Cocok untuk: Film pendek sci-fi murni, film konsep, latihan pembangunan dunia
 ```
 
 ---
 
-## 案例引用
+## Parameter Role
 
-| 案例 ID | 可引用内容 | 引用位置 |
+> Parameter berikut adalah konfigurasi default setiap role untuk scene fiksi ilmiah. Saat mengaktifkan role terkait, Agent perlu sekaligus merujuk parameter khusus scene di sini.
+
+### Strategi pencahayaan
+
+| Parameter | Nilai |
+|------|-----|
+| Strategi sumber cahaya utama | Cahaya dari bawah/cahaya samping sebagai utama, banyak suhu warna dicampur, sumber cahaya keras |
+| Rasio kontras | 1:8-1:16 |
+| Suhu warna | Campuran (neon dingin + lingkungan hangat) |
+
+### Kurva emosi
+
+| Parameter | Nilai |
+|------|-----|
+| Bentuk kurva | Bergelombang |
+| Karakteristik kunci | Naik-turun berkali-kali, puncak setiap gelombang lebih tinggi dari gelombang sebelumnya |
+
+### Kepadatan efek suara
+
+| Parameter | Nilai |
+|------|-----|
+| Kepadatan Foley | Sedang |
+| Pentingnya Ambience | Sangat tinggi (komponen penting worldbuilding) |
+| Pemakaian Design SFX | Tinggi (hologram/medan energi) |
+| Efek suara UI | Tinggi |
+
+### Strategi visual
+
+| Parameter | Nilai |
+|------|-----|
+| Tata letak ruang | Didominasi long shot (benda raksasa/kota/planet asing), manusia < 5% frame; lapisan partikel foreground (abu/debu/partikel data) membingkai frame; midground biasanya kosong |
+| Strategi kedalaman | Perspektif atmosferik (long shot warnanya condong dingin dan pucat) + kontras skala (manusia sangat kecil vs bangunan sangat besar) |
+| Jenis properti inti | Proyeksi hologram / bangunan raksasa / sumber cahaya abnormal (cahaya dari bawah/cahaya biologis) / perangkat teknologi |
+| Strategi warna | Warna utama dingin (perak titanium/biru es/hijau baja), warna pendukung hangat satu titik (oranye debu/magenta neon sebagai accent); deviasi hue boleh dilonggarkan hingga 45° |
+| Arah material | Didominasi logam/beton/kaca; tekankan rasa aus — karat/debu/grafiti/ketidaksempurnaan scanline |
+| Prioritas pusat perhatian visual | ① Benda raksasa/sumber cahaya → ② Manusia → ③ Suasana partikel |
+| Intensitas estetika alienasi default | Sedang (2/3) — jelas bukan Bumi tetapi merujuk pada Bumi |
+
+---
+
+## Template Prompt
+
+### Shot pembangun worldbuilding fiksi ilmiah
+
+```
+[Deskripsi worldbuilding], cuaca [cuaca/atmosfer], langit [warna langit], bangunan [gaya bangunan], skala [raksasa/sehari-hari], partikel melayang [jenis partikel], nuansa [warna], kesan film sci-fi, frame lebar, [aspect ratio], HD 8K, render sinematik
+
+Contoh:
+"Kota masa depan cyberpunk, hujan asam berkabut, langit oranye debu, bangunan brutalisme megastruktur, proporsi manusia dalam frame <3%, partikel abu melayang, nuansa kontras oranye hitam, kesan film sci-fi, frame sangat lebar, 2.39:1, HD 8K, render sinematik, volumetric lighting, atmospheric perspective"
+```
+
+### Close-up elemen teknologi
+
+```
+[Objek teknologi], [material], [jenis cahaya], [keadaan penggunaan], [interaksi lingkungan], teknologi sci-fi, [aspect ratio], close-up sinematik
+
+Contoh:
+"Gelang proyeksi hologram, kaca transparan+logam brushed, cahaya tepi biru es, momen ruas jari memicu proyeksi, di udara terproyeksi antarmuka data semitransparan dengan scanline halus, teknologi sci-fi, 16:9, close-up sinematik, holographic glow, scanlines, chromatic aberration"
+```
+
+---
+
+## Referensi Kasus
+
+| ID Kasus | Isi yang bisa dirujuk | Lokasi rujukan |
 |---------|-----------|---------|
-| BR2049 | 色彩叙事 + 巨物美学 + 粒子氛围 + 单一光源 + 全息投影「不完美」 | 全局引用（sci-fi 最强案例） |
-| COSMOS-L | 材质渲染 + 非人类主角 + 环境叙事 + 自然光（sci-fi 中的暖色） | 角色设计 + 材质方案 |
+| BR2049 | Narasi warna + estetika benda raksasa + suasana partikel + sumber cahaya tunggal + proyeksi hologram yang "tidak sempurna" | Rujukan global (kasus sci-fi terkuat) |
+| COSMOS-L | Render material + pemeran utama non-manusia + narasi lingkungan + cahaya alami (warna hangat dalam sci-fi) | Desain karakter + skema material |
 
 ---
 
-## 常见陷阱
+## Jebakan Umum
 
-| 陷阱 | 避免方法 |
+| Jebakan | Cara menghindari |
 |------|---------|
-| 世界观不一致（今天全息明天打字机） | 用科技一致性检查清单逐项核对 |
-| 过度依赖「霓虹=赛博朋克」 | 赛博朋克不只霓虹——关键是「高科技低生活」的对比 |
-| 忽略粒子氛围 | sci-fi 世界需要粒子让环境「活起来」——每个场景至少 1 种粒子 |
-| 科技太完美（全息投影无瑕疵） | 学习 BR2049——全息有扫描线/色彩偏移/闪烁 |
-| 画面太干净（没有生活的痕迹） | sci-fi 世界需要粗糙感——锈迹/灰尘/涂鸦/磨损 |
-| 角色对科技不惊讶 | 除非角色第一次见，否则科技是日常——不需要每次都展示「惊叹表情」 |
+| Worldbuilding tidak konsisten (hari ini hologram besok mesin tik) | Periksa satu per satu dengan daftar periksa konsistensi teknologi |
+| Terlalu bergantung pada "neon=cyberpunk" | Cyberpunk bukan hanya neon — kuncinya adalah kontras "teknologi tinggi kehidupan rendah" |
+| Mengabaikan suasana partikel | Dunia sci-fi membutuhkan partikel agar lingkungan "hidup" — setiap scene minimal 1 jenis partikel |
+| Teknologi terlalu sempurna (proyeksi hologram tanpa cacat) | Belajar dari BR2049 — hologram punya scanline/pergeseran warna/kedipan |
+| Frame terlalu bersih (tidak ada jejak kehidupan) | Dunia sci-fi membutuhkan rasa kasar — karat/debu/grafiti/aus |
+| Karakter tidak takjub pada teknologi | Kecuali karakter baru pertama kali melihatnya, teknologi adalah keseharian — tidak perlu setiap kali menampilkan "ekspresi takjub" |

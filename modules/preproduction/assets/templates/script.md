@@ -1,59 +1,59 @@
-# {{project.title}} — 剧本
+# {{project.title}} — Naskah
 
-> **场景类型**：`{{project.scene_type}}` | **时长**：`{{project.duration_est}}` | **画幅**：`{{project.aspect_ratio}}`
-> **Logline**：{{script.logline}}
-> **叙事结构**：{{script.structure}}
-> **语种**：{{project.language}}
+> **Jenis adegan**: `{{project.scene_type}}` | **Durasi**: `{{project.duration_est}}` | **Rasio aspek**: `{{project.aspect_ratio}}`
+> **Logline**: {{script.logline}}
+> **Struktur naratif**: {{script.structure}}
+> **Bahasa**: {{project.language}}
 
 ---
 
 <!-- 
-  模板说明：
-  - 本模板由 format_script.py 读取并填充。
-  - 占位符格式：{{section.field}}，映射到 Project State JSON。
-  - scenes 为数组，脚本需遍历填充每个场景块。
-  - _meta 信息用于追溯，避免手动删除。
+  Keterangan template: 
+  - Template ini dibaca dan diisi oleh format_script.py.
+  - Format placeholder: {{section.field}}, dipetakan ke Project State JSON.
+  - scenes adalah array; skrip perlu menelusuri dan mengisi tiap blok adegan.
+  - Informasi _meta untuk penelusuran, hindari menghapusnya manual.
 -->
 
-## 场景分解
+## Penguraian adegan
 
 {{#each script.scenes}}
 
-### 第 {{scene_id}} 场 — {{scene_title}}
+### {{scene_id}} Adegan — {{scene_title}}
 
-| 项目 | 内容 |
+| Item | Isi |
 |------|------|
-| **时长** | {{duration}} |
-| **地点** | {{location}} |
-| **时间** | {{time_of_day}} |
+| **Durasi** | {{duration}} |
+| **Lokasi** | {{location}} |
+| **Waktu** | {{time_of_day}} |
 
-#### 动作描述
+#### Deskripsi aksi
 {{action}}
 
-#### 对白
+#### Dialog
 {{dialogue}}
 
-#### 技术备注
-| 项目 | 内容 |
+#### Catatan teknis
+| Item | Isi |
 |------|------|
-| **镜头** | {{camera.shot_type}} |
-| **运镜** | {{camera.movement}} |
-| **焦段** | {{camera.lens}} |
-| **灯光** | {{camera.lighting}} |
-| **构图** | {{camera.composition_notes}} |
-| **特效** | {{vfx_notes}} |
-| **声音** | {{sound_notes}} |
+| **Shot** | {{camera.shot_type}} |
+| **Gerakan kamera** | {{camera.movement}} |
+| **Panjang fokal** | {{camera.lens}} |
+| **Pencahayaan** | {{camera.lighting}} |
+| **Komposisi** | {{camera.composition_notes}} |
+| **Efek visual** | {{vfx_notes}} |
+| **Suara** | {{sound_notes}} |
 
 ---
 
 {{/each}}
 
-## 元信息
+## Meta-informasi
 
-| 字段 | 值 |
+| Field | Nilai |
 |------|-----|
-| **编剧版本** | {{script._meta.writer_revision}} |
-| **DP 版本** | {{script._meta.dp_revision}} |
-| **导演审核** | {{script._meta.director_approved}} |
-| **生成时间** | {{_generated_at}} |
-| **生成工具** | Muse Video Skill — format_script.py v{{_version}} |
+| **Versi penulis naskah** | {{script._meta.writer_revision}} |
+| **Versi DP** | {{script._meta.dp_revision}} |
+| **Persetujuan sutradara** | {{script._meta.director_approved}} |
+| **Waktu generate** | {{_generated_at}} |
+| **Tool generate** | Muse Video Skill — format_script.py v{{_version}} |
