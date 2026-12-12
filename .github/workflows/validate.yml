@@ -13,7 +13,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validator struktur, tautan, kata terlarang
-        run: python3 scripts/validate_skill.py .
+        run: python3 scripts/validate_skill.py --strict-cjk .
       - name: Smoke test scaffold proyek
         run: |
           python3 scripts/scaffold_project.py /tmp/scaffold-smoke
