@@ -179,7 +179,7 @@ def validate_compilation(
             "passed": False,
             "target_model": "—",
             "matched_compiler": None,
-            "errors": ["model_compilation 不存在或为空（尚未执行 Phase 7.5 编译）"],
+            "errors": ["model_compilation tidak ada atau kosong (kompilasi Phase 7.5 belum dijalankan)"],
             "warnings": [],
             "info": [],
         }
@@ -191,10 +191,10 @@ def validate_compilation(
     shots = mc.get("shots")
 
     if not target_model:
-        errors.append("model_compilation.target_model 为空")
+        errors.append("model_compilation.target_model kosong")
 
     if not isinstance(shots, list) or len(shots) == 0:
-        errors.append("model_compilation.shots 为空（至少需要 1 个编译镜头）")
+        errors.append("model_compilation.shots kosong (butuh minimal 1 shot hasil kompilasi)")
         shots = []
 
     # Resolve project root from state if not passed on CLI
@@ -208,25 +208,25 @@ def validate_compilation(
     spec = match_compiler_spec(specs, target_model, provider)
     caps = (spec or {}).get("capabilities") or {}
     if spec:
-        info.append(f"匹配适配器：{spec['id']}（{spec.get('name')}｜状态：{spec.get('adapter_status', 'unknown')}）")
+        info.append(f"Adaptor cocok: {spec['id']} ({spec.get('name')} | status: {spec.get('adapter_status', 'unknown')})")
         if spec.get("adapter_status") != "measured":
-            warnings.append(f"适配器 {spec['id']} 当前为 {spec.get('adapter_status')}（文档核实·未实测），建议首镜最小成本试跑")
+            warnings.append(f"Adaptor {spec['id']} saat ini berstatus {spec.get('adapter_status')} (terverifikasi dari dokumentasi, belum teruji), disarankan uji coba shot pertama dengan biaya minimum")
     else:
-        warnings.append(f"未在 references/compilers/ 中找到 '{target_model}' 的已注册适配器，仅执行通用校验")
+        warnings.append(f"Adaptor terdaftar untuk '{target_model}' tidak ditemukan di references/compilers/, hanya menjalankan validasi umum")
 
     # Channel compatibility check
     if spec and delivery_channel:
         supported_ch = spec.get("supported_channels") or []
         if supported_ch and delivery_channel not in supported_ch:
             warnings.append(
-                f"delivery_channel='{delivery_channel}' 不在 {spec['id']} 支持列表 {supported_ch} 中"
+                f"delivery_channel='{delivery_channel}' tidak ada dalam daftar dukungan {spec['id']} {supported_ch}"
             )
 
     # Native audio route conflict check
     audio_route = ((state.get("audio_gen") or {}).get("route")) or ""
     if audio_route == "native" and spec and caps.get("supports_native_audio") is False:
         warnings.append(
-            f"音频路线冲突：audio_gen.route='native'，但目标适配器 {spec['id']} 不支持原生音画同步 → 建议切换至 external（外部配乐/配音）"
+            f"Konflik jalur audio: audio_gen.route='native', tetapi adaptor tujuan {spec['id']} tidak mendukung sinkronisasi audio-visual native → disarankan beralih ke external (musik/voice-over eksternal)"
         )
 
     # Aspect ratio check
@@ -235,7 +235,7 @@ def validate_compilation(
         allowed_ratios = [str(r).lower() for r in caps["aspect_ratios"]]
         if aspect_ratio.lower() not in allowed_ratios:
             warnings.append(
-                f"project.aspect_ratio='{aspect_ratio}' 不在 {spec['id']} 支持比例 {caps['aspect_ratios']} 中（建议回退 16:9 后期裁切）"
+                f"project.aspect_ratio='{aspect_ratio}' tidak termasuk rasio yang didukung {spec['id']} {caps['aspect_ratios']} (disarankan kembali ke 16:9 dan crop di pascaproduksi)"
             )
 
     # Registry resolution (top-level authoritative, fallback legacy)
@@ -260,7 +260,7 @@ def validate_compilation(
 
     for idx, shot in enumerate(shots):
         if not isinstance(shot, dict):
-            errors.append(f"shots[{idx}] 不是对象")
+            errors.append(f"shots[{idx}] bukan objek")
             continue
         sid = shot.get("shot_id") or f"shots[{idx}]"
 
@@ -273,7 +273,7 @@ def validate_compilation(
         # Prompt presence
         prompt = (shot.get("compiled_prompt") or "").strip()
         if not prompt:
-            errors.append(f"{sid}: compiled_prompt 为空")
+            errors.append(f"{sid}: compiled_prompt kosong")
 
         # Duration validation
         dur = shot.get("duration")
@@ -282,28 +282,28 @@ def validate_compilation(
                 dur_val = float(dur)
                 if discrete_durs:
                     if dur_val not in [float(x) for x in discrete_durs]:
-                        errors.append(f"{sid}: duration={dur}s 不在 {spec['id']} 允许离散时长 {discrete_durs} 中")
+                        errors.append(f"{sid}: duration={dur}s tidak termasuk durasi diskret yang diizinkan {spec['id']} {discrete_durs}")
                 else:
                     if min_dur is not None and dur_val < float(min_dur):
-                        errors.append(f"{sid}: duration={dur}s 小于 {spec['id']} 下限 {min_dur}s")
+                        errors.append(f"{sid}: duration={dur}s lebih kecil dari batas bawah {spec['id']} {min_dur}s")
                     if max_dur is not None and dur_val > float(max_dur):
-                        errors.append(f"{sid}: duration={dur}s 超过 {spec['id']} 上限 {max_dur}s")
+                        errors.append(f"{sid}: duration={dur}s melebihi batas atas {spec['id']} {max_dur}s")
             except (TypeError, ValueError):
-                errors.append(f"{sid}: duration={dur!r} 非数字")
+                errors.append(f"{sid}: duration={dur!r} bukan angka")
 
         # Resolution validation
         res = shot.get("resolution")
         if res and allowed_res:
             if str(res).lower() not in allowed_res_low:
-                errors.append(f"{sid}: resolution='{res}' 不在 {spec['id']} 支持列表 {allowed_res} 中")
+                errors.append(f"{sid}: resolution='{res}' tidak ada dalam daftar dukungan {spec['id']} {allowed_res}")
             elif str(res) not in [str(r) for r in allowed_res]:
-                warnings.append(f"{sid}: resolution='{res}' 大小写与规范 {allowed_res} 不一致，建议按接口大小写规范")
+                warnings.append(f"{sid}: kapitalisasi resolution='{res}' tidak sesuai standar {allowed_res}, disarankan mengikuti standar kapitalisasi antarmuka")
 
         # MiniMax 1080P duration lock heuristic
         if spec and spec.get("id") == "minimax-hailuo" and res and str(res).lower() == "1080p":
             try:
                 if dur is not None and float(dur) > 6:
-                    errors.append(f"{sid}: MiniMax Hailuo 1080P 仅支持 6s（当前 {dur}s）；如需 10s 请切 768P")
+                    errors.append(f"{sid}: MiniMax Hailuo 1080P hanya mendukung 6s (saat ini {dur}s); jika butuh 10s, beralihlah ke 768P")
             except (TypeError, ValueError):
                 pass
 
@@ -317,11 +317,11 @@ def validate_compilation(
         total_ref_count = len(img_refs) + (1 if (ff and is_seedance_20) else 0)
         if max_img_refs is not None and total_ref_count > int(max_img_refs):
             errors.append(
-                f"{sid}: 参考图数量 ({total_ref_count}) 超过 {spec['id'] if spec else target_model} 上限 ({max_img_refs})"
+                f"{sid}: jumlah gambar referensi ({total_ref_count}) melebihi batas atas {spec['id'] if spec else target_model} ({max_img_refs})"
             )
 
         if lf and spec and caps.get("supports_last_frame") is False:
-            warnings.append(f"{sid}: 指定了 last_frame_ref='{lf}'，但 {spec['id']} 不支持尾帧控制")
+            warnings.append(f"{sid}: menentukan last_frame_ref='{lf}', tetapi {spec['id']} tidak mendukung kontrol frame terakhir")
 
         # Validate every registry key + local file existence
         ref_keys = []
@@ -342,7 +342,7 @@ def validate_compilation(
             seen_keys.add(key)
             entry = registry.get(str(key))
             if not isinstance(entry, dict):
-                errors.append(f"{sid}: {label}='{key}' 未在 file_registry 中登记")
+                errors.append(f"{sid}: {label}='{key}' belum terdaftar di file_registry")
                 continue
             lp = entry.get("local_path")
             if lp:
@@ -350,7 +350,7 @@ def validate_compilation(
                     resolved, exists = resolve_local_asset(lp, input_dir, skill_root, project_root)
                     checked_paths[lp] = exists
                     if not exists:
-                        warnings.append(f"{sid}: 参考素材 '{key}' 本地文件不存在 → {resolved}")
+                        warnings.append(f"{sid}: file lokal aset referensi '{key}' tidak ada → {resolved}")
 
         # Execution payload checks (dual-read: execution.command_or_payload -> arkcli_command)
         exec_obj = shot.get("execution") if isinstance(shot.get("execution"), dict) else {}
@@ -358,30 +358,30 @@ def validate_compilation(
         exec_fmt = exec_obj.get("format") or ("cli" if shot.get("arkcli_command") else "")
 
         if not cmd_or_payload:
-            warnings.append(f"{sid}: 缺少 execution.command_or_payload（或旧版 arkcli_command）")
+            warnings.append(f"{sid}: tidak ada execution.command_or_payload (atau arkcli_command versi lama)")
         else:
             # Windows arkcli @file bug guard
             if "arkcli" in cmd_or_payload and re.search(r"--input\s+['\"]?@", cmd_or_payload):
-                errors.append(f"{sid}: 检测到禁止的 arkcli '--input @本地文件' 语法（Windows 路径解析 bug）")
+                errors.append(f"{sid}: terdeteksi sintaks arkcli '--input @file-lokal' yang dilarang (bug parsing path Windows)")
 
             # JSON validation for http_json or --extra-body
             if exec_fmt == "http_json":
                 try:
                     json.loads(cmd_or_payload)
                 except json.JSONDecodeError as e:
-                    errors.append(f"{sid}: execution.command_or_payload JSON 语法无效 ({e})")
+                    errors.append(f"{sid}: sintaks JSON execution.command_or_payload tidak valid ({e})")
             else:
                 eb = extract_extra_body_json(cmd_or_payload)
                 if eb is not None:
                     try:
                         json.loads(eb)
                     except json.JSONDecodeError as e:
-                        errors.append(f"{sid}: --extra-body JSON 语法无效 ({e})")
+                        errors.append(f"{sid}: sintaks JSON --extra-body tidak valid ({e})")
 
         # Quality flag check
         q_overall = ((shot.get("_quality") or {}).get("overall")) or ""
         if q_overall == "INSUFFICIENT":
-            msg = f"{sid}: 质量标记为 INSUFFICIENT（必须暂停并经用户确认）"
+            msg = f"{sid}: penanda kualitas INSUFFICIENT (harus berhenti dan dikonfirmasi pengguna)"
             if allow_insufficient:
                 warnings.append(msg)
             else:
@@ -396,10 +396,10 @@ def validate_compilation(
             pid = sub.get("panel_id")
             if pid is not None and shot_panel_ids and pid not in shot_panel_ids:
                 warnings.append(
-                    f"字幕 {sub.get('subtitle_id', '?')} 挂载 panel_id={pid} 在 shots[] 中无对应镜头（孤儿字幕）"
+                    f"Subtitle {sub.get('subtitle_id', '?')} terpasang pada panel_id={pid} yang tidak memiliki shot terkait di shots[] (subtitle yatim)"
                 )
 
-    info.append(f"共校验 {len(shots)} 个镜头，检查 {len(checked_paths)} 个本地参考素材路径")
+    info.append(f"Total {len(shots)} shot divalidasi, {len(checked_paths)} path aset referensi lokal diperiksa")
     passed = len(errors) == 0
 
     return {
@@ -414,11 +414,11 @@ def validate_compilation(
 
 
 def format_report(report: dict) -> str:
-    status = "✅ PASS — 编译干跑校验通过" if report["passed"] else "❌ FAIL — 编译干跑校验未通过"
+    status = "✅ PASS — Validasi dry-run kompilasi lolos" if report["passed"] else "❌ FAIL — Validasi dry-run kompilasi tidak lolos"
     lines = [
         status,
         "━" * 60,
-        f"  目标模型：{report['target_model']}  ｜  载体：{report.get('delivery_channel', '—')}",
+        f"  Model tujuan: {report['target_model']}  |  Saluran: {report.get('delivery_channel', '—')}",
     ]
     for e in report["errors"]:
         lines.append(f"  ✗ {e}")

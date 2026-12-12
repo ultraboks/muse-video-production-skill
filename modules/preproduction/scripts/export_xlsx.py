@@ -132,7 +132,7 @@ def build_xlsx(project_state: dict, schema: dict, output_path: str) -> None:
                     key = col.get("key", "")
                     val = row_data.get(key, "")
                     if isinstance(val, bool):
-                        val = "✓ 已审核" if val else "⏳ 待审核"
+                        val = "✓ Sudah Direview" if val else "⏳ Menunggu Review"
                     elif isinstance(val, list):
                         val = ", ".join(str(x) for x in val)
                     elif val is None:
@@ -160,7 +160,7 @@ def build_xlsx(project_state: dict, schema: dict, output_path: str) -> None:
                                             fill_type="solid")
                     for ri in range(2, len(data_rows) + 2):
                         cell = ws.cell(row=ri, column=col_idx)
-                        if cell.value and "已审核" in str(cell.value):
+                        if cell.value and "Sudah Direview" in str(cell.value):
                             cell.fill = true_fill
 
         # ── Row-based sheet (key-value pairs) ──

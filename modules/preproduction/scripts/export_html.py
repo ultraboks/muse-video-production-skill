@@ -149,26 +149,26 @@ def _format_asset_count_badge(assets: list, target_model: str = "") -> str:
     """Format human-readable per-shot asset reference count badge."""
     total = len(assets)
     if total == 0:
-        return "0 张素材（纯文生）"
+        return "0 aset (murni teks-ke-video)"
     ff = sum(1 for a in assets if a.get("role") == "first_frame")
     lf = sum(1 for a in assets if a.get("role") == "last_frame")
     ing = total - ff - lf
 
     parts = []
     if ff:
-        parts.append(f"首帧 {ff}")
+        parts.append(f"frame awal {ff}")
     if lf:
-        parts.append(f"尾帧 {lf}")
+        parts.append(f"frame akhir {lf}")
     if ing:
-        parts.append(f"参考 {ing}")
+        parts.append(f"referensi {ing}")
     detail = " + ".join(parts)
 
     is_flow = ("flow" in target_model.lower()) or ("veo" in target_model.lower()) or ("omni" in target_model.lower())
     if is_flow and total > 3:
-        return f"引用 {total} 张（{detail} · ⚠️ 超出 Flow 3 项上限）"
+        return f"Mengacu {total} gambar ({detail} · ⚠️ melebihi batas 3 item Flow)"
     if is_flow:
-        return f"引用 {total} 张（{detail} / 总上限 3）"
-    return f"引用 {total} 张（{detail}）"
+        return f"Mengacu {total} gambar ({detail} / batas total 3)"
+    return f"Mengacu {total} gambar ({detail})"
 
 
 def _shot_output_paths(
@@ -233,8 +233,8 @@ def fill_html_template(template: str, project_state: dict, simple_extra: dict = 
         "script._meta.dp_revision": safe_str(resolve_path(script, "_meta.dp_revision", "1")),
         "script._meta.director_approved": safe_str(resolve_path(script, "_meta.director_approved", "false")),
         "sound.music_style": safe_str(sound.get("music_style")),
-        "sound.music_refs": ("；".join(str(x) for x in safe_list(sound.get("music_refs"))) or "—"),
-        "sound.sfx_notes": ("；".join(str(x) for x in safe_list(sound.get("sfx_notes"))) or "—"),
+        "sound.music_refs": ("; ".join(str(x) for x in safe_list(sound.get("music_refs"))) or "—"),
+        "sound.sfx_notes": ("; ".join(str(x) for x in safe_list(sound.get("sfx_notes"))) or "—"),
         "sound.narration_tone": safe_str(sound.get("narration_tone")),
         "sound.narration_language": safe_str(sound.get("narration_language")),
         "sound.silence_usage": safe_str(sound.get("silence_usage")),
@@ -381,11 +381,11 @@ def build_subtitle_line(project_state: dict, panel_id) -> str:
         meta = " · ".join(
             str(x) for x in (mode, s.get("font_family"), s.get("position")) if x
         )
-        prefix = (str(s.get("speaker")) + "：") if s.get("speaker") else ""
-        lines.append(prefix + " / ".join(texts) + "（" + meta + "）")
+        prefix = (str(s.get("speaker")) + ": ") if s.get("speaker") else ""
+        lines.append(prefix + " / ".join(texts) + " (" + meta + ")")
     if not lines:
         return ""
-    return "💬 字幕：" + " ｜ ".join(lines)
+    return "💬 Subtitle: " + " | ".join(lines)
 
 
 def _resolve_panel_thumb(panel: dict, output_path: str, script_dir: Path, base_root: Optional[Path] = None) -> str:
@@ -437,11 +437,11 @@ def export_storyboard(
     nav_parts = []
     if comp_href:
         nav_parts.append(
-            f'<a class="nav-link primary" href="{html_lib.escape(comp_href)}">🚀 打开交付控制台</a>'
+            f'<a class="nav-link primary" href="{html_lib.escape(comp_href)}">🚀 Buka Konsol Penyerahan</a>'
         )
     if lit_href:
         nav_parts.append(
-            f'<a class="nav-link" href="{html_lib.escape(lit_href)}">📖 文学剧本</a>'
+            f'<a class="nav-link" href="{html_lib.escape(lit_href)}">📖 Naskah Sastra</a>'
         )
 
     in_p = Path(input_path) if input_path else None
@@ -466,9 +466,9 @@ def export_storyboard(
         drawer = build_studio_drawer_assets(project_state, base_root, in_p, script_dir)
         ing_cnt = sum(1 for a in drawer if a["role"] not in ("first_frame", "last_frame"))
         frame_cnt = len(drawer) - ing_cnt
-        total_refs_chip = f"📎 关联素材 {len(drawer)} 张（{ing_cnt} 全局参考 + {frame_cnt} 分镜首帧）"
+        total_refs_chip = f"📎 Aset terkait: {len(drawer)} gambar ({ing_cnt} referensi global + {frame_cnt} frame awal shot)"
     elif registry:
-        total_refs_chip = f"📎 注册素材 {len(registry)} 张"
+        total_refs_chip = f"📎 Aset terdaftar: {len(registry)} gambar"
 
     state = dict(project_state)
     panels = project_state.get("storyboard")
@@ -501,7 +501,7 @@ def export_storyboard(
                     p2["_compile_summary"] = (
                         f'<span>🎯 <b>{html_lib.escape(sid)}</b> · {html_lib.escape(str(dur))}s · '
                         f'📎 {html_lib.escape(badge)}</span>'
-                        f'<span>💾 输出：<code>{html_lib.escape(of_rel)}</code></span>'
+                        f'<span>💾 Output: <code>{html_lib.escape(of_rel)}</code></span>'
                     )
                     p2["_console_jump_href"] = f"{html_lib.escape(comp_href)}#shot-{html_lib.escape(sid)}" if comp_href else ""
                 else:
@@ -526,7 +526,7 @@ def export_storyboard(
 def build_refs_html(assets: list, output_path: str) -> str:
     """Render priority-ordered shot assets with thumbnail + copyable absolute local path."""
     if not assets:
-        return '<div class="ref-empty">（本镜未引用参考图）</div>'
+        return '<div class="ref-empty">(Shot ini tidak mengacu gambar referensi apa pun)</div>'
     rows = []
     for a in assets:
         label = html_lib.escape(str(a.get("model_slot") or "ref"))
@@ -536,14 +536,14 @@ def build_refs_html(assets: list, output_path: str) -> str:
         abs_esc = html_lib.escape(abs_path)
         rel_esc = html_lib.escape(rel_path)
 
-        missing_reg = ' <span class="ref-miss">⚠️ 未在注册表</span>' if not a.get("in_registry") else ""
-        missing_disk = ' <span class="ref-miss">⚠️ 磁盘未找到</span>' if (abs_path != "—" and not a.get("exists")) else ""
+        missing_reg = ' <span class="ref-miss">⚠️ Tidak ada di registry</span>' if not a.get("in_registry") else ""
+        missing_disk = ' <span class="ref-miss">⚠️ Tidak ditemukan di disk</span>' if (abs_path != "—" and not a.get("exists")) else ""
         file_id = str(a.get("file_id") or "")
-        pending = ' <span class="ref-pend">⚠️ 待上传（PENDING）</span>' if file_id.upper() == "PENDING" else ""
+        pending = ' <span class="ref-pend">⚠️ Menunggu unggah (PENDING)</span>' if file_id.upper() == "PENDING" else ""
 
         meta_parts = []
         if a.get("weight_hint") is not None:
-            meta_parts.append(f"建议权重={a['weight_hint']}")
+            meta_parts.append(f"bobot yang disarankan={a['weight_hint']}")
         if a.get("source") and a.get("source") != "—":
             meta_parts.append(str(a["source"]))
         if file_id and file_id.upper() != "PENDING":
@@ -566,7 +566,7 @@ def build_refs_html(assets: list, output_path: str) -> str:
             )
 
         copy_btn = (
-            '<button class="btn" type="button" onclick="copyPathBtn(this)">📋 复制路径</button>'
+            '<button class="btn" type="button" onclick="copyPathBtn(this)">📋 Salin Path</button>'
             if abs_path != "—" else ""
         )
 
@@ -595,19 +595,19 @@ def _build_sb_preview_html(
     cam = html_lib.escape(str(panel.get("camera_notes") or ""))
     img_src = _resolve_panel_thumb(panel, output_path, script_dir, base_root)
     img_html = (
-        f'<img class="sb-preview-img" src="{html_lib.escape(img_src)}" alt="分镜 #{pid}" '
+        f'<img class="sb-preview-img" src="{html_lib.escape(img_src)}" alt="Panel storyboard #{pid}" '
         'onerror="this.style.display=\'none\'">'
         if img_src else ""
     )
     jump_html = (
-        f' <a class="btn" style="margin-left:0.4rem" href="{html_lib.escape(sb_jump_href)}">查看分镜原卡 #{pid} →</a>'
+        f' <a class="btn" style="margin-left:0.4rem" href="{html_lib.escape(sb_jump_href)}">Lihat kartu panel asli #{pid} →</a>'
         if sb_jump_href else ""
     )
     cam_html = f'<div class="shot-meta">📷 {cam}</div>' if cam else ""
     return (
         f'<div class="sb-preview-strip">{img_html}'
         f'<div class="sb-preview-text">'
-        f'<div class="sb-preview-desc">🖼 分镜 #{pid}：{desc}</div>'
+        f'<div class="sb-preview-desc">🖼 Panel storyboard #{pid}: {desc}</div>'
         f'{cam_html}'
         f'</div>{jump_html}</div>'
     )
@@ -631,33 +631,33 @@ def _build_shot_full_pack_text(
     res = shot.get("resolution") or "1080p"
 
     lines = [
-        f"=== {sid}（分镜 #{pid if pid is not None else idx} · {mode} · {aspect_ratio} · {dur}s · {res}）===",
-        f"素材引用：{asset_badge}",
+        f"=== {sid}(panel storyboard #{pid if pid is not None else idx} · {mode} · {aspect_ratio} · {dur}s · {res}) ===",
+        f"Referensi aset: {asset_badge}",
     ]
     if panel and panel.get("description"):
-        lines.append(f"分镜画面：{panel['description']}")
+        lines.append(f"Visual shot: {panel['description']}")
 
     ff = [a for a in assets if a["role"] == "first_frame"]
     lf = [a for a in assets if a["role"] == "last_frame"]
     ing = [a for a in assets if a["role"] not in ("first_frame", "last_frame")]
 
     if ff:
-        lines.append(f"Start Frame（首帧路径）：{ff[0]['abs_path']}")
+        lines.append(f"Start Frame (path frame awal): {ff[0]['abs_path']}")
     if lf:
-        lines.append(f"End Frame（尾帧路径）：{lf[0]['abs_path']}")
+        lines.append(f"End Frame (path frame akhir): {lf[0]['abs_path']}")
     if ing:
-        lines.append(f"Ingredients（参考图，共 {len(ing)} 张）：")
+        lines.append(f"Ingredients (gambar referensi, total {len(ing)} gambar): ")
         for k, a in enumerate(ing, 1):
             lines.append(f"  {k}. [{a['registry_key']} / {a['role']}] {a['abs_path']}")
 
-    lines.append(f"输出文件路径：{out_file_abs}")
-    lines.append(f"输出所在目录：{out_dir_abs}")
+    lines.append(f"Path file output: {out_file_abs}")
+    lines.append(f"Direktori output: {out_dir_abs}")
     lines.append("")
-    lines.append("Flow 对话指令（直接粘贴发送，零反问）：")
+    lines.append("Instruksi chat Flow (tempel dan kirim langsung, tanpa pertanyaan balik): ")
     lines.append(build_flow_chat_prompt(shot, assets, aspect_ratio))
     if shot.get("negative_prompt"):
         lines.append("")
-        lines.append(f"Negative Prompt：{shot['negative_prompt']}")
+        lines.append(f"Negative Prompt: {shot['negative_prompt']}")
     return "\n".join(lines)
 
 
@@ -678,35 +678,35 @@ def _build_master_bundle_md(
     frames = [a for a in drawer_assets if a["role"] in ("first_frame", "last_frame")]
 
     lines = [
-        f"# {title} — 全片完整执行包（Muse Video Skill Phase 7.5）",
+        f"# {title} — Paket Eksekusi Lengkap Seluruh Film (Muse Video Skill Phase 7.5)",
         "",
-        f"- **目标模型/工作台**：`{target_model}`",
-        f"- **画幅 / 总时长**：`{aspect_ratio}` ｜ `{total_duration}`",
-        f"- **素材统计**：{asset_stats_label}",
-        f"- **视频输出根目录**：`{output_root_abs}`",
+        f"- **Model target / workbench**: `{target_model}`",
+        f"- **Rasio aspek / durasi total**: `{aspect_ratio}` | `{total_duration}`",
+        f"- **Statistik aset**: {asset_stats_label}",
+        f"- **Direktori root output video**: `{output_root_abs}`",
         "",
         "---",
         "",
-        f"## 一、全局参考图 Ingredients（{len(ingredients)} 张）",
+        f"## 1. Gambar Referensi Global — Ingredients ({len(ingredients)} gambar)",
         "",
     ]
     if ingredients:
         for i, a in enumerate(ingredients, 1):
             used = ", ".join(a.get("used_in_shots") or [])
-            lines.append(f"{i}. **`{a['registry_key']}`**（{a['role']} · 用于 {used}）")
-            lines.append(f"   - 路径：`{a['abs_path']}`")
+            lines.append(f"{i}. **`{a['registry_key']}`**({a['role']} · dipakai di {used})")
+            lines.append(f"   - Path: `{a['abs_path']}`")
     else:
-        lines.append("（无全局 Ingredients 参考图）")
+        lines.append("(Tidak ada gambar referensi Ingredients global)")
 
-    lines.extend(["", f"## 二、全部分镜首/尾帧图片（{len(frames)} 张）", ""])
+    lines.extend(["", f"## 2. Semua Gambar Frame Awal/Akhir Shot ({len(frames)} gambar)", ""])
     if frames:
         for i, a in enumerate(frames, 1):
             used = ", ".join(a.get("used_in_shots") or [])
-            lines.append(f"{i}. **`{a['registry_key']}`**（{a['role']} · 对应 {used}）→ `{a['abs_path']}`")
+            lines.append(f"{i}. **`{a['registry_key']}`**({a['role']} · untuk {used}) → `{a['abs_path']}`")
     else:
-        lines.append("（无分镜首/尾帧图片）")
+        lines.append("(Tidak ada gambar frame awal/akhir shot)")
 
-    lines.extend(["", f"## 三、逐镜完整执行卡（共 {len(shots_view)} 镜）", ""])
+    lines.extend(["", f"## 3. Kartu Eksekusi Lengkap per Shot (total {len(shots_view)} shot)", ""])
     for s in shots_view:
         lines.append(s["_shot_full_pack_raw"])
         lines.append("")
@@ -715,13 +715,13 @@ def _build_master_bundle_md(
 
     sc = (project_state.get("model_compilation") or {}).get("shot_chain") or {}
     chain = sc.get("chain") or []
-    lines.append("## 四、后期拼接 / 时间轴衔接")
+    lines.append("## 4. Penyambungan Pasca-Produksi / Kesinambungan Timeline")
     lines.append("")
     if chain:
         for item in chain:
             lines.append(f"- {item}")
     else:
-        lines.append("- 按 S01 → SN 顺序将全部输出 MP4 导入 SceneBuilder / 剪映 / HyperFrames 拼接，再叠加配乐与字幕。")
+        lines.append("- Impor semua MP4 hasil output ke SceneBuilder / CapCut / HyperFrames sesuai urutan S01 → SN untuk disambung, lalu tambahkan musik latar dan subtitle.")
 
     return "\n".join(lines)
 
@@ -732,16 +732,16 @@ def _build_all_paths_txt(drawer_assets: list, shots_view: list, output_root_abs:
     frames = [a for a in drawer_assets if a["role"] in ("first_frame", "last_frame")]
 
     lines = [
-        f"# 全局参考图 Ingredients（{len(ingredients)} 张）",
+        f"# Gambar Referensi Global — Ingredients ({len(ingredients)} gambar)",
     ]
     for a in ingredients:
         lines.append(f"{a['abs_path']}")
 
-    lines.extend(["", f"# 分镜首/尾帧 Storyboard Frames（{len(frames)} 张）"])
+    lines.extend(["", f"# Frame Awal/Akhir Shot — Storyboard Frames ({len(frames)} gambar)"])
     for a in frames:
         lines.append(f"{a['abs_path']}")
 
-    lines.extend(["", f"# 视频输出根目录", f"{output_root_abs}", "", f"# 逐镜输出文件路径（{len(shots_view)} 镜）"])
+    lines.extend(["", f"# Direktori root output video", f"{output_root_abs}", "", f"# Path file output per shot ({len(shots_view)} shot)"])
     for s in shots_view:
         lines.append(f"{s['_output_file_abs_raw']}")
 
@@ -750,7 +750,7 @@ def _build_all_paths_txt(drawer_assets: list, shots_view: list, output_root_abs:
 
 def _build_agent_groups_html(groups: list) -> str:
     if not groups:
-        return '<div class="card"><div class="card-body">（暂无镜头）</div></div>'
+        return '<div class="card"><div class="card-body">(Belum ada shot)</div></div>'
     cards = []
     for idx, g in enumerate(groups, 1):
         gid = html_lib.escape(str(g["group_id"]))
@@ -763,9 +763,9 @@ def _build_agent_groups_html(groups: list) -> str:
             f'<div class="card-head">'
             f'<span class="shot-id">{gid.upper()}</span>'
             f'<b>{title}</b>'
-            f'<span class="shot-meta">{g["shot_count"]} 镜 · 输出目录：<code>{out_dir}</code></span>'
+            f'<span class="shot-meta">{g["shot_count"]} shot · Direktori output: <code>{out_dir}</code></span>'
             f'<button class="btn primary" style="margin-left:auto" type="button" '
-            f'onclick="copyById(\'{pre_id}\', this)">📋 一键复制本场完整任务书</button>'
+            f'onclick="copyById(\'{pre_id}\', this)">📋 Salin Brief Lengkap Adegan Ini Sekali Klik</button>'
             f'</div>'
             f'<div class="card-body">'
             f'<pre id="{pre_id}" class="copy-target path-aware">{md_esc}</pre>'
@@ -777,7 +777,7 @@ def _build_agent_groups_html(groups: list) -> str:
 def _build_studio_drawer_html(drawer_assets: list, output_path: str) -> str:
     ingredients = [a for a in drawer_assets if a["role"] not in ("first_frame", "last_frame")]
     if not ingredients:
-        return '<div class="ref-empty">（本片无全局 Ingredients 参考图，可直接按下方逐镜操作卡上传首/尾帧）</div>'
+        return '<div class="ref-empty">(Film ini tidak punya gambar referensi Ingredients global; unggah frame awal/akhir langsung mengikuti kartu panduan per shot di bawah)</div>'
     items = []
     for a in ingredients:
         name = html_lib.escape(str(a["registry_key"]))
@@ -788,15 +788,15 @@ def _build_studio_drawer_html(drawer_assets: list, output_path: str) -> str:
         abs_esc = html_lib.escape(abs_p)
         rel_esc = html_lib.escape(rel_p)
         src = html_lib.escape(_thumb_src(abs_p, a.get("local_path", ""), output_path))
-        miss = ' <span class="ref-miss">⚠️ 未找到</span>' if not a.get("exists") else ""
+        miss = ' <span class="ref-miss">⚠️ Tidak ditemukan</span>' if not a.get("exists") else ""
         items.append(
             f'<div class="drawer-item">'
             f'<img class="ref-thumb" src="{src}" alt="{name}" onerror="this.style.display=\'none\'">'
             f'<div class="drawer-info">'
             f'<div><b>{name}</b> <span class="badge">{role}</span>{miss}</div>'
-            f'<div class="shot-meta">用于：{used}（共 {len(a.get("used_in_shots") or [])} 镜）</div>'
+            f'<div class="shot-meta">Dipakai di: {used} (total {len(a.get("used_in_shots") or [])} shot)</div>'
             f'<code class="ref-path" data-rel-path="{rel_esc}" data-copy-value="{abs_esc}">{abs_esc}</code>'
-            f'<div><button class="btn" type="button" onclick="copyPathBtn(this)">📋 复制路径</button></div>'
+            f'<div><button class="btn" type="button" onclick="copyPathBtn(this)">📋 Salin Path</button></div>'
             f'</div></div>'
         )
     return '<div class="drawer-grid">' + "".join(items) + "</div>"
@@ -834,50 +834,50 @@ def _build_studio_cards_html(shots_view: list, aspect_ratio: str, output_path: s
                 'onerror="this.style.display=\'none\'">'
                 if abs_p != "—" else ""
             )
-            miss = ' <span class="ref-miss">⚠️ 磁盘未找到</span>' if (abs_p != "—" and not a.get("exists")) else ""
+            miss = ' <span class="ref-miss">⚠️ Tidak ditemukan di disk</span>' if (abs_p != "—" and not a.get("exists")) else ""
             return (
                 f'<div class="studio-path-line ref-row">{thumb}'
                 f'<span class="ref-idx">{html_lib.escape(slot_title)}</span>'
                 f'<b>{key_esc}</b>{extra_badge}'
                 f'<code class="ref-path" data-rel-path="{html_lib.escape(rel_p)}" '
                 f'data-copy-value="{html_lib.escape(abs_p)}">{html_lib.escape(abs_p)}</code>'
-                f'<button class="btn" type="button" onclick="copyPathBtn(this)">📋 复制路径</button>{miss}</div>'
+                f'<button class="btn" type="button" onclick="copyPathBtn(this)">📋 Salin Path</button>{miss}</div>'
             )
 
         path_lines = []
         if ff:
-            path_lines.append(_asset_line("分镜图 (图1)" if ing else "Start Frame", ff[0]))
+            path_lines.append(_asset_line("Gambar storyboard (gambar 1)" if ing else "Start Frame", ff[0]))
         if lf:
             path_lines.append(_asset_line("End Frame", lf[0]))
         if ff and ing:
             path_lines.append(
-                '<div class="ref-row"><span class="ref-idx">💡 实测打法</span>'
-                '<span class="ref-meta">S01 10/10 验证：在 Flow 对话框附上「分镜图 + 下方角色卡/产品图（总计 ≤3 项）」后，直接点下方 <b>「📋 复制 Flow 对话指令」</b> 粘贴发送即可（Omni 1.2 Flash 720p 约 3 点/秒；出片后右上角直接下载 <b>1080p 已高清重塑</b>）。</span></div>'
+                '<div class="ref-row"><span class="ref-idx">💡 Cara Teruji</span>'
+                '<span class="ref-meta">Terverifikasi 10/10 di S01: lampirkan “gambar storyboard + kartu karakter/gambar produk di bawah (total ≤3 item)” di kotak chat Flow, lalu klik <b>“📋 Salin Instruksi Chat Flow”</b> di bawah ini, tempel, dan kirim (Omni 1.2 Flash 720p sekitar 3 kredit/detik; setelah video jadi, unduh langsung versi <b>1080p hasil upscale HD</b> dari pojok kanan atas).</span></div>'
             )
         ing_cap = 2 if ff else 3
         for k, a in enumerate(ing[:ing_cap], 1):
             role_b = f' <span class="badge">{html_lib.escape(str(a.get("role") or "ref"))}</span>'
-            path_lines.append(_asset_line(f"参考图 {k + (1 if ff else 0)}", a, role_b))
+            path_lines.append(_asset_line(f"Gambar referensi {k + (1 if ff else 0)}", a, role_b))
         if len(ing) > ing_cap:
             ov = html_lib.escape(", ".join(a["registry_key"] for a in ing[ing_cap:]))
             path_lines.append(
-                f'<div class="ref-row"><span class="ref-idx">⚠️ 溢出</span>'
-                f'<span class="ref-pend">超出 Flow 总 3 项上限（已烘焙进分镜图可省略）：{ov}</span></div>'
+                f'<div class="ref-row"><span class="ref-idx">⚠️ Kelebihan</span>'
+                f'<span class="ref-pend">Melebihi batas total 3 item Flow (sudah tertanam di gambar storyboard, boleh dilewati): {ov}</span></div>'
             )
 
-        sb_btn = f'<a class="btn" href="{sb_jump}">🖼 分镜 #{pid}</a>' if sb_jump else ""
+        sb_btn = f'<a class="btn" href="{sb_jump}">🖼 Panel storyboard #{pid}</a>' if sb_jump else ""
 
         cards.append(
             f'<div class="card" id="studio-{sid}" data-shot-id="{sid}">'
             f'<div class="card-head">'
             f'<input class="shot-check" type="checkbox" data-check-shot="{sid}" '
-            f'onclick="toggleShotDone(\'{sid}\', this.checked)" title="标记该镜已生成（同步到分镜板）" />'
+            f'onclick="toggleShotDone(\'{sid}\', this.checked)" title="Tandai shot ini sudah dibuat (tersinkron ke papan storyboard)" />'
             f'<span class="shot-id">{sid}</span>'
             f'<span class="badge intent">{mode}</span>'
             f'<span class="badge count">📎 {badge}</span>'
             f'<span class="shot-meta">{html_lib.escape(aspect_ratio)} · {dur}s</span>'
             f'<span class="head-actions">'
-            f'<button class="btn primary" type="button" onclick="copyById(\'studio-pack-{sid}\', this)">📋 一键复制本镜全套</button>'
+            f'<button class="btn primary" type="button" onclick="copyById(\'studio-pack-{sid}\', this)">📋 Salin Paket Lengkap Shot Ini Sekali Klik</button>'
             f'{sb_btn}'
             f'</span>'
             f'</div>'
@@ -885,18 +885,18 @@ def _build_studio_cards_html(shots_view: list, aspect_ratio: str, output_path: s
             f'<pre id="studio-pack-{sid}" class="path-aware" style="display:none">{pack_esc}</pre>'
             f'{sb_preview}'
             f'<div class="output-path-box">'
-            f'<b>💾 输出路径：</b>'
+            f'<b>💾 Path output: </b>'
             f'<code class="ref-path" id="studio-out-file-{sid}" data-rel-path="{out_file_rel}" data-copy-value="{out_file_abs}">{out_file_abs}</code>'
-            f'<button class="btn" type="button" onclick="copyCodeById(\'studio-out-file-{sid}\', this)">📋 复制输出路径</button>'
+            f'<button class="btn" type="button" onclick="copyCodeById(\'studio-out-file-{sid}\', this)">📋 Salin Path Output</button>'
             f'<code id="studio-out-dir-{sid}" data-rel-path="{out_dir_rel}" data-copy-value="{out_dir_abs}" style="display:none">{out_dir_abs}</code>'
-            f'<button class="btn" type="button" onclick="copyCodeById(\'studio-out-dir-{sid}\', this)">📁 复制输出目录</button>'
+            f'<button class="btn" type="button" onclick="copyCodeById(\'studio-out-dir-{sid}\', this)">📁 Salin Direktori Output</button>'
             f'</div>'
             f'{"".join(path_lines)}'
             f'<div class="block">'
-            f'<div class="block-head"><h3>一键复制 Flow 对话指令（含模式/时长/比例/720p · 零反问直发）</h3>'
+            f'<div class="block-head"><h3>Salin Instruksi Chat Flow Sekali Klik (berisi mode/durasi/rasio/720p · kirim langsung tanpa tanya balik)</h3>'
             f'<div style="display:flex;gap:0.4rem;flex-wrap:wrap">'
-            f'<button class="btn primary" type="button" onclick="copyFromSibling(this)">📋 复制 Flow 对话指令</button>'
-            f'<button class="btn" type="button" onclick="copyById(\'studio-raw-prompt-{sid}\', this)">📋 仅复制纯英文 Prompt</button>'
+            f'<button class="btn primary" type="button" onclick="copyFromSibling(this)">📋 Salin Instruksi Chat Flow</button>'
+            f'<button class="btn" type="button" onclick="copyById(\'studio-raw-prompt-{sid}\', this)">📋 Salin Prompt Bahasa Inggris Saja</button>'
             f'</div></div>'
             f'<pre class="copy-target">{flow_prompt_esc}</pre>'
             f'<pre id="studio-raw-prompt-{sid}" style="display:none">{prompt_esc}</pre>'
@@ -909,10 +909,10 @@ def _build_shot_chain_html(mc: dict) -> str:
     sc = mc.get("shot_chain") or {}
     chain = sc.get("chain") or []
     if not chain:
-        return '<div class="shot-meta">各镜独立生成后，按编号顺序导入 SceneBuilder / HyperFrames / 剪映拼接，再叠加字幕与音轨。</div>'
+        return '<div class="shot-meta">Setelah tiap shot dibuat terpisah, impor ke SceneBuilder / HyperFrames / CapCut sesuai urutan nomor untuk disambung, lalu tambahkan subtitle dan trek audio.</div>'
     strat = html_lib.escape(str(sc.get("strategy") or "continuity"))
     lis = "".join(f"<li>{html_lib.escape(str(c))}</li>" for c in chain)
-    return f'<div class="shot-meta" style="margin-bottom:0.4rem">衔接策略：<code>{strat}</code></div><ul style="margin-left:1.3rem">{lis}</ul>'
+    return f'<div class="shot-meta" style="margin-bottom:0.4rem">Strategi kesinambungan: <code>{strat}</code></div><ul style="margin-left:1.3rem">{lis}</ul>'
 
 
 def export_compilation(
@@ -955,9 +955,9 @@ def export_compilation(
 
     nav_parts = []
     if sb_href:
-        nav_parts.append(f'<a class="nav-link" href="{html_lib.escape(sb_href)}">🖼 打开分镜板</a>')
+        nav_parts.append(f'<a class="nav-link" href="{html_lib.escape(sb_href)}">🖼 Buka Papan Storyboard</a>')
     if lit_href:
-        nav_parts.append(f'<a class="nav-link" href="{html_lib.escape(lit_href)}">📖 文学剧本</a>')
+        nav_parts.append(f'<a class="nav-link" href="{html_lib.escape(lit_href)}">📖 Naskah Sastra</a>')
 
     panel_by_id = {}
     for p in safe_list(project_state.get("storyboard")):
@@ -971,7 +971,7 @@ def export_compilation(
         except (TypeError, ValueError):
             pass
     total_dur_val = int(sum(durations)) if sum(durations).is_integer() else round(sum(durations), 1)
-    total_duration = f"{total_dur_val}s / {len(shots)} 镜" if shots else "—"
+    total_duration = f"{total_dur_val}s / {len(shots)} shot" if shots else "—"
 
     costs = []
     for s in shots:
@@ -992,23 +992,23 @@ def export_compilation(
     target_model = str(mc.get("target_model") or meta.get("target_model") or "—")
     delivery_channel = mc.get("delivery_channel") or meta.get("delivery_channel") or "api_bundle"
     channel_labels = {
-        "api_bundle": "API / CLI 工程包",
-        "studio_runbook": "Web 工作台操作卡",
-        "agent_handoff": f"通用 Agent 任务书 ({agent_name})",
+        "api_bundle": "Paket Proyek API / CLI",
+        "studio_runbook": "Kartu Panduan Workbench Web",
+        "agent_handoff": f"Brief Tugas Agent Umum ({agent_name})",
     }
     adapter_status = mc.get("adapter_status") or meta.get("adapter_status") or (
         "measured" if "seedance-2-0" in target_model.lower() else "doc-inferred"
     )
-    adapter_status_label = "✅ 实测" if adapter_status == "measured" else "📄 文档核实·未实测"
-    prompt_style_label = mc.get("prompt_style_label") or "编译 Prompt"
+    adapter_status_label = "✅ Teruji langsung" if adapter_status == "measured" else "📄 Terverifikasi dari dokumentasi · belum teruji langsung"
+    prompt_style_label = mc.get("prompt_style_label") or "Prompt Terkompilasi"
     aspect_ratio = str((project_state.get("project") or {}).get("aspect_ratio") or "16:9")
 
     exec_format_labels = {
-        "cli": "CLI 执行命令（仅文本，确认后由下游执行）",
-        "http_json": "API REST JSON 请求体（仅文本，确认后提交）",
-        "python_sdk": "Python SDK 调用代码（仅文本，确认后运行）",
-        "studio_guide": "Web 工作台操作指引",
-        "agent_prompt": f"{agent_name} 执行指令块",
+        "cli": "Perintah eksekusi CLI (teks saja, dijalankan tahap berikutnya setelah dikonfirmasi)",
+        "http_json": "Body request JSON API REST (teks saja, dikirim setelah dikonfirmasi)",
+        "python_sdk": "Kode pemanggilan Python SDK (teks saja, dijalankan setelah dikonfirmasi)",
+        "studio_guide": "Panduan pengoperasian workbench web",
+        "agent_prompt": f"Blok instruksi eksekusi {agent_name}",
     }
 
     output_root_abs = str(output_root_p)
@@ -1040,7 +1040,7 @@ def export_compilation(
         exec_fmt = exec_obj.get("format") or ("cli" if s.get("arkcli_command") else "cli")
         exec_payload = (exec_obj.get("command_or_payload") or s.get("arkcli_command") or "").strip()
         if not exec_payload:
-            exec_payload = "# （当前镜头未生成命令行载荷；可切至上方「通用 Agent 任务书」或「Web 工作台操作卡」一键复制）"
+            exec_payload = "# (Shot ini belum menghasilkan payload command line; beralih ke tab 'Brief Tugas Agent Umum' atau 'Kartu Panduan Workbench Web' di atas untuk menyalin sekali klik)"
 
         upload_steps = exec_obj.get("upload_steps") or []
         upload_text = "\n".join(str(u) for u in upload_steps) if isinstance(upload_steps, list) else str(upload_steps)
@@ -1049,7 +1049,7 @@ def export_compilation(
         if ce.get("approx_display"):
             cost_disp = str(ce["approx_display"])
         elif s.get("estimated_cost_cny"):
-            tok = f"（{s['estimated_tokens']} tokens）" if s.get("estimated_tokens") else ""
+            tok = f" ({s['estimated_tokens']} tokens)" if s.get("estimated_tokens") else ""
             cost_disp = f"{s['estimated_cost_cny']}{tok}"
         else:
             cost_disp = "—"
@@ -1074,7 +1074,7 @@ def export_compilation(
         s2["_sb_preview_html"] = sb_preview_html
         s2["_shot_full_pack_raw"] = shot_pack_raw
         s2["_shot_full_pack_esc"] = html_lib.escape(shot_pack_raw)
-        s2["_exec_label"] = html_lib.escape(exec_format_labels.get(exec_fmt, "执行指令（仅文本）"))
+        s2["_exec_label"] = html_lib.escape(exec_format_labels.get(exec_fmt, "Instruksi eksekusi (teks saja)"))
         s2["_exec_payload_esc"] = html_lib.escape(exec_payload)
         s2["_upload_steps_esc"] = html_lib.escape(upload_text) if upload_text else ""
         s2["_camera_control_esc"] = cam_ctrl_esc
@@ -1102,7 +1102,7 @@ def export_compilation(
     ing_count = sum(1 for a in drawer_assets if a["role"] not in ("first_frame", "last_frame"))
     frame_count = len(drawer_assets) - ing_count
     asset_stats_label = (
-        f"共引用 {len(drawer_assets)} 张素材（{ing_count} 全局参考 + {frame_count} 分镜首帧 · {total_ref_invocations} 镜次）"
+        f"Total {len(drawer_assets)} aset yang diacu ({ing_count} referensi global + {frame_count} frame awal shot · {total_ref_invocations} pemakaian di shot)"
     )
 
     studio_full_md = build_studio_runbook_markdown(

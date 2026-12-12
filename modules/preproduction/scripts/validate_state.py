@@ -186,15 +186,15 @@ def check_section_approved(state: dict, section: str) -> tuple:
     """
     section_data = state.get(section)
     if section_data is None:
-        return False, f"{section} — section 不存在于 Project State 中"
+        return False, f"{section} — section tidak ada di Project State"
 
     meta = section_data.get("_meta") if isinstance(section_data, dict) else None
     if meta is None:
-        return False, f"{section}._meta — 缺少追溯标记（请确保该阶段产出已写入 _meta）"
+        return False, f"{section}._meta — penanda pelacakan tidak ada (pastikan keluaran tahap ini sudah ditulis ke _meta)"
 
     approved = meta.get("director_approved")
     if approved is not True:
-        return False, f"{section}._meta.director_approved — 不为 true（当前值: {approved}）。Director 审核未完成。"
+        return False, f"{section}._meta.director_approved — bukan true (nilai saat ini: {approved}). Peninjauan Director belum selesai."
 
     return True, f"{section} — ✅ APPROVED"
 
@@ -266,9 +266,9 @@ def check_reference_image_citation(state: dict) -> list:
         return []
 
     return [
-        "file_registry 含角色参考图（" + ", ".join(names[:5]) + "）但 visual_dev.characters 未引用任何 "
-        "file_id/local_path —— 参考图引用纪律：角色视觉设定应引用参考图而非文字重述"
-        "（见 references/reference-image-over-text.md）"
+        "file_registry berisi gambar referensi karakter (" + ", ".join(names[:5]) + ") tetapi visual_dev.characters tidak merujuk "
+        "file_id/local_path mana pun —— disiplin rujukan gambar referensi: pengaturan visual karakter harus merujuk gambar referensi, bukan mengulanginya dalam teks"
+        "(lihat references/reference-image-over-text.md)"
     ]
 
 
@@ -300,8 +300,8 @@ def check_first_frame_registry(state: dict) -> list:
             key = "first_frame_p%s" % pid
             if key not in registry:
                 warnings.append(
-                    "storyboard panel %s 已有 generated_url 但 file_registry 无 %s"
-                    " —— 生成图未登记（Phase 6 步骤 5b）" % (pid, key)
+                    "storyboard panel %s sudah memiliki generated_url tetapi file_registry tidak memiliki %s"
+                    " —— gambar hasil generate belum terdaftar (Phase 6 langkah 5b)" % (pid, key)
                 )
     return warnings
 
@@ -341,20 +341,20 @@ def check_asset_registry(state: dict) -> list:
         aid = asset.get("asset_id")
         if atype not in valid_types:
             warnings.append(
-                "file_registry[%s].asset.asset_type=%r 不在枚举内"
-                "（character / product / key_shot / prop / audio）—— 见"
-                " references/reference-image-over-text.md §资产引用协议" % (name, atype)
+                "file_registry[%s].asset.asset_type=%r tidak ada dalam enum"
+                "(character / product / key_shot / prop / audio) —— lihat"
+                " references/reference-image-over-text.md §Protokol rujukan aset" % (name, atype)
             )
         if not aid or not isinstance(aid, str):
             warnings.append(
-                "file_registry[%s].asset.asset_id 为空 —— 资产协议要求"
-                " char_ / prod_ / shot_ / prop_ / audio_ 前缀 ID" % name
+                "file_registry[%s].asset.asset_id kosong —— protokol aset mewajibkan"
+                " ID berawalan char_ / prod_ / shot_ / prop_ / audio_" % name
             )
             continue
         if atype in prefixes and not aid.startswith(prefixes[atype]):
             warnings.append(
-                "file_registry[%s].asset.asset_id=%r 与 asset_type=%s 前缀不符"
-                "（期望 %s 开头）" % (name, aid, atype, prefixes[atype])
+                "file_registry[%s].asset.asset_id=%r tidak sesuai awalan asset_type=%s"
+                "(diharapkan diawali %s)" % (name, aid, atype, prefixes[atype])
             )
         if asset.get("is_canonical") is True:
             canonical_count[aid] = canonical_count.get(aid, 0) + 1
@@ -362,14 +362,14 @@ def check_asset_registry(state: dict) -> list:
     for aid, cnt in canonical_count.items():
         if cnt > 1:
             warnings.append(
-                "asset_id=%s 有 %d 张 is_canonical=true —— 每资产至多 1 张代表图" % (aid, cnt)
+                "asset_id=%s memiliki %d gambar is_canonical=true —— setiap aset maksimal 1 gambar perwakilan" % (aid, cnt)
             )
 
     return warnings
 
 
 def check_subtitle_bindings(state: dict) -> list:
-    """Phase 7 soft check (债务清偿 D2, v0.36.1) — non-blocking.
+    """Phase 7 soft check (pelunasan utang D2, v0.36.1) — non-blocking.
 
     Warn on subtitle binding issues when entering the storyboard-confirmation
     phase: hanging entries (panel_id with no matching storyboard panel — e.g.
@@ -401,13 +401,13 @@ def check_subtitle_bindings(state: dict) -> list:
     warnings = []
     if hanging:
         warnings.append(
-            "subtitles 悬挂：条目 %s 的 panel_id 无对应 storyboard panel —— "
-            "Phase 6 步骤 2b 绑定 / Phase 7 选项 B 重排后复核（见 references/meta/verification-checklist.md）"
+            "subtitles menggantung: panel_id entri %s tidak memiliki storyboard panel terkait —— "
+            "periksa ulang pengikatan langkah 2b Phase 6 / setelah pengurutan ulang opsi B Phase 7 (lihat references/meta/verification-checklist.md)"
             % ", ".join(hanging[:5])
         )
     if unbound:
         warnings.append(
-            "subtitles 未绑定：%d 条无 panel_id —— Phase 6 步骤 2b 绑定未完成（Phase 7 提示项）" % unbound
+            "subtitles belum terikat: %d entri tanpa panel_id —— pengikatan langkah 2b Phase 6 belum selesai (item pengingat Phase 7)" % unbound
         )
     return warnings
 
@@ -441,49 +441,49 @@ def validate(state: dict, gate: dict, phase_key: str) -> dict:
         panels_ok, blocked, total = check_storyboard_panels_approved(state)
         if total == 0:
             result["blockers"].append(
-                "storyboard — 分镜面板为空（至少需要 1 个 panel）"
+                "storyboard — panel storyboard kosong (butuh minimal 1 panel)"
             )
             result["passed"] = False
         elif not panels_ok:
             result["blockers"].append(
-                f"storyboard — {blocked}/{total} 个 panel 的 _meta.director_approved 不为 true"
+                f"storyboard — _meta.director_approved pada {blocked}/{total} panel bukan true"
             )
             result["passed"] = False
         else:
             result["info"].append(
-                f"storyboard — ✅ 全部 {total} 个 panel 已审批"
+                f"storyboard — ✅ semua {total} panel sudah disetujui"
             )
 
     # ── 3. Check required fields ──
     for field_path in gate.get("required_fields", []):
         val = resolve_dotted(state, field_path)
         if is_empty(val):
-            result["blockers"].append(f"{field_path} — 字段为空")
+            result["blockers"].append(f"{field_path} — field kosong")
             result["passed"] = False
         else:
-            result["info"].append(f"{field_path} — ✅ 已填写")
+            result["info"].append(f"{field_path} — ✅ sudah diisi")
 
     # ── 4. Check warn_if_empty ──
     for field_path in gate.get("warn_if_empty", []):
         val = resolve_dotted(state, field_path)
         if is_empty(val):
-            result["warnings"].append(f"{field_path} — 建议填写（不阻塞）")
+            result["warnings"].append(f"{field_path} — disarankan diisi (tidak memblokir)")
         else:
-            result["info"].append(f"{field_path} — ✅ 已填写")
+            result["info"].append(f"{field_path} — ✅ sudah diisi")
 
-    # ── 5. Phase 3 soft check — 参考图引用纪律（decision 4/B，非 BLOCKING）──
+    # ── 5. Phase 3 soft check — disiplin rujukan gambar referensi (decision 4/B, bukan BLOCKING)──
     if phase_num == 3:
         result["warnings"].extend(check_reference_image_citation(state))
 
-    # ── 6. Phase 7 soft check — 生成图登记（batch D，非 BLOCKING）──
+    # ── 6. Phase 7 soft check — pendaftaran gambar hasil generate (batch D, bukan BLOCKING)──
     if phase_num == 7:
         result["warnings"].extend(check_first_frame_registry(state))
 
-    # ── 7. Phase 7 soft check — 资产键一致性（batch F1，非 BLOCKING）──
+    # ── 7. Phase 7 soft check — konsistensi kunci aset (batch F1, bukan BLOCKING)──
     if phase_num == 7:
         result["warnings"].extend(check_asset_registry(state))
 
-    # ── 8. Phase 7 soft check — 字幕绑定（债务清偿 D2，非 BLOCKING）──
+    # ── 8. Phase 7 soft check — pengikatan subtitle (pelunasan utang D2, bukan BLOCKING)──
     if phase_num == 7:
         result["warnings"].extend(check_subtitle_bindings(state))
 
@@ -496,9 +496,9 @@ def format_output(phase_key: str, gate: dict, result: dict, quiet: bool) -> str:
     lines = []
 
     if result["passed"]:
-        status_line = f"✅ PASS — 可以进入 {desc}"
+        status_line = f"✅ PASS — dapat masuk ke {desc}"
     else:
-        status_line = f"❌ BLOCKED — 无法进入 {desc}"
+        status_line = f"❌ BLOCKED — tidak dapat masuk ke {desc}"
 
     lines.append(status_line)
     lines.append("━" * 56)
@@ -522,11 +522,11 @@ def format_output(phase_key: str, gate: dict, result: dict, quiet: bool) -> str:
     lines.append("━" * 56)
 
     if result["blockers"]:
-        lines.append("需要修复:")
+        lines.append("Perlu diperbaiki:")
         for i, b in enumerate(result["blockers"], 1):
             lines.append(f"  {i}. {b.split(' — ')[0]}")
         lines.append("")
-        lines.append("建议操作: 回到前置阶段修复上述问题后重新验证。")
+        lines.append("Tindakan yang disarankan: kembali ke tahap sebelumnya untuk memperbaiki masalah di atas, lalu validasi ulang.")
 
     return "\n".join(lines)
 

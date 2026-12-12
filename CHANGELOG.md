@@ -8,6 +8,9 @@ Semantic Versioning.
 
 ### Ditambahkan
 
+- Issue 10 tuntas: metadata, skema, dan seluruh script diterjemahkan;
+  validator lolos mode `--strict-cjk` (sisa aksara Mandarin hanya pola
+  deteksi prompt lama dan kata terlarang di validator).
 - Issue 11: pustaka kasus pra-produksi dikurasi dari 38 menjadi 12 kasus
   lintas tipe/scene (sisanya tersedia di repo upstream), 12 kasus dan
   template diterjemahkan, indeks diregenerasi berbahasa Indonesia.

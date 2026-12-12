@@ -1,15 +1,15 @@
-# Field Metadata — 字段级元数据
+# Field Metadata — metadata tingkat field
 
-# 每个字段一行，对应 project-state.json 中的路径。
-# 新增/修改/删除 Schema 字段必须同步更新此表。
-# 用途：回答 "改了 X 字段会影响到哪些角色和哪些阶段？"
+# Satu baris per field, sesuai path di project-state.json.
+# Menambah/mengubah/menghapus field schema wajib menyinkronkan tabel ini.
+# Kegunaan: menjawab "mengubah field X memengaruhi peran dan fase mana saja?"
 
 fields:
   # --- project ---
   - path: project.title
     type: string
     default: ""
-    description: "项目名称"
+    description: "Nama proyek"
     affected_roles: [director]
     affected_phases: [1]
     version_added: "0.1.0"
@@ -19,7 +19,7 @@ fields:
     type: enum
     default: "custom"
     # enum_values auto-generated from SKILL.md routing tree — run `build_index.py --list-scenes`
-    description: "场景类型 — 决定加载哪个场景文档"
+    description: "Tipe scene — menentukan dokumen scene mana yang dimuat"
     affected_roles: [director, writer, dp, sound-designer]
     affected_phases: [1, 2, 4, 5]
     version_added: "0.1.0"
@@ -28,7 +28,7 @@ fields:
   - path: project.aspect_ratio
     type: string
     default: "16:9"
-    description: "画面比例"
+    description: "Rasio gambar"
     affected_roles: [dp, art-director]
     affected_phases: [1, 3, 4, 6]
     version_added: "0.1.0"
@@ -37,7 +37,7 @@ fields:
   - path: project.duration_est
     type: string
     default: "60s"
-    description: "预估时长"
+    description: "Estimasi durasi"
     affected_roles: [writer, director]
     affected_phases: [1, 2, 4]
     version_added: "0.1.0"
@@ -46,7 +46,7 @@ fields:
   - path: project.genre
     type: string
     default: ""
-    description: "创意类型"
+    description: "Tipe kreatif/genre"
     affected_roles: [art-director, sound-designer]
     affected_phases: [1, 3, 5]
     version_added: "0.1.0"
@@ -55,7 +55,7 @@ fields:
   - path: project.platform
     type: string
     default: ""
-    description: "发布平台"
+    description: "Platform rilis"
     affected_roles: [director, dp]
     affected_phases: [1, 4]
     version_added: "0.1.0"
@@ -64,7 +64,7 @@ fields:
   - path: project.language
     type: string
     default: "zh-CN"
-    description: "内容语言"
+    description: "Bahasa konten"
     affected_roles: [writer, sound-designer]
     affected_phases: [2, 4, 5]
     version_added: "0.1.0"
@@ -74,7 +74,7 @@ fields:
   - path: director_notes.vision
     type: string
     default: ""
-    description: "导演创意愿景（一段话）"
+    description: "Visi kreatif sutradara (satu paragraf)"
     affected_roles: [writer, dp, art-director, vfx, sound-designer]
     affected_phases: [2, 3, 4, 5, 6]
     version_added: "0.1.0"
@@ -83,7 +83,7 @@ fields:
   - path: director_notes.tone
     type: string
     default: ""
-    description: "情绪基调关键词"
+    description: "Kata kunci nada emosi"
     affected_roles: [art-director, sound-designer, dp]
     affected_phases: [3, 4, 5]
     version_added: "0.1.0"
@@ -92,7 +92,7 @@ fields:
   - path: director_notes.constraints
     type: array<string>
     default: []
-    description: "硬性约束列表"
+    description: "Daftar batasan keras"
     affected_roles: [writer, dp, art-director, vfx]
     affected_phases: [2, 3, 4, 6, 7]
     version_added: "0.1.0"
@@ -101,7 +101,7 @@ fields:
   - path: director_notes.decisions
     type: array<object>
     default: []
-    description: "关键创意决策记录"
+    description: "Catatan keputusan kreatif kunci"
     affected_roles: [director]
     affected_phases: [1, 2, 3, 4, 5, 6, 7]
     version_added: "0.1.0"
@@ -110,7 +110,7 @@ fields:
   - path: director_notes.has_characters
     type: boolean/null
     default: null
-    description: "角色存在性三态（true/false/不确定=null）——Phase 1 从 vision 模板提取步骤 4b"
+    description: "Keberadaan karakter tiga keadaan (true/false/tidak pasti=null) — diekstrak Phase 1 dari template vision langkah 4b"
     affected_roles: [director, writer]
     affected_phases: [1, 2]
     version_added: "0.26.3"
@@ -120,7 +120,7 @@ fields:
   - path: script.logline
     type: string
     default: ""
-    description: "一句话故事概括"
+    description: "Ringkasan cerita satu kalimat"
     affected_roles: [writer]
     affected_phases: [2, 4]
     version_added: "0.1.0"
@@ -129,7 +129,7 @@ fields:
   - path: script.synopsis
     type: string
     default: ""
-    description: "故事梗概 — logline 的展开版；Writer P2 产出"
+    description: "Sinopsis cerita — pengembangan logline; output Writer P2"
     affected_roles: [writer]
     affected_phases: [2, 4]
     version_added: "0.2.0"
@@ -138,7 +138,7 @@ fields:
   - path: script.structure
     type: string
     default: ""
-    description: "叙事结构类型"
+    description: "Tipe struktur naratif"
     affected_roles: [writer]
     affected_phases: [2, 4]
     version_added: "0.1.0"
@@ -147,7 +147,7 @@ fields:
   - path: script.scenes
     type: array<object>
     default: []
-    description: "场景数组 — 核心数据结构"
+    description: "Array scene — struktur data inti"
     affected_roles: [writer, dp, vfx, sound-designer]
     affected_phases: [4, 6, 7]
     version_added: "0.1.0"
@@ -156,7 +156,7 @@ fields:
   - path: script.scenes[].scene_id
     type: integer
     default: null
-    description: "场景序号"
+    description: "Nomor urut scene"
     affected_roles: [writer]
     affected_phases: [4]
     version_added: "0.1.0"
@@ -165,7 +165,7 @@ fields:
   - path: script.scenes[].scene_title
     type: string
     default: ""
-    description: "场景标题"
+    description: "Judul scene"
     affected_roles: [writer]
     affected_phases: [4]
     version_added: "0.1.0"
@@ -174,7 +174,7 @@ fields:
   - path: script.scenes[].duration
     type: string
     default: ""
-    description: "场景时长"
+    description: "Durasi scene"
     affected_roles: [writer, dp]
     affected_phases: [4]
     version_added: "0.1.0"
@@ -183,7 +183,7 @@ fields:
   - path: script.scenes[].location
     type: string
     default: ""
-    description: "场景地点 (INT/EXT)"
+    description: "Lokasi scene (INT/EXT)"
     affected_roles: [writer, art-director]
     affected_phases: [4]
     version_added: "0.1.0"
@@ -192,7 +192,7 @@ fields:
   - path: script.scenes[].summary
     type: string
     default: ""
-    description: "场景概要（大纲层）— Phase 2 产出；与 P4 的 dialogue/action 区分"
+    description: "Ringkasan scene (lapisan outline) — output Phase 2; dibedakan dari dialogue/action P4"
     affected_roles: [writer, art-director]
     affected_phases: [2, 3]
     version_added: "0.2.0"
@@ -201,7 +201,7 @@ fields:
   - path: script.scenes[].emotional_curve
     type: string
     default: ""
-    description: "场景情绪曲线标注（如 3→5（好奇→期待））— Writer 产出"
+    description: "Anotasi kurva emosi scene (mis. 3→5 (penasaran→penantian)) — output Writer"
     affected_roles: [writer, sound-designer]
     affected_phases: [2, 4, 5]
     version_added: "0.2.0"
@@ -210,7 +210,7 @@ fields:
   - path: script.scenes[].narrative_function
     type: string
     default: ""
-    description: "场景叙事功能（如 世界观建立/峰终释放）— Writer 产出"
+    description: "Fungsi naratif scene (mis. membangun dunia/pelepasan puncak-akhir) — output Writer"
     affected_roles: [writer]
     affected_phases: [2, 4]
     version_added: "0.2.0"
@@ -219,7 +219,7 @@ fields:
   - path: script.scenes[].dialogue
     type: string
     default: ""
-    description: "对白"
+    description: "Dialog"
     affected_roles: [writer]
     affected_phases: [4]
     version_added: "0.1.0"
@@ -228,7 +228,7 @@ fields:
   - path: script.scenes[].action
     type: string
     default: ""
-    description: "动作描述/舞台指示"
+    description: "Deskripsi aksi/petunjuk panggung"
     affected_roles: [writer, dp]
     affected_phases: [4]
     version_added: "0.1.0"
@@ -237,7 +237,7 @@ fields:
   - path: script.scenes[].camera
     type: object
     default: {}
-    description: "DP 的镜头方向"
+    description: "Arahan shot dari DP"
     affected_roles: [dp]
     affected_phases: [4, 6]
     version_added: "0.1.0"
@@ -246,7 +246,7 @@ fields:
   - path: script.scenes[].camera.shot_type
     type: string
     default: ""
-    description: "景别 (ECU/CU/MS/WS/...)"
+    description: "Ukuran shot (ECU/CU/MS/WS/...)"
     affected_roles: [dp]
     affected_phases: [4, 6]
     version_added: "0.1.0"
@@ -255,7 +255,7 @@ fields:
   - path: script.scenes[].camera.movement
     type: string
     default: ""
-    description: "运镜方式"
+    description: "Cara gerak kamera"
     affected_roles: [dp]
     affected_phases: [4]
     version_added: "0.1.0"
@@ -264,7 +264,7 @@ fields:
   - path: script.scenes[].camera.lens
     type: string
     default: ""
-    description: "镜头焦段"
+    description: "Rentang fokal lensa"
     affected_roles: [dp]
     affected_phases: [4]
     version_added: "0.1.0"
@@ -273,7 +273,7 @@ fields:
   - path: script.scenes[].camera.lighting
     type: string
     default: ""
-    description: "灯光方案"
+    description: "Skema pencahayaan"
     affected_roles: [dp]
     affected_phases: [4]
     version_added: "0.1.0"
@@ -282,7 +282,7 @@ fields:
   - path: script.scenes[].vfx_notes
     type: string
     default: ""
-    description: "特效备注"
+    description: "Catatan efek khusus"
     affected_roles: [vfx]
     affected_phases: [6]
     version_added: "0.1.0"
@@ -291,7 +291,7 @@ fields:
   - path: script.scenes[].sound_notes
     type: string
     default: ""
-    description: "声音备注"
+    description: "Catatan suara"
     affected_roles: [sound-designer]
     affected_phases: [5]
     version_added: "0.1.0"
@@ -300,7 +300,7 @@ fields:
   - path: script.character_bible
     type: array<object>
     default: []
-    description: "角色身份定义（identity + voice）——Writer P2 产出，AD P3 翻译为视觉，Writer P4 + Sound P5 消费"
+    description: "Definisi identitas karakter (identity + voice) — output Writer P2, diterjemahkan AD P3 menjadi visual, dikonsumsi Writer P4 + Sound P5"
     affected_roles: [writer, art-director, sound-designer]
     affected_phases: [2, 3, 4, 5]
     version_added: "0.27.0"
@@ -310,7 +310,7 @@ fields:
   - path: visual_dev.palette
     type: array<object>
     default: []
-    description: "色调方案 — swatch 条目（name+hex+usage）或场景级条目（scene_id+palette+color_temp 等），双风格并存"
+    description: "Skema warna — entri swatch (name+hex+usage) atau entri tingkat scene (scene_id+palette+color_temp dll.), dua gaya berdampingan"
     affected_roles: [art-director, dp]
     affected_phases: [3, 6]
     version_added: "0.1.0"
@@ -319,7 +319,7 @@ fields:
   - path: visual_dev.palette[].visual_cause
     type: string
     default: ""
-    description: "（可选）情绪→视觉原因翻译（光的方向/色温/强度/大气效果）——供 DP 与模型编译器直接消费；与 visual_dev.visual_cause 双写兼容"
+    description: "(Opsional) terjemahan emosi→sebab visual (arah cahaya/temperatur warna/intensitas/efek atmosfer) — dikonsumsi langsung DP dan compiler model; kompatibel tulis-ganda dengan visual_dev.visual_cause"
     affected_roles: [art-director, dp, model-compiler]
     affected_phases: [3, 6, 7.5]
     version_added: "0.29.0"
@@ -328,7 +328,7 @@ fields:
   - path: visual_dev.mood
     type: string
     default: ""
-    description: "视觉情绪描述"
+    description: "Deskripsi emosi visual"
     affected_roles: [art-director]
     affected_phases: [3]
     version_added: "0.1.0"
@@ -337,7 +337,7 @@ fields:
   - path: visual_dev.style_direction
     type: string
     default: ""
-    description: "风格方向——六段式 Style 段来源（模型编译器消费）"
+    description: "Arah gaya — sumber segmen Style enam bagian (dikonsumsi compiler model)"
     affected_roles: [model-compiler]
     affected_phases: [3, 7.5]
     version_added: "0.2.0"
@@ -346,7 +346,7 @@ fields:
   - path: visual_dev.style_refs
     type: array<object>
     default: []
-    description: "风格参考（影片/艺术家/摄影师）"
+    description: "Referensi gaya (film/seniman/fotografer)"
     affected_roles: [art-director, dp]
     affected_phases: [3]
     version_added: "0.1.0"
@@ -355,7 +355,7 @@ fields:
   - path: visual_dev.characters
     type: array<object>
     default: []
-    description: "角色设定 — 简结构（name/role/traits/consistency_notes）或富结构（character_id/visual_profile/wardrobe），双风格并存"
+    description: "Pengaturan karakter — struktur ringkas (name/role/traits/consistency_notes) atau struktur kaya (character_id/visual_profile/wardrobe), dua gaya berdampingan"
     affected_roles: [art-director, writer, dp, sound-designer]
     affected_phases: [3, 4, 5, 6]
     version_added: "0.1.0"
@@ -364,7 +364,7 @@ fields:
   - path: visual_dev.image_refs
     type: array<object>
     default: []
-    description: "已生成的美术参考图（prompt + URL + approved）"
+    description: "Gambar referensi art yang sudah digenerate (prompt + URL + approved)"
     affected_roles: [art-director]
     affected_phases: [3]
     version_added: "0.1.0"
@@ -373,7 +373,7 @@ fields:
   - path: visual_dev.scene_composition
     type: array<object>
     default: []
-    description: "场景搭建 — 每个场景的空间布局（前中远景）、核心道具、视觉重心、深度策略"
+    description: "Pembangunan scene — tata ruang tiap scene (latar depan/tengah/jauh), prop inti, titik berat visual, strategi kedalaman"
     affected_roles: [art-director, dp, director]
     affected_phases: [3, 4, 6, 7]
     version_added: "0.26.1"
@@ -382,7 +382,7 @@ fields:
   - path: visual_dev.world_building
     type: object
     default: {}
-    description: "世界观视觉规则 — sci-fi/fantasy 项目在 scene_composition 之上叠加"
+    description: "Aturan visual dunia — proyek sci-fi/fantasy menumpuknya di atas scene_composition"
     affected_roles: [art-director, director]
     affected_phases: [3, 6, 7]
     version_added: "0.26.1"
@@ -392,7 +392,7 @@ fields:
   - path: cinematography.camera_style
     type: string
     default: ""
-    description: "摄影风格"
+    description: "Gaya sinematografi"
     affected_roles: [dp]
     affected_phases: [4]
     version_added: "0.1.0"
@@ -401,7 +401,7 @@ fields:
   - path: cinematography.lighting_philosophy
     type: string
     default: ""
-    description: "灯光哲学"
+    description: "Filosofi pencahayaan"
     affected_roles: [dp]
     affected_phases: [4]
     version_added: "0.1.0"
@@ -410,7 +410,7 @@ fields:
   - path: cinematography.movement_language
     type: string
     default: ""
-    description: "运动语言 (handheld/steadicam/dolly/...) "
+    description: "Bahasa gerak (handheld/steadicam/dolly/...) "
     affected_roles: [dp]
     affected_phases: [4]
     version_added: "0.1.0"
@@ -420,7 +420,7 @@ fields:
   - path: sound.music_style
     type: string
     default: ""
-    description: "配乐风格"
+    description: "Gaya musik latar"
     affected_roles: [sound-designer]
     affected_phases: [5]
     version_added: "0.1.0"
@@ -429,7 +429,7 @@ fields:
   - path: sound.sfx_notes
     type: array<string>
     default: []
-    description: "音效设计笔记"
+    description: "Catatan desain efek suara"
     affected_roles: [sound-designer]
     affected_phases: [5]
     version_added: "0.1.0"
@@ -438,7 +438,7 @@ fields:
   - path: sound.narration_tone
     type: string
     default: ""
-    description: "旁白基调"
+    description: "Nada narasi"
     affected_roles: [sound-designer, writer]
     affected_phases: [4, 5]
     version_added: "0.1.0"
@@ -447,7 +447,7 @@ fields:
   - path: sound.music_refs
     type: array<string>
     default: []
-    description: "参考曲目/搜索关键词（v0.35.0 补注册——实现名；旧文档名 reference_tracks 不再使用）"
+    description: "Trek referensi/kata kunci pencarian (didaftarkan susulan v0.35.0 — nama implementasi; nama dokumen lama reference_tracks tidak dipakai lagi)"
     affected_roles: [sound-designer]
     affected_phases: [5]
     version_added: "0.1.0"
@@ -456,7 +456,7 @@ fields:
   - path: sound.narration_language
     type: string
     default: ""
-    description: "旁白语言（v0.35.0 补注册）"
+    description: "Bahasa narasi (didaftarkan susulan v0.35.0)"
     affected_roles: [sound-designer]
     affected_phases: [5]
     version_added: "0.1.0"
@@ -465,7 +465,7 @@ fields:
   - path: sound.silence_usage
     type: string
     default: ""
-    description: "静默运用（v0.35.0 补注册——实现名；旧文档名 silence_strategy 不再使用）"
+    description: "Penggunaan keheningan (didaftarkan susulan v0.35.0 — nama implementasi; nama dokumen lama silence_strategy tidak dipakai lagi)"
     affected_roles: [sound-designer]
     affected_phases: [5]
     version_added: "0.1.0"
@@ -474,7 +474,7 @@ fields:
   - path: sound.narration
     type: object
     default: {}
-    description: "旁白参数对象（批次 F3 / v0.35.0）：voice_gender / voice_age / pace / tone / distance / reverb / language / special_processing——sound-designer.md §旁白参数模板的对象落点，供配音生成消费"
+    description: "Objek parameter narasi (batch F3 / v0.35.0): voice_gender / voice_age / pace / tone / distance / reverb / language / special_processing — titik pendaratan objek template parameter narasi sound-designer.md, dikonsumsi generate voice-over"
     affected_roles: [sound-designer, model-compiler]
     affected_phases: [5, 7.5]
     version_added: "0.35.0"
@@ -484,7 +484,7 @@ fields:
   - path: vfx.techniques
     type: array<object>
     default: []
-    description: "特效技法列表"
+    description: "Daftar teknik efek khusus"
     affected_roles: [vfx]
     affected_phases: [6]
     version_added: "0.1.0"
@@ -493,7 +493,7 @@ fields:
   - path: vfx.transitions
     type: array<object>
     default: []
-    description: "转场设计（to_scene: null = 收官转场无目标场景；v0.32.1 起 schema 允许）"
+    description: "Desain transisi (to_scene: null = transisi penutup tanpa scene tujuan; diizinkan schema sejak v0.32.1)"
     affected_roles: [vfx]
     affected_phases: [6]
     version_added: "0.1.0"
@@ -502,7 +502,7 @@ fields:
   - path: vfx.materials
     type: array<object>
     default: []
-    description: "材质库"
+    description: "Pustaka material"
     affected_roles: [vfx]
     affected_phases: [6]
     version_added: "0.1.0"
@@ -512,7 +512,7 @@ fields:
   - path: storyboard
     type: array<object>
     default: []
-    description: "分镜面板数组 — 集成所有前期产出"
+    description: "Array panel storyboard — mengintegrasikan semua output pra-produksi"
     affected_roles: [director, art-director, dp, vfx]
     affected_phases: [6]
     version_added: "0.1.0"
@@ -521,7 +521,7 @@ fields:
   - path: storyboard[].panel_id
     type: integer
     default: null
-    description: "分镜编号"
+    description: "Nomor storyboard"
     affected_roles: [director]
     affected_phases: [6]
     version_added: "0.1.0"
@@ -530,7 +530,7 @@ fields:
   - path: storyboard[].prompt
     type: string
     default: ""
-    description: "AI 生图提示词"
+    description: "Prompt generate gambar AI"
     affected_roles: [art-director]
     affected_phases: [6]
     version_added: "0.1.0"
@@ -539,7 +539,7 @@ fields:
   - path: storyboard[].refs_used
     type: array<string>
     default: []
-    description: "本 panel 生成时注入的参考图（顶层 file_registry 逻辑名列表）——溯源用"
+    description: "Gambar referensi yang disuntikkan saat panel ini digenerate (daftar nama logis file_registry tingkat atas) — untuk penelusuran asal"
     affected_roles: [director, art-director]
     affected_phases: [6, 7]
     version_added: "0.32.0"
@@ -549,7 +549,7 @@ fields:
   - path: creative_pack.comfyui_workflow
     type: object
     default: {}
-    description: "ComfyUI 工作流 JSON"
+    description: "JSON workflow ComfyUI"
     affected_roles: [vfx]
     affected_phases: [7]
     version_added: "0.1.0"
@@ -558,7 +558,7 @@ fields:
   - path: creative_pack.hyperframes_config
     type: object
     default: {}
-    description: "HyperFrames 合成配置"
+    description: "Konfigurasi komposit HyperFrames"
     affected_roles: [director]
     affected_phases: [7]
     version_added: "0.1.0"
@@ -567,17 +567,17 @@ fields:
   - path: creative_pack.kling_prompts
     type: array<string>
     default: []
-    description: "Kling 提示词"
+    description: "Prompt Kling"
     affected_roles: [vfx]
     affected_phases: [7]
     version_added: "0.1.0"
     breaking_change: false
 
-  # --- file_registry (顶层 · v0.31.0) ---
+  # --- file_registry (tingkat atas · v0.31.0) ---
   - path: file_registry
     type: object
     default: {}
-    description: "全管线参考图注册表（Phase 1 登记；条目含 file_id / local_path / role / weight / source / credit / origin_url；批次 D 起生图产物同登记——first_frame_p<panel_id> 等；批次 F1 起条目可含 asset 三键）"
+    description: "Registri gambar referensi seluruh pipeline (didaftarkan Phase 1; entri memuat file_id / local_path / role / weight / source / credit / origin_url; sejak batch D hasil generate gambar ikut didaftarkan — first_frame_p<panel_id> dll.; sejak batch F1 entri dapat memuat tiga kunci asset)"
     affected_roles: [director, art-director, dp, model-compiler]
     affected_phases: [1, 3, 3.5, 4, 6, 7.5]
     version_added: "0.31.0"
@@ -587,27 +587,27 @@ fields:
   - path: file_registry.remote_refs
     type: object
     default: {}
-    description: "多平台远程文件引用映射（volcengine_file_id / sand_asset_id / public_url / oss_url）——与旧 file_id 双轨兼容"
+    description: "Pemetaan referensi file jarak jauh multi-platform (volcengine_file_id / sand_asset_id / public_url / oss_url) — kompatibel dua jalur dengan file_id lama"
     affected_roles: [model-compiler]
     affected_phases: [7.5]
     version_added: "0.37.0"
     breaking_change: false
 
-  # --- file_registry.asset (批次 F1 · v0.33.0) ---
+  # --- file_registry.asset (batch F1 · v0.33.0) ---
   - path: file_registry.asset
     type: object
     default: {}
-    description: "（每个注册条目的）资产化元数据（批次 F1 / v0.33.0）：asset_type（character / product / key_shot / prop / audio——分开枚举、可扩展）/ asset_id（char_ / prod_ / shot_ / prop_ / audio_ 前缀）/ is_canonical（代表图/代表资产标记，每资产至多 1；角色优先级：用户原照 > 生成图）"
+    description: "Metadata asetisasi (tiap entri registri) (batch F1 / v0.33.0): asset_type (character / product / key_shot / prop / audio — enum terpisah, dapat diperluas) / asset_id (prefiks char_ / prod_ / shot_ / prop_ / audio_) / is_canonical (penanda gambar/aset representatif, maks 1 per aset; prioritas karakter: foto asli user > gambar generate)"
     affected_roles: [director, art-director, model-compiler]
     affected_phases: [3.5, 6, 7.5]
     version_added: "0.33.0"
     breaking_change: false
 
-  # --- subtitles (顶层 · v0.34.0) ---
+  # --- subtitles (tingkat atas · v0.34.0) ---
   - path: subtitles
     type: array<object>
     default: []
-    description: "字幕层（批次 F2 / v0.34.0）：与对白解耦的独立文本层——panel 为主挂载（panel_id）+ scene_id 冗余；条目含 text_zh / text_en、language_mode（zh/en/bilingual）、font_family（serif/sans）、position（bottom/top/center）、source（dialogue/narration/design）"
+    description: "Lapisan subtitle (batch F2 / v0.34.0): lapisan teks mandiri yang terlepas dari dialog — panel sebagai dudukan utama (panel_id) + scene_id redundan; entri memuat text_zh / text_en, language_mode (zh/en/bilingual), font_family (serif/sans), position (bottom/top/center), source (dialogue/narration/design)"
     affected_roles: [writer, director, model-compiler]
     affected_phases: [4, 6, 7]
     version_added: "0.34.0"
@@ -616,17 +616,17 @@ fields:
   - path: model_compilation.subtitles
     type: array<object>
     default: []
-    description: "字幕合成 spec（编译器输出，批次 F2 / v0.34.0）：逐条时间轴（nominal，按 shots.duration 累计）+ 样式 + 烧录建议；字幕不进 video prompt"
+    description: "Spec komposit subtitle (output compiler, batch F2 / v0.34.0): timeline per entri (nominal, akumulasi shots.duration) + gaya + saran burn-in; subtitle tidak masuk video prompt"
     affected_roles: [model-compiler]
     affected_phases: [7.5]
     version_added: "0.34.0"
     breaking_change: false
 
-  # --- image_gen (顶层 · v0.32.0) ---
+  # --- image_gen (tingkat atas · v0.32.0) ---
   - path: image_gen
     type: object
     default: {}
-    description: "生图模型选择与生成配置（Phase 3.5 步骤 0 选定；路由与适配见 references/image-gen-routing.md）"
+    description: "Pilihan model generate gambar dan konfigurasi generate (dipilih Phase 3.5 langkah 0; routing dan adaptasi lihat references/image-gen-routing.md)"
     affected_roles: [director, art-director]
     affected_phases: [3.5, 6, 7]
     version_added: "0.32.0"
@@ -635,16 +635,16 @@ fields:
   - path: image_gen.target_model
     type: string
     default: ""
-    description: "选定生图模型/工具标识（自由字符串，不设 enum——解耦；如 doubao-seedream-4-5-251128 / comfyui-flux-ipadapter）"
+    description: "Identitas model/tool generate gambar terpilih (string bebas, tanpa enum — terlepas; mis. doubao-seedream-4-5-251128 / comfyui-flux-ipadapter)"
     affected_roles: [director, art-director]
     affected_phases: [3.5, 6, 7]
     version_added: "0.32.0"
     breaking_change: false
-  # --- audio_gen (批次 F3 · v0.35.0) ---
+  # --- audio_gen (batch F3 · v0.35.0) ---
   - path: audio_gen
     type: object
     default: {}
-    description: "音频生成配置与音轨清单（批次 F3 / v0.35.0）：route（native/external/mixed/none）+ music/voice/sfx 清单；路由与适配见 references/audio-gen-routing.md；音轨文件登记顶层 file_registry（asset_type: audio）"
+    description: "Konfigurasi generate audio dan daftar trek audio (batch F3 / v0.35.0): route (native/external/mixed/none) + daftar music/voice/sfx; routing dan adaptasi lihat references/audio-gen-routing.md; file trek didaftarkan di file_registry tingkat atas (asset_type: audio)"
     affected_roles: [director, sound-designer, model-compiler]
     affected_phases: [5, 7.5]
     version_added: "0.35.0"
@@ -653,7 +653,7 @@ fields:
   - path: audio_gen.route
     type: enum
     default: ""
-    description: "音频路线（Phase 5 末尾询问）：native 视频模型原生音画同步 / external 外部生成 / mixed 混合（须明示分工）/ none 无音频"
+    description: "Rute audio (ditanyakan akhir Phase 5): native sinkron audio-visual bawaan model video / external generate eksternal / mixed campuran (pembagian tugas wajib dinyatakan) / none tanpa audio"
     affected_roles: [director, sound-designer]
     affected_phases: [5, 7.5]
     version_added: "0.35.0"
@@ -662,7 +662,7 @@ fields:
   - path: audio_gen.music.target_model
     type: string
     default: ""
-    description: "音乐生成模型标识（自由字符串，不设 enum；首批适配 MiniMax Music 3.0）"
+    description: "Identitas model generate musik (string bebas, tanpa enum; adaptasi batch pertama MiniMax Music 3.0)"
     affected_roles: [model-compiler]
     affected_phases: [7.5]
     version_added: "0.35.0"
@@ -671,7 +671,7 @@ fields:
   - path: audio_gen.voice.target_tool
     type: string
     default: ""
-    description: "配音工具/模型标识（规划：火山方舟——专项待开）"
+    description: "Identitas tool/model voice-over (rencana: Volcengine Ark — proyek khusus belum dibuka)"
     affected_roles: [model-compiler]
     affected_phases: [7.5]
     version_added: "0.35.0"
@@ -681,7 +681,7 @@ fields:
   - path: model_compilation.target_model
     type: string
     default: ""
-    description: "目标 AI 视频模型 ID 或编译器配置名（v0.37.0 起解耦为自由字符串，支持 Seedance 2.0/2.5 / MAGI-2 / Kling / Wan / MiniMax / Google Flow·Veo / WorkBuddy）"
+    description: "ID model video AI tujuan atau nama konfigurasi compiler (sejak v0.37.0 terlepas menjadi string bebas, mendukung Seedance 2.0/2.5 / MAGI-2 / Kling / Wan / MiniMax / Google Flow·Veo / WorkBuddy)"
     affected_roles: [model-compiler]
     affected_phases: [7.5]
     version_added: "0.30.0"
@@ -690,7 +690,7 @@ fields:
   - path: model_compilation.provider
     type: string
     default: ""
-    description: "模型族/适配器 ID（对应 references/compilers/<id>.md）"
+    description: "ID keluarga model/adapter (sesuai references/compilers/<id>.md)"
     affected_roles: [model-compiler]
     affected_phases: [7.5]
     version_added: "0.37.0"
@@ -699,7 +699,7 @@ fields:
   - path: model_compilation.delivery_channel
     type: enum
     default: "api_bundle"
-    description: "正交交付载体：api_bundle（CLI/REST/SDK）/ studio_runbook（Web 工作台操作卡如 Flow）/ agent_handoff（WorkBuddy 等通用 Agent 任务书）"
+    description: "Wahana pengiriman ortogonal: api_bundle (CLI/REST/SDK) / studio_runbook (kartu operasi workbench web seperti Flow) / agent_handoff (surat tugas agent umum seperti WorkBuddy)"
     affected_roles: [model-compiler]
     affected_phases: [7.5]
     version_added: "0.37.0"
@@ -708,7 +708,7 @@ fields:
   - path: model_compilation.adapter_status
     type: enum
     default: "doc-inferred"
-    description: "适配器实测状态：measured（✅实测）/ doc-inferred（📄文档核实·未实测）"
+    description: "Status uji nyata adapter: measured (✅ teruji nyata) / doc-inferred (📄 terverifikasi dokumen · belum teruji nyata)"
     affected_roles: [model-compiler]
     affected_phases: [7.5]
     version_added: "0.37.0"
@@ -717,7 +717,7 @@ fields:
   - path: model_compilation.project_root
     type: string
     default: ""
-    description: "本地项目根路径（用于解析与展示一键复制所需的本机素材绝对路径）"
+    description: "Path root proyek lokal (untuk me-resolve dan menampilkan path absolut aset lokal yang dibutuhkan salin satu klik)"
     affected_roles: [model-compiler]
     affected_phases: [7.5]
     version_added: "0.37.0"
@@ -726,7 +726,7 @@ fields:
   - path: model_compilation.file_registry
     type: object
     default: {}
-    description: "Files API 上传的 file_id 注册表（含 local_path 备份）——旧路径；v0.31.0 起权威源为顶层 file_registry（双轨读取兼容）"
+    description: "Registri file_id unggahan Files API (termasuk cadangan local_path) — jalur lama; sejak v0.31.0 sumber otoritatif adalah file_registry tingkat atas (kompatibel baca dua jalur)"
     affected_roles: [model-compiler]
     affected_phases: [7.5]
     version_added: "0.30.0"
@@ -735,7 +735,7 @@ fields:
   - path: model_compilation.shots
     type: array<object>
     default: []
-    description: "编译后的镜头指令数组（含 compiled_prompt / prompt_mode / shot_intent / ordered_assets / execution / cost_estimate；兼容旧 arkcli_command）"
+    description: "Array instruksi shot hasil kompilasi (memuat compiled_prompt / prompt_mode / shot_intent / ordered_assets / execution / cost_estimate; kompatibel arkcli_command lama)"
     affected_roles: [model-compiler]
     affected_phases: [7.5]
     version_added: "0.30.0"
@@ -744,7 +744,7 @@ fields:
   - path: model_compilation.shots[].panel_id
     type: integer
     default: null
-    description: "对应 storyboard panel 的 panel_id（编译器写入）——first_frame_ref 解析键：first_frame_p<panel_id>"
+    description: "panel_id panel storyboard terkait (ditulis compiler) — kunci resolve first_frame_ref: first_frame_p<panel_id>"
     affected_roles: [model-compiler]
     affected_phases: [7.5]
     version_added: "0.32.0"
@@ -753,7 +753,7 @@ fields:
   - path: model_compilation.shots[].panel_ids
     type: array<integer>
     default: []
-    description: "多镜合一时的 panel_id 列表（Seedance 2.5 / Wan multi-shot / Kling 3.0+ 预留）"
+    description: "Daftar panel_id saat multi-shot digabung (cadangan Seedance 2.5 / Wan multi-shot / Kling 3.0+)"
     affected_roles: [model-compiler]
     affected_phases: [7.5]
     version_added: "0.37.0"
@@ -762,7 +762,7 @@ fields:
   - path: model_compilation.shots[].shot_intent
     type: enum
     default: "first_frame_lock"
-    description: "镜头生成意图：first_frame_lock（首帧保真）/ subject_fidelity（角色或产品还原）/ multi_shot（多镜叙事）/ free_generation（自由生成）"
+    description: "Maksud generate shot: first_frame_lock (fidelitas frame pertama) / subject_fidelity (pemulihan karakter atau produk) / multi_shot (narasi multi-shot) / free_generation (generate bebas)"
     affected_roles: [model-compiler]
     affected_phases: [7.5]
     version_added: "0.37.0"
@@ -771,7 +771,7 @@ fields:
   - path: model_compilation.shots[].prompt_mode
     type: enum
     default: "full_visual"
-    description: "Prompt 编译模式：motion_first（首帧已锁，聚焦运镜节奏与变化）/ full_visual（全量六要素视觉描述）"
+    description: "Mode kompilasi prompt: motion_first (frame pertama terkunci, fokus ritme gerak kamera dan perubahan) / full_visual (deskripsi visual enam unsur penuh)"
     affected_roles: [model-compiler]
     affected_phases: [7.5]
     version_added: "0.37.0"
@@ -780,7 +780,7 @@ fields:
   - path: model_compilation.shots[].execution
     type: object
     default: {}
-    description: "多态执行载荷（format / endpoint / upload_steps / command_or_payload / output_filename / output_dir / handoff_group）——与旧 arkcli_command 双轨兼容"
+    description: "Muatan eksekusi polimorfik (format / endpoint / upload_steps / command_or_payload / output_filename / output_dir / handoff_group) — kompatibel dua jalur dengan arkcli_command lama"
     affected_roles: [model-compiler]
     affected_phases: [7.5]
     version_added: "0.37.0"
@@ -789,7 +789,7 @@ fields:
   - path: model_compilation.shots[].cost_estimate
     type: object
     default: {}
-    description: "多币种/多计费单位成本估算（unit / amount / currency / approx_display）——与旧 estimated_tokens / estimated_cost_cny 双轨兼容"
+    description: "Estimasi biaya multi-mata-uang/multi-satuan tagihan (unit / amount / currency / approx_display) — kompatibel dua jalur dengan estimated_tokens / estimated_cost_cny lama"
     affected_roles: [model-compiler]
     affected_phases: [7.5]
     version_added: "0.37.0"
@@ -798,7 +798,7 @@ fields:
   - path: model_compilation.shot_chain
     type: object
     default: {}
-    description: "跨镜衔接拓扑（video_ref_chain / first_last_bridge / extend_chain / scenebuilder_jump / multi_shot_pack / independent_cuts）"
+    description: "Topologi sambungan antar-shot (video_ref_chain / first_last_bridge / extend_chain / scenebuilder_jump / multi_shot_pack / independent_cuts)"
     affected_roles: [model-compiler]
     affected_phases: [7.5]
     version_added: "0.30.0"
@@ -807,7 +807,7 @@ fields:
   - path: model_compilation.batch_groups
     type: array<object>
     default: []
-    description: "按场/批次分组元数据（用于 agent_handoff 如 WorkBuddy 分场包或 studio_runbook 分组）"
+    description: "Metadata pengelompokan per scene/batch (untuk agent_handoff seperti paket per scene WorkBuddy atau pengelompokan studio_runbook)"
     affected_roles: [model-compiler]
     affected_phases: [7.5]
     version_added: "0.37.0"
@@ -816,7 +816,7 @@ fields:
   - path: model_compilation.compilations
     type: object
     default: {}
-    description: "多目标编译快照映射（一次策划可保存多个 <provider>__<channel> 编译产物，互不覆盖）"
+    description: "Pemetaan snapshot kompilasi multi-tujuan (satu perencanaan dapat menyimpan beberapa hasil kompilasi <provider>__<channel>, tidak saling menimpa)"
     affected_roles: [model-compiler]
     affected_phases: [7.5]
     version_added: "0.37.0"
@@ -826,19 +826,19 @@ fields:
   - path: tuning_notes
     type: array<object>
     default: []
-    description: "调优建议 (category + note + priority)"
+    description: "Saran penalaan (category + note + priority)"
     affected_roles: [director]
     affected_phases: [7]
     version_added: "0.1.0"
     breaking_change: false
 
   # --- _meta (traceability) ---
-  # 通用约定：适用于所有顶层 section 的 _meta 子对象；schema 中各 section 内联定义。
-  # （本条不指向单一字段路径——各 section 具体 _meta 键以 assets/schemas/project-state.json 为准）
+  # Konvensi umum: berlaku untuk sub-objek _meta semua section tingkat atas; tiap section schema mendefinisikannya inline.
+  # (Entri ini tidak menunjuk satu path field — kunci _meta konkret tiap section mengikuti assets/schemas/project-state.json)
   - path: _meta_per_section
     type: object
     default: { "revision": 1, "director_approved": false }
-    description: "追溯标记 — 每个 section 级的元信息。适用于所有顶层 section 的 _meta 子对象。"
+    description: "Penanda penelusuran — meta-informasi tingkat tiap section. Berlaku untuk sub-objek _meta semua section tingkat atas."
     affected_roles: [director]
     affected_phases: [1, 2, 3, 4, 5, 6, 7]
     version_added: "0.1.0"

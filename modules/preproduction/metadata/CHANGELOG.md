@@ -1,946 +1,946 @@
-# Changelog — 版本变更日志
+# Changelog — Catatan Perubahan Versi
 
-> 记录每次修改的动机、内容、影响范围、迁移指南。
-> 每次 git commit 涉及实质改动时同步更新此文件。
-> 格式：`## [version] — YYYY-MM-DD`
+> Mencatat motivasi, isi, cakupan dampak, dan panduan migrasi setiap perubahan.
+> Perbarui file ini setiap kali git commit melibatkan perubahan substantif.
+> Format: `## [version] — YYYY-MM-DD`
 
 ---
 
 ## [0.37.3] — 2026-12-09
 
-### Google Flow S01 1080p 实拍出片反哺：零反问对话指令一键复制 + 3 点/秒精准计费
+### Umpan balik produksi nyata Google Flow S01 1080p: instruksi dialog tanpa pertanyaan balik yang dapat disalin sekali klik + penagihan presisi 3 poin/detik
 
-**背景**：S01 在 Google Flow（`Omni 1.2 Flash`）通过「分镜图 + Flow 角色卡 `乌龙茶主角`」走参考图生视频一次过出片（`1920×1080, 24fps, 9.96 Mbps, AAC 48kHz` 立体声，4s 实扣 12 点数且内置 `1080p 已高清重塑`），但裸贴纯英文 Prompt 会触发 Flow 助手反复询问模式与参数。
+**Latar belakang**: S01 di Google Flow (`Omni 1.2 Flash`) melalui "gambar storyboard + kartu karakter Flow `Tokoh Utama Teh Oolong`" menggunakan reference-to-video dan berhasil dalam sekali percobaan (`1920×1080, 24fps, 9.96 Mbps, AAC 48kHz` stereo, 4 detik benar-benar memotong 12 poin dan dilengkapi `1080p telah ditingkatkan ke definisi tinggi`), tetapi menempelkan Prompt bahasa Inggris murni secara langsung akan memicu asisten Flow berulang kali menanyakan mode dan parameter.
 
-**改动**：
-- `scripts/export_handoff.py` & `scripts/export_html.py`（v0.6.1）& `assets/templates/export/script-compilation.html`：新增 `build_flow_chat_prompt()`，在交付控制台 Tab 3 与 Markdown 操作卡中默认提供 **「📋 复制 Flow 对话指令」**（自动拼接模式、Omni 1.2 Flash、首图构图锁定、时长、比例、720p、生成数量 1 个 + 英文 Prompt，贴入 Flow 对话框直接回车不触发反问），并保留 **「📋 仅复制纯英文 Prompt」** 按钮；同步修正 Flow 3 项总附图上限校验（分镜图 + 最多 2 项角色/产品参考）。
-- `references/compilers/google-flow-veo.md` & `references/channels/studio-runbook.md`：写入 S01 实拍成片验证结论（`3 Credits/s` 精确计费、Reference-to-Video 近 1:1 构图保真 + 角色卡绑定、下载内置 `1080p 已高清重塑`、首笔确认可点「在项目中一律批准」）。
-- `README.md` / `README.en.md` / `docs/preview/peach-oolong-wonderland/`：同步版本与在线预览控制台。
+**Perubahan**:
+- `scripts/export_handoff.py` & `scripts/export_html.py` (v0.6.1) & `assets/templates/export/script-compilation.html`: menambahkan `build_flow_chat_prompt()`, di Tab 3 konsol pengiriman dan kartu operasi Markdown secara default menyediakan **"📋 Salin instruksi dialog Flow"** (secara otomatis merangkai mode, Omni 1.2 Flash, penguncian komposisi gambar pertama, durasi, rasio, 720p, jumlah generasi 1 buah + Prompt bahasa Inggris, tempelkan ke kotak dialog Flow lalu langsung tekan Enter tanpa memicu pertanyaan balik), dan mempertahankan tombol **"📋 Salin Prompt bahasa Inggris murni saja"**; sekaligus memperbaiki validasi batas total 3 gambar lampiran Flow (gambar storyboard + maksimal 2 referensi karakter/produk).
+- `references/compilers/google-flow-veo.md` & `references/channels/studio-runbook.md`: menuliskan kesimpulan validasi hasil nyata S01 (penagihan presisi `3 Credits/s`, fidelitas komposisi Reference-to-Video hampir 1:1 + pengikatan kartu karakter, unduhan dilengkapi `1080p telah ditingkatkan ke definisi tinggi`, konfirmasi pertama dapat mengklik "Setujui selalu di proyek").
+- `README.md` / `README.en.md` / `docs/preview/peach-oolong-wonderland/`: menyinkronkan versi dan konsol pratinjau daring.
 
 ---
 
 ## [0.37.2] — 2026-12-09
 
-### Google Flow Web 实测规则回写（`google-flow-veo` 升至 `measured`）
+### Penulisan kembali aturan pengujian nyata Google Flow Web (`google-flow-veo` naik ke `measured`)
 
-**背景**：在《一口坠入桃韵奇境》真实项目浏览器联调 Google Flow 时，实测确认了 3 条与纸面假设不同的硬约束（纯 Web 沙盒无法直读本地磁盘路径、默认模型已升级为 `Omni 1.2 Flash` 仅原生支持 720p/360p 需界面 1080p 升频、「首帧图生视频」与「参考图生视频」互斥）。
+**Latar belakang**: Saat menghubungkan Google Flow di browser untuk proyek nyata "Satu Suapan Terjatuh ke Negeri Ajaib Aroma Persik", pengujian nyata mengonfirmasi 3 batasan keras yang berbeda dari asumsi di atas kertas (sandbox Web murni tidak dapat langsung membaca path disk lokal, model default telah ditingkatkan ke `Omni 1.2 Flash` yang hanya mendukung native 720p/360p sehingga memerlukan upscaling 1080p di antarmuka, "image-to-video frame pertama" dan "reference-to-video" saling eksklusif).
 
-**改动**：
-- `references/compilers/google-flow-veo.md` & `references/compilers/INDEX.md`：`adapter_status` 升至 `measured`（标注 Flow Web 轨已实测 / Veo API 轨为文档核实）；补充 `google-flow-omni1.2-flash` / `gemini-omni-1.2-flash` 模型标识与 `360p` 分辨率项；固化「Step 0 批量拖库 → 优先纯单张首帧图生视频（720p 出片 + 1080p 升频）→ 漂移镜头切参考图生视频兜底」三步实测工作流。
-- `references/channels/studio-runbook.md`、`assets/templates/export/script-compilation.html`、`scripts/export_html.py`、`scripts/export_handoff.py`：在 Web 操作卡 Step 0 提示批量全选 `frames/` 拖入 Flow 画布/库，并在同时存在 Start Frame 与 Ingredients 的卡片上自动展示 Flow 互斥通道与升频提示。
-- `README.md` & `README.en.md` & `docs/preview/peach-oolong-wonderland/`：同步更新能力矩阵状态与在线交互预览包。
+**Perubahan**:
+- `references/compilers/google-flow-veo.md` & `references/compilers/INDEX.md`: `adapter_status` naik ke `measured` (menandai jalur Flow Web telah diuji nyata / jalur Veo API merupakan verifikasi dokumentasi); melengkapi pengenal model `google-flow-omni1.2-flash` / `gemini-omni-1.2-flash` dan item resolusi `360p`; mematenkan alur kerja teruji tiga langkah "Step 0 seret massal ke pustaka → prioritaskan image-to-video satu gambar frame pertama murni (hasil 720p + upscaling 1080p) → shot yang bergeser beralih ke reference-to-video sebagai cadangan".
+- `references/channels/studio-runbook.md`, `assets/templates/export/script-compilation.html`, `scripts/export_html.py`, `scripts/export_handoff.py`: di Step 0 kartu operasi Web memberikan petunjuk memilih semua `frames/` secara massal lalu menyeretnya ke kanvas/pustaka Flow, dan pada kartu yang sekaligus memiliki Start Frame dan Ingredients secara otomatis menampilkan petunjuk saluran eksklusif Flow dan upscaling.
+- `README.md` & `README.en.md` & `docs/preview/peach-oolong-wonderland/`: menyinkronkan pembaruan status matriks kemampuan dan paket pratinjau interaktif daring.
 
 ---
 
 ## [0.37.1] — 2026-12-09
 
-### 实测反哺升级：生图模型适配器（Seedream 5.5 + Google Nano Banana）& 交付控制台 × 分镜板双向实时联动
+### Peningkatan umpan balik pengujian nyata: adaptor model pembuatan gambar (Seedream 5.5 + Google Nano Banana) & keterkaitan real-time dua arah Konsol Pengiriman × Papan Storyboard
 
-**背景**：在 Google Flow（Veo 3.1）真实项目实测中，验证了最新主力生图模型（火山引擎 Seedream 5.5 与 Google Nano Banana），同时发现了 Phase 7.5 交互式交付控制台与分镜板的 4 项实战 UX 痛点（缺少素材引用计数、缺少完整本地输出路径与复制、缺少控制台与分镜板双向联动且分镜板 `{{else}}` 存在重复占位框 Bug、缺少包含全部参考图/分镜图/输出路径/Prompt 的全套一键复制）。
+**Latar belakang**: Dalam pengujian nyata proyek riil Google Flow (Veo 3.1), model pembuatan gambar utama terbaru (Volcano Engine Seedream 5.5 dan Google Nano Banana) telah divalidasi, sekaligus ditemukan 4 titik sakit UX praktis pada konsol pengiriman interaktif Phase 7.5 dan papan storyboard (kurang penghitungan referensi aset, kurang path output lokal lengkap dan penyalinan, kurang keterkaitan dua arah konsol dan papan storyboard serta papan storyboard `{{else}}` memiliki Bug bingkai placeholder berulang, kurang penyalinan sekali klik satu set lengkap yang mencakup semua gambar referensi/gambar storyboard/path output/Prompt).
 
-**改动**：
-- **生图模型适配更新（实测驱动）**：
-  - `references/image-gen-routing.md`、`references/media/image-gen-guide.md`、`references/volcano-engine-integration.md`：更新火山引擎默认主力生图模型为 **Seedream 5.5**（`doubao-seedream-5-5-261028`，实测支持 `--size 2560x1440`、无损 PNG `ark-gen.png` 输出与多参考图路径直传，保留 5.0-lite/4.5 降级）；新增 **Google Nano Banana**（Antigravity 内置 `image-generator` / Gemini API `gemini-nano-banana-2.1`）实测档，支持高保真中文包装排版与无水印资产输出，并沉淀「Nano Banana 锚点资产 + Seedream 5.5 批量多参考首帧」混合实测工作流。
-- **交付控制台 × 3×3 分镜板双向联动与一键复制升级（`export_html.py v0.6.0`）**：
-  - `scripts/export_html.py`：修复 `_fill_item()` 与顶层模板引擎 `{{#if}}...{{else}}...{{/if}}` 切分 Bug（消除分镜板已有图片时仍重复渲染 `🎬 待生成` / `⏳ 待审核` 占位块的问题）；新增同目录兄弟 HTML 自动发现与双向锚点链接（`storyboard.html#panel-N` ↔ `compilation-console-*.html#shot-S0N` / `#studio-S0N`）；新增素材引用计数徽标、完整本地输出路径/目录计算，以及全片级（`master-bundle-md` / `all-paths-txt`）与单镜级（`shot-pack-*` / `studio-pack-*`）一键复制载荷生成。
-  - `scripts/export_handoff.py`：新增 `infer_output_root()` / `resolve_output_dir()`，修复 `model_compilation.output_root` 已含 `renders` 时二次嵌套拼接 `renders/renders` 的隐患；`build_studio_runbook_markdown()` 同步补充全局素材引用统计、视频输出根目录与逐镜完整输出路径。
-  - `assets/templates/export/script-compilation.html` & `assets/templates/export/script-storyboard.html`：新增顶部互跳导航、全局素材统计徽标、输出根目录一键复制、全片完整执行包与全部路径清单一键复制按钮、单镜全套复制按钮、Google Flow 卡片 Start Frame / Ingredients 缩略图与独立路径复制按钮、分镜预览条，以及基于 `localStorage`（`muse_video_done::<title>`）的出片状态跨页实时同步。
+**Perubahan**:
+- **Pembaruan adaptasi model pembuatan gambar (didorong pengujian nyata)**:
+  - `references/image-gen-routing.md`, `references/media/image-gen-guide.md`, `references/volcano-engine-integration.md`: memperbarui model pembuatan gambar utama default Volcano Engine menjadi **Seedream 5.5** (`doubao-seedream-5-5-261028`, teruji mendukung `--size 2560x1440`, output PNG lossless `ark-gen.png` dan penerusan langsung path multi-gambar referensi, mempertahankan penurunan ke 5.0-lite/4.5); menambahkan berkas teruji **Google Nano Banana** (`image-generator` bawaan Antigravity / Gemini API `gemini-nano-banana-2.1`), mendukung penataan kemasan berbahasa Mandarin dengan fidelitas tinggi dan output aset tanpa watermark, serta merangkum alur kerja teruji campuran "aset jangkar Nano Banana + frame pertama multi-referensi massal Seedream 5.5".
+- **Keterkaitan dua arah Konsol Pengiriman × papan storyboard 3×3 dan peningkatan penyalinan sekali klik (`export_html.py v0.6.0`)**:
+  - `scripts/export_html.py`: memperbaiki Bug pemisahan `_fill_item()` dan mesin template tingkat atas `{{#if}}...{{else}}...{{/if}}` (menghilangkan masalah papan storyboard yang sudah memiliki gambar tetapi masih me-render berulang blok placeholder `🎬 Menunggu dibuat` / `⏳ Menunggu ditinjau`); menambahkan penemuan otomatis HTML saudara di direktori yang sama dan tautan jangkar dua arah (`storyboard.html#panel-N` ↔ `compilation-console-*.html#shot-S0N` / `#studio-S0N`); menambahkan lencana penghitungan referensi aset, penghitungan path/direktori output lokal lengkap, serta pembuatan payload penyalinan sekali klik tingkat film penuh (`master-bundle-md` / `all-paths-txt`) dan tingkat shot tunggal (`shot-pack-*` / `studio-pack-*`).
+  - `scripts/export_handoff.py`: menambahkan `infer_output_root()` / `resolve_output_dir()`, memperbaiki risiko penyambungan bersarang kedua `renders/renders` ketika `model_compilation.output_root` sudah mengandung `renders`; `build_studio_runbook_markdown()` secara sinkron melengkapi statistik referensi aset global, direktori akar output video, dan path output lengkap per shot.
+  - `assets/templates/export/script-compilation.html` & `assets/templates/export/script-storyboard.html`: menambahkan navigasi lompat timbal balik di bagian atas, lencana statistik aset global, penyalinan sekali klik direktori akar output, tombol penyalinan sekali klik paket eksekusi lengkap film penuh dan daftar semua path, tombol penyalinan satu set lengkap shot tunggal, thumbnail Start Frame / Ingredients kartu Google Flow dan tombol penyalinan path terpisah, strip pratinjau storyboard, serta sinkronisasi real-time lintas halaman status hasil video berdasarkan `localStorage` (`muse_video_done::<title>`).
 
-**验证**：`python -m compileall -q scripts`、`python scripts/build_index.py --check --deps --quiet`、`python scripts/validate_compilation.py` 全部通过；重新导出 9 镜项目 HTML 核验 0 未替换占位符、0 重复占位框、0 嵌套路径异常。
+**Validasi**: `python -m compileall -q scripts`, `python scripts/build_index.py --check --deps --quiet`, `python scripts/validate_compilation.py` semuanya lulus; mengekspor ulang HTML proyek 9 shot untuk memeriksa 0 placeholder yang belum diganti, 0 bingkai placeholder berulang, 0 anomali path bersarang.
 
 ---
 
 ## [0.37.0] — 2026-12-08
 
-### 下游编译器升级：三层正交架构（多模型方言 × 三大交付载体 + 交互式一键复制控制台）
+### Peningkatan kompiler hilir: arsitektur ortogonal tiga lapis (dialek multi-model × tiga wahana pengiriman utama + konsol interaktif penyalinan sekali klik)
 
-**背景**：原 Phase 7.5 编译器与 Schema、HTML 模板深度绑定 Seedance 2.0（单值 enum、硬编码 `arkcli_command` / 5 槽 / 6 段式 / CNY），既难以扩展至 Seedance 2.5、Sand.ai MAGI-2、可灵 Kling、阿里通义万相 Wan、MiniMax 海螺、Google Flow/Veo 3.1 等多元视频生态，也无法自动化输出 Google Flow 网页工作台操作卡与 WorkBuddy 等通用执行 Agent 的一键复制分场任务书。
+**Latar belakang**: Kompiler Phase 7.5 asli serta Schema dan template HTML terikat mendalam pada Seedance 2.0 (enum nilai tunggal, hardcode `arkcli_command` / 5 slot / 6 segmen / CNY), sulit diperluas ke ekosistem video beragam seperti Seedance 2.5, Sand.ai MAGI-2, Kling, Alibaba Tongyi Wanxiang Wan, MiniMax Hailuo, Google Flow/Veo 3.1, juga tidak dapat secara otomatis mengeluarkan kartu operasi meja kerja web Google Flow dan surat tugas per adegan penyalinan sekali klik untuk Agent eksekusi umum seperti WorkBuddy.
 
-**改动**：
-- **Schema & 字段元数据解耦（100% 向后兼容）**：
-  - `assets/schemas/project-state.json` & `metadata/fields.yaml`：`model_compilation.target_model` 改为自由字符串；新增 `provider`、`delivery_channel`（`api_bundle` / `studio_runbook` / `agent_handoff`）、`adapter_status`、`project_root`、`batch_groups`、`compilations` 多目标存储；`shots[]` 放宽 `duration` / `resolution` 约束并新增 `panel_ids`、`shot_intent`、`prompt_mode`（`motion_first` / `full_visual`）、`sub_model`、`negative_prompt`、`camera_control`、`ordered_assets`、`execution`、`cost_estimate`；`file_registry` 新增 `remote_refs` 多平台远程凭证映射。旧字段 `arkcli_command` / `estimated_tokens` / `estimated_cost_cny` 全保留双轨读取兼容。
-- **编译器按需拆分（薄中枢 + 7 适配器 + 3 载体）**：
-  - `references/model-compiler.md` 重构为薄中枢（通用语义 IR + 选模/选载体路由 + 确定性校验入口）；
-  - `references/compilers/`（新增 9 文件）：`_TEMPLATE.md`、`INDEX.md`（自动生成）、`seedance.md`（2.0 & 2.5）、`sand-magi2.md`（原生 `/v2/generations` + `/v1/assets` + Ark 兼容端点）、`kling.md`（2.5/3.0/Omni/4.0 + `camera_control` JSON）、`alibaba-wan.md`（Wan 2.6/2.7+ I2V/R2V 自动子路由 + `characterN` 标签 + Multi-Shot）、`minimax-hailuo.md`（15 官方方括号运镜表 + 1080P=6s 硬校验 + S2V 分流）、`google-flow-veo.md`（Flow Web 操作卡 + Veo 3.1 SDK 双轨）、`generic-agent.md`（固化 WorkBuddy 实测运动优先 + 优先级通道规则）；
-  - `references/channels/`（新增 3 文件）：`api-bundle.md`、`studio-runbook.md`、`agent-handoff.md`。
-- **确定性工具链 & 交互式交付控制台**：
-  - `scripts/validate_compilation.py`（新增）：读取适配器 YAML Frontmatter 能力边界，执行本地磁盘路径存在性、时长/分辨率/比例/槽位硬约束、原生音频冲突、JSON 语法与字幕挂载干跑校验；
-  - `scripts/export_handoff.py`（新增）：确定性生成带完整本机绝对路径的 WorkBuddy 分场/全片 Markdown 任务包、Google Flow Web 操作卡与 API 工程清单；
-  - `scripts/export_html.py`（v0.5.0）+ `assets/templates/export/script-compilation.html`：升级为单文件零依赖交互式交付控制台（三视图 Tab 切换、全局本机根路径实时重写、Prompt/路径/API/整场任务书一键复制按钮、XML 标签正确转义、`localStorage` 进度勾选）；
-  - `scripts/build_index.py`（v0.2.0）+ `scripts/inventory.py`：自动校验并生成 `references/compilers/INDEX.md`，新增 `compiler` / `channel` 分类。
-- **管线与文档同步**：更新 `references/pipelines/default.md`、`references/downstream-integration.md`、`references/media/tool-matrix.md`、`CONSTITUTION.md`、`SKILL.md`。
+**Perubahan**:
+- **Dekopling Schema & metadata field (100% kompatibel ke belakang)**:
+  - `assets/schemas/project-state.json` & `metadata/fields.yaml`: `model_compilation.target_model` diubah menjadi string bebas; menambahkan `provider`, `delivery_channel` (`api_bundle` / `studio_runbook` / `agent_handoff`), `adapter_status`, `project_root`, `batch_groups`, penyimpanan multi-target `compilations`; `shots[]` melonggarkan batasan `duration` / `resolution` serta menambahkan `panel_ids`, `shot_intent`, `prompt_mode` (`motion_first` / `full_visual`), `sub_model`, `negative_prompt`, `camera_control`, `ordered_assets`, `execution`, `cost_estimate`; `file_registry` menambahkan pemetaan kredensial jarak jauh multi-platform `remote_refs`. Field lama `arkcli_command` / `estimated_tokens` / `estimated_cost_cny` seluruhnya dipertahankan dengan kompatibilitas pembacaan jalur ganda.
+- **Pemecahan kompiler sesuai kebutuhan (pusat ramping + 7 adaptor + 3 wahana)**:
+  - `references/model-compiler.md` direstrukturisasi menjadi pusat ramping (IR semantik umum + perutean pemilihan model/wahana + pintu masuk validasi deterministik);
+  - `references/compilers/` (menambah 9 file): `_TEMPLATE.md`, `INDEX.md` (dibuat otomatis), `seedance.md` (2.0 & 2.5), `sand-magi2.md` (native `/v2/generations` + `/v1/assets` + endpoint kompatibel Ark), `kling.md` (2.5/3.0/Omni/4.0 + JSON `camera_control`), `alibaba-wan.md` (sub-perutean otomatis I2V/R2V Wan 2.6/2.7+ + label `characterN` + Multi-Shot), `minimax-hailuo.md` (15 tabel gerakan kamera kurung siku resmi + validasi keras 1080P=6 detik + pemisahan S2V), `google-flow-veo.md` (jalur ganda kartu operasi Flow Web + SDK Veo 3.1), `generic-agent.md` (mematenkan aturan teruji WorkBuddy yang mengutamakan gerakan + saluran prioritas);
+  - `references/channels/` (menambah 3 file): `api-bundle.md`, `studio-runbook.md`, `agent-handoff.md`.
+- **Rantai alat deterministik & konsol pengiriman interaktif**:
+  - `scripts/validate_compilation.py` (baru): membaca batas kemampuan Frontmatter YAML adaptor, menjalankan validasi keberadaan path disk lokal, batasan keras durasi/resolusi/rasio/slot, konflik audio native, sintaks JSON, dan dry-run pemasangan subtitle;
+  - `scripts/export_handoff.py` (baru): secara deterministik membuat paket tugas Markdown per adegan/film penuh WorkBuddy dengan path absolut mesin ini yang lengkap, kartu operasi Google Flow Web, dan daftar proyek API;
+  - `scripts/export_html.py` (v0.5.0) + `assets/templates/export/script-compilation.html`: ditingkatkan menjadi konsol pengiriman interaktif satu file tanpa dependensi (peralihan Tab tiga tampilan, penulisan ulang real-time path akar mesin ini global, tombol penyalinan sekali klik Prompt/path/API/surat tugas satu adegan penuh, escape label XML yang benar, centang kemajuan `localStorage`);
+  - `scripts/build_index.py` (v0.2.0) + `scripts/inventory.py`: secara otomatis memvalidasi dan membuat `references/compilers/INDEX.md`, menambahkan kategori `compiler` / `channel`.
+- **Sinkronisasi pipeline dan dokumentasi**: memperbarui `references/pipelines/default.md`, `references/downstream-integration.md`, `references/media/tool-matrix.md`, `CONSTITUTION.md`, `SKILL.md`.
 
-**验证**：CI 三查（`compileall` / `build_index.py --check --deps` / JSON Schema meta-schema + 全部示例校验）+ `SKILL.md` ≤3000 字符检查 + `guangdong-slipper` 真实项目端到端校验与三载体导出 + 多目标（MAGI-2 / MiniMax / Wan / Kling / Google Flow）合成校验用例全通。
+**Validasi**: tiga pemeriksaan CI (`compileall` / `build_index.py --check --deps` / meta-schema JSON Schema + validasi semua contoh) + pemeriksaan `SKILL.md` ≤3000 karakter + validasi ujung ke ujung proyek nyata `guangdong-slipper` dan ekspor tiga wahana + kasus validasi sintesis multi-target (MAGI-2 / MiniMax / Wan / Kling / Google Flow) semuanya lulus.
 
-**迁移**：既有 Seedance 2.0 项目零破坏，可直接运行新 `validate_compilation.py`、`export_html.py --compilation` 与 `export_handoff.py`。
+**Migrasi**: proyek Seedance 2.0 yang sudah ada tanpa kerusakan, dapat langsung menjalankan `validate_compilation.py`, `export_html.py --compilation`, dan `export_handoff.py` yang baru.
 
 ---
 
 ## [0.36.7] — 2026-09-30
 
-### README 版式调整：实测成片前置
+### Penyesuaian tata letak README: hasil teruji didahulukan
 
-**背景**：用户要求将「实测成片」（成片结果）调整到「项目实测」（制作过程截图）之前——成片优先、先看结果。
+**Latar belakang**: Pengguna meminta "Hasil Teruji" (hasil film jadi) disesuaikan sebelum "Pengujian Proyek" (tangkapan layar proses pembuatan)——film jadi diprioritaskan, lihat hasil terlebih dahulu.
 
-**改动**：
-- `README.md` / `README.en.md`：「实测成片 / Rendered Shots」节移至「项目实测 / Project Showcase」节之前；版本行更新
+**Perubahan**:
+- `README.md` / `README.en.md`: bagian "Hasil Teruji / Rendered Shots" dipindahkan ke sebelum bagian "Pengujian Proyek / Project Showcase"; baris versi diperbarui
 
-**影响范围**：2 文件（双 README 节序调整，不含版本矩阵）。
+**Cakupan dampak**: 2 file (penyesuaian urutan bagian kedua README, tidak termasuk matriks versi).
 
-**验证**：节点顺序复核（成片 → 实测 → 工作流）· build_index 0/0 · EOL 0 MIXED · 线上 raw 复核随推送。
+**Validasi**: pemeriksaan ulang urutan simpul (film jadi → pengujian → alur kerja) · build_index 0/0 · EOL 0 MIXED · pemeriksaan ulang raw daring menyertai push.
 
-**迁移**：无。
+**Migrasi**: Tidak ada.
 
 ---
 ## [0.36.6] — 2026-09-30
 
-### 实测成片上架：3 段渲染镜头（GIF 内联循环 + MP4 在线播放）
+### Peluncuran hasil teruji: 3 segmen shot render (loop GIF inline + pemutaran MP4 daring)
 
-**背景**：用户挑选 3 段实测渲染镜头（项目共渲染 13 镜）→ README 新增「实测成片」展示（用户批准：GIF 内联 + 点击看原片方案）。
+**Latar belakang**: Pengguna memilih 3 segmen shot render teruji (proyek total me-render 13 shot) → README menambahkan tampilan "Hasil Teruji" (disetujui pengguna: skema GIF inline + klik untuk melihat film asli).
 
-**改动**：
-- `docs/preview/guangdong-slipper/renders/`（新增）：3 段 MP4 原片直拷不改码（s1/shot_p3 · s2/shot_p5 · s3/shot_p10，共 ≈12MB）；Pages 在线播放（S2/S3 含立体声）
-- `docs/images/renders-0{1,2,3}-*.gif`（新增 3 张）：600px / 10fps / 128 色 GIF 预览（合计 ≈9.7MB，自动循环）
-- `README.md` / `README.en.md`：新增「实测成片 / Rendered Shots」节（GIF 内联 + 点击 → MP4）；版本行更新
-- `.gitignore`：`!docs/**/*.mp4` 例外（`*.mp4` 全局忽略为既有设计）
+**Perubahan**:
+- `docs/preview/guangdong-slipper/renders/` (baru): 3 segmen MP4 film asli disalin langsung tanpa transkode (s1/shot_p3 · s2/shot_p5 · s3/shot_p10, total ≈12MB); pemutaran daring Pages (S2/S3 mengandung stereo)
+- `docs/images/renders-0{1,2,3}-*.gif` (menambah 3 buah): pratinjau GIF 600px / 10fps / 128 warna (total ≈9.7MB, loop otomatis)
+- `README.md` / `README.en.md`: menambahkan bagian "Hasil Teruji / Rendered Shots" (GIF inline + klik → MP4); baris versi diperbarui
+- `.gitignore`: pengecualian `!docs/**/*.mp4` (pengabaian global `*.mp4` adalah desain yang sudah ada)
 
-**影响范围**：12 文件（新增 6 = MP4 ×3 + GIF ×3；修改 6 = 双 README / .gitignore / SKILL / CONSTITUTION / CHANGELOG，不含本条目）。
+**Cakupan dampak**: 12 file (menambah 6 = MP4 ×3 + GIF ×3; mengubah 6 = kedua README / .gitignore / SKILL / CONSTITUTION / CHANGELOG, tidak termasuk entri ini).
 
-**验证**：GIF 目检（抽帧无色带 / 马赛克；抖动克制）· MP4 直拷字节一致 · 线上播放与链接复核（6 链接）· build_index 0/0 · EOL 0 MIXED。
+**Validasi**: pemeriksaan visual GIF (pengambilan frame tanpa pita warna / mosaik; dithering terkendali) · byte salinan langsung MP4 identik · pemutaran daring dan pemeriksaan ulang tautan (6 tautan) · build_index 0/0 · EOL 0 MIXED.
 
-**迁移**：无。
+**Migrasi**: Tidak ada.
 
 ---
 ## [0.36.5] — 2026-09-30
 
-### 拉片表上架：Phase 1 拆解页在线预览 + README 06 升级可点击
+### Peluncuran tabel bedah film: pratinjau daring halaman pembedahan Phase 1 + README 06 ditingkatkan dapat diklik
 
-**背景**：Phase 1 拉片分析同样产出了完整 HTML（`shotlist_v1.html`）——按 01–04 同款「图 = 页面截屏 + 点击打开完整页」待遇上架（用户拍板：方案 A）。
+**Latar belakang**: Analisis bedah film Phase 1 juga menghasilkan HTML lengkap (`shotlist_v1.html`)——diluncurkan dengan perlakuan yang sama seperti 01–04 "gambar = tangkapan layar halaman + klik untuk membuka halaman lengkap" (keputusan pengguna: skema A).
 
-**改动**：
-- `docs/preview/guangdong-slipper/reference/`（新增预览包）：`shotlist_v1.html` + 80 帧（按页面引用精确打包，2.97MB）；自包含、无外部依赖
-- `docs/images/gallery-06-reference-deconstruction.jpg`：画廊 06 图更换为拉片表截图（1239×1495；标题 + 拆解说明 + 完整第 1 节）
-- `README.md` / `README.en.md`：06 行改为「图 → 链接拉片表完整页」（与 01–04 同款）；引言改「点击 01–04、06」；版本行更新
+**Perubahan**:
+- `docs/preview/guangdong-slipper/reference/` (paket pratinjau baru): `shotlist_v1.html` + 80 frame (dikemas secara presisi menurut referensi halaman, 2.97MB); mandiri, tanpa dependensi eksternal
+- `docs/images/gallery-06-reference-deconstruction.jpg`: gambar galeri 06 diganti menjadi tangkapan layar tabel bedah film (1239×1495; judul + penjelasan pembedahan + bagian 1 lengkap)
+- `README.md` / `README.en.md`: baris 06 diubah menjadi "gambar → tautan halaman lengkap tabel bedah film" (sama seperti 01–04); pengantar diubah menjadi "klik 01–04, 06"; baris versi diperbarui
 
-**影响范围**：87 文件（新增 81 = reference 预览包；修改 6 = 双 README / 06 图替换 / SKILL / CONSTITUTION / CHANGELOG，不含本条目）。
+**Cakupan dampak**: 87 file (menambah 81 = paket pratinjau reference; mengubah 6 = kedua README / penggantian gambar 06 / SKILL / CONSTITUTION / CHANGELOG, tidak termasuk entri ini).
 
-**验证**：拉片表预览包本地渲染 80/80 全载零损坏 · 隐私扫描 clean（html 无本机路径）· build_index 0 errors / 0 dead links · EOL 0 MIXED · Pages 链接随推送复核（shotlist + gallery-06）。
+**Validasi**: paket pratinjau tabel bedah film render lokal 80/80 termuat penuh tanpa kerusakan · pemindaian privasi clean (html tanpa path mesin ini) · build_index 0 errors / 0 dead links · EOL 0 MIXED · tautan Pages diperiksa ulang menyertai push (shotlist + gallery-06).
 
-**迁移**：无。
+**Migrasi**: Tidak ada.
 
 ---
 ## [0.36.4] — 2026-09-30
 
-### 项目实测画廊：README 实拍截图（单列）+ GitHub Pages 在线预览
+### Galeri pengujian proyek: tangkapan layar nyata README (satu kolom) + pratinjau daring GitHub Pages
 
-**背景**：一次完整实测（guangdong-slipper《把广东省拖拍成奢侈品大片》90s 棚拍广告全链路）后画廊解冻——用户拍板（①6 图 ②单列布局 ③B 方案最完整在线预览）；README 从纯文字升级为实拍画廊 + 可点开的完整成品页。
+**Latar belakang**: Setelah satu pengujian lengkap (guangdong-slipper "Memfilmkan Sandal Guangdong Menjadi Film Iklan Barang Mewah" rantai penuh iklan studio 90 detik) galeri dicairkan——keputusan pengguna (①6 gambar ②tata letak satu kolom ③skema B pratinjau daring paling lengkap); README ditingkatkan dari teks murni menjadi galeri nyata + halaman produk lengkap yang dapat dibuka dengan klik.
 
-**改动**：
-- `docs/images/`（新增 6 张实拍截图 · 1185px 宽）：分镜总览 / 分镜中段 / 编译预览（S01 展开态）/ 文学剧本（标题页+场景1）/ 成片封面（竖+横合成）/ 参考视频拆解（拉片帧阵列）
-- `docs/preview/guangdong-slipper/`（新增自包含在线预览包）：分镜页 + 编译预览（原生 details 手风琴）+ 文学剧本 + 24 张压缩帧（1200px / q5）+ 参考海报；HTML 副本引用改写（.png→.jpg）
-- `README.md` / `README.en.md`：新增「项目实测」单列画廊节（6 图 + 图注 + 01–04 点击在线预览）+ 目录树登记 docs/ 行 + 版本行更新
-- `.nojekyll`（新增）：Pages 静态直出（跳过 Jekyll 对 md 的渲染处理）
-- `.gitignore`：docs/ 图片白名单例外（`!docs/**/*.png` / `!docs/**/*.jpg`，沿既有 assets/examples / cases/assets 例外惯例）
-- `CONSTITUTION.md`：目录树登记 docs/ + 版本尾注 v0.36.4
+**Perubahan**:
+- `docs/images/` (menambah 6 tangkapan layar nyata · lebar 1185px): ikhtisar storyboard / bagian tengah storyboard / pratinjau kompilasi (keadaan S01 terbuka) / naskah sastra (halaman judul+adegan 1) / sampul film jadi (gabungan vertikal+horizontal) / pembedahan video referensi (susunan frame bedah film)
+- `docs/preview/guangdong-slipper/` (menambah paket pratinjau daring mandiri): halaman storyboard + pratinjau kompilasi (akordeon details native) + naskah sastra + 24 frame terkompresi (1200px / q5) + poster referensi; penulisan ulang referensi salinan HTML (.png→.jpg)
+- `README.md` / `README.en.md`: menambahkan bagian galeri satu kolom "Pengujian Proyek" (6 gambar + keterangan gambar + 01–04 klik pratinjau daring) + pendaftaran baris docs/ di pohon direktori + pembaruan baris versi
+- `.nojekyll` (baru): keluaran statis langsung Pages (melewati pemrosesan render md oleh Jekyll)
+- `.gitignore`: pengecualian daftar putih gambar docs/ (`!docs/**/*.png` / `!docs/**/*.jpg`, mengikuti konvensi pengecualian assets/examples / cases/assets yang sudah ada)
+- `CONSTITUTION.md`: pendaftaran docs/ di pohon direktori + catatan akhir versi v0.36.4
 
-**影响范围**：41 文件（新增 35 = docs 34 + .nojekyll；修改 6 = 双 README / CONSTITUTION / SKILL / CHANGELOG / .gitignore，不含本条目）。
+**Cakupan dampak**: 41 file (menambah 35 = docs 34 + .nojekyll; mengubah 6 = kedua README / CONSTITUTION / SKILL / CHANGELOG / .gitignore, tidak termasuk entri ini).
 
-**验证**：预览包本地渲染实测（分镜 19/19 · 编译预览 51/51 图全载零损坏 · accordion 19 组正常）· 隐私扫描（三个 HTML 无本机路径）· build_index 0 errors / 0 dead links · EOL 0 MIXED · Pages 随推送启用并复核链接。
+**Validasi**: pengujian nyata render lokal paket pratinjau (storyboard 19/19 · pratinjau kompilasi 51/51 gambar termuat penuh tanpa kerusakan · accordion 19 grup normal) · pemindaian privasi (tiga HTML tanpa path mesin ini) · build_index 0 errors / 0 dead links · EOL 0 MIXED · Pages diaktifkan menyertai push dan tautan diperiksa ulang.
 
-**迁移**：无。
+**Migrasi**: Tidak ada.
 
 ---
 ## [0.36.3] — 2026-09-29
 
-### 仓库质量门：GitHub Actions CI（语法 / 索引 / 契约）
+### Gerbang kualitas repositori: GitHub Actions CI (sintaks / indeks / kontrak)
 
-**背景**：公开仓库质量门补全（用户 2026-09-29 批准，包 3）—— 此前检查依赖本地会话手动执行；CI 上线后每次 push / PR 自动验证。
+**Latar belakang**: Pelengkapan gerbang kualitas repositori publik (disetujui pengguna 2026-09-29, paket 3)—— sebelumnya pemeriksaan bergantung pada eksekusi manual sesi lokal; setelah CI daring, setiap push / PR divalidasi otomatis.
 
-**改动**：
-- `.github/workflows/quality-gate.yml`（新增）：Python 3.11 —— ① 全脚本语法检查（compileall）② build_index --check --deps（死链门禁）③ 示例项目 × schema 契约校验（Draft 2020-12 含 meta-schema 自检；依赖 pyyaml + jsonschema）
-- `README.md` / `README.en.md`：目录树登记 CI 行
-- `CONSTITUTION.md`：目录树登记 .github/workflows/ + 版本尾注
+**Perubahan**:
+- `.github/workflows/quality-gate.yml` (baru): Python 3.11 —— ① pemeriksaan sintaks semua skrip (compileall) ② build_index --check --deps (gerbang tautan mati) ③ validasi kontrak proyek contoh × schema (Draft 2020-12 termasuk pemeriksaan mandiri meta-schema; dependensi pyyaml + jsonschema)
+- `README.md` / `README.en.md`: pendaftaran baris CI di pohon direktori
+- `CONSTITUTION.md`: pendaftaran .github/workflows/ di pohon direktori + catatan akhir versi
 
-**影响范围**：4 文件（3 改 + 1 新增，不含本条目与版本矩阵）。
+**Cakupan dampak**: 4 file (3 diubah + 1 baru, tidak termasuk entri ini dan matriks versi).
 
-**验证**：本地 dry-run 三步骤全过（compileall ✓ / build_index 0 errors 0 dead links ✓ / 契约 2 示例 0 errors + meta-schema OK ✓）· YAML 解析 ✓ · CI 首跑经 gh run 复核 ✓
+**Validasi**: dry-run lokal tiga langkah semuanya lulus (compileall ✓ / build_index 0 errors 0 dead links ✓ / kontrak 2 contoh 0 errors + meta-schema OK ✓) · parsing YAML ✓ · run pertama CI diperiksa ulang melalui gh run ✓
 
-**迁移**：无（纯基础设施新增）。
+**Migrasi**: Tidak ada (murni penambahan infrastruktur).
 
 ---
 ## [0.36.2] — 2026-09-29
 
-### 仓库门面收口：README 中英双语重写 + MIT LICENSE + 仓库描述更新
+### Penutupan tampilan repositori: penulisan ulang README dwibahasa Mandarin-Inggris + MIT LICENSE + pembaruan deskripsi repositori
 
-**背景**：公开仓库门面刷新（用户 2026-09-29 批准——画廊另批、About 采用调整版文案）。README 冻结于 v0.8.1（54 文件 / 16 案例 / 7 阶段旧口径 + registry.yaml 幽灵）；仓库无 LICENSE（GitHub 判定 NULL）与英文版；仓库描述为旧格式（非家庭惯例「中文｜English」）。
+**Latar belakang**: Penyegaran tampilan repositori publik (disetujui pengguna 2026-09-29——galeri batch terpisah, About menggunakan naskah versi penyesuaian). README membeku pada v0.8.1 (standar lama 54 file / 16 kasus / 7 fase + hantu registry.yaml); repositori tanpa LICENSE (GitHub menilai NULL) dan versi bahasa Inggris; deskripsi repositori berformat lama (bukan konvensi keluarga "Mandarin｜English").
 
-**改动**：
-- `README.md`：全量重写（13 节骨架）——38 案例 / 6 角色 / 8+1 阶段 / 4 导出格式口径更新；通用 Agent Skills 定位（适配任何 AI Agent，Hermes 仅示例）；新增产出 / 门禁 / 开发自检 / 致谢 / 许可证节
-- `README.en.md`（新增）：同结构英文版 + 语言互链
-- `LICENSE`（新增）：MIT © 2026 Jiang Yong Luo
-- `CONSTITUTION.md`：目录树登记 README.en.md / LICENSE 两行 + 版本尾注
-- GitHub About：description 更新（调整版中文｜English 文案）
+**Perubahan**:
+- `README.md`: penulisan ulang menyeluruh (kerangka 13 bagian)——pembaruan standar 38 kasus / 6 peran / 8+1 fase / 4 format ekspor; penempatan Agent Skills umum (beradaptasi dengan AI Agent apa pun, Hermes hanya contoh); menambahkan bagian keluaran / gerbang / pemeriksaan mandiri pengembangan / ucapan terima kasih / lisensi
+- `README.en.md` (baru): versi bahasa Inggris struktur sama + tautan bahasa timbal balik
+- `LICENSE` (baru): MIT © 2026 Jiang Yong Luo
+- `CONSTITUTION.md`: pendaftaran dua baris README.en.md / LICENSE di pohon direktori + catatan akhir versi
+- GitHub About: pembaruan description (naskah Mandarin｜English versi penyesuaian)
 
-**影响范围**：5 文件（README 重写 + README.en 新增 + LICENSE 新增 + CONSTITUTION + 版本矩阵）。
+**Cakupan dampak**: 5 file (penulisan ulang README + penambahan README.en + penambahan LICENSE + CONSTITUTION + matriks versi).
 
-**验证**：互链双向核 ✓ · 相对链接死链核 ✓ · git grep MIT 核（无第三处）✓ · EOL 保持 ✓ · build_index --check --deps 0/0 ✓ · gh description 读回 ✓
+**Validasi**: pemeriksaan tautan timbal balik dua arah ✓ · pemeriksaan tautan mati tautan relatif ✓ · pemeriksaan git grep MIT (tidak ada tempat ketiga) ✓ · EOL dipertahankan ✓ · build_index --check --deps 0/0 ✓ · description gh dibaca kembali ✓
 
-**迁移**：无（纯文档层；脚本 / schema / 管线零改动）。
+**Migrasi**: Tidak ada (murni lapisan dokumentasi; skrip / schema / pipeline tanpa perubahan).
 
 ---
 ## [0.36.1] — 2026-09-29
 
-### 债务清偿 D2：validate_state 字幕绑定软检查（B-3 缓解第三腿补齐）
+### Pelunasan utang D2: pemeriksaan lunak pengikatan subtitle validate_state (pelengkap kaki ketiga mitigasi B-3)
 
-**背景**：F 轮债务扫描新发现——评估报告 §2.3 B-3（挂载孤儿）三条缓解中「validate_state 软检查」未实现（F2 批次未动 validate_state.py）。裁定 D2:a——补齐：镜像 check_first_frame_registry 模式，Phase 7 非阻塞软检查。
+**Latar belakang**: Temuan baru pemindaian utang putaran F——tiga mitigasi laporan evaluasi §2.3 B-3 (yatim pemasangan) di antaranya "pemeriksaan lunak validate_state" belum diimplementasikan (batch F2 tidak menyentuh validate_state.py). Keputusan D2:a——melengkapi: mencerminkan pola check_first_frame_registry, pemeriksaan lunak tidak memblokir Phase 7.
 
-**改动**：
-- `scripts/validate_state.py`：新增 `check_subtitle_bindings`（Phase 7 软检查——① panel_id 悬挂（无对应 storyboard panel）→ 警告；② 无 panel_id 未绑定条目计数 → 警告；均非阻塞）+ 接入 `validate()` 第 8 项
+**Perubahan**:
+- `scripts/validate_state.py`: menambahkan `check_subtitle_bindings` (pemeriksaan lunak Phase 7——① panel_id menggantung (tanpa panel storyboard yang sesuai) → peringatan; ② penghitungan entri belum terikat tanpa panel_id → peringatan; keduanya tidak memblokir) +menghubungkannya ke `validate()` item ke-8
 
-**影响范围**：1 文件 +48/−0 行（不含本条目与版本矩阵）。
+**Cakupan dampak**: 1 file +48/−0 baris (tidak termasuk entri ini dan matriks versi).
 
-**验证**：单测 6 例（空 / 无字幕 / 悬挂 / 未绑定 / 正常 / 混合）全 PASS + 内容断言 ✓ · 双项目 phase 2–7 回归与基线一致（wes-cat P7 保持 1 条既有警告、guangzhou 0，字幕检查零新警告）✓ · 注入副本（绑定存在）零新警告 ✓ · py_compile ✓ · build_index --check --deps 0/0 ✓ · EOL 保持（LF）✓
+**Validasi**: uji unit 6 kasus (kosong / tanpa subtitle / menggantung / belum terikat / normal / campuran) semuanya PASS + asersi isi ✓ · regresi dua proyek phase 2–7 konsisten dengan baseline (wes-cat P7 mempertahankan 1 peringatan yang sudah ada, guangzhou 0, pemeriksaan subtitle nol peringatan baru) ✓ · salinan injeksi (pengikatan ada) nol peringatan baru ✓ · py_compile ✓ · build_index --check --deps 0/0 ✓ · EOL dipertahankan (LF) ✓
 
-**迁移**：无破坏性变更（纯新增软检查；无字幕项目行为不变）。
+**Migrasi**: Tidak ada perubahan yang merusak (murni penambahan pemeriksaan lunak; perilaku proyek tanpa subtitle tidak berubah).
 
 ---
 
 ## [0.36.0] — 2026-09-29
 
-### 债务清偿 D1：示例数据 × schema 枚举对齐 — storyboard[].layout additive 扩展（扫描驱动）
+### Pelunasan utang D1: penyelarasan data contoh × enum schema — perluasan additive storyboard[].layout (didorong pemindaian)
 
-**背景**：F 轮债务扫描（b01acf6..3ed32cc 区间 + 全仓）新发现——`assets/examples/` 两个示例项目各 4 处 `storyboard[].layout` 使用 `extreme-wide` / `extreme-close-up` / `medium-close-up`，超出最小枚举（wide / close-up / medium / detail / establishing）；此前校验口径（双项目）未覆盖示例。裁定 D1:a——按实测值 additive 扩展枚举（示例教学产物不动）。
+**Latar belakang**: Temuan baru pemindaian utang putaran F (interval b01acf6..3ed32cc + seluruh repositori)——dua proyek contoh `assets/examples/` masing-masing 4 tempat `storyboard[].layout` menggunakan `extreme-wide` / `extreme-close-up` / `medium-close-up`, melampaui enum minimal (wide / close-up / medium / detail / establishing); standar validasi sebelumnya (dua proyek) belum mencakup contoh. Keputusan D1:a——memperluas enum secara additive menurut nilai teruji (produk pengajaran contoh tidak disentuh).
 
-**改动**：
-- `assets/schemas/project-state.json`：`storyboard[].layout` enum additive +3 值（extreme-wide / extreme-close-up / medium-close-up）+ description 注记（生成门禁仅依赖 wide / establishing）
+**Perubahan**:
+- `assets/schemas/project-state.json`: enum `storyboard[].layout` additive +3 nilai (extreme-wide / extreme-close-up / medium-close-up) + catatan description (gerbang pembuatan hanya bergantung pada wide / establishing)
 
-**影响范围**：1 文件 +1/−1 行（不含本条目与版本矩阵）。
+**Cakupan dampak**: 1 file +1/−1 baris (tidak termasuk entri ini dan matriks versi).
 
-**验证**：meta-schema (Draft 2020-12) ✓ · jsonschema 四口径——wes-cat 0/0 · guangzhou 0/0（保持）· sci-fi-short 4→0 · studio-ad-full 4→0（仅修复项、零新增）✓ · build_index --check --deps 0/0 ✓ · EOL 保持（LF）✓
+**Validasi**: meta-schema (Draft 2020-12) ✓ · jsonschema empat standar——wes-cat 0/0 · guangzhou 0/0 (dipertahankan) · sci-fi-short 4→0 · studio-ad-full 4→0 (hanya item perbaikan, nol penambahan) ✓ · build_index --check --deps 0/0 ✓ · EOL dipertahankan (LF) ✓
 
-**迁移**：无 —— 枚举放宽（additive），既有数据零影响。
+**Migrasi**: Tidak ada —— pelonggaran enum (additive), data yang sudah ada nol dampak.
 
 ---
 
 ## [0.35.1] — 2026-09-29
 
-### F3.1：音频适配参数回填 — 官方文档核实（需求 C 续）
+### F3.1: Pengisian kembali parameter adaptasi audio — verifikasi dokumentasi resmi (kelanjutan kebutuhan C)
 
-**背景**：v0.35.0 交付时两处适配章节为「📄 拟制」；用户提供官方文档链接（MiniMax 音乐生成 / 火山 DoubaoVoice 音频生成 HTTP）→ 按文档回填参数。未实测（专项试跑后升级 ✅）。
+**Latar belakang**: Saat pengiriman v0.35.0 dua bagian adaptasi berstatus "📄 rancangan"; pengguna menyediakan tautan dokumentasi resmi (pembuatan musik MiniMax / pembuatan audio HTTP Volcano DoubaoVoice) → mengisi kembali parameter menurut dokumentasi. Belum diuji nyata (ditingkatkan menjadi ✅ setelah uji coba khusus).
 
-**改动**：
-- **audio-gen-routing.md**：
-  - §适配：MiniMax Music 3.0——端点 `POST https://api.minimax.cn/v1/music_generation`、`music-3.0` 模型族（Token Plan / 付费，RPM 120）、`prompt`（≤2000）/ `lyrics`（结构标签；非纯音乐必填 ≤3500）/ `is_instrumental` / `lyrics_optimizer` / `audio_setting`（44100 · 256000 · mp3）/ `output_format`（hex / url 24h）参数表 + 官方调用示例；**收录可用性公告**（2026-08-20 起付费接口不对新用户开放、免费接口停止——替代：MiniMax Audio 产品 / 开源模型 `MiniMax-Music3`（HF / ModelScope））
-  - §适配：配音（TTS）——火山 DoubaoVoice 音频生成：端点 `POST https://openspeech.bytedance.com/api/v3/tts/create`、`X-Api-Key` 鉴权、`seed-audio-1.0`（16 语种 + 时间轴控制）、`text_prompt` 三模式（纯文本 / 参考音频 `@音频N`≤3 / 参考图片≤1）、`audio_config`（format / sample_rate / speech_rate / loudness_rate / pitch_rate / `enable_subtitle` 词级时间戳）、单次 ≤120s、水印与内容制作信息字段 + 与 `sound.narration` 映射建议（专项细化）
-  - §音频路线选择：新增「音乐可用性提示」段
-- **downstream-integration.md**：MiniMax / 火山方舟两行更新（含可用性警示与开源替代）
+**Perubahan**:
+- **audio-gen-routing.md**:
+  - §Adaptasi: MiniMax Music 3.0——endpoint `POST https://api.minimax.cn/v1/music_generation`, keluarga model `music-3.0` (Token Plan / berbayar, RPM 120), tabel parameter `prompt` (≤2000) / `lyrics` (label struktur; wajib untuk non-musik murni ≤3500) / `is_instrumental` / `lyrics_optimizer` / `audio_setting` (44100 · 256000 · mp3) / `output_format` (hex / url 24 jam) + contoh pemanggilan resmi; **memuat pengumuman ketersediaan** (sejak 2026-08-20 antarmuka berbayar tidak dibuka untuk pengguna baru, antarmuka gratis dihentikan——alternatif: produk MiniMax Audio / model sumber terbuka `MiniMax-Music3` (HF / ModelScope))
+  - §Adaptasi: sulih suara (TTS)——pembuatan audio Volcano DoubaoVoice: endpoint `POST https://openspeech.bytedance.com/api/v3/tts/create`, autentikasi `X-Api-Key`, `seed-audio-1.0` (16 bahasa + kontrol garis waktu), tiga mode `text_prompt` (teks murni / audio referensi `@AudioN`≤3 / gambar referensi≤1), `audio_config` (format / sample_rate / speech_rate / loudness_rate / pitch_rate / cap waktu tingkat kata `enable_subtitle`), sekali ≤120 detik, field watermark dan informasi pembuatan konten + saran pemetaan dengan `sound.narration` (perincian khusus)
+  - §Pemilihan rute audio: menambahkan paragraf "Petunjuk ketersediaan musik"
+- **downstream-integration.md**: pembaruan dua baris MiniMax / Volcano Ark (termasuk peringatan ketersediaan dan alternatif sumber terbuka)
 
-**影响范围**：2 文件 +版本矩阵。
+**Cakupan dampak**: 2 file + matriks versi.
 
-**验证**：官方文档双源抓取成功（r.jina.ai 渲染通道，MiniMax 8.1KB / 火山 7.8KB）✓ · EOL 保持 ✓ · build_index 0/0 ✓
+**Validasi**: pengambilan dua sumber dokumentasi resmi berhasil (saluran render r.jina.ai, MiniMax 8.1KB / Volcano 7.8KB) ✓ · EOL dipertahankan ✓ · build_index 0/0 ✓
 
-**迁移**：无（文档内容更新，无 schema / 管线变更）。
+**Migrasi**: Tidak ada (pembaruan isi dokumentasi, tanpa perubahan schema / pipeline).
 
 ---
 
 ## [0.35.0] — 2026-09-29
 
-### 批次 F3：视频配乐与配音 — 可选路线 + 解耦（需求 C）
+### Batch F3: Musik latar dan sulih suara video — rute opsional + dekopling (kebutuhan C)
 
-**背景**：三项新需求裁定 C 组——路线询问 Phase 5 末尾（C1）；音轨文件 registry + 清单 audio_gen（C2）；新建 audio-gen-routing.md（C3）；执行边界＝仅编译指令 + 编译后询问引导；音乐首批适配 MiniMax Music 3.0；配音规划火山方舟·暂不测试（C4）；sound.narration 对象化（C5）；询问规则镜像 + 商用授权行（C6）；sound 命名漂移随批修正（D1）。
+**Latar belakang**: Keputusan tiga kebutuhan baru grup C——pertanyaan rute di akhir Phase 5 (C1); registry file trek audio + daftar audio_gen (C2); membuat baru audio-gen-routing.md (C3); batas eksekusi = hanya instruksi kompilasi + panduan pertanyaan setelah kompilasi; musik batch pertama beradaptasi dengan MiniMax Music 3.0; sulih suara direncanakan Volcano Ark·belum diuji sementara (C4); pengobjekan sound.narration (C5); pencerminan aturan pertanyaan + baris lisensi komersial (C6); pergeseran penamaan sound diperbaiki menyertai batch (D1).
 
-**改动**：
-- **新增 `references/audio-gen-routing.md`**：§音频路线选择（R1 native / R2 external / R3 none / R4 mixed）+ §未适配模型处理 + §音轨登记规则 + §适配：MiniMax Music 3.0（📄 拟制·待专项）+ §适配：配音（火山方舟规划）+ 商用授权提示
-- schema：顶层 `audio_gen`（route / music{target_model, brief, segments} / voice{target_tool, params, lines} / sfx{sources} / _meta）；`sound.narration` 对象（8 参数）；`file_registry.asset.asset_type` 枚举 + `audio`
-- fields.yaml：audio_gen ×4 + sound.narration + sound 3 条补注册（music_refs / narration_language / silence_usage）+ file_registry.asset 描述更新
-- default.md：Phase 5 产出行命名修正 + 步骤 3b（音频路线询问）；Phase 7.5 输入/产出 + 步骤 4h + 步骤 7b（音频模型引导）
-- sound-designer.md：产出位置命名修正 + sfx_notes + 旁白模板对象化注记 + 音频生成 brief 能力
-- tool-matrix.md / CONSTITUTION（目录树 + 数据流框线）：命名漂移修正 + audio-gen-routing 入树
-- reference-image-over-text.md：资产协议表 + 音频资产行
-- model-compiler.md：输入表 + §音频编译（分支 + 对轨纪律）
-- validate_state.py：资产检查支持 `audio` 类型/前缀
-- script-storyboard.html + export_html.py：声音设计区（music / refs / narration / silence / sfx / 路线；无声音项目自动隐藏）
+**Perubahan**:
+- **Menambahkan `references/audio-gen-routing.md`**: §Pemilihan rute audio (R1 native / R2 external / R3 none / R4 mixed) + §Penanganan model yang belum beradaptasi + §Aturan pendaftaran trek audio + §Adaptasi: MiniMax Music 3.0 (📄 rancangan·menunggu khusus) + §Adaptasi: sulih suara (rencana Volcano Ark) + petunjuk lisensi komersial
+- schema: tingkat atas `audio_gen` (route / music{target_model, brief, segments} / voice{target_tool, params, lines} / sfx{sources} / _meta); objek `sound.narration` (8 parameter); enum `file_registry.asset.asset_type` + `audio`
+- fields.yaml: audio_gen ×4 + sound.narration + pendaftaran tambahan 3 item sound (music_refs / narration_language / silence_usage) + pembaruan deskripsi file_registry.asset
+- default.md: perbaikan penamaan baris keluaran Phase 5 + langkah 3b (pertanyaan rute audio); masukan/keluaran Phase 7.5 + langkah 4h + langkah 7b (panduan model audio)
+- sound-designer.md: perbaikan penamaan posisi keluaran + sfx_notes + catatan pengobjekan template narasi + kemampuan brief pembuatan audio
+- tool-matrix.md / CONSTITUTION (pohon direktori + garis bingkai aliran data): perbaikan pergeseran penamaan + audio-gen-routing masuk pohon
+- reference-image-over-text.md: tabel protokol aset + baris aset audio
+- model-compiler.md: tabel masukan + §Kompilasi audio (percabangan + disiplin penyelarasan trek)
+- validate_state.py: pemeriksaan aset mendukung tipe/prefiks `audio`
+- script-storyboard.html + export_html.py: area desain suara (music / refs / narration / silence / sfx / rute; proyek tanpa suara disembunyikan otomatis)
 
-**影响范围**：13 文件（12 改 + 1 新增）+317/−15（不含本条目与版本矩阵）。
+**Cakupan dampak**: 13 file (12 diubah + 1 baru) +317/−15 (tidak termasuk entri ini dan matriks versi).
 
-**验证**：meta-schema ✓ · 双项目 0/0 ✓ · fields 79 路径解析（余 1 设计性）✓ · EOL 0 MIXED ✓ · py_compile ×2 ✓ · 资产检查 audio 单元 1/1 ✓ · **渲染冒烟**（有/无声音双态：声音区正确显隐、0 占位符泄漏）✓ · build_index 0/0 ✓
+**Validasi**: meta-schema ✓ · dua proyek 0/0 ✓ · parsing 79 path fields (sisa 1 bersifat desain) ✓ · EOL 0 MIXED ✓ · py_compile ×2 ✓ · unit pemeriksaan aset audio 1/1 ✓ · **smoke render** (dua keadaan ada/tanpa suara: area suara tampil-sembunyi dengan benar, 0 kebocoran placeholder) ✓ · build_index 0/0 ✓
 
-**迁移**：无破坏性变更（全 additive）；声音文档命名对齐实现（旧文档名 sfx_map / silence_strategy / reference_tracks 废止——测试项目旧数据不迁移，随 deprecated 双轨）。
+**Migrasi**: Tidak ada perubahan yang merusak (semuanya additive); penamaan dokumen suara diselaraskan dengan implementasi (nama dokumen lama sfx_map / silence_strategy / reference_tracks dihapus——data lama proyek uji tidak dimigrasi, mengikuti jalur ganda deprecated).
 
 ---
 
 ## [0.34.0] — 2026-09-29
 
-### 批次 F2：视频字幕文案 — 解耦层 + 故事板联动（需求 B）
+### Batch F2: Naskah subtitle video — lapisan dekopling + keterkaitan storyboard (kebutuhan B)
 
-**背景**：三项新需求裁定 B 组——顶层 `subtitles[]` 解耦（B1）；下游交付＝编译 spec + 展示（B2，SRT 后续可选）；panel 为主挂载 + scene 兼容（B3）；属性最小集 serif/sans · bottom/top/center · zh/en/bilingual（B4）；文案来源 dialogue 派生默认 + design/narration 可选 + 审核纳入（B5）。
+**Latar belakang**: Keputusan tiga kebutuhan baru grup B——dekopling tingkat atas `subtitles[]` (B1); pengiriman hilir = spec kompilasi + tampilan (B2, SRT opsional berikutnya); panel sebagai pemasangan utama + kompatibilitas scene (B3); set minimal atribut serif/sans · bottom/top/center · zh/en/bilingual (B4); sumber naskah turunan dialogue sebagai default + design/narration opsional + dimasukkan ke peninjauan (B5).
 
-**改动**：
-- schema：新增顶层 `subtitles[]`（optional）——subtitle_id / panel_id（主挂载）/ scene_id / text_zh / text_en / language_mode / font_family / position / source / timing_note / speaker；`model_compilation.subtitles[]`（字幕合成 spec：名义时间轴 + 样式 + style_note）
-- fields.yaml：注册 `subtitles` + `model_compilation.subtitles`（version_added 0.34.0）
-- default.md：Phase 4 产出行 + 步骤 1b（Writer 派生/手写字幕）+ 审核字幕检查；Phase 6 输入/产出行 + 步骤 2b（panel 绑定）；Phase 7 确认门禁文案含字幕；Phase 7.5 输入/产出 + 步骤 4g + 步骤 8 核对
-- script-storyboard.html + export_html.py：卡片新增 `_subtitles` 字幕行（`build_subtitle_line`：文本 / 语言·字体族·位置；未绑定条目跳过）
-- script-compilation.html：shot 卡片新增「字幕（烧录 spec）」块
-- model-compiler.md：新增 §字幕合成 spec（纪律：**字幕不进 video prompt**；挂载孤儿警告；SRT 后续可选）
-- verification-checklist.md：字幕三项检查（悬挂 / dialogue 一致性 / 双语匹配）
+**Perubahan**:
+- schema: menambahkan tingkat atas `subtitles[]` (optional)——subtitle_id / panel_id (pemasangan utama) / scene_id / text_zh / text_en / language_mode / font_family / position / source / timing_note / speaker; `model_compilation.subtitles[]` (spec penggabungan subtitle: garis waktu nominal + gaya + style_note)
+- fields.yaml: mendaftarkan `subtitles` + `model_compilation.subtitles` (version_added 0.34.0)
+- default.md: baris keluaran Phase 4 + langkah 1b (Writer menurunkan/menulis manual subtitle) + pemeriksaan subtitle peninjauan; baris masukan/keluaran Phase 6 + langkah 2b (pengikatan panel); naskah gerbang konfirmasi Phase 7 mencakup subtitle; masukan/keluaran Phase 7.5 + langkah 4g + pemeriksaan langkah 8
+- script-storyboard.html + export_html.py: kartu menambahkan baris subtitle `_subtitles` (`build_subtitle_line`: teks / bahasa·keluarga font·posisi; entri belum terikat dilewati)
+- script-compilation.html: kartu shot menambahkan blok "Subtitle (spec burn-in)"
+- model-compiler.md: menambahkan §Spec penggabungan subtitle (disiplin: **subtitle tidak masuk video prompt**; peringatan yatim pemasangan; SRT opsional berikutnya)
+- verification-checklist.md: tiga pemeriksaan subtitle (menggantung / konsistensi dialogue / pencocokan dwibahasa)
 
-**影响范围**：8 文件 +161/−11（不含本条目与版本矩阵）。
+**Cakupan dampak**: 8 file +161/−11 (tidak termasuk entri ini dan matriks versi).
 
-**验证**：meta-schema ✓ · 双项目 0/0 ✓ · fields 71 路径解析（余 1 设计性）✓ · EOL 0 MIXED ✓ · py_compile ✓ · **渲染冒烟**（注入测试字幕：故事板卡片 + 编译预览块渲染正确、未绑定条目跳过）✓ · build_index 0/0 ✓
+**Validasi**: meta-schema ✓ · dua proyek 0/0 ✓ · parsing 71 path fields (sisa 1 bersifat desain) ✓ · EOL 0 MIXED ✓ · py_compile ✓ · **smoke render** (injeksi subtitle uji: kartu storyboard + blok pratinjau kompilasi ter-render dengan benar, entri belum terikat dilewati) ✓ · build_index 0/0 ✓
 
-**迁移**：无破坏性变更（全 additive；无字幕项目行为不变）。
+**Migrasi**: Tidak ada perubahan yang merusak (semuanya additive; perilaku proyek tanpa subtitle tidak berubah).
 
 ---
 
 ## [0.33.0] — 2026-09-29
 
-### 批次 F1：参考图/生图产物资产化（需求 A）
+### Batch F1: Pengasetan produk gambar referensi/pembuatan gambar (kebutuhan A)
 
-**背景**：三项新需求评估 18 项决策点全部获裁定（2026-09-29）；F1 = 需求 A「参考图与分镜生图资产化管理」——asset_type 分开枚举（character / product / key_shot / prop（预留））+ 资产生成门禁 + char_ / prod_ / shot_ / prop_ 命名。
+**Latar belakang**: 18 titik keputusan evaluasi tiga kebutuhan baru seluruhnya memperoleh keputusan (2026-09-29); F1 = kebutuhan A "manajemen pengasetan gambar referensi dan pembuatan gambar storyboard"——enum asset_type terpisah (character / product / key_shot / prop (cadangan)) + gerbang pembuatan aset + penamaan char_ / prod_ / shot_ / prop_.
 
-**改动**：
-- schema：`file_registry` 条目新增 `asset` 三键（全 optional additive）——`asset_type`（character 关键人物形象 / product 产品主体 / key_shot 关键分镜（含场景和道具）/ prop 关键道具（预留）；分开枚举、可扩展）、`asset_id`（char_ / prod_ / shot_ / prop_ 前缀）、`is_canonical`（代表图标记，每资产至多 1；角色优先级：用户原照 > 生成图）
-- fields.yaml：注册 `file_registry.asset`（version_added 0.33.0）
-- default.md：Phase 3.5 新增步骤 0.5「资产生成门禁」（候选清单 → 用户决策「是否生成 + 范围」）；步骤 3 补三视图资产化形式；新增 3b 产品资产图；步骤 3.5 补 `asset` 登记与 canonical 规则；Phase 6 步骤 5b 补 key_shot `asset` 键（`shot_p<panel_id>`）
-- image-gen-routing.md：注入规则补产品/道具资产行；登记回写补 asset 三键
-- model-compiler.md：5 槽 P4 补 canonical 道具解析；多模态引用映射补资产协议行
-- reference-image-over-text.md：新增 §资产引用协议（四类资产表 + canonical 优先级 + 双轨回退解析）
-- validate_state.py：新增 Phase 7 软检查 `check_asset_registry`（枚举合法性 / 前缀一致性 / canonical 唯一性；非阻塞）
+**Perubahan**:
+- schema: entri `file_registry` menambahkan tiga kunci `asset` (semuanya optional additive)——`asset_type` (character citra tokoh kunci / product subjek produk / key_shot storyboard kunci (termasuk adegan dan properti) / prop properti kunci (cadangan); enum terpisah, dapat diperluas), `asset_id` (prefiks char_ / prod_ / shot_ / prop_), `is_canonical` (penanda gambar representatif, setiap aset maksimal 1; prioritas karakter: foto asli pengguna > gambar hasil pembuatan)
+- fields.yaml: mendaftarkan `file_registry.asset` (version_added 0.33.0)
+- default.md: Phase 3.5 menambahkan langkah 0.5 "Gerbang pembuatan aset" (daftar kandidat → keputusan pengguna "apakah membuat + cakupan"); langkah 3 melengkapi bentuk pengasetan tiga tampilan; menambahkan 3b gambar aset produk; langkah 3.5 melengkapi pendaftaran `asset` dan aturan canonical; langkah 5b Phase 6 melengkapi kunci `asset` key_shot (`shot_p<panel_id>`)
+- image-gen-routing.md: aturan injeksi melengkapi baris aset produk/properti; penulisan kembali pendaftaran melengkapi tiga kunci asset
+- model-compiler.md: slot 5 P4 melengkapi parsing properti canonical; pemetaan referensi multimodal melengkapi baris protokol aset
+- reference-image-over-text.md: menambahkan §Protokol referensi aset (tabel empat jenis aset + prioritas canonical + parsing fallback jalur ganda)
+- validate_state.py: menambahkan pemeriksaan lunak Phase 7 `check_asset_registry` (legalitas enum / konsistensi prefiks / keunikan canonical; tidak memblokir)
 
-**双轨兼容**：无 `asset` 键的条目按既有命名约定解析（行为与 v0.32.x 一致）；旧命名（cat_ref 等）零破坏。
+**Kompatibilitas jalur ganda**: Entri tanpa kunci `asset` di-parsing menurut konvensi penamaan yang sudah ada (perilaku konsisten dengan v0.32.x); penamaan lama (cat_ref dll.) nol kerusakan.
 
-**影响范围**：7 文件 +121/−9（不含本条目与版本矩阵）。
+**Cakupan dampak**: 7 file +121/−9 (tidak termasuk entri ini dan matriks versi).
 
-**验证**：meta-schema (Draft 2020-12) ✓ · 双项目 wes-cat 0/0、guangzhou 0/0 ✓ · fields 69 路径解析（仅设计性 `_meta_per_section`）✓ · EOL 各文件约定保持 0 MIXED ✓ · py_compile ✓ · validate_state Phase 7 冒烟 + 资产检查正例 4/4 ✓ · build_index --check --deps 0/0 ✓
+**Validasi**: meta-schema (Draft 2020-12) ✓ · dua proyek wes-cat 0/0, guangzhou 0/0 ✓ · parsing 69 path fields (hanya `_meta_per_section` yang bersifat desain) ✓ · EOL konvensi setiap file dipertahankan 0 MIXED ✓ · py_compile ✓ · smoke validate_state Phase 7 + contoh positif pemeriksaan aset 4/4 ✓ · build_index --check --deps 0/0 ✓
 
-**迁移**：无破坏性变更（全 additive）。
+**Migrasi**: Tidak ada perubahan yang merusak (semuanya additive).
 
 ---
 
 ## [0.32.1] — 2026-09-29
 
-### 债务清偿批次 E：Schema script 段缺口群 + 文档一致性（扫描驱动）
+### Batch pelunasan utang E: Kelompok celah segmen script Schema + konsistensi dokumentasi (didorong pemindaian)
 
-**背景**：v0.32.0 基线债务扫描（账本 §11.14）——8 项独立复核 + handoff 六项开放项逐项核查 + v0.31.0..v0.32.0 提交审计（12 项复核全过）后，两批获准实施（E1/E2）；README 刷新、视频侧本地通道实测、build_index G5 升级未获批准（维持现状）。
+**Latar belakang**: Pemindaian utang baseline v0.32.0 (buku besar §11.14)——setelah 8 peninjauan independen + pemeriksaan satu per satu enam item terbuka handoff + audit commit v0.31.0..v0.32.0 (12 peninjauan semuanya lulus), dua batch disetujui untuk dilaksanakan (E1/E2); penyegaran README, pengujian nyata saluran lokal sisi video, peningkatan build_index G5 tidak disetujui (mempertahankan keadaan saat ini).
 
-**E1 — Schema 补缺（T1 类残余缺口群）**：
-- `assets/schemas/project-state.json`：
-  - `script.character_bible[]` 补完整定义（character_id / name / identity{archetype, personality, background, motivation, flaw, role_arc} / voice{speech_style, pace, catchphrase, vocal_quality}）——writer.md §角色身份定义模板 + 双项目实测结构
-  - `script.synopsis`、`script.scenes[].summary / emotional_curve / narrative_function` 补定义（按实测）
-  - `vfx.transitions[].to_scene` → `["integer", "null"]`（收官转场无目标场景；guangzhou 旧数据 1→0 闭环）
-- `metadata/fields.yaml`：新注册 4 条（synopsis / summary / emotional_curve / narrative_function；version_added=0.2.0 实证值）+ vfx.transitions 注记
+**E1 — Pelengkapan kekurangan Schema (kelompok celah sisa kelas T1)**:
+- `assets/schemas/project-state.json`:
+  - `script.character_bible[]` melengkapi definisi lengkap (character_id / name / identity{archetype, personality, background, motivation, flaw, role_arc} / voice{speech_style, pace, catchphrase, vocal_quality})——template definisi identitas karakter § writer.md + struktur teruji dua proyek
+  - `script.synopsis`, `script.scenes[].summary / emotional_curve / narrative_function` melengkapi definisi (menurut pengujian nyata)
+  - `vfx.transitions[].to_scene` → `["integer", "null"]` (transisi penutup tanpa adegan target; data lama guangzhou 1→0 loop tertutup)
+- `metadata/fields.yaml`: mendaftarkan baru 4 item (synopsis / summary / emotional_curve / narrative_function; version_added=0.2.0 nilai bukti nyata) + catatan vfx.transitions
 
-**E2 — 文档一致性（7 文件 17 处）**：
-- 阶段数口径统一「8 阶段 + 1 预留」6 处（default.md 标题 / CONSTITUTION 目录注释 / fast-track 2 处 / 两个 examples README）
-- `narrative_structure` → `structure`（与 schema/fields.yaml/实测数据三方一致）4 处：CONSTITUTION 数据流框线 / default.md 2 处 / writer.md
-- 措辞对齐 2 处：`slug/setting/summary` → `scene_title/location/summary`（default.md + CONSTITUTION 框线，框线等长保持）
-- `volcano-engine-integration.md` 与 D0 实测对齐 7 处：@ 示例 → `first:URL` 形式 / flag 表 @ 标注 bug / Workaround 段补 2026-09-29 实测更新（图侧 `ref:file://D:/` 钉定、视频侧未实测）/ 裸模型名 3 处补全版本号
+**E2 — Konsistensi dokumentasi (7 file 17 tempat)**:
+- Standar jumlah fase disatukan "8 fase + 1 cadangan" 6 tempat (judul default.md / komentar direktori CONSTITUTION / fast-track 2 tempat / dua README examples)
+- `narrative_structure` → `structure` (konsisten tiga pihak dengan schema/fields.yaml/data teruji) 4 tempat: garis bingkai aliran data CONSTITUTION / default.md 2 tempat / writer.md
+- Penyelarasan redaksi 2 tempat: `slug/setting/summary` → `scene_title/location/summary` (default.md + garis bingkai CONSTITUTION, panjang garis bingkai dipertahankan sama)
+- `volcano-engine-integration.md` diselaraskan dengan pengujian nyata D0 7 tempat: contoh @ → bentuk `first:URL` / tabel flag penandaan bug @ / bagian Workaround melengkapi pembaruan pengujian nyata 2026-09-29 (sisi gambar `ref:file://D:/` dipatenkan, sisi video belum diuji nyata) / nama model telanjang 3 tempat melengkapi nomor versi
 
-**未处置（未批准/维持）**：README 刷新（v0.8.1 冻结 N1）；视频侧本地通道实测；build_index G5 升级；SKILL.md 字符豁免维持（≈3,754 字符）；180 条技法相似警告维持。
+**Belum ditangani (tidak disetujui/dipertahankan)**: Penyegaran README (pembekuan v0.8.1 N1); pengujian nyata saluran lokal sisi video; peningkatan build_index G5; pengecualian karakter SKILL.md dipertahankan (≈3,754 karakter); 180 peringatan kemiripan teknik dipertahankan.
 
-**影响范围**：9 个文件（E1 2 文件 +75/−2；E2 7 文件 +19/−17；不含本条目）。
+**Cakupan dampak**: 9 file (E1 2 file +75/−2; E2 7 file +19/−17; tidak termasuk entri ini).
 
-**验证（全部实测）**：meta-schema (Draft 2020-12) ✓ · 双项目 jsonschema 校验 wes-cat 0/0、guangzhou 1→0 ✓ · fields.yaml 68 路径解析（余 1 设计性 `_meta_per_section`）✓ · EOL 各文件按既有约定保持（0 MIXED）✓ · build_index --check --deps 0/0 ✓ · 残留扫描归零（README/CHANGELOG 保留项除外）✓
+**Validasi (semuanya pengujian nyata)**: meta-schema (Draft 2020-12) ✓ · validasi jsonschema dua proyek wes-cat 0/0, guangzhou 1→0 ✓ · parsing 68 path fields.yaml (sisa 1 bersifat desain `_meta_per_section`) ✓ · EOL setiap file dipertahankan menurut konvensi yang sudah ada (0 MIXED) ✓ · build_index --check --deps 0/0 ✓ · pemindaian sisa kembali nol (kecuali item yang dipertahankan README/CHANGELOG) ✓
 
-**迁移**：无破坏性变更（全 additive；to_scene null 为类型放宽）。
+**Migrasi**: Tidak ada perubahan yang merusak (semuanya additive; to_scene null adalah pelonggaran tipe).
 
 ---
 
 ## [0.32.0] — 2026-09-29
 
-### 批次 D：生图模型路由（解耦）+ 参考图直连生图 + 生图产物入编译链
+### Batch D: Perutean model pembuatan gambar (dekopling) + gambar referensi langsung terhubung pembuatan gambar + produk pembuatan gambar masuk rantai kompilasi
 
-**背景**：批次 C 后仍有两条断链——①参考图无法注入生图模型（分镜生图）；②生图产物（moodboard / 分镜图）无法进入编译链喂视频模型。用户裁定：**解耦**（不锁 Seedream；镜像视频侧 §模型选择 路由；先让用户选生图模型；skill 无参数的查模型文档）。
+**Latar belakang**: Setelah batch C masih ada dua rantai terputus——①gambar referensi tidak dapat diinjeksikan ke model pembuatan gambar (pembuatan gambar storyboard); ②produk pembuatan gambar (moodboard / gambar storyboard) tidak dapat masuk rantai kompilasi untuk memberi makan model video. Keputusan pengguna: **dekopling** (tidak mengunci Seedream; mencerminkan perutean §Pemilihan model sisi video; biarkan pengguna memilih model pembuatan gambar terlebih dahulu; skill tanpa parameter memeriksa dokumentasi model).
 
-**新增**：
-- `references/image-gen-routing.md`：生图模型路由与适配中枢——选择流程（镜像 model-compiler §模型选择）+ 适配章节（「适配：Seedream」✅ 2026-09-29 实测钉定；「适配：ComfyUI」📄 归纳）+ 参考图注入规则 + 未适配模型处理（读官方文档）+ 扩展指南
-- Project State 顶层 `image_gen`（optional）：生图模型选择落点（`target_model` 自由字符串、不设 enum）
-- `storyboard[].refs_used`（optional）：panel 生成输入的溯源
-- `model_compilation.shots[].panel_id`（optional）：first_frame_ref 解析键
+**Baru**:
+- `references/image-gen-routing.md`: pusat perutean dan adaptasi model pembuatan gambar——proses pemilihan (mencerminkan model-compiler §Pemilihan model) + bagian adaptasi ("Adaptasi: Seedream" ✅ dipatenkan pengujian nyata 2026-09-29; "Adaptasi: ComfyUI" 📄 rangkuman) + aturan injeksi gambar referensi + penanganan model yang belum beradaptasi (membaca dokumentasi resmi) + panduan perluasan
+- Tingkat atas Project State `image_gen` (optional): titik pendaratan pemilihan model pembuatan gambar (`target_model` string bebas, tanpa enum)
+- `storyboard[].refs_used` (optional): penelusuran masukan pembuatan panel
+- `model_compilation.shots[].panel_id` (optional): kunci parsing first_frame_ref
 
-**修改**：
-- `references/pipelines/default.md`：Phase 3.5 新增步骤 0（生图模型选择）+ 生成注入参考图 + 步骤 3.5 产物登记；Phase 3 步骤 4 改造；Phase 6 步骤 5 注入 + 新增 5b 登记（原子动作）；Phase 7 选项 C 覆盖规则；Phase 7.5 步骤 4f 解析指针；跨阶段依赖补行
-- `references/model-compiler.md`：§多模态引用映射（first_frame_ref 解析规则 + first_frame / reference_image 分工澄清）+ 输入表 / 标签表 / 5 槽表更新 + 干跑清单 +2
-- `scripts/validate_state.py`：Phase 7 软检查——已生成未登记的 panel → WARNING（非阻塞）
-- `scripts/export_html.py`（v0.4.1）+ `assets/templates/export/script-compilation.html`：编译预览多模态引用映射扩展（首帧 / 尾帧行 + 未注册标记）
-- `SKILL.md` / `CONSTITUTION.md` / `metadata/fields.yaml` / `references/media/image-gen-guide.md` / `references/downstream-integration.md`：路由入树 + 字段注册 + 交叉链接 + 版本矩阵
+**Diubah**:
+- `references/pipelines/default.md`: Phase 3.5 menambahkan langkah 0 (pemilihan model pembuatan gambar) + pembuatan menginjeksi gambar referensi + pendaftaran produk langkah 3.5; langkah 4 Phase 3 diubah; langkah 5 Phase 6 injeksi + menambahkan pendaftaran 5b (tindakan atomik); aturan cakupan opsi C Phase 7; penunjuk parsing langkah 4f Phase 7.5; dependensi lintas fase melengkapi baris
+- `references/model-compiler.md`: §Pemetaan referensi multimodal (aturan parsing first_frame_ref + klarifikasi pembagian kerja first_frame / reference_image) + pembaruan tabel masukan / tabel label / tabel 5 slot + daftar dry-run +2
+- `scripts/validate_state.py`: pemeriksaan lunak Phase 7——panel yang sudah dibuat tetapi belum terdaftar → WARNING (tidak memblokir)
+- `scripts/export_html.py` (v0.4.1) + `assets/templates/export/script-compilation.html`: perluasan pemetaan referensi multimodal pratinjau kompilasi (baris frame pertama / frame terakhir + penanda belum terdaftar)
+- `SKILL.md` / `CONSTITUTION.md` / `metadata/fields.yaml` / `references/media/image-gen-guide.md` / `references/downstream-integration.md`: perutean masuk pohon + pendaftaran field + tautan silang + matriks versi
 
-**D0 实测钉定（2026-09-29，Windows / arkcli v1.0.1）**：
-- **通道**：`--input 'ref:file://D:/<正斜杠路径>'`（两斜杠 + 盘符）✅ 实测通过（单 / 双参考）；`@路径` 全系 ✗（invalid port，v1.0.1 未修复）；三斜杠 `file:///` ✗；`data:` ✗
-- **参数**：Seedream 4.5 `--modality image` / `--size 2048x2048`（下限 ≈3.69M px）/ 多参考 ✓ / 输出固定名 `ark-gen.jpeg`（须改名）/「AI生成」水印不可去（`--watermark=false` 无效）
-- **陷阱**：dry-run `validated: true` 不检验真实可跑性（以真实运行为准）；`arkcli docs *` 需 ARK_DOCS_MCP_URL（未配置）
-- **成本**：2 张测试图（批准预算内）
+**Pematenan pengujian nyata D0 (2026-09-29, Windows / arkcli v1.0.1)**:
+- **Saluran**: `--input 'ref:file://D:/<path garis miring>'` (dua garis miring + huruf drive) ✅ pengujian nyata lulus (referensi tunggal / ganda); seluruh seri `@path` ✗ (invalid port, v1.0.1 belum diperbaiki); tiga garis miring `file:///` ✗; `data:` ✗
+- **Parameter**: Seedream 4.5 `--modality image` / `--size 2048x2048` (batas bawah ≈3.69M px) / multi-referensi ✓ / nama keluaran tetap `ark-gen.jpeg` (harus diganti nama) / watermark "Dibuat AI" tidak dapat dihilangkan (`--watermark=false` tidak efektif)
+- **Jebakan**: dry-run `validated: true` tidak memeriksa kemampuan jalan nyata (berdasarkan eksekusi nyata); `arkcli docs *` memerlukan ARK_DOCS_MCP_URL (belum dikonfigurasi)
+- **Biaya**: 2 gambar uji (dalam anggaran yang disetujui)
 
-**影响范围**：12 个文件（+325/−32，不含本条目）。
+**Cakupan dampak**: 12 file (+325/−32, tidak termasuk entri ini).
 
-**迁移**：无破坏性变更（新字段全 optional；旧项目零迁移；first_frame 缺失仅软警告）。
+**Migrasi**: Tidak ada perubahan yang merusak (field baru semuanya optional; proyek lama nol migrasi; ketiadaan first_frame hanya peringatan lunak).
 
 ---
 ## [0.31.0] — 2026-09-28
 
-### 批次 C：参考图引用链 + 免版权图源 + 编译确认 + 模型选择前置
+### Batch C: Rantai referensi gambar referensi + sumber gambar bebas hak cipta + konfirmasi kompilasi + pemilihan model didahulukan
 
-**背景**：猫游广州实测反馈（2026-06-30）与四轮审计（§七-§十一）的三大优化——参考图全链路显式引用、免版权实景图源、Phase 7.5 编译确认 + 模型选择前置。批次 A/B 债务清偿后在干净基线上实施（决策 1-11 全数落地）。
+**Latar belakang**: Umpan balik pengujian nyata Kucing Berkeliling Guangzhou (2026-06-30) dan tiga peningkatan utama audit empat putaran (§tujuh-§sebelas)——referensi eksplisit rantai penuh gambar referensi, sumber gambar pemandangan nyata bebas hak cipta, konfirmasi kompilasi Phase 7.5 + pemilihan model didahulukan. Setelah pelunasan utang batch A/B dilaksanakan di atas baseline bersih (keputusan 1-11 seluruhnya terwujud).
 
-**新增**：
-- `assets/schemas/project-state.json`：顶层 `file_registry`（optional）——全管线参考图注册表（file_id / local_path / role / weight / source / credit / origin_url）；`model_compilation.file_registry` 保留为旧路径（双轨读取兼容）
-- `assets/templates/export/script-compilation.html`：编译预览确认页模板（独立 HTML，方案 A）
-- `references/free-image-sources.md`：免版权图源指南——搜索降级链（Wikimedia Commons 免 key → Unsplash/Pexels/Pixabay 会话级 key → 兜底提示用户补充）+ 来源标注 + 下载本地化纪律
-- `references/reference-image-over-text.md`：参考图引用链权威源（registry 迁入 + 新增「全管线执行纪律」节：逐 Phase 规则 + 编译器检测规则）
+**Baru**:
+- `assets/schemas/project-state.json`: tingkat atas `file_registry` (optional)——registri gambar referensi seluruh pipeline (file_id / local_path / role / weight / source / credit / origin_url); `model_compilation.file_registry` dipertahankan sebagai path lama (kompatibilitas pembacaan jalur ganda)
+- `assets/templates/export/script-compilation.html`: template halaman konfirmasi pratinjau kompilasi (HTML terpisah, skema A)
+- `references/free-image-sources.md`: panduan sumber gambar bebas hak cipta——rantai penurunan pencarian (Wikimedia Commons tanpa key → key tingkat sesi Unsplash/Pexels/Pixabay → petunjuk cadangan meminta pengguna melengkapi) + penandaan sumber + disiplin pelokalan unduhan
+- `references/reference-image-over-text.md`: sumber otoritatif rantai referensi gambar referensi (registry dipindahkan masuk + menambahkan bagian "Disiplin eksekusi seluruh pipeline": aturan per Phase + aturan deteksi kompiler)
 
-**修改**：
-- `references/pipelines/default.md`：Phase 7.5 步骤 7-8 改造（导出编译预览 HTML → 用户二次确认）；Phase 7 子步骤 6.5（模型选择前置）；Phase 6 步骤 4.5（实景参考图获取，可选）；Phase 1 步骤 4c（参考照片登记）；`--mode` 旗标修正（→ `--storyboard` / `--literary`）；双 "3." 编号修正
-- `references/model-compiler.md`：§模型选择（编译前置）章节 + file_registry 双轨解析 + 输入表补行
-- `references/roles/{art-director,director,dp}.md`：参考图引用纪律（步骤 0 / Vision「参考照片」字段 / DP 不重述参考图内容）
-- `scripts/export_html.py`：`--compilation` 编译预览导出（v0.4.0）+ 模板引擎条件块修复（each 内嵌套 `{{#if}}` 与顶层 if/else——storyboard / literary 导出同受益：标记泄漏与失效条件块消除）
-- `scripts/validate_state.py`：Phase 3 WARNING——file_registry 含角色参考图（weight≥0.8）但 characters 未引用（非 BLOCKING，决策 4/B）
-- `SKILL.md`：管线描述四点更新（file_registry / 实景图源 / 模型选择 / 编译预览导出）。注：按用户 2026-09-28 指示不再强制 ≤3,000 字符（效果优先），本版净 +174（G4 处置更新）
-- `metadata/fields.yaml`：顶层 file_registry 注册 + 旧行双轨标注
-- `CONSTITUTION.md`：目录布局补录 3 项（script-compilation / free-image-sources / reference-image-over-text）
+**Diubah**:
+- `references/pipelines/default.md`: langkah 7-8 Phase 7.5 diubah (mengekspor HTML pratinjau kompilasi → konfirmasi kedua pengguna); sub-langkah 6.5 Phase 7 (pemilihan model didahulukan); langkah 4.5 Phase 6 (perolehan gambar referensi pemandangan nyata, opsional); langkah 4c Phase 1 (pendaftaran foto referensi); perbaikan flag `--mode` (→ `--storyboard` / `--literary`); perbaikan penomoran ganda "3."
+- `references/model-compiler.md`: bagian §Pemilihan model (didahulukan sebelum kompilasi) + parsing jalur ganda file_registry + tabel masukan melengkapi baris
+- `references/roles/{art-director,director,dp}.md`: disiplin referensi gambar referensi (langkah 0 / field Vision "Foto referensi" / DP tidak mengulang isi gambar referensi)
+- `scripts/export_html.py`: ekspor pratinjau kompilasi `--compilation` (v0.4.0) + perbaikan blok kondisional mesin template (penyarangan `{{#if}}` di dalam each dan if/else tingkat atas——ekspor storyboard / literary sama-sama diuntungkan: kebocoran penanda dan blok kondisional yang tidak berfungsi dihilangkan)
+- `scripts/validate_state.py`: WARNING Phase 3——file_registry mengandung gambar referensi karakter (weight≥0.8) tetapi characters belum mereferensikannya (bukan BLOCKING, keputusan 4/B)
+- `SKILL.md`: pembaruan empat poin deskripsi pipeline (file_registry / sumber gambar pemandangan nyata / pemilihan model / ekspor pratinjau kompilasi). Catatan: menurut instruksi pengguna 2026-09-28 tidak lagi memaksakan ≤3,000 karakter (efek diprioritaskan), versi ini bersih +174 (pembaruan penanganan G4)
+- `metadata/fields.yaml`: pendaftaran file_registry tingkat atas + penandaan jalur ganda baris lama
+- `CONSTITUTION.md`: tata letak direktori melengkapi 3 item (script-compilation / free-image-sources / reference-image-over-text)
 
-**影响范围**：14 个文件（+685/−38，不含本条目）。全部为 additive / 缺陷修复类变更。
+**Cakupan dampak**: 14 file (+685/−38, tidak termasuk entri ini). Semuanya perubahan kelas additive / perbaikan cacat.
 
-**迁移**：无破坏性变更。file_registry 双轨读取兼容（旧项目 `model_compilation.file_registry` 零迁移；P0#9 迁移脚本不纳入）；旧命名 deprecated 双轨声明维持。
+**Migrasi**: Tidak ada perubahan yang merusak. Kompatibilitas pembacaan jalur ganda file_registry (proyek lama `model_compilation.file_registry` nol migrasi; skrip migrasi P0#9 tidak dimasukkan); deklarasi jalur ganda deprecated penamaan lama dipertahankan.
 
 ---
 ## [0.30.4] — 2026-09-28
 
-### Schema 还债收尾 + 治理残余清理 — 补记批次 A · 小修 N2-N5 · N6 对齐 · 布局补录
+### Penutupan pelunasan utang Schema + pembersihan sisa tata kelola — pencatatan tambahan batch A · perbaikan kecil N2-N5 · penyelarasan N6 · pelengkapan tata letak
 
-**背景**：四轮审计确认 schema 与代码/模板/门禁三层失配、目录布局与磁盘现状漂移、旧命名残留于 7 个角色/管线文档。批次 A（`9cdc96c`）已补 5 处定义但未入本日志；本版完成全部剩余还债并统一补记。
+**Latar belakang**: Audit empat putaran mengonfirmasi schema tidak selaras dengan tiga lapisan kode/template/gerbang, tata letak direktori bergeser dari keadaan disk saat ini, sisa penamaan lama berada di 7 dokumen peran/pipeline. Batch A (`9cdc96c`) telah melengkapi 5 definisi tetapi belum masuk log ini; versi ini menyelesaikan seluruh pelunasan utang yang tersisa dan mencatatnya secara tambahan secara terpadu.
 
-**补记（批次 A，9cdc96c）**：
-- `assets/schemas/project-state.json`：补 5 处定义——`director_notes.has_characters`（三态 bool/null）、`visual_dev.style_direction`、`palette[].visual_cause` + `visual_dev.visual_cause`（双写兼容）、`scene_composition`（完整子树）、`world_building`（宽容定义）
-- `CONSTITUTION.md`：数据流图命名对齐 + 旧命名 deprecated 声明
-- `metadata/fields.yaml`：注册 3 条（has_characters / style_direction / palette[].visual_cause）
+**Pencatatan tambahan (batch A, 9cdc96c)**:
+- `assets/schemas/project-state.json`: melengkapi 5 definisi——`director_notes.has_characters` (tiga keadaan bool/null), `visual_dev.style_direction`, `palette[].visual_cause` + `visual_dev.visual_cause` (kompatibilitas penulisan ganda), `scene_composition` (subpohon lengkap), `world_building` (definisi toleran)
+- `CONSTITUTION.md`: penyelarasan penamaan diagram aliran data + deklarasi deprecated penamaan lama
+- `metadata/fields.yaml`: mendaftarkan 3 item (has_characters / style_direction / palette[].visual_cause)
 
-**修改（本版）**：
-- `assets/schemas/project-state.json`：`characters[]` 补 rich 结构（character_id / visual_profile / wardrobe / props / silhouette / generation_notes；visual_profile 支持单角色 object 与群体 array 双形态）；`palette[]` 补场景级结构（scene_id / scene_title / color_temp / mood / 嵌套 palette / rationale / reference）——swatch 与场景级双风格并存
-- 旧命名全仓统一（31 处 / 25 行 / 7 文件）：`color_palette→palette`、`mood_references→style_refs`、`character_design→characters`（4 处 `wardrobe.color_palette` 子字段保留）
-- `scripts/prompt_assembler.py`：`core_props` 死读修复——读数、输出键名、fallback 模板全统一为 `key_props`（两实测项目冒烟验证通过）
-- `CONSTITUTION.md`：目录布局补录 10 项（scripts/validate_state.py、metadata/phase_gates.yaml、README.md、references/meta/、cover-design-guide、downstream-integration、model-compiler、volcano-engine-integration、media/case-study-workflow、cases/assets）；car-commercial 悬空引用占位符化
-- `references/downstream-integration.md`：补 volcano-engine-integration 入链（补上缺失入链）
-- `metadata/fields.yaml`：palette/characters 描述更新（双风格标注）+ 删除未维护统计块
+**Diubah (versi ini)**:
+- `assets/schemas/project-state.json`: `characters[]` melengkapi struktur rich (character_id / visual_profile / wardrobe / props / silhouette / generation_notes; visual_profile mendukung dua bentuk object karakter tunggal dan array kelompok); `palette[]` melengkapi struktur tingkat adegan (scene_id / scene_title / color_temp / mood / palette bersarang / rationale / reference)——gaya ganda swatch dan tingkat adegan hidup berdampingan
+- Penyatuan penamaan lama seluruh repositori (31 tempat / 25 baris / 7 file): `color_palette→palette`, `mood_references→style_refs`, `character_design→characters` (4 tempat subfield `wardrobe.color_palette` dipertahankan)
+- `scripts/prompt_assembler.py`: perbaikan pembacaan mati `core_props`——pembacaan, nama kunci keluaran, template fallback seluruhnya disatukan menjadi `key_props` (validasi smoke dua proyek teruji lulus)
+- `CONSTITUTION.md`: tata letak direktori melengkapi 10 item (scripts/validate_state.py, metadata/phase_gates.yaml, README.md, references/meta/, cover-design-guide, downstream-integration, model-compiler, volcano-engine-integration, media/case-study-workflow, cases/assets); referensi menggantung car-commercial dijadikan placeholder
+- `references/downstream-integration.md`: melengkapi tautan masuk volcano-engine-integration (melengkapi tautan masuk yang hilang)
+- `metadata/fields.yaml`: pembaruan deskripsi palette/characters (penandaan gaya ganda) + menghapus blok statistik yang tidak dipelihara
 
-**影响范围**：13 个文件（+118/−48，不含本条目）。schema 为 additive 双形态定义，其余为文档/注释级改动。
+**Cakupan dampak**: 13 file (+118/−48, tidak termasuk entri ini). schema adalah definisi dua bentuk additive, sisanya perubahan tingkat dokumentasi/komentar.
 
-**迁移**：无破坏性变更。旧命名保留双轨读取兼容（deprecated）；`key_props` 输出契约经全仓扫描确认无消费者破坏。
+**Migrasi**: Tidak ada perubahan yang merusak. Penamaan lama mempertahankan kompatibilitas pembacaan jalur ganda (deprecated); kontrak keluaran `key_props` melalui pemindaian seluruh repositori dikonfirmasi tanpa kerusakan konsumen.
 
 ---
 
 ## [0.30.3] — 2026-06-30
 
-### 封面生成下游集成 — 补齐交叉引用与触发时机声明
+### Integrasi hilir pembuatan sampul — melengkapi referensi silang dan deklarasi waktu pemicu
 
-**背景**：封面生成（cover-design-guide）缺少触发时机、数据来源与费用属性的显式声明，下游集成文档未标注零费用。
+**Latar belakang**: Pembuatan sampul (cover-design-guide) kurang deklarasi eksplisit waktu pemicu, sumber data, dan atribut biaya, dokumen integrasi hilir belum menandai nol biaya.
 
-**修改**：
-- `references/cover-design-guide.md`：文件头更新——调用时机（Phase 7 确认门禁通过后步骤 7，用户显式选择生成）、数据来源（`project.*` / `visual_dev.*` / `storyboard[]`，Phase 7 确认时就绪）、不依赖 `model_compilation`（Phase 7.5）
-- `references/downstream-integration.md`：封面设计节增加触发时机说明 + 零费用标注
-- `references/pipelines/default.md`：Phase 7 步骤 7 封面选项增加「建议发布前生成」上下文提示
-- `SKILL.md`：版本 0.30.2→0.30.3
+**Diubah**:
+- `references/cover-design-guide.md`: pembaruan kepala file——waktu pemanggilan (langkah 7 setelah gerbang konfirmasi Phase 7 lulus, pengguna secara eksplisit memilih membuat), sumber data (`project.*` / `visual_dev.*` / `storyboard[]`, siap saat konfirmasi Phase 7), tidak bergantung pada `model_compilation` (Phase 7.5)
+- `references/downstream-integration.md`: bagian desain sampul menambahkan penjelasan waktu pemicu + penandaan nol biaya
+- `references/pipelines/default.md`: opsi sampul langkah 7 Phase 7 menambahkan petunjuk konteks "disarankan dibuat sebelum diterbitkan"
+- `SKILL.md`: versi 0.30.2→0.30.3
 
-**影响范围**：4 个文件（+10/−4），纯文档声明补充，无行为变化。
+**Cakupan dampak**: 4 file (+10/−4), murni pelengkapan deklarasi dokumentasi, tanpa perubahan perilaku.
 
-**迁移**：无破坏性变更。
+**Migrasi**: Tidak ada perubahan yang merusak.
 
 ---
 
 ## [0.30.2] — 2026-06-30
 
-### Phase 7 导出顺序修复 — 导出移到确认门禁之后
+### Phase 7 Perbaikan urutan ekspor — ekspor dipindah ke setelah gerbang konfirmasi
 
-**背景**：导出步骤（分镜技术表 Excel / 文学剧本 HTML）原先位于 Phase 7 确认门禁之前（步骤 4），且未显式询问导出格式。
+**Latar belakang**: Langkah ekspor (tabel teknis storyboard Excel / naskah sastra HTML) semula berada sebelum gerbang konfirmasi Phase 7 (langkah 4), dan tidak secara eksplisit menanyakan format ekspor.
 
-**修改**：
-- `references/pipelines/default.md`：导出步骤从确认门禁前移到确认通过后（步骤 4→步骤 7）；显式询问用户选择导出格式（分镜技术表 Excel / 文学剧本 HTML / 视频封面）；HTML storyboard 已在门禁中生成，不重复导出；步骤编号全链更新（门禁 4→5→6→7 导出→8 Phase 7.5）
-- `SKILL.md`：版本 0.30.1→0.30.2
-- `CONSTITUTION.md`：版本号同步
+**Perubahan**:
+- `references/pipelines/default.md`: langkah ekspor dipindah dari sebelum gerbang konfirmasi ke setelah konfirmasi lolos (langkah 4→langkah 7); secara eksplisit menanyakan pilihan format ekspor kepada pengguna (tabel teknis storyboard Excel / naskah sastra HTML / sampul video); storyboard HTML sudah dibuat di dalam gerbang, tidak diekspor ulang; penomoran langkah diperbarui di seluruh rantai (gerbang 4→5→6→7 ekspor→8 Phase 7.5)
+- `SKILL.md`: versi 0.30.1→0.30.2
+- `CONSTITUTION.md`: nomor versi disinkronkan
 
-**影响范围**：3 个文件（+30/−12），导出时机与询问流程变更（随管线执行生效）。
+**Cakupan dampak**: 3 file (+30/−12), waktu ekspor dan alur pertanyaan berubah (berlaku mengikuti eksekusi pipeline).
 
-**迁移**：无破坏性变更。
+**Migrasi**: Tidak ada perubahan yang merusak.
 
 ---
 
 ## [0.30.1] — 2026-06-29
 
-### Phase 6/7 确认门禁 + Phase 8 预留
+### Gerbang konfirmasi Phase 6/7 + reservasi Phase 8
 
-**背景**：Phase 6 image_gen 调用为被动「可选」，用户可能错过；Phase 7 缺少确认关卡直接编译；编译后缺乏下游工具引导。
+**Latar belakang**: Panggilan image_gen Phase 6 bersifat pasif sebagai "opsional", pengguna bisa melewatkannya; Phase 7 tidak memiliki pos konfirmasi dan langsung mengompilasi; setelah kompilasi tidak ada panduan alat hilir.
 
-**宪法审计**：三项全票通过（5/5 原则）。Phase 8 未建设仅预留。
+**Audit konstitusi**: Ketiga item lolos dengan suara bulat (5/5 prinsip). Phase 8 belum dibangun, hanya direservasi.
 
-**修改**：
-- `references/pipelines/default.md`：
-  - Phase 6 步骤 5：从「可选调用 image_gen」→ 显式交互询问用户，含跳过后的回退提示
-  - Phase 7 步骤 5-7：新增 HTML storyboard 确认门禁——唯一最终确认关卡。四选项（确认/就地修改/定向重生成/完整回退）+ 30s 默认通过
-  - 新增 Phase 8 预留（下游工具引导，仅引导不执行，4 条建设约束）
-  - 阶段总览图 / 角色矩阵 / Loop 规则 / 跨阶段依赖同步更新
-- `SKILL.md`：管线描述「8 阶段 + 1 预留」，版本 0.30.0→0.30.1
-- `CONSTITUTION.md`：版本号同步
+**Perubahan**:
+- `references/pipelines/default.md`:
+  - Phase 6 langkah 5: dari "opsional memanggil image_gen" → secara eksplisit bertanya secara interaktif kepada pengguna, termasuk petunjuk fallback setelah melewati
+  - Phase 7 langkah 5-7: menambahkan gerbang konfirmasi storyboard HTML——satu-satunya pos konfirmasi akhir. Empat pilihan (konfirmasi/modifikasi di tempat/regenerasi terarah/rollback penuh) + lolos otomatis dalam 30s
+  - Menambahkan reservasi Phase 8 (panduan alat hilir, hanya memandu tidak mengeksekusi, 4 batasan pembangunan)
+  - Diagram ringkasan tahap / matriks peran / aturan Loop / dependensi lintas tahap diperbarui secara sinkron
+- `SKILL.md`: deskripsi pipeline "8 tahap + 1 reservasi", versi 0.30.0→0.30.1
+- `CONSTITUTION.md`: nomor versi disinkronkan
 
-**信任链**：用户确认的 HTML storyboard 中的参考图 → model_compilation 中的 file_id → Seedance 使用的图。
+**Rantai kepercayaan**: Gambar referensi dalam storyboard HTML yang dikonfirmasi pengguna → file_id dalam model_compilation → gambar yang digunakan Seedance.
 
-**影响范围**：0 个角色文件、0 个脚本文件。Phase 8 未建设。
+**Cakupan dampak**: 0 file peran, 0 file skrip. Phase 8 belum dibangun.
 
-**迁移**：无破坏性变更。
+**Migrasi**: Tidak ada perubahan yang merusak.
 
 ---
 
 ## [0.30.0] — 2026-06-29
 
-### Phase 7.5 模型编译层 — 新增 Model Compiler
+### Lapisan kompilasi model Phase 7.5 — Model Compiler baru
 
-**背景**：Seedance 2.0 4K 实测验证——Creative Package（给人读的）和模型调用指令（给模型消费的）之间存在格式鸿沟。六段式 prompt 编译、5 槽分配、Files API file_id 管理、arkcli --extra-body 构造等操作每次都要手动完成，缺乏系统化机制。
+**Latar belakang**: Verifikasi pengujian nyata Seedance 2.0 4K——terdapat jurang format antara Creative Package (untuk dibaca manusia) dan instruksi pemanggilan model (untuk dikonsumsi model). Operasi seperti kompilasi prompt enam bagian, alokasi 5 slot, pengelolaan file_id Files API, konstruksi arkcli --extra-body, dan sebagainya setiap kali harus dilakukan manual, tanpa mekanisme sistematis.
 
-**宪法审计**：五原则全票通过（见 `references/model-compiler.md` §边界声明）。编译器为只读消费者，不修改上游数据，不执行网络请求。
+**Audit konstitusi**: Kelima prinsip lolos dengan suara bulat (lihat `references/model-compiler.md` §Pernyataan batasan). Kompiler adalah konsumen hanya-baca, tidak memodifikasi data hulu, tidak mengeksekusi permintaan jaringan.
 
-**新增**：
-- `references/model-compiler.md`（新建，~500 行）：编译器角色文件。含通用编译流程、六段式 prompt 模板、双层术语翻译表、三套 5 槽分配策略（character/product/graphic）、稀疏输入处理、Narrative Anchor 保留规则、质量标记（GOOD/DEGRADED/INSUFFICIENT）、干跑验证清单、Seedance 2.0 适配章节、扩展指南
-- `assets/schemas/project-state.json`：新增 `model_compilation` 字段（含 `file_registry` / `shots[]` / `shot_chain`）+ `$defs.trace_entry`
-- `references/pipelines/default.md`：新增完整 Phase 7.5 阶段定义（触发条件、操作序列、审核规则）；角色激活矩阵新增 Model Compiler 列；跨阶段依赖新增一行
+**Baru**:
+- `references/model-compiler.md` (baru, ~500 baris): file peran kompiler. Berisi alur kompilasi umum, templat prompt enam bagian, tabel terjemahan istilah dua lapis, tiga strategi alokasi 5 slot (character/product/graphic), penanganan input jarang, aturan retensi Narrative Anchor, penanda kualitas (GOOD/DEGRADED/INSUFFICIENT), daftar periksa verifikasi dry-run, bab adaptasi Seedance 2.0, panduan ekstensi
+- `assets/schemas/project-state.json`: menambahkan field `model_compilation` (termasuk `file_registry` / `shots[]` / `shot_chain`) + `$defs.trace_entry`
+- `references/pipelines/default.md`: menambahkan definisi tahap Phase 7.5 secara lengkap (kondisi pemicu, urutan operasi, aturan peninjauan); matriks aktivasi peran menambahkan kolom Model Compiler; dependensi lintas tahap menambahkan satu baris
 
-**修改**：
-- `SKILL.md`：管线描述 7→8 阶段，版本号 0.29.0→0.30.0
-- `CONSTITUTION.md`：数据流图新增 Phase 7.5 框，版本号同步
-- `metadata/fields.yaml`：注册 `model_compilation` 及其 4 个子字段
-- `references/volcano-engine-integration.md`：Muse Video 工作流图新增 Phase 7.5 编译层
+**Perubahan**:
+- `SKILL.md`: deskripsi pipeline 7→8 tahap, nomor versi 0.29.0→0.30.0
+- `CONSTITUTION.md`: diagram aliran data menambahkan kotak Phase 7.5, nomor versi disinkronkan
+- `metadata/fields.yaml`: mendaftarkan `model_compilation` beserta 4 subfield-nya
+- `references/volcano-engine-integration.md`: diagram alur kerja Muse Video menambahkan lapisan kompilasi Phase 7.5
 
-**删除**：
-- `references/seedance-model-compiler.md`：内容已完全吸收到 `model-compiler.md`
+**Dihapus**:
+- `references/seedance-model-compiler.md`: isinya sudah sepenuhnya diserap ke `model-compiler.md`
 
-**决策记录**（5/5 全票通过）：
-1. Fast-Track 不纳入 Phase 7.5（编译层仅 default pipeline）
-2. prompt_trace 存主 JSON（MVP 阶段可追溯性优先）
-3. Phase 7 确认后自动进入编译
-4. INSUFFICIENT 质量级别暂停等用户确认
-5. seedance-model-compiler.md 直接删除
+**Catatan keputusan** (5/5 lolos dengan suara bulat):
+1. Fast-Track tidak dimasukkan ke Phase 7.5 (lapisan kompilasi hanya untuk default pipeline)
+2. prompt_trace disimpan di JSON utama (pada tahap MVP, ketertelusuran diprioritaskan)
+3. Setelah konfirmasi Phase 7, otomatis masuk ke kompilasi
+4. Level kualitas INSUFFICIENT dijeda menunggu konfirmasi pengguna
+5. seedance-model-compiler.md langsung dihapus
 
-**影响范围**：0 个现有角色文件受影响。Fast-Track 管线不受影响。已有项目向后兼容（`model_compilation` 字段 optional）。
+**Cakupan dampak**: 0 file peran yang sudah ada terdampak. Pipeline Fast-Track tidak terdampak. Proyek yang sudah ada kompatibel ke belakang (field `model_compilation` optional).
 
-**迁移**：无破坏性变更。现有项目跳过 Phase 7.5 即可。
+**Migrasi**: Tidak ada perubahan yang merusak. Proyek yang sudah ada cukup melewati Phase 7.5.
 
 ---
 
 ## [0.29.0] — 2026-06-29
 
-### AD 角色文件 — CHAI 反主观化规则 (commit 048812d)
+### File peran AD — aturan anti-subjektivitas CHAI (commit 048812d)
 
-**背景**：OpenMontage 架构分析发现其 Anti-Subjective Rule（CMU/Harvard CHAI 研究）——情绪形容词不约束像素，应替换为视觉原因参数。
+**Latar belakang**: Analisis arsitektur OpenMontage menemukan Anti-Subjective Rule-nya (penelitian CHAI CMU/Harvard)——kata sifat emosi tidak membatasi piksel, harus diganti dengan parameter penyebab visual.
 
-**修改**：
-- `references/roles/art-director.md`：
-  - 色调方案模板新增 `visual_cause` 字段，将情绪标签翻译为具体视觉参数（光的方向/色温/强度/大气效果），供 DP 和下游模型编译器直接消费
-  - 色调生成算法增加 Step 3b：情绪标签→视觉原因翻译→写入 visual_cause
-  - Agent Prompt「你不得」列表新增：禁止只用情绪形容词而不给视觉原因参数
+**Perubahan**:
+- `references/roles/art-director.md`:
+  - Templat skema warna menambahkan field `visual_cause`, menerjemahkan label emosi menjadi parameter visual konkret (arah cahaya/temperatur warna/intensitas/efek atmosfer), untuk dikonsumsi langsung oleh DP dan kompiler model hilir
+  - Algoritma pembuatan warna menambahkan Step 3b: label emosi→terjemahan penyebab visual→ditulis ke visual_cause
+  - Daftar "Anda tidak boleh" pada Agent Prompt menambahkan: dilarang hanya menggunakan kata sifat emosi tanpa memberikan parameter penyebab visual
 
-**设计边界**：AD 保留「情绪→颜色」的抽象层级，visual_cause 为附加字段不替代 mood。完整词汇表（visual-vocabulary.md）留给 Phase 7.5 编译器开发时统一建立。
+**Batasan desain**: AD mempertahankan tingkat abstraksi "emosi→warna", visual_cause adalah field tambahan dan tidak menggantikan mood. Kosakata lengkap (visual-vocabulary.md) ditinggalkan untuk dibangun secara terpadu saat pengembangan kompiler Phase 7.5.
 
-### Phase 3.5 风格定样 — 条件性子阶段 (commit 45e7546)
+### Penentuan gaya Phase 3.5 — sub-tahap kondisional (commit 45e7546)
 
-**背景**：OpenMontage Sample-First 协议——phase 3 产出文字，用户 phase 6 才看到画面。如果风格跑偏，phase 4-5 白做。
+**Latar belakang**: Protokol Sample-First OpenMontage——phase 3 menghasilkan teks, pengguna baru melihat gambar pada phase 6. Jika gaya melenceng, phase 4-5 sia-sia.
 
-**修改**：
-- `references/pipelines/default.md`：Phase 3 和 Phase 4 之间新增 Phase 3.5 条件性子阶段——2-3 张场景 moodboard + 每角色 1-2 张概念图，用户看图确认后锁定风格
-- `SKILL.md`：管线描述拆为「Phase 3 文字 + Phase 3.5 定样」
+**Perubahan**:
+- `references/pipelines/default.md`: antara Phase 3 dan Phase 4 menambahkan sub-tahap kondisional Phase 3.5——2-3 moodboard adegan + 1-2 gambar konsep per karakter, setelah pengguna melihat gambar dan mengonfirmasi, gaya dikunci
+- `SKILL.md`: deskripsi pipeline dipecah menjadi "Phase 3 teks + Phase 3.5 penentuan gaya"
 
-### CONSTITUTION 数据流图修正 — 实际管线同步 (commit 99ec965)
+### Perbaikan diagram aliran data CONSTITUTION — sinkronisasi pipeline aktual (commit 99ec965)
 
-**背景**：CON 数据流图自 v0.28.0 未更新，与实际 default.md 不一致（Phase 2-3 标注为并行但实际串行；Phase 4-5 合并但实际分开；缺少 Phase 3.5 和 Phase 5）。
+**Latar belakang**: Diagram aliran data CON sejak v0.28.0 belum diperbarui, tidak konsisten dengan default.md aktual (Phase 2-3 ditandai paralel tetapi sebenarnya serial; Phase 4-5 digabung tetapi sebenarnya terpisah; tidak ada Phase 3.5 dan Phase 5).
 
-**修改**：
-- `CONSTITUTION.md`：数据流图全量重写为 8 阶段独立展开；规则 4「并行阶段」→「串行阶段+Phase 4 内链」；新增规则 5 Phase 3.5 条件性
-- `SKILL.md`：版本号 0.28.0 → 0.29.0
+**Perubahan**:
+- `CONSTITUTION.md`: diagram aliran data ditulis ulang sepenuhnya menjadi 8 tahap yang dijabarkan secara mandiri; aturan 4 "tahap paralel"→"tahap serial + rantai internal Phase 4"; menambahkan aturan 5 kondisionalitas Phase 3.5
+- `SKILL.md`: nomor versi 0.28.0 → 0.29.0
 
-### SKILL.md 瘦身 — 回归 ≤3,000 字符路由器 (commits f0e029d + d5e4172)
+### Perampingan SKILL.md — kembali menjadi router ≤3.000 karakter (commits f0e029d + d5e4172)
 
-**背景**：SKILL.md body 4,010 chars，超出宪法限额 34%。案例引用/下游对接/INDEX自动化/禁止事项/产出验证段是参考资料寄居在路由文件中。
+**Latar belakang**: Body SKILL.md 4.010 chars, melampaui kuota konstitusi sebesar 34%. Referensi kasus/penghubungan hilir/otomatisasi INDEX/hal terlarang/verifikasi keluaran adalah bahan referensi yang menumpang di file routing.
 
-**修改**：
-- `SKILL.md`：4,010 → 2,664 chars（-34%）——5 个段缩为 1 行指针；禁止事项搬入 CON
-- `references/downstream-integration.md`（新建）：合成/视频/图片/音频/封面 5 类下游工具 + 选择指南
-- `references/meta/verification-checklist.md`（新建）：CRITICAL/SUGGESTION/NITPICK 三级交付验证清单
-- `CONSTITUTION.md`：Forbidden Patterns 7→12 条（含从 SKILL.md 迁入的 5 条 + 新增 2 轮上限）
-- `references/pipelines/default.md`：Phase 7 操作序列显式引用 verification-checklist.md（对抗式审查修复）
+**Perubahan**:
+- `SKILL.md`: 4.010 → 2.664 chars (-34%)——5 bagian diringkas menjadi pointer 1 baris; hal terlarang dipindah ke CON
+- `references/downstream-integration.md` (baru): 5 kategori alat hilir komposit/video/gambar/audio/sampul + panduan pemilihan
+- `references/meta/verification-checklist.md` (baru): daftar periksa verifikasi penyerahan tiga tingkat CRITICAL/SUGGESTION/NITPICK
+- `CONSTITUTION.md`: Forbidden Patterns 7→12 item (termasuk 5 item yang dipindah dari SKILL.md + batas atas 2 putaran yang baru)
+- `references/pipelines/default.md`: urutan operasi Phase 7 secara eksplisit merujuk verification-checklist.md (perbaikan peninjauan adversarial)
 
-### 审核严重度分类 — Director REVISE 三级标注 (commit 5923576)
+### Klasifikasi tingkat keparahan peninjauan — penandaan tiga tingkat Director REVISE (commit 5923576)
 
-**背景**：OpenMontage Reviewer Protocol — 当前 Director REVISE 不分轻重，逗号问题和色调全错消耗同等的 loop 配额。
+**Latar belakang**: OpenMontage Reviewer Protocol — Director REVISE saat ini tidak membedakan ringan-berat, masalah koma dan kesalahan warna total mengonsumsi kuota loop yang sama.
 
-**修改**：
-- `references/roles/director.md`：
-  - 新增 §审核严重度级别：CRITICAL（阻塞性）/ SUGGESTION（质量性）/ NITPICK（打磨性）
-  - CRITICAL 2 轮后未修复 → REJECT；SUGGESTION 2 轮后未修复 → APPROVE with conditions
-  - NITPICK 不消耗 loop 配额——仅有 NITPICK 时直接 APPROVE
-  - REVISE 话术模板 + Agent Prompt 同步更新（finding 前加 `[严重度]` 标签）
-- `references/pipelines/default.md`：Loop 规则速查表新增「NITPICK 不消耗 loop」
+**Perubahan**:
+- `references/roles/director.md`:
+  - Menambahkan §Level keparahan peninjauan: CRITICAL (menghambat) / SUGGESTION (kualitas) / NITPICK (pemolesan)
+  - CRITICAL setelah 2 putaran belum diperbaiki → REJECT; SUGGESTION setelah 2 putaran belum diperbaiki → APPROVE with conditions
+  - NITPICK tidak mengonsumsi kuota loop——jika hanya ada NITPICK, langsung APPROVE
+  - Templat ucapan REVISE + Agent Prompt diperbarui secara sinkron (menambahkan label `[tingkat keparahan]` di depan finding)
+- `references/pipelines/default.md`: tabel ringkas aturan Loop menambahkan "NITPICK tidak mengonsumsi loop"
 
 ## [0.28.0] — 2026-06-18
 
-### 维护修复 — CONSTITUTION.md 版本号对齐 + 死链接修复 (2026-06-19)
+### Perbaikan pemeliharaan — penyelarasan nomor versi CONSTITUTION.md + perbaikan tautan mati (2026-06-19)
 
-**背景**：build_index.py --check --deps 发现 1 个死链接；CONSTITUTION.md 版本号停留在 v0.27.1，与 SKILL.md/CHANGELOG 的 v0.28.0 不一致。
+**Latar belakang**: build_index.py --check --deps menemukan 1 tautan mati; nomor versi CONSTITUTION.md tertinggal di v0.27.1, tidak konsisten dengan v0.28.0 pada SKILL.md/CHANGELOG.
 
-**修改**：
-- `CONSTITUTION.md`：版本号 v0.27.1 → v0.28.0，补全 v0.28.0 变更摘要
-- `references/batch-index-update.md`：从 skill registry 迁入解除死链接 → 独有内容（模糊匹配陷阱）吸收到 `case-study-workflow.md` → 文件删除
-- `references/media/case-study-workflow.md`：瘦身 433→233 行（-46%），砍掉 INDEX.md 手动编辑历史内容（行号污染/批量 patch/管道一致性/AppData 同步等 200 行），重写文件头部明确运行时定位；保留视频获取分析 + 案例候选工具
-- 验证：`build_index.py --check --deps` → 0 errors, 0 dead links ✓
+**Perubahan**:
+- `CONSTITUTION.md`: nomor versi v0.27.1 → v0.28.0, melengkapi ringkasan perubahan v0.28.0
+- `references/batch-index-update.md`: dipindah dari skill registry untuk menghilangkan tautan mati → konten uniknya (jebakan pencocokan kabur) diserap ke `case-study-workflow.md` → file dihapus
+- `references/media/case-study-workflow.md`: dirampingkan 433→233 baris (-46%), memangkas konten historis pengeditan manual INDEX.md (polusi nomor baris/patch batch/konsistensi pipeline/sinkronisasi AppData, dll. 200 baris), menulis ulang kepala file untuk memperjelas posisi runtime; mempertahankan analisis perolehan video + alat kandidat kasus
+- Verifikasi: `build_index.py --check --deps` → 0 errors, 0 dead links ✓
 
-### 参考视频拆解管线（Phase 1 步骤 2.5）— 完整闭环
+### Pipeline pembongkaran video referensi (Phase 1 langkah 2.5) — lingkaran tertutup lengkap
 
-**背景**：用户提供参考视频（本地文件 / 可下载 URL）要求复刻时，缺乏从视频到技法摘要的结构化拆解流程。
+**Latar belakang**: Saat pengguna menyediakan video referensi (file lokal / URL yang dapat diunduh) dan meminta replikasi, tidak ada alur pembongkaran terstruktur dari video ke ringkasan teknik.
 
-**修改**：
-- `SKILL.md` 路由树：新增「用户提供参考视频」分支，位置在案例匹配分支之前
-- `default.md` Phase 1：插入步骤 2.5（a→e），含视频获取/预处理/逐镜头拆解/拉片表校准/聚合确认
-- 聚合维度 6 个（条件性）：narrative / cinematography / color+scene / character / sound / vfx
-- 附加稀疏镜头索引（`shot_index[]`）：3-5 个关键参考帧时间码，角色按需 `ffmpeg -ss` 抽帧（**已删除**，见下方「全角色消费映射复核」）
-- 错误处理：下载失败告警+问替代方案，不降级不猜测
+**Perubahan**:
+- Pohon routing `SKILL.md`: menambahkan cabang "pengguna menyediakan video referensi", posisinya sebelum cabang pencocokan kasus
+- `default.md` Phase 1: menyisipkan langkah 2.5 (a→e), termasuk perolehan video/praproses/pembongkaran per shot/kalibrasi tabel pull-sheet/konfirmasi agregasi
+- 6 dimensi agregasi (kondisional): narrative / cinematography / color+scene / character / sound / vfx
+- Menambahkan indeks shot jarang (`shot_index[]`): timecode 3-5 frame referensi kunci, peran mengekstrak frame dengan `ffmpeg -ss` sesuai kebutuhan (**sudah dihapus**, lihat "Peninjauan ulang pemetaan konsumsi semua peran" di bawah)
+- Penanganan kesalahan: unduhan gagal memberi peringatan + menanyakan alternatif, tidak menurunkan kualitas dan tidak menebak
 
-### 案例拉片层（Pull-Sheet Appendix）— 高质量案例深层录入
+### Lapisan pull-sheet kasus (Pull-Sheet Appendix) — pencatatan mendalam kasus berkualitas tinggi
 
-**背景**：用户认定的高质量案例需要逐镜头技术参数 + 分镜图，供精确复刻时角色按需消费。
+**Latar belakang**: Kasus berkualitas tinggi yang ditetapkan pengguna memerlukan parameter teknis per shot + gambar storyboard, untuk dikonsumsi peran sesuai kebutuhan saat replikasi presisi.
 
-**修改**：
-- `_TEMPLATE.md`：新增 §拉片附录 骨架（场景分组总览表 + 6 角色分段 + 分镜精选帧模板）
-- `SKILL.md` 案例引用段：加拉片附录入口
-- 新建 `references/cases/assets/` 目录（分镜图存储）
-- 总览表按场景分组（方案 B），列名与拆解管线 2.5b 字段一致
+**Perubahan**:
+- `_TEMPLATE.md`: menambahkan kerangka §Lampiran pull-sheet (tabel ringkasan pengelompokan adegan + 6 segmen peran + templat frame pilihan storyboard)
+- Bagian referensi kasus `SKILL.md`: menambahkan pintu masuk lampiran pull-sheet
+- Membuat direktori baru `references/cases/assets/` (penyimpanan gambar storyboard)
+- Tabel ringkasan dikelompokkan menurut adegan (skema B), nama kolom konsisten dengan field pipeline pembongkaran 2.5b
 
-### LJZ-COFFEE 首个拉片附录 — 完整实施
+### Lampiran pull-sheet pertama LJZ-COFFEE — implementasi lengkap
 
-**背景**：首个高质量案例拉片附录实施。video_analyze 两遍交叉对比 + ffmpeg 逐镜头抽帧（14 张）+ vision_analyze 逐张内容-描述匹配。vision_analyze 发现 6 处 video_analyze 识别错误（地标/运镜/建筑），已在拉片表中标注修正。
+**Latar belakang**: Implementasi lampiran pull-sheet kasus berkualitas tinggi pertama. Perbandingan silang dua putaran video_analyze + ekstraksi frame per shot dengan ffmpeg (14 gambar) + pencocokan konten-deskripsi per gambar dengan vision_analyze. vision_analyze menemukan 6 kesalahan identifikasi video_analyze (landmark/pergerakan kamera/bangunan), sudah ditandai dan diperbaiki di tabel pull-sheet.
 
-**修改**：
-- `references/cases/LJZ-COFFEE.md`：新增 §拉片附录（镜头序列总览 + 6 角色分段 + 分镜精选帧 + 消费映射速查），约 180 行，含 14 镜头的完整技术参数
-- `references/cases/assets/LJZ-COFFEE/frame_*.jpg`：14 张逐镜头关键帧
-- 校准流程固化：先拉片表→用户确认→再批量抽帧→vision_analyze 逐张验证（避免了此前 video_analyze 时间码偏差导致的内容-描述错位问题）
-- `_TEMPLATE.md` §拉片附录：基于 LJZ-COFFEE 实战经验大幅更新——总览表表格+分镜图内嵌，6角色分段细化（叙事节奏表格/镜头语言5子项/色调场景7列表/角色设计表格/音效置信度列/特效密度曲线），新增消费映射速查
-- 总览表格式迭代：列表→表格+分镜图内嵌（2次修正），移除表格下方备注块（纠正信息用★标注入单元格）
+**Perubahan**:
+- `references/cases/LJZ-COFFEE.md`: menambahkan §Lampiran pull-sheet (ringkasan urutan shot + 6 segmen peran + frame pilihan storyboard + ringkasan pemetaan konsumsi), sekitar 180 baris, berisi parameter teknis lengkap 14 shot
+- `references/cases/assets/LJZ-COFFEE/frame_*.jpg`: 14 keyframe per shot
+- Alur kalibrasi dibakukan: tabel pull-sheet terlebih dahulu→konfirmasi pengguna→lalu ekstraksi frame batch→verifikasi per gambar dengan vision_analyze (menghindari masalah ketidaksejajaran konten-deskripsi akibat deviasi timecode video_analyze sebelumnya)
+- `_TEMPLATE.md` §Lampiran pull-sheet: diperbarui besar-besaran berdasarkan pengalaman praktis LJZ-COFFEE——tabel ringkasan + gambar storyboard tertanam, 6 segmen peran dirinci (tabel ritme naratif/5 subitem bahasa shot/tabel 7 kolom warna adegan/tabel desain karakter/kolom tingkat kepercayaan efek suara/kurva densitas efek khusus), menambahkan ringkasan pemetaan konsumsi
+- Iterasi format tabel ringkasan: daftar→tabel + gambar storyboard tertanam (2 kali perbaikan), menghapus blok catatan di bawah tabel (informasi koreksi ditandai ★ ke dalam sel)
 
-**vision_analyze 纠正项**（6 处）：
-- 镜头 1 运镜：固定→缓推（透视汇聚线+浅景深确认）
-- 镜头 5 背景：上海大剧院→飞碟形建筑（梅赛德斯-奔驰文化中心风格）
-- 镜头 8 地标：陆家嘴环形天桥→独立粉锤（Tamper）形透明装置
-- 镜头 10 背景：上海博物馆→白色现代主义立方建筑+外滩建筑群
-- 镜头 9 装置：摩卡壶→咖啡机手柄（Portafilter），手柄=透明小人通道
-- 镜头 6 运镜：固定→跟拍（背景 motion blur 确认）
+**Item koreksi vision_analyze** (6 item):
+- Shot 1 pergerakan kamera: tetap→dorong perlahan (dikonfirmasi oleh garis konvergensi perspektif + depth of field dangkal)
+- Shot 5 latar belakang: Shanghai Grand Theatre→bangunan berbentuk piring terbang (gaya Mercedes-Benz Arena)
+- Shot 8 landmark: jembatan layang melingkar Lujiazui→instalasi transparan berbentuk tamper merah muda yang berdiri sendiri
+- Shot 10 latar belakang: Shanghai Museum→bangunan kubus modernis putih + kelompok bangunan Bund
+- Shot 9 instalasi: moka pot→portafilter mesin kopi, gagang = saluran manusia kecil transparan
+- Shot 6 pergerakan kamera: tetap→tracking shot (dikonfirmasi motion blur latar belakang)
 
-### 全角色消费映射复核 + 拆解管线模板化
+### Peninjauan ulang pemetaan konsumsi semua peran + templatisasi pipeline pembongkaran
 
-**背景**：LJZ-COFFEE 拉片附录实施后，发现 `_TEMPLATE.md` 的消费映射速查表存在系统性窄化——AD 只列了「色谱采样」、Writer/DP/Sound 漏了 §角色设计序列。同时 `pull-sheet-layer-design.md` 作为早期设计文档，内容已全部被 `pull-sheet-implementation.md` + `_TEMPLATE.md` 覆盖，且其消费映射表是漂移源头之一。
+**Latar belakang**: Setelah implementasi lampiran pull-sheet LJZ-COFFEE, ditemukan tabel ringkasan pemetaan konsumsi `_TEMPLATE.md` mengalami penyempitan sistematis——AD hanya mencantumkan "pengambilan sampel spektrum warna", Writer/DP/Sound melewatkan §Urutan desain karakter. Pada saat yang sama `pull-sheet-layer-design.md` sebagai dokumen desain awal, isinya sudah sepenuhnya dicakup oleh `pull-sheet-implementation.md` + `_TEMPLATE.md`, dan tabel pemetaan konsumsinya adalah salah satu sumber drift.
 
-**修改**：
-- `_TEMPLATE.md` §消费映射速查：全角色复核——Writer 加 §角色设计序列 / DP 加 §角色设计序列 / AD 展开为色调+空间+道具+材质+光源+角色 / Sound 加 §角色设计序列 / VFX 加类型+时机+密度曲线
-- `default.md` §2.5b：拉片表列名内联替换为显式引用 `_TEMPLATE.md` §拉片附录 镜头序列总览（与案例库同构）；增加 `ffmpeg` 逐镜头抽帧（与案例库完全对齐，角色无需再按需 `ffmpeg -ss`）
-- `default.md` §2.5d/e：删除稀疏镜头索引（`shot_index[]`）。拉片表已入 Project State，角色直接从拉片表时间码按需抽帧，无需额外维护 3-5 帧预精选索引
-- `LJZ-COFFEE.md` §消费映射速查：对齐修正后模板（全角色补 §角色设计序列，AD 展开为 6 项，帧用途具体到技法要点）
-- `pull-sheet-layer-design.md`：**删除**。设计文档，不在运行时路径上，内容已被后续文件完全覆盖
-- `pull-sheet-implementation.md`：**删除**。校准工作流+格式合规已覆盖于 `_TEMPLATE.md`，`_TEMPLATE.md` 和 `LJZ-COFFEE.md` 中的引用同步移除
-- `skill_manage` 同步删除 AppData skill registry 中的副本
+**Perubahan**:
+- `_TEMPLATE.md` §Ringkasan pemetaan konsumsi: peninjauan ulang semua peran——Writer menambahkan §Urutan desain karakter / DP menambahkan §Urutan desain karakter / AD diperluas menjadi warna + ruang + properti + material + sumber cahaya + karakter / Sound menambahkan §Urutan desain karakter / VFX menambahkan jenis + waktu + kurva densitas
+- `default.md` §2.5b: nama kolom tabel pull-sheet diganti secara inline menjadi referensi eksplisit ke ringkasan urutan shot §Lampiran pull-sheet `_TEMPLATE.md` (isomorfik dengan pustaka kasus); menambahkan ekstraksi frame per shot dengan `ffmpeg` (sejajar sepenuhnya dengan pustaka kasus, peran tidak perlu lagi mengekstrak frame dengan `ffmpeg -ss` sesuai kebutuhan)
+- `default.md` §2.5d/e: menghapus indeks shot jarang (`shot_index[]`). Tabel pull-sheet sudah masuk Project State, peran langsung mengekstrak frame sesuai kebutuhan dari timecode tabel pull-sheet, tidak perlu lagi memelihara indeks praseleksi 3-5 frame tambahan
+- `LJZ-COFFEE.md` §Ringkasan pemetaan konsumsi: menyelaraskan dengan templat yang sudah diperbaiki (semua peran melengkapi §Urutan desain karakter, AD diperluas menjadi 6 item, kegunaan frame dirinci hingga poin teknik)
+- `pull-sheet-layer-design.md`: **dihapus**. Dokumen desain, tidak berada di jalur runtime, isinya sudah sepenuhnya dicakup file berikutnya
+- `pull-sheet-implementation.md`: **dihapus**. Alur kerja kalibrasi + kepatuhan format sudah dicakup di `_TEMPLATE.md`, referensi dalam `_TEMPLATE.md` dan `LJZ-COFFEE.md` dihapus secara sinkron
+- `skill_manage` menghapus salinan di skill registry AppData secara sinkron
 
-### 架构迁移
+### Migrasi arsitektur
 
-- `references/media/case-study-workflow.md`：从 AppData 副本迁入工作区（宪法 §Directory Layout 已预留 `media/` 为跨角色媒体知识）
-- `default.md` 步骤 2.5a 引用路径更新为 `references/media/case-study-workflow.md`
+- `references/media/case-study-workflow.md`: dipindah dari salinan AppData ke workspace (konstitusi §Directory Layout sudah mereservasi `media/` sebagai pengetahuan media lintas peran)
+- Jalur referensi langkah 2.5a `default.md` diperbarui menjadi `references/media/case-study-workflow.md`
 
-### PUDONG-CAT 拉片附录 — 第二个完整拉片案例
+### Lampiran pull-sheet PUDONG-CAT — kasus pull-sheet lengkap kedua
 
-**背景**：用户指定 PUDONG-CAT（橘猫篇·303行技法层完整）补充逐镜头拉片分析。视频 80.9s, H.264 1080p 22MB。video_analyze ×2 + ffmpeg 28帧抽帧 + vision_analyze 逐张验证。vision_analyze 发现 9/28 处 video_analyze 识别错误（32%误识率），包括3处地标完全误认（迪士尼城堡/上海天文馆/Art Deco塔楼被误识为透明走廊/梅赛德斯中心/中华艺术宫）。
+**Latar belakang**: Pengguna menetapkan PUDONG-CAT (bagian kucing oranye · lapisan teknik 303 baris lengkap) untuk dilengkapi analisis pull-sheet per shot. Video 80.9s, H.264 1080p 22MB. video_analyze ×2 + ekstraksi 28 frame dengan ffmpeg + verifikasi per gambar dengan vision_analyze. vision_analyze menemukan 9/28 kesalahan identifikasi video_analyze (tingkat kesalahan identifikasi 32%), termasuk 3 landmark yang sepenuhnya salah diidentifikasi (kastel Disney/Shanghai Astronomy Museum/menara Art Deco salah diidentifikasi sebagai koridor transparan/Mercedes-Benz Arena/China Art Museum).
 
-**修改**：
-- `references/cases/PUDONG-CAT.md`：新增 §拉片附录（13组场景/28镜头/28分镜帧），约 340 行，含完整技术参数+9处vision纠正标注
-- `references/cases/assets/PUDONG-CAT/frame_*.jpg`：28 张逐镜头关键帧
-- 拉片表按 `_TEMPLATE.md` §拉片附录 标准格式
+**Perubahan**:
+- `references/cases/PUDONG-CAT.md`: menambahkan §Lampiran pull-sheet (13 kelompok adegan/28 shot/28 frame storyboard), sekitar 340 baris, berisi parameter teknis lengkap + penandaan 9 koreksi vision
+- `references/cases/assets/PUDONG-CAT/frame_*.jpg`: 28 keyframe per shot
+- Tabel pull-sheet mengikuti format standar §Lampiran pull-sheet `_TEMPLATE.md`
 
-**vision_analyze 纠正项**（9 处）：
-- 镜头 3 地面文字：有"PUDONG SHANGHAI"→无文字，仅东方明珠投影
-- 镜头 5 空间：电梯内→电梯厅（门外有呼梯按钮）
-- 镜头 8 建筑：透明走廊→上海迪士尼奇幻童话城堡
-- 镜头 9 建筑：梅赛德斯奔驰文化中心→上海天文馆（三体结构）
-- 镜头 10 建筑+姿态：中华艺术宫+猫站立→Art Deco塔楼+猫挂降落伞漂浮
-- 镜头 16 格式：四分屏四国美食→单帧全俯视红烧肉+米饭
-- 镜头 19 动作+元素：猫吹蒲公英+右侧有飞鸟→猫爪按压蒲公英，无飞鸟
-- 镜头 23 色调定性：全片暖色最高潮→冷色调主导（夜空深蓝#050A15占70%+面积）
-- 镜头 25 内容：双圆孔租房面试→猫眼虹膜超近特写（木纹视觉错觉）
+**Item koreksi vision_analyze** (9 item):
+- Shot 3 teks tanah: ada "PUDONG SHANGHAI"→tidak ada teks, hanya proyeksi Oriental Pearl
+- Shot 5 ruang: di dalam lift→lobi lift (di luar pintu ada tombol pemanggil lift)
+- Shot 8 bangunan: koridor transparan→Shanghai Disney Enchanted Storybook Castle
+- Shot 9 bangunan: Mercedes-Benz Arena→Shanghai Astronomy Museum (struktur tiga benda)
+- Shot 10 bangunan + postur: China Art Museum + kucing berdiri→menara Art Deco + kucing tergantung parasut melayang
+- Shot 16 format: layar empat bagian makanan empat negara→satu frame tampilan atas penuh daging babi rebus merah + nasi
+- Shot 19 aksi + elemen: kucing meniup dandelion + ada burung terbang di kanan→cakar kucing menekan dandelion, tidak ada burung terbang
+- Shot 23 kualitatif warna: klimaks warna hangat tertinggi di seluruh film→didominasi warna dingin (langit malam biru tua #050A15 menempati 70%+ area)
+- Shot 25 isi: wawancara sewa rumah dua lubang bundar→close-up ekstrem iris mata kucing (ilusi visual serat kayu)
 
-### 绑定
+### Pengikatan
 
-- 拆解管线和拉片层分镜图：拆解管线逐镜头抽帧（与案例库同构，default.md §2.5b），案例库预抽+内嵌
+- Gambar storyboard pipeline pembongkaran dan lapisan pull-sheet: pipeline pembongkaran mengekstrak frame per shot (isomorfik dengan pustaka kasus, default.md §2.5b), pustaka kasus pra-ekstrak + tertanam
 
 ---
 
 ## [0.27.1] — 2026-06-18
 
-### Director 门控角色专项审核覆盖
+### Cakupan peninjauan khusus peran pada gerbang Director
 
-**背景**：v0.27.0 全链路审计发现 Director 在 4 个门控点（Phase 2/3/4/5）缺乏角色专项审核指令。通用 APPROVE 条件不覆盖 identity 具体性/voice 可翻译性，存在系统性盲区。
+**Latar belakang**: Audit rantai penuh v0.27.0 menemukan Director pada 4 titik gerbang (Phase 2/3/4/5) tidak memiliki instruksi peninjauan khusus peran. Kondisi APPROVE umum tidak mencakup kekonkretan identity/kemampuan penerjemahan voice, terdapat titik buta sistematis.
 
-**修改**：
-- `director.md` Agent Prompt「你必须」：新增角色专项质量检查清单（4 个 Phase 各 1 条）
-- `director.md` Agent Prompt「你不得」：新增「character_bible identity 泛化时不得 approve Phase 2」
-- `default.md` Phase 2/3/4/5 审核节点：各追加 1 行角色专项检查提示
+**Perubahan**:
+- `director.md` Agent Prompt "Anda harus": menambahkan daftar periksa kualitas khusus peran (masing-masing 1 item untuk 4 Phase)
+- `director.md` Agent Prompt "Anda tidak boleh": menambahkan "saat identity character_bible bersifat generik, tidak boleh approve Phase 2"
+- Node peninjauan Phase 2/3/4/5 `default.md`: masing-masing menambahkan 1 baris petunjuk pemeriksaan khusus peran
 
-### 其他
+### Lainnya
 
-- 新增 `audit-handoff-v0.27.0.md`：全链路审计 handoff 文件
+- Menambahkan `audit-handoff-v0.27.0.md`: file handoff audit rantai penuh
 
 ---
 
 ## [0.27.0] — 2026-06-18
 
-### 方案 A — 角色身份层（character_bible）跨角色闭环
+### Skema A — lingkaran tertutup lintas peran lapisan identitas karakter (character_bible)
 
-**背景**：`visual_dev.character_design[]` 只有视觉维度（visual_profile + wardrobe）。角色身份（性格/背景/动机/说话方式）不存在于任何结构化数据源。Writer P4、DP P4、Sound P5 各自从 visual_profile 逆推身份，产生不一致风险。根源在 Phase 2 Writer 产出场景时提到了角色但没有定义角色是谁——AD 在信息真空里做视觉设计。
+**Latar belakang**: `visual_dev.character_design[]` hanya memiliki dimensi visual (visual_profile + wardrobe). Identitas karakter (kepribadian/latar belakang/motivasi/cara berbicara) tidak ada di sumber data terstruktur mana pun. Writer P4, DP P4, Sound P5 masing-masing menyimpulkan identitas secara terbalik dari visual_profile, menimbulkan risiko inkonsistensi. Akar masalahnya ada di Phase 2 saat Writer menghasilkan adegan ia menyebutkan karakter tetapi tidak mendefinisikan siapa karakter itu——AD melakukan desain visual dalam vakum informasi.
 
-**方案**：Phase 2 Writer 新增产出 `script.character_bible[]`（identity + voice），AD P3 将其翻译为视觉，Writer P4 + Sound P5 以 character_bible 为权威源而非逆推 visual_profile。
+**Skema**: Writer Phase 2 menambahkan keluaran `script.character_bible[]` (identity + voice), AD P3 menerjemahkannya menjadi visual, Writer P4 + Sound P5 menjadikan character_bible sebagai sumber otoritatif alih-alih menyimpulkan terbalik dari visual_profile.
 
-**修改文件**：
+**File yang diubah**:
 
-| # | 文件 | 改动类型 | 核心变化 |
+| # | File | Jenis perubahan | Perubahan inti |
 |---|------|---------|---------|
-| **1** | `metadata/fields.yaml` | 新增 | `script.character_bible` 字段，affected_roles=[writer, art-director, sound-designer]，phases=[2,3,4,5] |
-| **2** | `writer.md` §宪法约束 | 修正 | 区分 P2/P4 角色：P2 读 vision→产出 character_bible，P4 读 character_bible+character_design |
-| **3** | `writer.md` §角色身份定义 | 新增 | identity 模板（archetype/personality/background/motivation/flaw/role_arc）+ voice 模板 + 字段消费关系表 |
-| **4** | `writer.md` Agent Prompt | 修正 | P2 加 character_bible 产出指令；P4 消费从 character_design[] 改为 character_bible[].voice + character_design[] |
-| **5** | `art-director.md` §宪法约束 | 修正 | 追齐 Phase 3 实际输入：加 script.logline + script.scenes[] + character_bible[] |
-| **6** | `art-director.md` §角色视觉翻译 | 新增 | identity→visual_profile 映射表 + identity→wardrobe 映射规则 + 应用规则 |
-| **7** | `art-director.md` Agent Prompt | 修正 | 角色消费从「盲填 checklist」改为「读 character_bible → §映射表翻译 → 填 checklist」 |
-| **8** | `sound-designer.md` §宪法约束 | 修正 | 加读 script.character_bible[] |
-| **9** | `sound-designer.md` §角色声音签名 | 扩充 | 新增 character_bible.voice→声音签名映射（权威源）；visual_profile 降为辅助维度（仅步音 Foley） |
-| **10** | `sound-designer.md` Agent Prompt | 修正 | 消费从 character_design[] 改为 character_bible[].voice + character_design[] |
-| **11** | `default.md` Phase 2/3 | 同步 | Phase 2 产出表加 character_bible[]；Phase 3 输入表加 character_bible[]；Phase 2 操作序列加 2b 步骤 |
-| **12** | `scripts/prompt_assembler.py` | 新增 | expand_each 支持 script.character_bible |
-| **13** | `writer.md` §角色驱动对白 | 修正 | 技法段触发行从 `visual_dev.character_design[]` 改为 `character_bible[].voice + character_design[]`——与 Agent Prompt L266 对齐 |
+| **1** | `metadata/fields.yaml` | Baru | Field `script.character_bible`, affected_roles=[writer, art-director, sound-designer], phases=[2,3,4,5] |
+| **2** | `writer.md` §Batasan konstitusi | Perbaikan | Membedakan peran P2/P4: P2 membaca vision→menghasilkan character_bible, P4 membaca character_bible+character_design |
+| **3** | `writer.md` §Definisi identitas karakter | Baru | Templat identity (archetype/personality/background/motivation/flaw/role_arc) + templat voice + tabel hubungan konsumsi field |
+| **4** | `writer.md` Agent Prompt | Perbaikan | P2 menambahkan instruksi keluaran character_bible; konsumsi P4 diubah dari character_design[] menjadi character_bible[].voice + character_design[] |
+| **5** | `art-director.md` §Batasan konstitusi | Perbaikan | Mengejar masukan aktual Phase 3: menambahkan script.logline + script.scenes[] + character_bible[] |
+| **6** | `art-director.md` §Terjemahan visual karakter | Baru | Tabel pemetaan identity→visual_profile + aturan pemetaan identity→wardrobe + aturan penerapan |
+| **7** | `art-director.md` Agent Prompt | Perbaikan | Konsumsi karakter diubah dari "mengisi checklist secara membabi buta" menjadi "membaca character_bible → menerjemahkan dengan tabel pemetaan § → mengisi checklist" |
+| **8** | `sound-designer.md` §Batasan konstitusi | Perbaikan | Menambahkan pembacaan script.character_bible[] |
+| **9** | `sound-designer.md` §Tanda tangan suara karakter | Perluasan | Menambahkan pemetaan character_bible.voice→tanda tangan suara (sumber otoritatif); visual_profile diturunkan menjadi dimensi pendukung (hanya Foley langkah kaki) |
+| **10** | `sound-designer.md` Agent Prompt | Perbaikan | Konsumsi diubah dari character_design[] menjadi character_bible[].voice + character_design[] |
+| **11** | `default.md` Phase 2/3 | Sinkronisasi | Tabel keluaran Phase 2 menambahkan character_bible[]; tabel masukan Phase 3 menambahkan character_bible[]; urutan operasi Phase 2 menambahkan langkah 2b |
+| **12** | `scripts/prompt_assembler.py` | Baru | expand_each mendukung script.character_bible |
+| **13** | `writer.md` §Dialog yang digerakkan karakter | Perbaikan | Baris pemicu bagian teknik diubah dari `visual_dev.character_design[]` menjadi `character_bible[].voice + character_design[]`——sejajar dengan Agent Prompt L266 |
 
-### 拆解管线聚合维度扩展 — 5→6 维度（条件性）
+### Perluasan dimensi agregasi pipeline pembongkaran — 5→6 dimensi (kondisional)
 
-**背景**：v0.27.0 完成角色消费全链路闭合后，拆解管线步骤 2.5d 的聚合维度暴露出两个缺口：① 缺角色维度（character）—— Writer P2 产 character_bible、Art Director P3 做 character_design、DP P4 和 Sound P5 也消费角色数据；② color 维度命名太窄——Art Director 现在管色调+场景搭建。
+**Latar belakang**: Setelah v0.27.0 menyelesaikan penutupan rantai penuh konsumsi karakter, dimensi agregasi langkah 2.5d pipeline pembongkaran memperlihatkan dua celah: ① tidak ada dimensi karakter (character)——Writer P2 menghasilkan character_bible, Art Director P3 melakukan character_design, DP P4 dan Sound P5 juga mengonsumsi data karakter; ② penamaan dimensi color terlalu sempit——Art Director sekarang mengelola warna + pembangunan adegan.
 
-**修改文件**：
+**File yang diubah**:
 
-| # | 文件 | 改动 | 核心变化 |
+| # | File | Perubahan | Perubahan inti |
 |---|------|------|---------|
-| **14** | `default.md` Phase 1 步骤 2.5b+d | 修正 | 2.5b 拉片表字段 `7→9`（调色→色调+场景、+角色、+特效）；2.5d 聚合维度 `5→6`：`narrative / cinematography / color+scene / character（如有角色） / sound / vfx`。拉片表字段与聚合维度形成 1:1 映射 |
-| **15** | `video-deconstruction-pipeline.md` | 同步 | 拉片表字段 + 聚合维度对齐 default.md；`color+scene_composition`→`color+scene` 统一命名 |
-| **16** | `pull-sheet-layer-design.md` 实施要点 #6 | 更新 | 标记已完成，记录新维度列表和角色条件性提取逻辑 |
+| **14** | `default.md` Phase 1 langkah 2.5b+d | Perbaikan | Field tabel pull-sheet 2.5b `7→9` (color grading→warna + adegan, +karakter, +efek khusus); dimensi agregasi 2.5d `5→6`: `narrative / cinematography / color+scene / character (jika ada karakter) / sound / vfx`. Field tabel pull-sheet dan dimensi agregasi membentuk pemetaan 1:1 |
+| **15** | `video-deconstruction-pipeline.md` | Sinkronisasi | Field tabel pull-sheet + dimensi agregasi disejajarkan dengan default.md; `color+scene_composition`→`color+scene` penamaan diseragamkan |
+| **16** | `pull-sheet-layer-design.md` poin implementasi #6 | Pembaruan | Ditandai selesai, mencatat daftar dimensi baru dan logika ekstraksi kondisional karakter |
 
 ---
 
 ## [0.26.3] — 2026-06-18
 
-### P0 修正 + P1 — 角色消费全链路闭合（技法下沉架构版）
+### Perbaikan P0 + P1 — penutupan rantai penuh konsumsi karakter (versi arsitektur penurunan teknik)
 
-**背景**：v0.26.2 的 P0 在 Writer/DP Agent Prompt 中嵌入了角色消费的 HOW 细节（如「高瘦→低角度」「哑光→柔光」），违反了 `skill-maintenance.md` 陷阱 4b 的设计规则——Agent Prompt 应只声明 WHAT（读什么、参考哪节），HOW 细节应下沉到技法库子节。同时 P1（Sound Designer 角色消费 + has_characters 管线结构化）尚未执行。
+**Latar belakang**: P0 v0.26.2 menyematkan detail HOW konsumsi karakter ke dalam Agent Prompt Writer/DP (seperti "tinggi kurus→sudut rendah", "matte→cahaya lembut"), melanggar aturan desain jebakan 4b `skill-maintenance.md`——Agent Prompt hanya boleh menyatakan WHAT (membaca apa, merujuk bagian mana), detail HOW harus diturunkan ke sub-bagian pustaka teknik. Pada saat yang sama P1 (konsumsi karakter Sound Designer + strukturisasi pipeline has_characters) belum dilaksanakan.
 
-**方案**：从 `fields.yaml` 元数据修正出发，按 `skill-maintenance.md §四` 标准顺序执行全链路修正。
+**Skema**: Berangkat dari perbaikan metadata `fields.yaml`, melaksanakan perbaikan rantai penuh mengikuti urutan standar `skill-maintenance.md §Empat`.
 
-**修改文件**：
+**File yang diubah**:
 
-| # | 文件 | 改动类型 | 核心变化 |
+| # | File | Jenis perubahan | Perubahan inti |
 |---|------|---------|---------|
-| **1** | `metadata/fields.yaml` | 修正 | `visual_dev.characters` → `affected_roles` 加 dp+sound-designer，`affected_phases` 加 5；sound-designer 统计 7→8 |
-| **2** | `writer.md` §宪法约束 | 修正 | 读列表显式加 `visual_dev.character_design[]`（如有角色） |
-| **3** | `writer.md` §对白技巧 | 新增 | §角色驱动对白（年龄/性格/背景→对白映射表 + 应用规则） |
-| **4** | `writer.md` Agent prompt | 瘦身 | 角色消费 4 行 HOW 细节 → 1 行引用 `§角色驱动对白` |
-| **5** | `dp.md` §宪法约束 | 修正 | `visual_dev.*` 显式列出 `character_design[]` |
-| **6** | `dp.md` §灯光方案 | 新增 | §角色材质与灯光（哑光/亮面/透明/深色→灯光策略） |
-| **7** | `dp.md` §构图 | 新增 | §角色体型与构图角度（体型→构图 + 标志物→特写时机） |
-| **8** | `dp.md` Agent prompt | 瘦身 | 角色消费 5 行 HOW 细节 → 1 行引用两技法段 |
-| **9** | `sound-designer.md` §宪法约束 | 修正 | `visual_dev.*` 显式列出 `character_design[]` |
-| **10** | `sound-designer.md` §音效体系 | 新增 | §角色声音签名设计（性格/年龄/体型/口头禅→声音映射表） |
-| **11** | `sound-designer.md` Agent prompt | 重写 | +场景地点 ambience + 角色消费 1 行引用 + 声音同质化禁止 |
-| **12** | `default.md` Phase 1 | 新增 | 产出表加 `director_notes.has_characters`（bool/null）；操作序列加提取步骤 4b |
-| — | `director.md` | 未修改 | vision 模板已有「角色需求」字段，Agent prompt 保持 5 条干净 |
+| **1** | `metadata/fields.yaml` | Perbaikan | `visual_dev.characters` → `affected_roles` menambahkan dp+sound-designer, `affected_phases` menambahkan 5; statistik sound-designer 7→8 |
+| **2** | `writer.md` §Batasan konstitusi | Perbaikan | Daftar baca secara eksplisit menambahkan `visual_dev.character_design[]` (jika ada karakter) |
+| **3** | `writer.md` §Teknik dialog | Baru | §Dialog yang digerakkan karakter (tabel pemetaan usia/kepribadian/latar belakang→dialog + aturan penerapan) |
+| **4** | `writer.md` Agent prompt | Perampingan | 4 baris detail HOW konsumsi karakter → 1 baris referensi `§Dialog yang digerakkan karakter` |
+| **5** | `dp.md` §Batasan konstitusi | Perbaikan | `visual_dev.*` secara eksplisit mencantumkan `character_design[]` |
+| **6** | `dp.md` §Skema pencahayaan | Baru | §Material karakter dan pencahayaan (matte/mengkilap/transparan/gelap→strategi pencahayaan) |
+| **7** | `dp.md` §Komposisi | Baru | §Bentuk tubuh karakter dan sudut komposisi (bentuk tubuh→komposisi + penanda→waktu close-up) |
+| **8** | `dp.md` Agent prompt | Perampingan | 5 baris detail HOW konsumsi karakter → 1 baris referensi dua bagian teknik |
+| **9** | `sound-designer.md` §Batasan konstitusi | Perbaikan | `visual_dev.*` secara eksplisit mencantumkan `character_design[]` |
+| **10** | `sound-designer.md` §Sistem efek suara | Baru | §Desain tanda tangan suara karakter (tabel pemetaan kepribadian/usia/bentuk tubuh/frasa khas→suara) |
+| **11** | `sound-designer.md` Agent prompt | Penulisan ulang | + ambience lokasi adegan + 1 baris referensi konsumsi karakter + larangan homogenisasi suara |
+| **12** | `default.md` Phase 1 | Baru | Tabel keluaran menambahkan `director_notes.has_characters` (bool/null); urutan operasi menambahkan langkah ekstraksi 4b |
+| — | `director.md` | Tidak diubah | Templat vision sudah memiliki field "kebutuhan karakter", Agent prompt tetap bersih 5 item |
 
-**架构决策**：
-- 角色消费 HOW 细节从 Agent Prompt 移除，下沉到各 role doc 技法库子节（§角色驱动对白 / §角色材质与灯光 / §角色体型与构图角度 / §角色声音签名设计）
-- `has_characters` 由管线（default.md Phase 1）提取，不污染 Director Agent Prompt
-- 修正从 `fields.yaml` 元数据开始（声明消费者），而非从 Agent Prompt 打补丁
+**Keputusan arsitektur**:
+- Detail HOW konsumsi karakter dihapus dari Agent Prompt, diturunkan ke sub-bagian pustaka teknik masing-masing role doc (§Dialog yang digerakkan karakter / §Material karakter dan pencahayaan / §Bentuk tubuh karakter dan sudut komposisi / §Desain tanda tangan suara karakter)
+- `has_characters` diekstrak oleh pipeline (default.md Phase 1), tidak mencemari Director Agent Prompt
+- Perbaikan dimulai dari metadata `fields.yaml` (mendeklarasikan konsumen), bukan menambal dari Agent Prompt
 
-**上游**：v0.26.2（P0：Writer/DP Agent Prompt 场景地点+角色消费初始版）
-**下游**：Writer Phase 4（对白）、DP Phase 4（镜头/灯光）、Sound Designer Phase 5（声音签名）
-**迁移**：无破坏性变更。技法段为新增内容，Agent Prompt 瘦身不改变行为语义。
+**Hulu**: v0.26.2 (P0: versi awal konsumsi lokasi adegan + karakter Agent Prompt Writer/DP)
+**Hilir**: Writer Phase 4 (dialog), DP Phase 4 (shot/pencahayaan), Sound Designer Phase 5 (tanda tangan suara)
+**Migrasi**: Tidak ada perubahan yang merusak. Bagian teknik adalah konten baru, perampingan Agent Prompt tidak mengubah semantik perilaku.
 
 ---
 
 ## [0.26.2] — 2026-06-18
 
-### P0 — Writer/DP Agent Prompt 场景地点+角色消费；Director Vision 模板新增核心场景/地点
+### P0 — Konsumsi lokasi adegan + karakter Agent Prompt Writer/DP; templat Director Vision menambahkan adegan/lokasi inti
 
-**背景**：当前 Director Vision 模板无「在哪拍」字段。下游 Writer/DP 各自猜测场景，导致对白缺乏空间语境、灯光缺乏真实光源动机。角色同理——Director 说「有角色」→ Art Director 产出角色设计 → 但 Writer/DP 的 Agent Prompt 里没有消费角色设计的指令。
+**Latar belakang**: Templat Director Vision saat ini tidak memiliki field "di mana syuting". Writer/DP hilir masing-masing menebak adegan, menyebabkan dialog kekurangan konteks ruang, pencahayaan kekurangan motivasi sumber cahaya nyata. Karakter pun demikian——Director mengatakan "ada karakter" → Art Director menghasilkan desain karakter → tetapi Agent Prompt Writer/DP tidak memiliki instruksi untuk mengonsumsi desain karakter.
 
-**方案**：三文件联动，构建完整的「场景地点 → 角色 → 下游消费」逻辑链。
+**Skema**: Tiga file terhubung, membangun rantai logika lengkap "lokasi adegan → karakter → konsumsi hilir".
 
-| # | 文件 | 改动类型 | 核心变化 |
+| # | File | Jenis perubahan | Perubahan inti |
 |---|------|---------|---------|
-| **P0-1** | `writer.md` §Agent 注入 Prompt | 替换 | 「你必须」7→9 条（+场景地点消费、+角色对白风格匹配含年龄/性格/背景三维）；「你不得」4→5 条（+角色语气一致性反约束） |
-| **P0-2** | `dp.md` §Agent 注入 Prompt | 替换 | 「你必须」7→9 条（+场景地点→光源动机、+角色 visual_profile/wardrobe 四维消费）；「你不得」4→5 条（+忽略角色体型特征禁止项） |
-| **P0-3** | `director.md` §Vision 模板 | 插入 | 新增「核心场景/地点」段落（场景数量预估 + 场景 N 地点/氛围 + 场景约束），插入在「核心信息」与「风格参考」之间 |
+| **P0-1** | `writer.md` §Prompt injeksi Agent | Penggantian | "Anda harus" 7→9 item (+konsumsi lokasi adegan, +pencocokan gaya dialog karakter termasuk tiga dimensi usia/kepribadian/latar belakang); "Anda tidak boleh" 4→5 item (+batasan anti konsistensi nada karakter) |
+| **P0-2** | `dp.md` §Prompt injeksi Agent | Penggantian | "Anda harus" 7→9 item (+lokasi adegan→motivasi sumber cahaya, +konsumsi empat dimensi visual_profile/wardrobe karakter); "Anda tidak boleh" 4→5 item (+item larangan mengabaikan ciri bentuk tubuh karakter) |
+| **P0-3** | `director.md` §Templat Vision | Penyisipan | Menambahkan paragraf "Adegan/lokasi inti" (perkiraan jumlah adegan + lokasi/atmosfer adegan N + batasan adegan), disisipkan antara "Informasi inti" dan "Referensi gaya" |
 
-**设计原则**：
+**Prinsip desain**:
 ```
-Director P1: "在哪拍" → 核心场景/地点
-  ├─→ Writer: 场景地点 → 对白语境（咖啡厅=近距离私密，太空站=空旷紧迫）
-  ├─→ DP:     场景地点 → 可用光源类型（室内/户外/太空）
-  └─→ Art Director: 地点锚点 → 空间布局真实依据
+Director P1: "di mana syuting" → adegan/lokasi inti
+  ├─→ Writer: lokasi adegan → konteks dialog (kafe=intim jarak dekat, stasiun luar angkasa=lapang mendesak)
+  ├─→ DP:     lokasi adegan → jenis sumber cahaya yang tersedia (dalam ruangan/luar ruangan/luar angkasa)
+  └─→ Art Director: jangkar lokasi → dasar nyata tata ruang
 
-Director P1: "有角色" → Art Director 产出 visual_dev
-  ├─→ Writer: 年龄/性格/背景 → 对白风格匹配
-  └─→ DP:    visual_profile/wardrobe → 构图角度/特写时机/灯光色温
+Director P1: "ada karakter" → Art Director menghasilkan visual_dev
+  ├─→ Writer: usia/kepribadian/latar belakang → pencocokan gaya dialog
+  └─→ DP:    visual_profile/wardrobe → sudut komposisi/waktu close-up/temperatur warna pencahayaan
 ```
 
-**上游**：无（三个角色均可独立读取 director_notes.vision）
-**下游**：Writer Phase 2/4（对白生成）、DP Phase 4（镜头/灯光方案）
-**迁移**：无破坏性变更。新增字段不改变现有 Agent 行为，仅增强约束精度。
+**Hulu**: Tidak ada (ketiga peran dapat membaca director_notes.vision secara mandiri)
+**Hilir**: Writer Phase 2/4 (pembuatan dialog), DP Phase 4 (skema shot/pencahayaan)
+**Migrasi**: Tidak ada perubahan yang merusak. Field baru tidak mengubah perilaku Agent yang sudah ada, hanya meningkatkan presisi batasan.
 
-### CHANGELOG 补录 — v0.26.1 场景文档视觉策略参数
+### Pencatatan susulan CHANGELOG — parameter strategi visual dokumen adegan v0.26.1
 
-- 补录 commit `e090718`（4 scene docs + _TEMPLATE 补全 Art Director 视觉策略参数）到 v0.26.1 条目，原 CHANGELOG 仅记录了 art-director.md / default.md / fields.yaml 而遗漏场景文档变更。
+- Mencatat susulan commit `e090718` (4 scene docs + _TEMPLATE melengkapi parameter strategi visual Art Director) ke entri v0.26.1, CHANGELOG asli hanya mencatat art-director.md / default.md / fields.yaml dan melewatkan perubahan dokumen adegan.
 
 ---
 
 ## [0.26.1] — 2026-06-18
 
-### Art Director 职责扩展 — 通用场景搭建（scene_composition）
+### Perluasan tanggung jawab Art Director — pembangunan adegan umum (scene_composition)
 
-**背景**：Phase 3 Art Director 产出色调/风格/情绪/人物/world_building，但 world_building 限定 sci-fi 场景。场景搭建（空间布局/核心道具/视觉重心）没有通用归属，散落在 Writer/DP 之间。
+**Latar belakang**: Art Director Phase 3 menghasilkan warna/gaya/emosi/karakter/world_building, tetapi world_building terbatas pada adegan sci-fi. Pembangunan adegan (tata ruang/properti inti/fokus visual) tidak memiliki kepemilikan umum, tersebar antara Writer/DP.
 
-**方案**：新增 `visual_dev.scene_composition[]` 作为 Phase 3 通用产出——Art Director 为每个场景定义前/中/远景布局、核心道具、视觉重心和深度策略。不限场景类型，sci-fi 项目的 world_building 在其上叠加。
+**Skema**: Menambahkan `visual_dev.scene_composition[]` sebagai keluaran umum Phase 3——Art Director untuk setiap adegan mendefinisikan tata letak latar depan/tengah/jauh, properti inti, fokus visual, dan strategi kedalaman. Tidak terbatas jenis adegan, world_building proyek sci-fi ditumpuk di atasnya.
 
-**变更概要**：
+**Ringkasan perubahan**:
 
-| 类别 | 变更 |
+| Kategori | Perubahan |
 |------|------|
-| **art-director.md** | 职责表 + 新增 §场景搭建模板（JSON 模板 + 决策树 + 视觉重心优先级 + AD/DP 分工）；§世界观标注为叠加层；常见错误 + Agent prompt 更新 |
-| **default.md** | Phase 3 产出字段 + 操作序列步骤 3b；Phase 6 分镜消费点提及 scene_composition |
-| **fields.yaml** | 注册 `visual_dev.scene_composition` + `visual_dev.world_building`（补此前缺失条目） |
+| **art-director.md** | Tabel tanggung jawab + menambahkan §Templat pembangunan adegan (templat JSON + pohon keputusan + prioritas fokus visual + pembagian kerja AD/DP); §Pandangan dunia ditandai sebagai lapisan tumpukan; kesalahan umum + Agent prompt diperbarui |
+| **default.md** | Field keluaran Phase 3 + langkah urutan operasi 3b; titik konsumsi storyboard Phase 6 menyebutkan scene_composition |
+| **fields.yaml** | Mendaftarkan `visual_dev.scene_composition` + `visual_dev.world_building` (melengkapi entri yang sebelumnya hilang) |
 
-**上游**：无（Phase 3 新增产出）
-**下游**：DP（构图焦点）、Phase 6 分镜（panel.art_direction）、Phase 7 组装（prompt_assembler 后续追加）
-**迁移**：无破坏性变更。现有 Project State JSON 无 scene_composition 字段，工具按空数组处理。
+**Hulu**: Tidak ada (keluaran baru Phase 3)
+**Hilir**: DP (fokus komposisi), storyboard Phase 6 (panel.art_direction), perakitan Phase 7 (prompt_assembler ditambahkan kemudian)
+**Migrasi**: Tidak ada perubahan yang merusak. Project State JSON yang sudah ada tidak memiliki field scene_composition, alat memprosesnya sebagai array kosong.
 
-### 场景文档视觉策略参数补全
+### Pelengkapan parameter strategi visual dokumen adegan
 
-**背景**：Art Director Phase 3 新增 `scene_composition` 产出需要各场景类型提供配套的视觉策略参数（空间布局/深度策略/核心道具/色彩策略/材质方向/视觉重心优先级/空间情绪），供 Writer/DP/Sound Designer 按场景类型加载消费。
+**Latar belakang**: Keluaran `scene_composition` baru Art Director Phase 3 memerlukan setiap jenis adegan menyediakan parameter strategi visual pendukung (tata ruang/strategi kedalaman/properti inti/strategi warna/arahan material/prioritas fokus visual/emosi ruang), untuk dimuat dan dikonsumsi Writer/DP/Sound Designer menurut jenis adegan.
 
-| 文件 | 变更 |
+| File | Perubahan |
 |------|------|
-| `scenes/sci-fi.md` | 新增 §视觉策略 子节（空间布局/深度策略/核心道具/色彩策略/材质方向/视觉重心优先级/空间情绪） |
-| `scenes/studio-ad.md` | 新增 §视觉策略 子节（同上 7 维） |
-| `scenes/product-demo.md` | 新增 §视觉策略 子节（同上 7 维） |
-| `scenes/logo-animation.md` | 新增 §视觉策略 子节（同上 7 维） |
-| `scenes/_TEMPLATE.md` | 新增视觉策略模板 + Agent 使用说明补 AD Phase 3 加载指令 |
+| `scenes/sci-fi.md` | Menambahkan sub-bagian §Strategi visual (tata ruang/strategi kedalaman/properti inti/strategi warna/arahan material/prioritas fokus visual/emosi ruang) |
+| `scenes/studio-ad.md` | Menambahkan sub-bagian §Strategi visual (7 dimensi yang sama seperti di atas) |
+| `scenes/product-demo.md` | Menambahkan sub-bagian §Strategi visual (7 dimensi yang sama seperti di atas) |
+| `scenes/logo-animation.md` | Menambahkan sub-bagian §Strategi visual (7 dimensi yang sama seperti di atas) |
+| `scenes/_TEMPLATE.md` | Menambahkan templat strategi visual + petunjuk penggunaan Agent melengkapi instruksi pemuatan AD Phase 3 |
 
-**上游**：Phase 3 Art Director scene_composition 产出
-**下游**：Writer/DP/Sound Designer 按场景类型加载角色参数时同步消费视觉策略
-**迁移**：无破坏性变更。现有 Project State JSON 无视觉策略字段，工具按空处理。
+**Hulu**: Keluaran scene_composition Art Director Phase 3
+**Hilir**: Writer/DP/Sound Designer saat memuat parameter peran menurut jenis adegan, secara sinkron mengonsumsi strategi visual
+**Migrasi**: Tidak ada perubahan yang merusak. Project State JSON yang sudah ada tidak memiliki field strategi visual, alat memprosesnya sebagai kosong.
 
-### P1 收尾 — scene_composition 下游消费补全（7 点）
+### Penyelesaian P1 — pelengkapan konsumsi hilir scene_composition (7 titik)
 
-| # | 消费点 | 变更 |
+| # | Titik konsumsi | Perubahan |
 |---|--------|------|
-| 1 | `default.md` Phase 3 step 1 | `色调规则 + 风格库` → `色调规则 + 风格库 + 场景搭建模板` |
-| 2 | `fast-track.md` 阶段A 产出 | `（色调+风格）` → `（色调+风格+场景搭建）` |
-| 3 | `phase_gates.yaml` Phase 4 warn_if_empty | 新增 `- visual_dev.scene_composition` |
-| 4 | `prompt_assembler.py` fill_template() | 新增 `expand_each` for `visual_dev.scene_composition` + `visual_dev.world_building` |
-| 4b | `prompt_assembler.py` _fallback_template() | 新增 §Visual Development（Scene Composition + World Building）渲染段 |
-| 5 | `dp.md` §角色定位 | 输入说明：Art Director 产出 → 含 scene_composition（视觉重心 → 构图决策） |
-| 5b | `dp.md` §构图决策树 | 前置消费引用：先读取 scene_composition 视觉重心/空间布局，构图在其上叠加 |
-| 6 | `scenes/sci-fi.md` §世界观规则模板 | 标注 scene_composition 是基础层，sci-fi 科技规则在其上叠加 |
-| 7 | `prompt_assembler.py` build_hyperframes_config() | scenes_cfg 新增 `spatial_layout/core_props/visual_focus/depth_strategy` 字段，通过 scene_composition lookup 填入 |
+| 1 | `default.md` Phase 3 step 1 | `aturan warna + pustaka gaya` → `aturan warna + pustaka gaya + templat pembangunan adegan` |
+| 2 | Keluaran tahap A `fast-track.md` | `(warna+gaya)` → `(warna+gaya+pembangunan adegan)` |
+| 3 | `phase_gates.yaml` Phase 4 warn_if_empty | Menambahkan `- visual_dev.scene_composition` |
+| 4 | `prompt_assembler.py` fill_template() | Menambahkan `expand_each` for `visual_dev.scene_composition` + `visual_dev.world_building` |
+| 4b | `prompt_assembler.py` _fallback_template() | Menambahkan bagian rendering §Visual Development (Scene Composition + World Building) |
+| 5 | `dp.md` §Penempatan peran | Penjelasan masukan: keluaran Art Director → termasuk scene_composition (fokus visual → keputusan komposisi) |
+| 5b | `dp.md` §Pohon keputusan komposisi | Referensi konsumsi prasyarat: terlebih dahulu membaca fokus visual/tata ruang scene_composition, komposisi ditumpuk di atasnya |
+| 6 | `scenes/sci-fi.md` §Templat aturan pandangan dunia | Menandai scene_composition adalah lapisan dasar, aturan teknologi sci-fi ditumpuk di atasnya |
+| 7 | `prompt_assembler.py` build_hyperframes_config() | scenes_cfg menambahkan field `spatial_layout/core_props/visual_focus/depth_strategy`, diisi melalui lookup scene_composition |
 
 ---
 
 ## [0.26.0] — 2026-06-18
 
-### 架构一致性优化 — 场景参数下沉 + SCENE_TYPES 动态化 + 元数据工具化
+### Optimisasi konsistensi arsitektur — penurunan parameter adegan + dinamisasi SCENE_TYPES + perkakas metadata
 
-**背景**：CONSTITUTION 被反转——Role doc 持有场景特定参数表（dp.md L90-97 / writer.md L145-152 / sound-designer.md L78-85），而非 Scene doc 自包含。加场景需碰 8 文件，核心问题是必须项远超 2 个。
+**Latar belakang**: CONSTITUTION terbalik——Role doc memegang tabel parameter khusus adegan (dp.md L90-97 / writer.md L145-152 / sound-designer.md L78-85), alih-alih Scene doc yang mandiri. Menambah adegan harus menyentuh 8 file, masalah intinya adalah item wajib jauh melampaui 2 item.
 
-**方案**：场景参数下沉到 scene doc、SCENE_TYPES 从硬编码改为 SKILL.md 路由树动态解析、手动 YAML 元数据替换为工具驱动。
+**Skema**: Parameter adegan diturunkan ke scene doc, SCENE_TYPES diubah dari hardcode menjadi parsing dinamis pohon routing SKILL.md, metadata YAML manual diganti dengan yang digerakkan alat.
 
-**变更概要**：
+**Ringkasan perubahan**:
 
-| 类别 | 变更 |
+| Kategori | Perubahan |
 |------|------|
-| **场景参数下沉** | 4 个 scene doc 新增「角色参数」节（灯光策略 + 情绪曲线 + 音效密度）；3 个 role doc 删除场景参数表，替换为 scene doc 引用 |
-| **SCENE_TYPES 动态化** | `build_index.py` 从 SKILL.md 路由树解析场景类型（新增 `parse_scene_types_from_skill_md()`）；`_TEMPLATE.md` 场景值改为引用 SKILL.md |
-| **元数据工具化** | 新建 `scripts/inventory.py`（动态文件清单，替代 registry.yaml）；`build_index.py --check --deps`（死链接检测，替代 dependencies.yaml）；删除 `metadata/registry.yaml` + `dependencies.yaml`；`fields.yaml` enum_values 标注自动生成 |
-| **CONSTITUTION 修订** | 元数据治理章从手动 3-YAML → 工具驱动；Directory Layout 更新；版本号 bump |
+| **Penurunan parameter adegan** | 4 scene doc menambahkan bagian "parameter peran" (strategi pencahayaan + kurva emosi + densitas efek suara); 3 role doc menghapus tabel parameter adegan, diganti referensi scene doc |
+| **Dinamisasi SCENE_TYPES** | `build_index.py` mem-parsing jenis adegan dari pohon routing SKILL.md (menambahkan `parse_scene_types_from_skill_md()`); nilai adegan `_TEMPLATE.md` diubah menjadi referensi SKILL.md |
+| **Perkakas metadata** | Membuat `scripts/inventory.py` baru (daftar file dinamis, menggantikan registry.yaml); `build_index.py --check --deps` (deteksi tautan mati, menggantikan dependencies.yaml); menghapus `metadata/registry.yaml` + `dependencies.yaml`; enum_values `fields.yaml` ditandai dihasilkan otomatis |
+| **Revisi CONSTITUTION** | Bab tata kelola metadata dari 3-YAML manual → digerakkan alat; Directory Layout diperbarui; nomor versi bump |
 
-**新增文件**：
-- `scripts/inventory.py` — 动态文件清单（160 行，支持 --json / --deps / --list-roles）
+**File baru**:
+- `scripts/inventory.py` — daftar file dinamis (160 baris, mendukung --json / --deps / --list-roles)
 
-**删除文件**：
-- `metadata/registry.yaml` — 713 行手动文件注册表
-- `metadata/dependencies.yaml` — 149 行手动依赖图
+**File yang dihapus**:
+- `metadata/registry.yaml` — registri file manual 713 baris
+- `metadata/dependencies.yaml` — graf dependensi manual 149 baris
 
-**修改文件**（共 12 个）：
-- `references/scenes/{studio-ad,product-demo,logo-animation,sci-fi}.md` — +120 行场景参数
-- `references/roles/{dp,writer,sound-designer}.md` — -24 行场景表，+9 行引用指令
-- `scripts/build_index.py` — +117 行（动态 SCENE_TYPES + --deps + --list-scenes）
-- `references/cases/_TEMPLATE.md` — 场景值引用 SKILL.md
-- `metadata/fields.yaml` — enum_values 自动生成，affected_roles/phases 修正
-- `CONSTITUTION.md` — 63 行修订
-- `SKILL.md` — 版本号 v0.25.1 → v0.26.0
+**File yang diubah** (total 12 file):
+- `references/scenes/{studio-ad,product-demo,logo-animation,sci-fi}.md` — +120 baris parameter adegan
+- `references/roles/{dp,writer,sound-designer}.md` — -24 baris tabel adegan, +9 baris instruksi referensi
+- `scripts/build_index.py` — +117 baris (SCENE_TYPES dinamis + --deps + --list-scenes)
+- `references/cases/_TEMPLATE.md` — nilai adegan merujuk SKILL.md
+- `metadata/fields.yaml` — enum_values dihasilkan otomatis, affected_roles/phases diperbaiki
+- `CONSTITUTION.md` — revisi 63 baris
+- `SKILL.md` — nomor versi v0.25.1 → v0.26.0
 
-**影响**：
-- 加场景从 8 处 → 2 处（scene doc + SKILL.md 路由树加一行）
-- SCENE_TYPES 从 4 副本硬编码 → SKILL.md 路由树为唯一权威源
-- 元数据从手动维护 → 工具自动扫描
+**Dampak**:
+- Menambah adegan dari 8 tempat → 2 tempat (scene doc + pohon routing SKILL.md menambahkan satu baris)
+- SCENE_TYPES dari hardcode 4 salinan → pohon routing SKILL.md sebagai satu-satunya sumber otoritatif
+- Metadata dari pemeliharaan manual → pemindaian otomatis alat
 
-**迁移指南**：
-- 无需迁移。所有 38 案例 frontmatter 未变，INDEX.md 生成结果一致。
-- 新增场景类型时：创建 `references/scenes/<type>.md` + 在 SKILL.md 路由树加一行 → `build_index.py --check` 自动识别。
+**Panduan migrasi**:
+- Tidak perlu migrasi. Frontmatter semua 38 kasus tidak berubah, hasil pembuatan INDEX.md konsisten.
+- Saat menambahkan jenis adegan baru: buat `references/scenes/<type>.md` + tambahkan satu baris di pohon routing SKILL.md → `build_index.py --check` mengenalinya secara otomatis.
 
 ## [0.25.0] — 2026-06-16
 
-### 重大变更 — INDEX.md 自动化（build_index.py）
+### Perubahan Besar — Otomatisasi INDEX.md (build_index.py)
 
-**背景**：INDEX.md 的 6 张交叉引用表（710+ 项手动映射）长期由 Agent 手动维护，每新增案例需修改 6-7 张表，经常出现遗漏、重复和技术名不一致。3 个 INDEX 修复 commit 证明了手动维护的不可持续性。
+**Latar belakang**: 6 tabel referensi silang INDEX.md (710+ pemetaan manual) lama dipelihara manual oleh Agent; setiap kasus baru harus mengubah 6-7 tabel, sering ada yang terlewat, duplikat, dan nama teknik tidak konsisten. 3 commit perbaikan INDEX membuktikan pemeliharaan manual tidak berkelanjutan.
 
-**方案**：所有案例文件增加 YAML frontmatter，INDEX.md 由 `scripts/build_index.py` 自动生成。
+**Solusi**: Semua file kasus ditambah YAML frontmatter, INDEX.md dihasilkan otomatis oleh `scripts/build_index.py`.
 
-**新增文件**：
-- `scripts/build_index.py` — 核心索引生成脚本（629 行）
-  - 从案例 YAML frontmatter 读取元信息 + 技法标签 + 风格 + 场景关联
-  - 自动生成全部 6 张交叉引用表
-  - 内置校验器：检测命名不一致（编辑距离）、重复 ID、缺失必填字段
-  - 三种模式：`--check`（CI）、`--write`（生成）、`--diff`（预览）
-- `scripts/migrate_to_frontmatter.py` — 一次性迁移脚本（260 行）
-  - 解析 38 个旧案例的「元信息」表和「技法标签」段
-  - 自动生成 YAML frontmatter 并插入案例文件
+**File baru**:
+- `scripts/build_index.py` — skrip inti pembuat indeks (629 baris)
+  - Membaca meta info + label teknik + gaya + relasi scene dari YAML frontmatter kasus
+  - Menghasilkan otomatis seluruh 6 tabel referensi silang
+  - Validator bawaan: mendeteksi ketidakkonsistenan penamaan (jarak edit), ID duplikat, field wajib yang hilang
+  - Tiga mode: `--check` (CI), `--write` (hasil), `--diff` (pratinjau)
+- `scripts/migrate_to_frontmatter.py` — skrip migrasi satu kali (260 baris)
+  - Mengurai tabel "Meta Info" dan bagian "Label Teknik" dari 38 kasus lama
+  - Menghasilkan otomatis YAML frontmatter dan menyisipkannya ke file kasus
 
-**修改文件**：
-- `references/cases/*.md` — 全部 38 个案例增加 YAML frontmatter
-  - 技法自动从旧格式迁移（解析成功率 100%）
-  - 清理 8 处 substring containment 命名不一致（如 "微观史诗"→"微观史诗叙事"）
-- `references/cases/INDEX.md` — 从手动变成自动生成产物（869→996 行）
-  - 新 INDEX.md 标注 "本文件由脚本自动生成，禁止手动编辑"
-  - SOP 更新为 `python scripts/build_index.py --write`
-- `SKILL.md` — v0.24.0→0.25.0，新增「INDEX.md 自动化」章节
+**File yang diubah**:
+- `references/cases/*.md` — seluruh 38 kasus ditambah YAML frontmatter
+  - Teknik dimigrasi otomatis dari format lama (tingkat keberhasilan penguraian 100%)
+  - Membersihkan 8 ketidakkonsistenan penamaan substring containment (mis. "Epik Mikro"→"Narasi Epik Mikro")
+- `references/cases/INDEX.md` — dari manual menjadi hasil otomatis (869→996 baris)
+  - INDEX.md baru ditandai "File ini dihasilkan otomatis oleh skrip, dilarang diedit manual"
+  - SOP diperbarui menjadi `python scripts/build_index.py --write`
+- `SKILL.md` — v0.24.0→0.25.0, ditambah bab "Otomatisasi INDEX.md"
 - `metadata/registry.yaml` — Total files 72→75, Phase 3: 12→13
 
-**案例 YAML frontmatter 格式**：
+**Format YAML frontmatter kasus**:
 ```yaml
 ---
 id: BR2049
-name: 银翼杀手2049
+name: Blade Runner 2049
 type: film
 year: 2017
 director: Denis Villeneuve
 primary_scene: sci-fi
 secondary_scene: studio-ad
-tags: [巨物美学, 单一光源, 色彩叙事]
+tags: [estetika raksasa, sumber cahaya tunggal, narasi warna]
 techniques:
-  narrative: [沉默对白, 巨物美学叙事]
-  cinematography: [单一光源, 环形构图]
-  color: [色彩叙事, 雾霾黄+霓虹蓝]
-  vfx: [粒子氛围, 全息投影]
-  sound: [合成器低音+留白]
+  narrative: [dialog senyap, narasi estetika raksasa]
+  cinematography: [sumber cahaya tunggal, komposisi melingkar]
+  color: [narasi warna, kuning kabut asap+biru neon]
+  vfx: [suasana partikel, proyeksi hologram]
+  sound: [bass synthesizer+ruang hening]
   creative: []
 styles: [cyberpunk, epic, gritty, dreamy]
 scene_relations:
@@ -949,813 +949,813 @@ scene_relations:
 ---
 ```
 
-**迁移指南**：
-- 已有案例：已自动迁移完毕，无需手动操作。
-- 新增案例：按 `_TEMPLATE.md` 创建后，运行 `python scripts/build_index.py --check && python scripts/build_index.py --write`。
-- 修改案例技法：编辑 frontmatter → 运行 build_index.py → commit 案例文件 + INDEX.md。
-- **禁止手动编辑 INDEX.md** — 所有数据来源于案例 frontmatter。
+**Panduan migrasi**:
+- Kasus yang sudah ada: sudah termigrasi otomatis, tidak perlu operasi manual.
+- Kasus baru: setelah dibuat sesuai `_TEMPLATE.md`, jalankan `python scripts/build_index.py --check && python scripts/build_index.py --write`.
+- Mengubah teknik kasus: edit frontmatter → jalankan build_index.py → commit file kasus + INDEX.md.
+- **Dilarang mengedit INDEX.md manual** — semua data berasal dari frontmatter kasus.
 
-**校验能力**：
-- ✅ 0 errors, 180 warnings（warnings 检测到 710+ 项技法中存在的命名漂移）
-- 8 处高置信度 substring containment 重复已修复
-- 剩余 180 条 warnings 大部分为跨角色技法共享通用词的误报（如 "无对白叙事" vs "无对白纯视觉叙事" 是不同技法）
+**Kemampuan validasi**:
+- ✅ 0 errors, 180 warnings (warnings mendeteksi pergeseran penamaan pada 710+ teknik)
+- 8 duplikat substring containment berkeyakinan tinggi sudah diperbaiki
+- 180 warnings tersisa sebagian besar false positive kata umum yang dipakai bersama teknik lintas peran (mis. "narasi tanpa dialog" vs "narasi visual murni tanpa dialog" adalah teknik berbeda)
 
-### 影响范围
-- 受影响文件：SKILL.md, INDEX.md, registry.yaml, CHANGELOG.md, 全部 38 个案例文件
-- 新增文件：scripts/build_index.py, scripts/migrate_to_frontmatter.py
-- 下游影响：无。INDEX.md 格式向后兼容，Agent 查询方式不变。
-- 工作流变化：新增案例时不再手动更新 6 张 INDEX 表 → 只需填写 YAML frontmatter + 运行脚本。
+### Cakupan Dampak
+- File terdampak: SKILL.md, INDEX.md, registry.yaml, CHANGELOG.md, seluruh 38 file kasus
+- File baru: scripts/build_index.py, scripts/migrate_to_frontmatter.py
+- Dampak hilir: tidak ada. Format INDEX.md kompatibel ke belakang, cara Agent melakukan kueri tidak berubah.
+- Perubahan alur kerja: saat menambah kasus tidak lagi memperbarui manual 6 tabel INDEX → cukup mengisi YAML frontmatter + menjalankan skrip.
 
-### 后续修复 — v0.25.0 发布后（2026-06-17）
+### Perbaikan Lanjutan — Setelah Rilis v0.25.0 (2026-06-17)
 
-- **build_index.py**：`=` → `→`（INDEX.md header 文案统一连接符风格）
-- **_TEMPLATE.md**（5 个 fix commit）：
-  - YAML frontmatter 格式修正：注释移出 frontmatter、缩进/行内注释清理、Block Style 规范化
-  - setext heading 渲染误判：行19 `---` → `***` + `extra_reference: []` 与 `---` 间加空行
-  - `extra_strong`/`extra_reference` 恢复 `[]` 占位（与 `styles`/`creative` 一致）
-- **build_index.py**：防御 `null` `scene_relations`（None → `[]`）
+- **build_index.py**: `=` → `→` (teks header INDEX.md menyelaraskan gaya penghubung)
+- **_TEMPLATE.md** (5 commit fix):
+  - Perbaikan format YAML frontmatter: komentar dipindah keluar frontmatter, indentasi/komentar sebaris dibersihkan, Block Style dinormalisasi
+  - Kesalahan render setext heading: baris 19 `---` → `***` + baris kosong antara `extra_reference: []` dan `---`
+  - `extra_strong`/`extra_reference` dikembalikan ke placeholder `[]` (konsisten dengan `styles`/`creative`)
+- **build_index.py**: pertahanan terhadap `null` `scene_relations` (None → `[]`)
 
 ## [0.25.1] — 2026-06-17
 
-### 场景类型硬校验
+### Validasi Keras Tipe Scene
 
-- **build_index.py**：`validate()` 新增场景类型校验 —— `primary_scene` 非空且必须在 `SCENE_TYPES` 中，`secondary_scene` 非空同理
-- **WKW-ML.md**：`primary_scene` 从 `custom（艺术电影 / art-film）` → `custom`，"艺术电影"追加到 tags
-- **PIXAR-LOGO.md**：`secondary_scene` 从 `animation` → `studio-ad`（animation 是否加入 SCENE_TYPES 待后续决策）
-- **_TEMPLATE.md**：`primary_scene` / `secondary_scene` 说明行追加场景约束提示
+- **build_index.py**: `validate()` menambah validasi tipe scene —— `primary_scene` tidak boleh kosong dan harus ada di `SCENE_TYPES`, hal yang sama untuk `secondary_scene` yang tidak kosong
+- **WKW-ML.md**: `primary_scene` dari `custom (film seni / art-film)` → `custom`, "film seni" ditambahkan ke tags
+- **PIXAR-LOGO.md**: `secondary_scene` dari `animation` → `studio-ad` (apakah animation dimasukkan ke SCENE_TYPES menunggu keputusan lanjutan)
+- **_TEMPLATE.md**: baris penjelasan `primary_scene` / `secondary_scene` ditambah petunjuk batasan scene
 
 ---
 
 ## [0.24.0] — 2026-06-16
 
-### 新增 — Phase 14-17: 4 案例（奢侈品×快消CGI×LOGO动画扩展）
+### Baru — Phase 14-17: 4 Kasus (Barang Mewah×CGI FMCG×Ekspansi Animasi LOGO)
 
 **CHANEL-NO5-FILM — Chanel No.5 "The Film"**
-- 类型：commercial — 案例库首个奢侈品案例
-- 203行 / 14+ 技法 × 5 角色维度 × 2 创意策略
-- 核心：明星叙事/逃离=产品隐喻, 音乐剧三幕, 反向灰姑娘, 金色时刻逆光, Debussy Clair de Lune, $33M媒介策略
-- 填补：奢侈品品类 0→1
+- Tipe: commercial — kasus barang mewah pertama di pustaka kasus
+- 203 baris / 14+ teknik × 5 dimensi peran × 2 strategi kreatif
+- Inti: narasi bintang/pelarian=metafora produk, musikal tiga babak, Cinderella terbalik, backlight golden moment, Debussy Clair de Lune, strategi media $33M
+- Mengisi: kategori barang mewah 0→1
 
 **COCA-COLA-HAPPINESS-FACTORY — Coca-Cola "Happiness Factory"**
-- 类型：commercial — 案例库首个纯CGI快消案例
-- 170行 / 13+ 技法 × 5 角色维度 × 2 创意策略
-- 核心：微观史诗, 产品=神圣之物, 全CGI世界构建, 五世界专属色谱, 无对白纯视觉, 流体+玻璃渲染
-- 填补：快消CGI品类扩展
+- Tipe: commercial — kasus FMCG CGI murni pertama di pustaka kasus
+- 170 baris / 13+ teknik × 5 dimensi peran × 2 strategi kreatif
+- Inti: epik mikro, produk=benda suci, pembangunan dunia CGI penuh, spektrum warna khusus lima dunia, visual murni tanpa dialog, render fluida+kaca
+- Mengisi: ekspansi kategori CGI FMCG
 
-**APPLE-EVENT-LOGO — Apple Event 开场LOGO合集**
-- 类型：logo-animation — LOGO=事件品牌 案例
-- 169行 / 12+ 技法 × 5 角色维度 × 1 创意策略
-- 核心：LOGO=事件品牌, 单场次定制, 17种风格系统, 粒子/液态金属/手绘, 5秒=情感弧线
-- 填补：LOGO动画第二极（与NIO-10TH-LOGO对比）
+**APPLE-EVENT-LOGO — Kumpulan LOGO Pembuka Apple Event**
+- Tipe: logo-animation — kasus LOGO=merek acara
+- 169 baris / 12+ teknik × 5 dimensi peran × 1 strategi kreatif
+- Inti: LOGO=merek acara, kustomisasi per acara, sistem 17 gaya, partikel/logam cair/gambar tangan, 5 detik=busur emosi
+- Mengisi: kutub kedua animasi LOGO (dibandingkan dengan NIO-10TH-LOGO)
 
-**PIXAR-LOGO — Pixar 开场LOGO (Luxo Jr.)**
-- 类型：logo-animation — LOGO=角色IP 案例
-- 145行 / 10+ 技法 × 5 角色维度 × 1 创意策略
-- 核心：LOGO=角色IP, 物理喜剧, 30年品牌IP, 三层声音签名, 每部电影定制
-- 填补：LOGO动画第三极（角色化）
+**PIXAR-LOGO — LOGO Pembuka Pixar (Luxo Jr.)**
+- Tipe: logo-animation — kasus LOGO=IP karakter
+- 145 baris / 10+ teknik × 5 dimensi peran × 1 strategi kreatif
+- Inti: LOGO=IP karakter, komedi fisik, IP merek 30 tahun, tanda suara tiga lapis, kustomisasi tiap film
+- Mengisi: kutub ketiga animasi LOGO (karakterisasi)
 
-### 类型覆盖
+### Cakupan Tipe
 - commercial 23→25
 - logo-animation 1→3
-- 案例总数 32→38
-- 新增品类：奢侈品(1), 快消CGI(1), LOGO动画扩展(2)
-- LOGO动画三种哲学光谱完成：NIO(叙事载体) ↔ Apple(事件品牌) ↔ Pixar(角色IP)
+- Total kasus 32→38
+- Kategori baru: barang mewah(1), CGI FMCG(1), ekspansi animasi LOGO(2)
+- Spektrum tiga filosofi animasi LOGO selesai: NIO(wadah narasi) ↔ Apple(merek acara) ↔ Pixar(IP karakter)
 
 ---
 
 ## [0.23.0] — 2026-06-16
 
-### 新增 — NIO-10TH-LOGO 案例（蔚来十周年 × 3D动态图形 × LOGO=叙事载体）
+### Baru — Kasus NIO-10TH-LOGO (Sepuluh Tahun NIO × Grafis Gerak 3D × LOGO=Wadah Narasi)
 
-**案例新增：NIO-10TH-LOGO — 以10为灵感，蔚来十周年标识焕新**
-- 类型：logo-animation（LOGO 动画）— 案例库首个纯 LOGO 动画案例
-- 11+ 技法 × 5 角色维度 × 2 创意策略
-- 核心技法：LOGO=叙事载体, 九大里程碑快切叙事, 3D材质连续变换, PBR真实物理渲染, O形传送门转场, LOGO居中固定构图, 里程碑专属色谱九段递进, 粒子光线网络, SFX材质同步
-- 特征：1:21, 2024年, 蔚来官方B站(7.6万播放), 11个品牌价值观开场+9个里程碑中段+最终LOGO揭示, IO=10(隐藏创意), 全3D CGI无实拍
-- 独特价值：首个纯LOGO动画案例, IO=10的LOGO考古学创意, 材质变换的叙事创新
+**Kasus baru: NIO-10TH-LOGO — Terinspirasi dari 10, Pembaruan Identitas Sepuluh Tahun NIO**
+- Tipe: logo-animation (animasi LOGO) — kasus animasi LOGO murni pertama di pustaka kasus
+- 11+ teknik × 5 dimensi peran × 2 strategi kreatif
+- Teknik inti: LOGO=wadah narasi, narasi potong cepat sembilan tonggak, transformasi material 3D berkelanjutan, render fisik nyata PBR, transisi portal bentuk O, komposisi tetap LOGO di tengah, progresi sembilan tahap spektrum warna khusus tonggak, jaringan cahaya partikel, sinkronisasi material SFX
+- Ciri: 1:21, tahun 2024, Bilibili resmi NIO (76 ribu penayangan), 11 nilai merek di pembuka+9 tonggak di tengah+pengungkapan LOGO akhir, IO=10 (kreativitas tersembunyi), CGI 3D penuh tanpa pengambilan gambar nyata
+- Nilai unik: kasus animasi LOGO murni pertama, kreativitas arkeologi LOGO IO=10, inovasi narasi transformasi material
 
-### 类型覆盖
-- logo-animation 标签 2→3 案例（新增纯 LOGO 动画）
-- 案例总数 31→32
+### Cakupan Tipe
+- label logo-animation 2→3 kasus (menambah animasi LOGO murni)
+- Total kasus 31→32
 
 ---
 
 ## [0.22.0] — 2026-06-16
 
-### 新增 — ACHROMA 案例（Grim Yacht Film × AI全流程生成 × 色彩隐喻叙事 × 科幻短片）
+### Baru — Kasus ACHROMA (Grim Yacht Film × Generasi Alur Penuh AI × Narasi Metafora Warna × Film Pendek Sci-Fi)
 
-**案例新增：ACHROMA — ACHROMA / 失色**
-- 类型：short-film（AI 科幻短片）— 案例库首个 AI 全流程+完整叙事的短片案例
-- 11+ 技法 × 5 角色维度
-- 核心技法：色彩隐喻叙事, 六段压缩叙事弧线, AI不连贯美学, AI生成虚拟运镜, 对称建筑构图, 低角度巨物压迫运镜, 彩色→灰阶渐变叙事, 扩散模型全流程生成, 风格迁移色彩抽离, Dune风格宏伟配乐, 静默=绝望设计
-- 特征：2:03, 2024年, Grim Yacht Film, 扩散模型+风格迁移全流程生成, 女声空灵咏叹, 六段叙事弧线(序幕→入侵→荒芜→发现→抵抗→回归), 零对白纯视觉叙事
-- 独特价值：首个 AI 全流程+完整叙事的科幻短片, 与 MACHINE-HALLUCINATION 形成「叙事AI vs 纯实验AI」对照, 色彩=希望隐喻的教科书级应用
+**Kasus baru: ACHROMA — ACHROMA / Kehilangan Warna**
+- Tipe: short-film (film pendek sci-fi AI) — kasus film pendek AI alur penuh+narasi lengkap pertama di pustaka kasus
+- 11+ teknik × 5 dimensi peran
+- Teknik inti: narasi metafora warna, busur narasi terkompresi enam bagian, estetika inkonsistensi AI, gerakan kamera virtual hasil AI, komposisi arsitektur simetris, gerakan kamera sudut rendah tekanan raksasa, narasi gradasi berwarna→skala abu, generasi alur penuh model difusi, ekstraksi warna transfer gaya, musik megah gaya Dune, desain senyap=keputusasaan
+- Ciri: 2:03, tahun 2024, Grim Yacht Film, generasi alur penuh model difusi+transfer gaya, nyanyian etereal suara perempuan, busur narasi enam bagian(prolog→invasi→kehancuran→penemuan→perlawanan→kembali), narasi visual murni nol dialog
+- Nilai unik: film pendek sci-fi AI alur penuh+narasi lengkap pertama, membentuk kontras "AI naratif vs AI eksperimental murni" dengan MACHINE-HALLUCINATION, penerapan tingkat buku teks metafora warna=harapan
 
-### 类型覆盖
-- short-film 1→2（AI 科幻短片扩展）
-- 案例总数 30→31
+### Cakupan Tipe
+- short-film 1→2 (ekspansi film pendek sci-fi AI)
+- Total kasus 30→31
 
 ---
 
 ## [0.21.0] — 2026-06-16
 
-### 新增 — MACHINE-HALLUCINATION 案例（Refik Anadol × AI数据雕塑 × 潜空间漫游 × 实验影像）
+### Baru — Kasus MACHINE-HALLUCINATION (Refik Anadol × Patung Data AI × Penjelajahan Ruang Laten × Citra Eksperimental)
 
-**案例新增：MACHINE-HALLUCINATION — Machine Hallucination / 机器幻觉**
-- 类型：experimental（实验影像）— 案例库首个实验影像类型！
-- 15+ 技法 × 5 角色维度
-- 核心技法：数据叙事, 非叙事纯视觉流, 机器幻觉作为叙事结构, 三章递进结构, 去人类中心叙事, 虚拟空间漫游运镜, 数据密度透视, 潜空间连续飞行, 第一人称沉浸视角, 数据驱动色谱递进, GAN潜空间连续生成, 粒子数据场, AI数据雕塑渲染, 多面投影映射, 环境电子三章递进配乐, 声音驱动视觉同步, 空间音频生成式配乐
-- 特征：5:36, 2019年ARTECHOUSE New York首展, Refik Anadol Studio, 声音设计Kerim Karaoglu, 4面墙+地板360°投影, GAN在100M+纽约城市图像上训练
-- 独特价值：打破29案例全部叙事驱动/商业广告/纪录片格局, 首个AI数据雕塑案例, 首个无对白无产品纯视觉案例, 首个360°沉浸式投影案例, 与KOYAANISQATSI形成「机器幻觉 vs 人类观察」对照
+**Kasus baru: MACHINE-HALLUCINATION — Machine Hallucination / Halusinasi Mesin**
+- Tipe: experimental (citra eksperimental) — tipe citra eksperimental pertama di pustaka kasus!
+- 15+ teknik × 5 dimensi peran
+- Teknik inti: narasi data, aliran visual murni non-naratif, halusinasi mesin sebagai struktur narasi, struktur progresi tiga bab, narasi non-antroposentris, gerakan kamera penjelajahan ruang virtual, perspektif kepadatan data, penerbangan berkelanjutan ruang laten, sudut pandang imersif orang pertama, progresi spektrum warna berbasis data, generasi berkelanjutan ruang laten GAN, medan partikel data, render patung data AI, pemetaan proyeksi multi-permukaan, musik elektronik ambien progresi tiga bab, sinkronisasi visual berbasis suara, musik generatif audio spasial
+- Ciri: 5:36, pameran perdana ARTECHOUSE New York tahun 2019, Refik Anadol Studio, desain suara Kerim Karaoglu, proyeksi 360° 4 dinding+lantai, GAN dilatih pada 100M+ citra kota New York
+- Nilai unik: memecah pola 29 kasus yang semuanya digerakkan narasi/iklan komersial/dokumenter, kasus patung data AI pertama, kasus visual murni tanpa dialog tanpa produk pertama, kasus proyeksi imersif 360° pertama, membentuk kontras "halusinasi mesin vs observasi manusia" dengan KOYAANISQATSI
 
-### 类型覆盖
-- experimental 0→1（填补案例库最大类型缺口）
-- 案例总数 29→30
+### Cakupan Tipe
+- experimental 0→1 (mengisi celah tipe terbesar pustaka kasus)
+- Total kasus 29→30
 
 ---
 
 ## [0.20.0] — 2026-06-16
 
-### 新增 — APPLE-EDUCATION 案例（Apple教育品牌片 × 教室叙事 × CGI隐喻 × 品牌使命）
+### Baru — Kasus APPLE-EDUCATION (Film Merek Pendidikan Apple × Narasi Kelas × Metafora CGI × Misi Merek)
 
-**案例新增：APPLE-EDUCATION — Apple Education: Ready for every learning opportunity**
-- 类型：commercial（品牌使命型广告）
-- 20+ 技法 × 5 角色维度 × 4 创意策略维度
-- 核心技法：教室微故事叙事, CGI隐喻叙事(Amazona鹦鹉群), 品牌使命叙事, 产品退位叙事, 师生共创叙事, 自然光课堂摄影, 学生视线高度运镜, CGI鹦鹉群集成, 原创indie-pop配乐
-- 特征：1:47, 4553万播放, Ms. Charlene教师, 15-20名学生, CGI鹦鹉隐喻创造力, 零产品规格
-- 独特价值：首个品牌使命型案例（不同于3C产品介绍片和快闪广告）、首个CGI动物隐喻案例、首个教育场景案例、首个「产品退位=品牌上位」策略案例
+**Kasus baru: APPLE-EDUCATION — Apple Education: Ready for every learning opportunity**
+- Tipe: commercial (iklan tipe misi merek)
+- 20+ teknik × 5 dimensi peran × 4 dimensi strategi kreatif
+- Teknik inti: narasi cerita mikro kelas, narasi metafora CGI(kawanan burung beo Amazona), narasi misi merek, narasi produk mundur, narasi kreasi bersama guru-murid, fotografi kelas cahaya alami, gerakan kamera setinggi pandangan siswa, integrasi kawanan burung beo CGI, musik indie-pop orisinal
+- Ciri: 1:47, 45,53 juta penayangan, guru Ms. Charlene, 15-20 siswa, metafora burung beo CGI untuk kreativitas, nol spesifikasi produk
+- Nilai unik: kasus tipe misi merek pertama (berbeda dari film pengenalan produk 3C dan iklan kilat), kasus metafora hewan CGI pertama, kasus scene pendidikan pertama, kasus strategi "produk mundur=merek naik" pertama
 
-### 新增 — APPLE-EVENT-HIGHLIGHTS 案例（Apple九月发布会集锦 × 产品速览 × 密度叙事）
+### Baru — Kasus APPLE-EVENT-HIGHLIGHTS (Rangkuman Apple September Event × Tinjauan Cepat Produk × Narasi Kepadatan)
 
-**案例新增：APPLE-EVENT-HIGHLIGHTS — Catch up quick | Apple September event highlights**
-- 类型：commercial（发布会集锦型广告）
-- 20+ 技法 × 5 角色维度 × 4 创意策略维度
-- 核心技法：产品速览叙事, 密度递增结构, 产品对比排列, 女声非正式旁白, 无故事纯信息叙事, CGI内部透视, 多产品并列构图, 功能可视化动画, 女声快节奏旁白, 信息压缩策略
-- 特征：2:35, 255万播放, 7款产品(2分35秒), Tim Cook开场, 女声快节奏旁白(~190wpm), 46:1压缩比
-- 独特价值：首个发布会集锦案例、首个多产品速览格式案例、首个「无故事纯信息」叙事案例、与APPLE-EDUCATION形成「使命vs信息」「慢vs快」「情感vs功能」极端对照
+**Kasus baru: APPLE-EVENT-HIGHLIGHTS — Catch up quick | Apple September event highlights**
+- Tipe: commercial (iklan tipe rangkuman acara peluncuran)
+- 20+ teknik × 5 dimensi peran × 4 dimensi strategi kreatif
+- Teknik inti: narasi tinjauan cepat produk, struktur kepadatan meningkat, penataan perbandingan produk, narasi informal suara perempuan, narasi informasi murni tanpa cerita,tembus pandang internal CGI, komposisi sejajar multi-produk, animasi visualisasi fungsi, narasi tempo cepat suara perempuan, strategi kompresi informasi
+- Ciri: 2:35, 2,55 juta penayangan, 7 produk(2 menit 35 detik), pembuka Tim Cook, narasi tempo cepat suara perempuan(~190wpm), rasio kompresi 46:1
+- Nilai unik: kasus rangkuman acara peluncuran pertama, kasus format tinjauan cepat multi-produk pertama, kasus narasi "tanpa cerita informasi murni" pertama, membentuk kontras ekstrem "misi vs informasi" "lambat vs cepat" "emosi vs fungsi" dengan APPLE-EDUCATION
 
-### 类型覆盖
-- commercial 20→23（新增教育品牌片×1 + 发布会集锦×1）
-- 案例总数：27→29
+### Cakupan Tipe
+- commercial 20→23 (menambah film merek pendidikan×1 + rangkuman acara peluncuran×1)
+- Total kasus: 27→29
 
 ## [0.19.0] — 2026-06-16
 
-### 新增 — APPLE-FLASH 案例（Apple快闪产品美学 × AirPods Pro 3 + MacBook Neo all-new 双片对比）
+### Baru — Kasus APPLE-FLASH (Estetika Produk Kilat Apple × Perbandingan Dua Film AirPods Pro 3 + MacBook Neo all-new)
 
-**案例新增：APPLE-FLASH — Apple快闪产品美学（双视频对比分析）**
-- 类型：commercial（超短片产品广告，合计1分23秒）
-- 20+ 技法 × 5 角色维度 × 5 创意策略维度
-- 核心技法：特征罗列叙事, 音乐驱动叙事, 无旁白纯视听叙事, 顶拍手部编舞, 身体即产品载体, 霓虹电子色谱, glitch数码故障转场, 抽象几何动画合成, 电子鼓打贝斯驱动, indie-pop配乐, 拟音同步打击
-- 特征：AirPods Pro 3 (48s, 281万播放) + MacBook Neo all-new (35s, 488万播放)，均无传统旁白，音乐驱动剪辑，文字叠加传递产品信息
-- 来源：YouTube 官方视频通过 video_analyze 两轮分析（H.264 编码，成功绕过 av1 陷阱）
-- 独特价值：首个合并双视频对比分析案例，提取 Apple 超短片「快闪公式」（音乐驱动+无旁白+文字覆盖+身体交互），展示同一套公式在可穿戴产品 vs 笔记本电脑上的差异化应用
-- 类型覆盖新增：commercial×21（总计 27 案例，类型枚举未变）
+**Kasus baru: APPLE-FLASH — Estetika Produk Kilat Apple (analisis perbandingan dua video)**
+- Tipe: commercial (iklan produk sangat pendek, total 1 menit 23 detik)
+- 20+ teknik × 5 dimensi peran × 5 dimensi strategi kreatif
+- Teknik inti: narasi daftar fitur, narasi digerakkan musik, narasi audiovisual murni tanpa voiceover, koreografi tangan pengambilan atas, tubuh sebagai wadah produk, spektrum warna elektronik neon, transisi glitch kerusakan digital, komposit animasi geometri abstrak, penggerak bass drum elektronik, musik indie-pop, pukulan sinkron foley
+- Ciri: AirPods Pro 3 (48s, 2,81 juta penayangan) + MacBook Neo all-new (35s, 4,88 juta penayangan), keduanya tanpa voiceover tradisional, penyuntingan digerakkan musik, hamparan teks menyampaikan info produk
+- Sumber: video resmi YouTube melalui analisis video_analyze dua putaran (pengodean H.264, berhasil menghindari jebakan av1)
+- Nilai unik: kasus analisis perbandingan gabungan dua video pertama, mengekstrak "formula kilat" film sangat pendek Apple (digerakkan musik+tanpa voiceover+hamparan teks+interaksi tubuh), menunjukkan penerapan berbeda formula yang sama pada produk wearable vs laptop
+- Penambahan cakupan tipe: commercial×21 (total 27 kasus, enumerasi tipe tidak berubah)
 
-### 关键教训
+### Pelajaran Kunci
 
-- **video_analyze 可用于 H.264 编码视频**（此前认为 DeepSeek 不支持 video_analyze，实际是 av1 编码导致 400/413 错误）
-- **Android client 可绕过 YouTube bot 检测**（`--extractor-args "youtube:player_client=android"`）
-- **超短片（<1分钟）合并处理效率高**：两支配对短片拆解为一个案例，技法提取聚焦「共性公式」而非逐片重复
+- **video_analyze dapat digunakan untuk video berkode H.264** (sebelumnya mengira DeepSeek tidak mendukung video_analyze, ternyata pengodean av1 menyebabkan error 400/413)
+- **Android client dapat menghindari deteksi bot YouTube** (`--extractor-args "youtube:player_client=android"`)
+- **Penggabungan film sangat pendek (<1 menit) efisien**: dua film pendek berpasangan diurai menjadi satu kasus, ekstraksi teknik fokus pada "formula bersama" bukan pengulangan per film
 
 ## [0.18.0] — 2026-06-15
 
-### 新增 — IPAD-AIR-M4 案例（iPad Air M4 × 场景融入叙事 × 紫色视觉锚点 × M4）
+### Baru — Kasus IPAD-AIR-M4 (iPad Air M4 × Narasi Integrasi Scene × Jangkar Visual Ungu × M4)
 
-**案例新增：IPAD-AIR-M4 — Introducing iPad Air with M4**
-- 类型：commercial（3C产品介绍片）
-- 20 技法 × 5 角色维度 × 4 创意策略维度
-- 核心技法：场景融入叙事, 碎片化生活蒙太奇, 产品即场景配件, 低角度日常仰视, 屏幕自发光照明, 遮挡式场景转场, 独立民谣配乐, 环境音自然融入
-- 特征：1:10, 紫色iPad Air, M4芯片, Magic Keyboard, 6+场景切换, 生活即创作叙事
-- 来源：YouTube 官方视频通过 vision_analyze 多帧分析（DeepSeek 不支持 video_analyze, 使用 1fps 帧提取+vision 分析替代）
-- 独特价值：首个「场景融入」叙事案例（产品藏入场景而非抽离展示）、首个遮挡式转场案例、首个紫色视觉签名策略案例、与 IPHONE-AIR 形成「神圣悬浮vs生活融入」对照体系
+**Kasus baru: IPAD-AIR-M4 — Introducing iPad Air with M4**
+- Tipe: commercial (film pengenalan produk 3C)
+- 20 teknik × 5 dimensi peran × 4 dimensi strategi kreatif
+- Teknik inti: narasi integrasi scene, montase kehidupan terfragmentasi, produk sebagai aksesori scene, sudut rendah menengadah keseharian, pencahayaan layar bercahaya sendiri, transisi scene tipe penghalang, musik folk indie, integrasi alami suara ambien
+- Ciri: 1:10, iPad Air ungu, chip M4, Magic Keyboard, pergantian 6+ scene, narasi hidup adalah kreasi
+- Sumber: video resmi YouTube melalui analisis multi-frame vision_analyze (DeepSeek tidak mendukung video_analyze, menggunakan ekstraksi frame 1fps+analisis vision sebagai pengganti)
+- Nilai unik: kasus narasi "integrasi scene" pertama (produk disembunyikan dalam scene bukan diekstraksi untuk dipamerkan), kasus transisi tipe penghalang pertama, kasus strategi tanda visual ungu pertama, membentuk sistem kontras "melayang suci vs integrasi kehidupan" dengan IPHONE-AIR
 
-### 新增 — IPHONE-AIR 案例（iPhone Air × 极致轻薄叙事 × 悬浮美学 × A19 Pro）
+### Baru — Kasus IPHONE-AIR (iPhone Air × Narasi Sangat Tipis × Estetika Melayang × A19 Pro)
 
-**案例新增：IPHONE-AIR — Introducing iPhone Air**
-- 类型：commercial（3C产品介绍片）
-- 21 技法 × 5 角色维度 × 4 创意策略维度
-- 核心技法：极致轻薄叙事, 悬浮失重隐喻, 工业解剖叙事, 芯片聚光揭示, 侧剖面零度视角, 爆炸分解CGI, 芯片聚光灯渲染, 无旁白纯视觉叙事
-- 特征：2:30, 800万播放, A19 Pro芯片, 无旁白, Clark "Lambent Rag" 配乐
-- 来源：YouTube 官方视频通过 vision_analyze 多帧分析
-- 独特价值：首个「薄即信仰」单一属性极致放大案例、首个无旁白纯视觉叙事案例、首个芯片聚光揭示（心脏揭示仪式）案例、与 IPHONE17PRO 形成「设计vs制造」对照体系
+**Kasus baru: IPHONE-AIR — Introducing iPhone Air**
+- Tipe: commercial (film pengenalan produk 3C)
+- 21 teknik × 5 dimensi peran × 4 dimensi strategi kreatif
+- Teknik inti: narasi sangat tipis, metafora melayang tanpa bobot, narasi anatomi industri, pengungkapan sorotan chip, sudut pandang nol profil samping, CGI ledakan penguraian, render sorotan chip, narasi visual murni tanpa voiceover
+- Ciri: 2:30, 8 juta penayangan, chip A19 Pro, tanpa voiceover, musik Clark "Lambent Rag"
+- Sumber: video resmi YouTube melalui analisis multi-frame vision_analyze
+- Nilai unik: kasus pembesaran ekstrem atribut tunggal "tipis adalah keyakinan" pertama, kasus narasi visual murni tanpa voiceover pertama, kasus pengungkapan sorotan chip (ritual pengungkapan jantung) pertama, membentuk sistem kontras "desain vs manufaktur" dengan IPHONE17PRO
 
 ---
 
 ## [0.16.0] — 2026-06-15
 
-### 新增 — MACBOOK-NEO 案例（MacBook Neo 产品介绍 × 解构重组叙事 × 手部交互 × $599）
+### Baru — Kasus MACBOOK-NEO (Pengenalan Produk MacBook Neo × Narasi Dekonstruksi-Rekonstruksi × Interaksi Tangan × $599)
 
-**案例新增：MACBOOK-NEO — Hello, MacBook Neo**
-- 类型：commercial（3C产品介绍片）
-- 25+ 技法 × 5 角色维度 × 4 创意策略维度
-- 核心技法：解构重组叙事, 价格锚点叙事, 手部交互运镜, 定格装配镜头, 零件飞入装配CGI, 图标实体化动画, 虚实手部交互合成, 四色年轻化色谱, 温暖男声旁白
-- 特征：3:50, 4款配色（Citrus/Blush/Indigo/Silver）, A18 Pro芯片, 16小时续航, $599起售价, 手部占比约40%画面
-- 来源：YouTube 官方视频通过 video_analyze 两轮深度分析
-- 独特价值：首个入门级产品案例、首个价格锚点策略案例、首个手部交互驱动案例、首个四色年轻化策略案例
+**Kasus baru: MACBOOK-NEO — Hello, MacBook Neo**
+- Tipe: commercial (film pengenalan produk 3C)
+- 25+ teknik × 5 dimensi peran × 4 dimensi strategi kreatif
+- Teknik inti: narasi dekonstruksi-rekonstruksi, narasi jangkar harga, gerakan kamera interaksi tangan, bidikan perakitan stop-motion, CGI komponen terbang masuk untuk perakitan, animasi perwujudan ikon, komposit interaksi tangan virtual-nyata, spektrum warna empat warna muda, voiceover suara pria hangat
+- Ciri: 3:50, 4 pilihan warna(Citrus/Blush/Indigo/Silver), chip A18 Pro, daya tahan 16 jam, harga awal $599, tangan sekitar 40% bingkai
+- Sumber: video resmi YouTube melalui analisis mendalam video_analyze dua putaran
+- Nilai unik: kasus produk kelas pemula pertama, kasus strategi jangkar harga pertama, kasus digerakkan interaksi tangan pertama, kasus strategi empat warna muda pertama
 
-**元数据更新**
-- metadata/registry.yaml：+9 行, Total files: 65→66, Phase 8: 8→9
-- references/cases/INDEX.md：+1 主注册表行, +4 叙事技法, +5 镜头技法, +3 色彩技法, +5 特效技法, +4 声音技法, +4 创意广告技法, 5 风格扩充, 6 角色维度扩充
-- SKILL.md：version 0.15.0→0.16.0
+**Pembaruan metadata**
+- metadata/registry.yaml: +9 baris, Total files: 65→66, Phase 8: 8→9
+- references/cases/INDEX.md: +1 baris registri utama, +4 teknik narasi, +5 teknik bidikan, +3 teknik warna, +5 teknik efek khusus, +4 teknik suara, +4 teknik iklan kreatif, perluasan 5 gaya, perluasan 6 dimensi peran
+- SKILL.md: version 0.15.0→0.16.0
 
-**统计**：案例 25→26 (film×4, commercial×18, short-film×1, music-video×1, animation×1, documentary×1)
+**Statistik**: kasus 25→26 (film×4, commercial×18, short-film×1, music-video×1, animation×1, documentary×1)
 
 ## [0.15.0] — 2026-06-15
 
-### 新增 — IPHONE17PRO 案例（iPhone 17 Pro 产品介绍 × 制造过程叙事 × 3C工业美学）
+### Baru — Kasus IPHONE17PRO (Pengenalan Produk iPhone 17 Pro × Narasi Proses Manufaktur × Estetika Industri 3C)
 
-**案例新增：IPHONE17PRO — Introducing iPhone 17 Pro**
-- 类型：commercial（3C产品介绍片）
-- 25+ 技法 × 5 角色维度 × 4 创意策略维度
-- 核心技法：制造过程叙事, 工业设计自述, 铝合金CNC微距, 内部透视运镜, 子弹时间阵列, Unibody一体成型CGI, 均热板气液循环可视化, Genlock多机位同步, 工业拟音驱动节奏, 女VP自述旁白
-- 特征：3:57, 5 段落结构（制造工艺→核心性能→耐用测试→影像实战→成品展示）, Molly Anderson VP出镜解说, 3款钛金属配色
-- 来源：YouTube 官方视频通过 video_analyze 两轮深度分析
-- 独特价值：首个3C产品制造过程案例、首个Unibody一体成型工艺案例、首个VP真人代言案例、首个Genlock技术案例
+**Kasus baru: IPHONE17PRO — Introducing iPhone 17 Pro**
+- Tipe: commercial (film pengenalan produk 3C)
+- 25+ teknik × 5 dimensi peran × 4 dimensi strategi kreatif
+- Teknik inti: narasi proses manufaktur, penuturan diri desain industri, makro CNC paduan aluminium, gerakan kameratembus pandang internal, larik bullet time, CGI pembentukan utuh Unibody, visualisasi sirkulasi uap-cair pelat uap, sinkronisasi multi-kamera Genlock, ritme digerakkan foley industri, voiceover penuturan diri VP perempuan
+- Ciri: 3:57, struktur 5 bagian(proses manufaktur→kinerja inti→uji ketahanan→praktik pencitraan→pameran produk jadi), VP Molly Anderson tampil menjelaskan, 3 pilihan warna titanium
+- Sumber: video resmi YouTube melalui analisis mendalam video_analyze dua putaran
+- Nilai unik: kasus proses manufaktur produk 3C pertama, kasus proses pembentukan utuh Unibody pertama, kasus endorsement nyata VP pertama, kasus teknologi Genlock pertama
 
-**元数据更新**
-- metadata/registry.yaml：+9 行, Total files: 64→65, Phase 8: 7→8
-- references/cases/INDEX.md：+1 主注册表行, +5 叙事技法, +6 镜头技法, +3 色彩技法, +5 特效技法, +4 声音技法, +4 创意广告技法, +1 风格标签(cinematic), 4 风格扩充, 6 角色维度扩充
-- SKILL.md：version 0.14.0→0.15.0, 案例 24→25
+**Pembaruan metadata**
+- metadata/registry.yaml: +9 baris, Total files: 64→65, Phase 8: 7→8
+- references/cases/INDEX.md: +1 baris registri utama, +5 teknik narasi, +6 teknik bidikan, +3 teknik warna, +5 teknik efek khusus, +4 teknik suara, +4 teknik iklan kreatif, +1 label gaya(cinematic), perluasan 4 gaya, perluasan 6 dimensi peran
+- SKILL.md: version 0.14.0→0.15.0, kasus 24→25
 
-**统计**：案例 24→25 (film×4, commercial×17, short-film×1, music-video×1, animation×1, documentary×1)，新增 cinematic 风格标签 ✅
+**Statistik**: kasus 24→25 (film×4, commercial×17, short-film×1, music-video×1, animation×1, documentary×1), menambah label gaya cinematic ✅
 
 ## [0.14.0] — 2026-06-15
 
-### 新增 — PUDONG-CAT 案例（橘猫POV × Wes Anderson美学 × AI生成 × 城市文明）
+### Baru — Kasus PUDONG-CAT (POV Kucing Oranye × Estetika Wes Anderson × Generasi AI × Peradaban Kota)
 
-**案例新增：PUDONG-CAT — 文明浦东·橘猫篇**
-- 类型：commercial（城市文明宣传片）
-- 20+ 技法 × 5 角色维度 × 4 创意策略维度
-- 核心技法：文明行为叙事, AI生成叙事, 韦斯安德森叙事美学, 绝对对称构图体系, 平面化运镜, 多分屏蒙太奇, 韦斯安德森马卡龙色谱, 多AI管线素材融合, 去政务化文明叙事
-- 特征：1:20, 16 个场景, 全 AI 生成（Kling/Luma/Runway）, 橘猫为文明代言人, 7 次分屏蒙太奇
-- 来源：本地视频文件通过 video_analyze 两轮深度分析
-- 独特价值：首个 AI 生成宣传片案例、首个 Wes Anderson 美学案例、首个去政务化政府传播案例
+**Kasus baru: PUDONG-CAT — Pudong Beradab·Edisi Kucing Oranye**
+- Tipe: commercial (film promosi peradaban kota)
+- 20+ teknik × 5 dimensi peran × 4 dimensi strategi kreatif
+- Teknik inti: narasi perilaku beradab, narasi hasil AI, estetika narasi Wes Anderson, sistem komposisi simetri absolut, gerakan kamera planar, montase layar terbagi banyak, spektrum warna makaron Wes Anderson, penggabungan material multi-pipeline AI, narasi peradaban tanpa birokrasi
+- Ciri: 1:20, 16 scene, hasil AI penuh(Kling/Luma/Runway), kucing oranye sebagai duta peradaban, 7 kali montase layar terbagi
+- Sumber: file video lokal melalui analisis mendalam video_analyze dua putaran
+- Nilai unik: kasus film promosi hasil AI pertama, kasus estetika Wes Anderson pertama, kasus komunikasi pemerintah tanpa birokrasi pertama
 
-**元数据更新**
-- metadata/registry.yaml：+7 行, Total files: 63→64, Phase 8: 6→7
-- references/cases/INDEX.md：+1 主注册表行, +3 叙事技法(含动物代言人/猫视角POV/地标符号化合并), +5 镜头技法, +3 色彩技法, +4 特效技法, +4 声音技法, +4 创意广告技法, +1 风格标签(whimsical), 4 风格扩充
-- SKILL.md：version 0.13.0→0.14.0
+**Pembaruan metadata**
+- metadata/registry.yaml: +7 baris, Total files: 63→64, Phase 8: 6→7
+- references/cases/INDEX.md: +1 baris registri utama, +3 teknik narasi(termasuk penggabungan duta hewan/POV kucing/simbolisasi landmark), +5 teknik bidikan, +3 teknik warna, +4 teknik efek khusus, +4 teknik suara, +4 teknik iklan kreatif, +1 label gaya(whimsical), perluasan 4 gaya
+- SKILL.md: version 0.13.0→0.14.0
 
-**统计**：案例 23→24 (film×4, commercial×16, short-film×1, music-video×1, animation×1, documentary×1)，新增 whimsical 风格标签 ✅
+**Statistik**: kasus 23→24 (film×4, commercial×16, short-film×1, music-video×1, animation×1, documentary×1), menambah label gaya whimsical ✅
 
 ## [0.13.0] — 2026-06-15
 
-### 新增 — BJIFF-SWIFT 案例（雨燕POV × 北京地标 × 电影嵌套 × 北影节）
+### Baru — Kasus BJIFF-SWIFT (POV Burung Walet × Landmark Beijing × Film Bersarang × Festival Film Beijing)
 
-**案例新增：BJIFF-SWIFT — 第十六届北京国际电影节雨燕宣传片**
-- 类型：commercial（电影节宣传片）
-- 20+ 技法 × 5 角色维度 × 4 创意策略维度
-- 核心技法：电影嵌套叙事, 影史致敬叙事, 电影即城市, 鸟瞰雨燕POV, 胶片物理化, 建筑→电影设备变形, 片场同期声, 影院呼吸感静默, slogan延迟揭示
-- 特征：1:31, 11 个场景, CG雨燕+实景融合, 红高粱/卧虎藏龙致敬, 三段式色调递进, 场记板转场
-- 来源：本地视频文件通过 video_analyze 两轮深度分析
-- 独特价值：首个电影节宣传片案例、首个电影嵌套叙事案例、首个CG动物+实景融合案例
+**Kasus baru: BJIFF-SWIFT — Film Promosi Burung Walet Festival Film Internasional Beijing ke-16**
+- Tipe: commercial (film promosi festival film)
+- 20+ teknik × 5 dimensi peran × 4 dimensi strategi kreatif
+- Teknik inti: narasi film bersarang, narasi penghormatan sejarah film, film adalah kota, POV burung walet pandangan burung, fisikalisasi film, transformasi bangunan→peralatan film, suara langsung lokasi syuting, keheningan napas bioskop, pengungkapan slogan tertunda
+- Ciri: 1:31, 11 scene, penggabungan burung walet CG+pemandangan nyata, penghormatan Red Sorghum/Crouching Tiger, Hidden Dragon, progresi nada warna tiga tahap, transisi papan clapper
+- Sumber: file video lokal melalui analisis mendalam video_analyze dua putaran
+- Nilai unik: kasus film promosi festival film pertama, kasus narasi film bersarang pertama, kasus penggabungan hewan CG+pemandangan nyata pertama
 
-**元数据更新**
-- metadata/registry.yaml：+7 行, Total files: 62→63, Phase 8: 5→6
-- references/cases/INDEX.md：+1 主注册表行, +3 叙事技法(含动物代言人/地标符号化合并), +5 镜头技法, +4 色彩技法, +4 特效技法, +4 声音技法, +4 创意广告技法, +1 风格标签(cinematic), 5 风格扩充
-- SKILL.md：version 0.12.0→0.13.0
+**Pembaruan metadata**
+- metadata/registry.yaml: +7 baris, Total files: 62→63, Phase 8: 5→6
+- references/cases/INDEX.md: +1 baris registri utama, +3 teknik narasi(termasuk penggabungan duta hewan/simbolisasi landmark), +5 teknik bidikan, +4 teknik warna, +4 teknik efek khusus, +4 teknik suara, +4 teknik iklan kreatif, +1 label gaya(cinematic), perluasan 5 gaya
+- SKILL.md: version 0.12.0→0.13.0
 
-**统计**：案例 22→23 (film×4, commercial×15, short-film×1, music-video×1, animation×1, documentary×1)，新增 cinematic 风格标签 ✅
+**Statistik**: kasus 22→23 (film×4, commercial×15, short-film×1, music-video×1, animation×1, documentary×1), menambah label gaya cinematic ✅
 
 ## [0.12.0] — 2026-06-15
 
-### 新增 — VOLCENGINE-FL 案例（POV过山车 × 武汉地标 × 赛博国潮 × AI发布会）
+### Baru — Kasus VOLCENGINE-FL (POV Roller Coaster × Landmark Wuhan × Cyber Guochai × Konferensi AI)
 
-**案例新增：VOLCENGINE-FL — 火山引擎 Force Link AI 创新巡展·武汉站宣传片**
-- 类型：commercial（AI发布会宣传片）
-- 20+ 技法 × 5 角色维度 × 4 创意策略维度
-- 核心技法：POV过山车叙事, 时空穿越叙事, 文化符号巨型化叙事, AI能力隐喻叙事, 全程POV主观镜头, 赛博国潮色谱, 全CG POV过山车管线, 国乐+EDM融合
-- 特征：1:04, 13 个武汉地标场景, 全程无打断POV, 暖→冷→暖 5段色温切换, 编钟→电子递进音轨
-- 来源：本地视频文件通过 video_analyze 两轮深度分析（需 ffmpeg 压缩后分析）
-- 独特价值：首个全CG POV过山车案例、首个赛博国潮风格案例、首个AI发布会邀请式叙事案例
+**Kasus baru: VOLCENGINE-FL — Film Promosi Tur Inovasi AI Volcano Engine Force Link·Stasiun Wuhan**
+- Tipe: commercial (film promosi konferensi AI)
+- 20+ teknik × 5 dimensi peran × 4 dimensi strategi kreatif
+- Teknik inti: narasi POV roller coaster, narasi perjalanan ruang-waktu, narasi raksasa simbol budaya, narasi metafora kemampuan AI, bidikan subjektif POV sepanjang film, spektrum warna cyber guochao, pipeline POV roller coaster CG penuh, penggabungan musik Tiongkok+EDM
+- Ciri: 1:04, 13 scene landmark Wuhan, POV tanpa putus sepanjang film, pergantian suhu warna 5 tahap hangat→dingin→hangat, jalur audio progresi lonceng bianzhong→elektronik
+- Sumber: file video lokal melalui analisis mendalam video_analyze dua putaran (perlu kompresi ffmpeg sebelum analisis)
+- Nilai unik: kasus POV roller coaster CG penuh pertama, kasus gaya cyber guochao pertama, kasus narasi undangan konferensi AI pertama
 
-**元数据更新**
-- metadata/registry.yaml：+7 行（1 案例 entry），Total files: 61→62, Phase 8: 4→5
-- references/cases/INDEX.md：+1 主注册表行, +4 叙事技法(含地标符号化合并), +5 镜头技法, +4 色彩技法, +4 特效技法, +4 声音技法, +4 创意广告技法, +1 风格标签(futuristic), 6 风格扩充
-- SKILL.md：version 0.11.0→0.12.0
+**Pembaruan metadata**
+- metadata/registry.yaml: +7 baris (1 entri kasus), Total files: 61→62, Phase 8: 4→5
+- references/cases/INDEX.md: +1 baris registri utama, +4 teknik narasi(termasuk penggabungan simbolisasi landmark), +5 teknik bidikan, +4 teknik warna, +4 teknik efek khusus, +4 teknik suara, +4 teknik iklan kreatif, +1 label gaya(futuristic), perluasan 6 gaya
+- SKILL.md: version 0.11.0→0.12.0
 
-**统计**：案例 21→22 (film×4, commercial×14, short-film×1, music-video×1, animation×1, documentary×1)，新增 futuristic 风格标签 ✅
+**Statistik**: kasus 21→22 (film×4, commercial×14, short-film×1, music-video×1, animation×1, documentary×1), menambah label gaya futuristic ✅
 
 ## [0.11.0] — 2026-06-15
 
-### 新增 — LJZ-COFFEE 案例（微缩模型 × 咖啡节 × 城市品牌叙事）
+### Baru — Kasus LJZ-COFFEE (Model Miniatur × Festival Kopi × Narasi Merek Kota)
 
-**案例新增：LJZ-COFFEE — 陆家嘴咖啡文化节十周年宣传片**
-- 类型：commercial（节庆活动宣传片）
-- 20+ 技法 × 5 角色维度 × 4 创意策略维度
-- 核心技法：微缩城市叙事, 地标符号化, 品牌庆典叙事, 逐镜元素递增, 微缩俯拍移轴, 液体合成+微缩融合, 咖啡色谱体系, 暖色调情感霸权, 器具拟音驱动节奏
-- 特征：0:37, 14 个微缩场景, 1:100-1:200 比例模型, 90% 暖色调, 无旁白纯视觉+音乐+拟音驱动
-- 来源：本地视频文件通过 video_analyze 两轮深度分析创建
-- 独特价值：首次收录微缩模型艺术技法、城市地标改造叙事、咖啡品类色谱体系
+**Kasus baru: LJZ-COFFEE — Film Promosi Sepuluh Tahun Festival Budaya Kopi Lujiazui**
+- Tipe: commercial (film promosi acara festival)
+- 20+ teknik × 5 dimensi peran × 4 dimensi strategi kreatif
+- Teknik inti: narasi kota miniatur, simbolisasi landmark, narasi perayaan merek, penambahan elemen per bidikan, tilt-shift pandangan atas miniatur, komposit cairan+penggabungan miniatur, sistem spektrum warna kopi, hegemoni emosi nada hangat, ritme digerakkan foley peralatan
+- Ciri: 0:37, 14 scene miniatur, model skala 1:100-1:200, 90% nada hangat, visual murni tanpa voiceover+musik+penggerak foley
+- Sumber: file video lokal dibuat melalui analisis mendalam video_analyze dua putaran
+- Nilai unik: pertama kali memasukkan teknik seni model miniatur, narasi transformasi landmark kota, sistem spektrum warna kategori kopi
 
-**元数据更新**
-- metadata/registry.yaml：+7 行（1 案例 entry），Total files: 60→61, Phase 8: 3→4
-- references/cases/INDEX.md：+1 主注册表行, +4 叙事技法, +5 镜头技法, +4 色彩技法, +4 特效技法, +4 声音技法, +4 创意广告技法, +1 风格标签(playful), 5 风格扩充(dreamy/colorful/heartwarming/surreal), 角色维度表全部更新
-- SKILL.md：version 0.10.1→0.11.0
+**Pembaruan metadata**
+- metadata/registry.yaml: +7 baris (1 entri kasus), Total files: 60→61, Phase 8: 3→4
+- references/cases/INDEX.md: +1 baris registri utama, +4 teknik narasi, +5 teknik bidikan, +4 teknik warna, +4 teknik efek khusus, +4 teknik suara, +4 teknik iklan kreatif, +1 label gaya(playful), perluasan 5 gaya(dreamy/colorful/heartwarming/surreal), tabel dimensi peran diperbarui seluruhnya
+- SKILL.md: version 0.10.1→0.11.0
 
-**统计**：案例 20→21 (film×4, commercial×13, short-film×1, music-video×1, animation×1, documentary×1)，新增 playful 风格标签 ✅
+**Statistik**: kasus 20→21 (film×4, commercial×13, short-film×1, music-video×1, animation×1, documentary×1), menambah label gaya playful ✅
 
 ## [0.10.1] — 2026-06-15
 
-### 新增 — LOUVRE-MAP 案例（展览宣传片 × 猫视角叙事）
+### Baru — Kasus LOUVRE-MAP (Film Promosi Pameran × Narasi Sudut Pandang Kucing)
 
-**案例新增：LOUVRE-MAP — 卢浮宫×浦东美术馆「图案的奇迹」展览宣传片**
-- 类型：commercial（文化展览宣传片）
-- 16+ 技法 × 5 角色维度 × 2 创意策略维度
-- 核心技法：动物代言人叙事, 双城蒙太奇, 反射转场(水面/玻璃), 瓷盘圆形iris转场, CG猫+实景融合, 蓝金双色色彩霸权
-- 特征：1:18, 白猫串联巴黎→上海双城, 无猫叫的克制声音设计, CG+实拍+插画三层融合
-- 来源：X/Twitter @Khazix0918 用户分享，视频下载后通过 video_analyze 深度分析
+**Kasus baru: LOUVRE-MAP — Film Promosi Pameran Louvre×Museum Seni Pudong "Keajaiban Pola"**
+- Tipe: commercial (film promosi pameran budaya)
+- 16+ teknik × 5 dimensi peran × 2 dimensi strategi kreatif
+- Teknik inti: narasi duta hewan, montase dua kota, transisi pantulan(permukaan air/kaca), transisi iris lingkaran piring porselen, penggabungan kucing CG+pemandangan nyata, hegemoni warna dua warna biru-emas
+- Ciri: 1:18, kucing putih menghubungkan dua kota Paris→Shanghai, desain suara terkendali tanpa suara kucing, penggabungan tiga lapis CG+pengambilan nyata+ilustrasi
+- Sumber: dibagikan pengguna X/Twitter @Khazix0918, setelah video diunduh dianalisis mendalam melalui video_analyze
 
-**元数据更新**
-- metadata/registry.yaml：+9 行（1 案例 entry），Total files: 59→60
-- references/cases/INDEX.md：+1 主注册表行, +5 叙事技法, +4 镜头技法, +2 色彩技法, +3 特效技法, +3 声音技法, +2 创意广告技法, +1 风格标签(elegant)
-- SKILL.md：version 0.10.0→0.10.1
+**Pembaruan metadata**
+- metadata/registry.yaml: +9 baris (1 entri kasus), Total files: 59→60
+- references/cases/INDEX.md: +1 baris registri utama, +5 teknik narasi, +4 teknik bidikan, +2 teknik warna, +3 teknik efek khusus, +3 teknik suara, +2 teknik iklan kreatif, +1 label gaya(elegant)
+- SKILL.md: version 0.10.0→0.10.1
 
-**统计**：案例 19→20, 新增 elegant 风格标签, 首次使用视频下载+AI分析方式创建案例 ✅
+**Statistik**: kasus 19→20, menambah label gaya elegant, pertama kali menggunakan cara unduh video+analisis AI untuk membuat kasus ✅
 
 ## [0.10.0] — 2026-06-15
 
-### 新增 — Phase 8: 3 案例 × 3 新类型（music-video / animation / documentary）
+### Baru — Phase 8: 3 Kasus × 3 Tipe Baru (music-video / animation / documentary)
 
-**案例新增：OKGO-TOM — OK Go "The One Moment" (music-video)**
-- 开 music-video 类型首例
-- 17+ 技法 × 5 角色维度 × 6 创意策略维度
-- 核心技法：极压时间叙事, 超高速摄影6000fps, 精密计时链318事件, 音乐可视化叙事, 零CGI全实拍
-- 特征：4.2s 实时→4min 慢放, 单镜头一次性工程, 破坏即创作
+**Kasus baru: OKGO-TOM — OK Go "The One Moment" (music-video)**
+- Membuka contoh pertama tipe music-video
+- 17+ teknik × 5 dimensi peran × 6 dimensi strategi kreatif
+- Teknik inti: narasi waktu terkompresi ekstrem, fotografi kecepatan sangat tinggi 6000fps, rantai pewaktuan presisi 318 peristiwa, narasi visualisasi musik, pengambilan nyata penuh nol CGI
+- Ciri: waktu nyata 4.2s→slow motion 4min, proyek satu bidikan sekali jalan, kehancuran adalah kreasi
 
-**案例新增：PIPER — Pixar "Piper" (animation)**
-- 开 animation 类型首例
-- 17+ 技法 × 5 角色维度
-- 核心技法：无对白成长叙事, 照片级渲染, 微观史诗, 羽毛SSS次表面散射, Foley替对白
-- 特征：6min 无对白, 奥斯卡最佳动画短片 2017, 暖色+photorealistic 风格
+**Kasus baru: PIPER — Pixar "Piper" (animation)**
+- Membuka contoh pertama tipe animation
+- 17+ teknik × 5 dimensi peran
+- Teknik inti: narasi pertumbuhan tanpa dialog, render tingkat foto, epik mikro, hamburan bawah permukaan SSS bulu, Foley menggantikan dialog
+- Ciri: 6min tanpa dialog, Film Animasi Pendek Terbaik Oscar 2017, gaya nada hangat+photorealistic
 
-**案例新增：KOYAANISQATSI — "Koyaanisqatsi" (documentary)**
-- 开 documentary 类型首例
-- 15+ 技法 × 5 角色维度
-- 核心技法：蒙太奇即论点, 延时摄影叙事, Philip Glass极简主义配乐, 无主角史诗叙事, 工业vs自然对立
-- 特征：86min 无对白无旁白, 纯影像+音乐, 1982年胶片纯实拍
+**Kasus baru: KOYAANISQATSI — "Koyaanisqatsi" (documentary)**
+- Membuka contoh pertama tipe documentary
+- 15+ teknik × 5 dimensi peran
+- Teknik inti: montase adalah argumen, narasi fotografi selang waktu, musik minimalis Philip Glass, narasi epik tanpa protagonis, oposisi industri vs alam
+- Ciri: 86min tanpa dialog tanpa voiceover, citra murni+musik, pengambilan nyata film murni tahun 1982
 
-**元数据更新**
-- metadata/registry.yaml：+24 行（3 案例 entries），Total files: 56→59
-- references/cases/INDEX.md：+3 主注册表行, +13 叙事技法, +11 镜头技法, +8 色彩技法, +9 特效技法, +9 声音技法, +2 创意广告技法, +5 风格标签, 角色维度表全部更新
-- SKILL.md：version 0.9.0→0.10.0
+**Pembaruan metadata**
+- metadata/registry.yaml: +24 baris (3 entri kasus), Total files: 56→59
+- references/cases/INDEX.md: +3 baris registri utama, +13 teknik narasi, +11 teknik bidikan, +8 teknik warna, +9 teknik efek khusus, +9 teknik suara, +2 teknik iklan kreatif, +5 label gaya, tabel dimensi peran diperbarui seluruhnya
+- SKILL.md: version 0.9.0→0.10.0
 
-**统计**：案例 16→19 (film×4, commercial×11, short-film×1, music-video×1, animation×1, documentary×1)，类型 5/8→8/8 全覆盖 ✅
+**Statistik**: kasus 16→19 (film×4, commercial×11, short-film×1, music-video×1, animation×1, documentary×1), tipe 5/8→8/8 cakupan penuh ✅
 
 ---
 
 ## [0.9.0] — 2026-06-15
 
-### 新增 — Phase 9: 阶段门禁验证系统
+### Baru — Phase 9: Sistem Validasi Gerbang Tahap
 
-**metadata/phase_gates.yaml — 门禁规则声明**
-- 6 个阶段的进入条件（phase_2 ~ phase_7）
-- 每个阶段定义：requires_approved_sections（前置 section 的 _meta.director_approved 链）、required_fields（硬门禁）、warn_if_empty（软提醒）
-- 声明式 YAML，validate_state.py 的规则源
+**metadata/phase_gates.yaml — Deklarasi aturan gerbang**
+- Kondisi masuk 6 tahap (phase_2 ~ phase_7)
+- Setiap tahap mendefinisikan: requires_approved_sections (rantai _meta.director_approved section prasyarat), required_fields (gerbang keras), warn_if_empty (pengingat lunak)
+- YAML deklaratif, sumber aturan validate_state.py
 
-**scripts/validate_state.py — 门禁验证脚本**
-- CLI 工具：`python scripts/validate_state.py --input <project-state.json> --phase <2-7> [--quiet]`
-- 检查内容：section 审批链完整性、必填字段非空、建议字段提醒、storyboard panel 审批完整性（phase_7）
-- 输出格式：Agent 可操作的结构化输出（BLOCKERS / WARNINGS / INFO 分层）
-- 退出码：0=PASS（可进入阶段），1=BLOCKED（需修复前置阶段）
+**scripts/validate_state.py — Skrip validasi gerbang**
+- Alat CLI: `python scripts/validate_state.py --input <project-state.json> --phase <2-7> [--quiet]`
+- Isi pemeriksaan: kelengkapan rantai persetujuan section, field wajib tidak kosong, pengingat field yang disarankan, kelengkapan persetujuan storyboard panel (phase_7)
+- Format keluaran: keluaran terstruktur yang dapat ditindaklanjuti Agent (berlapis BLOCKERS / WARNINGS / INFO)
+- Kode keluar: 0=PASS (dapat masuk tahap), 1=BLOCKED (perlu memperbaiki tahap prasyarat)
 
-**references/pipelines/default.md — 管线文档更新**
-- Phase 2-7 的「操作序列」各加第 0 步：门禁检查
-- 阻塞时指明返回到哪个前置阶段修复
-- Phase 7 的门禁替代了原来手动的 `_meta.director_approved` checklist（第 1 步保留作为双重确认）
+**references/pipelines/default.md — Pembaruan dokumen pipeline**
+- "Urutan operasi" Phase 2-7 masing-masing ditambah langkah 0: pemeriksaan gerbang
+- Saat terblokir menunjukkan kembali ke tahap prasyarat mana untuk diperbaiki
+- Gerbang Phase 7 menggantikan checklist manual `_meta.director_approved` semula (langkah 1 dipertahankan sebagai konfirmasi ganda)
 
-**元数据更新**
-- metadata/registry.yaml：+2 行（phase_gates.yaml + validate_state.py），Total files: 54→56
-- metadata/dependencies.yaml：+2 对依赖关系（phase_gates→validate_state / schema→validate_state），default.md 的 downstream 新增 phase_gates.yaml
+**Pembaruan metadata**
+- metadata/registry.yaml: +2 baris (phase_gates.yaml + validate_state.py), Total files: 54→56
+- metadata/dependencies.yaml: +2 pasang relasi dependensi (phase_gates→validate_state / schema→validate_state), downstream default.md ditambah phase_gates.yaml
 
-### 影响范围
-- 新增文件：metadata/phase_gates.yaml、scripts/validate_state.py（2 个）
-- 修改文件：metadata/registry.yaml、metadata/dependencies.yaml、references/pipelines/default.md、metadata/CHANGELOG.md（4 个）
-- 下游影响：无。validate_state.py 是纯读数工具，不修改任何现有文件。
+### Cakupan Dampak
+- File baru: metadata/phase_gates.yaml, scripts/validate_state.py (2)
+- File yang diubah: metadata/registry.yaml, metadata/dependencies.yaml, references/pipelines/default.md, metadata/CHANGELOG.md (4)
+- Dampak hilir: tidak ada. validate_state.py adalah alat baca murni, tidak mengubah file apa pun yang sudah ada.
 
-### 迁移指南
-- 无需迁移。两个示例 project-state.json 均已通过全部阶段的验证（exit_code=0）。
-- 管线执行中新增强制的门禁步骤，Agent 需在进入 Phase 2-7 前先运行验证脚本。
+### Panduan Migrasi
+- Tidak perlu migrasi. Kedua contoh project-state.json sudah lolos validasi semua tahap (exit_code=0).
+- Dalam eksekusi pipeline ditambah langkah gerbang wajib, Agent perlu menjalankan skrip validasi sebelum masuk Phase 2-7.
 
 ---
 
 ## [0.8.1] — 2026-06-12
 
-### 文档增强 — README + 生图指南 + 工具矩阵
+### Peningkatan Dokumen — README + Panduan Pembuatan Gambar + Matriks Alat
 
-**README.md — 新增场景覆盖简介**
-- 在「工作流」与「案例库」之间新增「覆盖场景」表
-- 覆盖 5 种场景：棚拍广告 / 产品演示 / LOGO 演绎 / 科幻设定 / 艺术短片(自定义)
-- 每种场景标注定位 + 一句话 + 场景文档引用
+**README.md — Penambahan pengantar cakupan scene**
+- Di antara "Alur Kerja" dan "Pustaka Kasus" ditambah tabel "Scene yang Dicakup"
+- Mencakup 5 scene: iklan studio / demo produk /pertunjukan LOGO / pengaturan sci-fi / film pendek seni(kustom)
+- Setiap scene ditandai posisi + satu kalimat + referensi dokumen scene
 
-**image-gen-guide.md — 新增主流模型基准**
-- 工具速查表新增：ChatGPT Image (GPT-4o)、NanoBanana (Google)、即梦 (Jimeng)
-- 适用工具头部更新，覆盖现有 7 种工具
+**image-gen-guide.md — Menambahkan tolok ukur model arus utama**
+- Tabel referensi cepat alat ditambah: ChatGPT Image (GPT-4o), NanoBanana (Google), Jimeng
+- Header alat yang berlaku diperbarui, mencakup 7 alat yang ada saat ini
 
-**tool-matrix.md — 工具能力总览扩展**
-- 新增 4 个国产/新兴工具：LibTV (liblib.tv)、TAPNOW、即梦 (Jimeng)、happyhorse (阿里快马)
-- 覆盖工具头部从 6 个扩展至 10 个
+**tool-matrix.md — Perluasan gambaran umum kemampuan alat**
+- Menambahkan 4 alat domestik/baru: LibTV (liblib.tv), TAPNOW, Jimeng, happyhorse (Kuaima Alibaba)
+- Header cakupan alat diperluas dari 6 menjadi 10
 
-### 影响范围
-- README.md (+14 行)
-- references/media/image-gen-guide.md (+3 行，header 更新)
-- references/media/tool-matrix.md (+4 行，header 更新)
+### Cakupan dampak
+- README.md (+14 baris)
+- references/media/image-gen-guide.md (+3 baris, pembaruan header)
+- references/media/tool-matrix.md (+4 baris, pembaruan header)
 
 ## [0.8.0] — 2026-06-12
 
-### 新增 — Phase 7: 国际标杆广告案例扩充（优先级 2，4 个案例）
+### Ditambahkan — Phase 7: Perluasan kasus iklan tolok ukur internasional (prioritas 2, 4 kasus)
 
-**Honda — `references/cases/HONDA-COG.md` (330+ 行)**
-- Antoine Bardou-Jacquet 执导，84 个 Accord 零件零 CGI 实拍的工程史诗
-- 16+ 技法 × 5 角色维度：连锁反应叙事 / 产品零件即角色 / 多米诺悬念结构 / 606次概率管理 / 微距追踪 / 机械打击乐 / 无配乐无旁白 / 声音饥饿策略 / 零件即品牌 / 信息自我发现
-- 5 场景色调对照表（纯白极简空间） + 606次实拍概率管理技术 + 信息自我发现品牌策略
-- 填补盲区：🎯 鲁布·戈德堡机械型广告（全库首个）
+**Honda — `references/cases/HONDA-COG.md` (330+ baris)**
+- Disutradarai Antoine Bardou-Jacquet, epik rekayasa syuting nyata tanpa CGI dengan 84 komponen Accord
+- 16+ teknik × 5 dimensi peran: narasi reaksi berantai / komponen produk sebagai karakter / struktur ketegangan domino / manajemen probabilitas 606 kali / pelacakan makro / perkusi mekanis / tanpa musik latar tanpa narasi / strategi kelaparan suara / komponen sebagai merek / penemuan informasi secara mandiri
+- Tabel perbandingan nada warna 5 adegan (ruang minimalis putih polos) + teknik manajemen probabilitas syuting nyata 606 kali + strategi merek penemuan informasi secara mandiri
+- Mengisi celah: 🎯 Iklan mesin Rube Goldberg (pertama di seluruh pustaka)
 
-**Guinness — `references/cases/GUINNESS-SURFER.md` (370+ 行)**
-- Jonathan Glazer 执导，纯隐喻广告的绝对巅峰——被票选为「史上最佳广告」
-- 17+ 技法 × 5 角色维度：品牌隐喻叙事 / 等待即叙事 / 完全无产品 / Moby Dick 式文学旁白 / 黑白史诗摄影 / 浪头即角色 / 巨浪微人对比 / 黑暗电子驱动(Leftfield) / 旁白节奏化 / 三重普遍性策略 / 突破品类惯例
-- 5 场景色调对照表（纯黑白银盐美学） + 浪中白马VFX + 声音三级弧线
-- 填补盲区：🎯 纯隐喻无产品广告（全库首个） / 🎯 黑白广告美学（全库首个）
+**Guinness — `references/cases/GUINNESS-SURFER.md` (370+ baris)**
+- Disutradarai Jonathan Glazer, puncak mutlak iklan metafora murni — terpilih sebagai "iklan terbaik sepanjang masa"
+- 17+ teknik × 5 dimensi peran: narasi metafora merek / menunggu sebagai narasi / sama sekali tanpa produk / narasi sastra ala Moby Dick / sinematografi epik hitam-putih / puncak ombak sebagai karakter / kontras ombak raksasa dan manusia kecil / dorongan elektronik gelap (Leftfield) / ritmisasi narasi / strategi universalitas rangkap tiga / mendobrak konvensi kategori
+- Tabel perbandingan nada warna 5 adegan (estetika perak halida hitam-putih polos) + VFX kuda putih di dalam ombak + busur suara tiga tingkat
+- Mengisi celah: 🎯 Iklan metafora murni tanpa produk (pertama di seluruh pustaka) / 🎯 Estetika iklan hitam-putih (pertama di seluruh pustaka)
 
-**Apple — `references/cases/APPLE-1984.md` (400+ 行)**
-- Ridley Scott 执导，超级碗一次性播出的品牌宣言革命——定义了 Apple 未来 40 年的品牌定位
-- 17+ 技法 × 5 角色维度：反乌托邦叙事 / 品牌宣言结构 / 敌我冲突模型 / 英雄之旅压缩 / 工业科幻美学 / 队列vs个体构图 / Big Brother超尺度 / 铝热剂爆炸实拍 / 工业drone压迫 / 旁白神谕模式 / 一次性播出策略 / 品牌神话构建
-- 5 场景色调对照表（蓝灰反乌托邦+白色红色自由符号） + 1984年纯实拍VFX + 敌我冲突reframe策略
-- 填补盲区：🎯 品牌宣言型广告（全库首个） / 🎯 超级碗一次性播出策略（全库首个）
+**Apple — `references/cases/APPLE-1984.md` (400+ baris)**
+- Disutradarai Ridley Scott, revolusi manifesto merek yang ditayangkan sekali saja di Super Bowl — menentukan positioning merek Apple selama 40 tahun ke depan
+- 17+ teknik × 5 dimensi peran: narasi distopia / struktur manifesto merek / model konflik musuh vs kita / kompresi perjalanan pahlawan / estetika fiksi ilmiah industri / komposisi antrean vs individu / Big Brother berskala super / syuting nyata ledakan termit / drone industri yang menekan / mode narasi ramalan / strategi penayangan sekali saja / pembangunan mitos merek
+- Tabel perbandingan nada warna 5 adegan (distopia biru-abu + simbol kebebasan putih-merah) + VFX syuting nyata murni tahun 1984 + strategi reframe konflik musuh vs kita
+- Mengisi celah: 🎯 Iklan tipe manifesto merek (pertama di seluruh pustaka) / 🎯 Strategi penayangan sekali saja di Super Bowl (pertama di seluruh pustaka)
 
-**IKEA — `references/cases/IKEA-LAMP.md` (380+ 行)**
-- Spike Jonze 执导，反广告的广告——前半段让观众为一盏台灯心碎，后半段嘲笑这种情感
-- 16+ 技法 × 5 角色维度：物的人类化 / 情感反转陷阱 / 反广告叙事 / 诗意→讽刺调性切换 / POV台灯视角 / 雨夜情绪摄影 / 无特效即特效 / 极情绪钢琴硬切断 / 理性dry旁白 / 反广告的广告 / 消费主义自嘲 / 第四面墙温和爆破
-- 5 场景色调对照表（冷蓝雨夜vs暖黄室内） + 音乐硬切断「情感→理性」过渡 + 消费主义自嘲策略
-- 填补盲区：🎯 反广告/元广告（全库首个） / 🎯 物的人类化叙事（全库首个） / 🎯 Spike Jonze 导演双案例（与 APPLE-WH 形成风格对比）
+**IKEA — `references/cases/IKEA-LAMP.md` (380+ baris)**
+- Disutradarai Spike Jonze, iklan anti-iklan — paruh pertama membuat penonton patah hati karena sebuah lampu meja, paruh kedua menertawakan emosi tersebut
+- 16+ teknik × 5 dimensi peran: humanisasi benda / jebakan pembalikan emosi / narasi anti-iklan / peralihan nada puitis → satir / sudut pandang POV lampu meja / sinematografi emosi malam hujan / tanpa efek khusus adalah efek khusus / piano sangat emosional yang dipotong keras / narasi dry yang rasional / iklan anti-iklan / swacemooh konsumerisme / peledakan lembut dinding keempat
+- Tabel perbandingan nada warna 5 adegan (malam hujan biru dingin vs interior kuning hangat) + transisi pemotongan keras musik "emosi → rasional" + strategi swacemooh konsumerisme
+- Mengisi celah: 🎯 Anti-iklan/meta-iklan (pertama di seluruh pustaka) / 🎯 Narasi humanisasi benda (pertama di seluruh pustaka) / 🎯 Dua kasus sutradara Spike Jonze (membentuk kontras gaya dengan APPLE-WH)
 
-### 变更 — INDEX.md + registry 全表同步
+### Diubah — Sinkronisasi seluruh tabel INDEX.md + registry
 
-- 主注册表：+4 行（16 案例总计）
-- 叙事技法表：+17 条目 → 共 55 条目
-- 镜头语言表：+15 条目 → 共 54 条目
-- 色彩/美术表：+10 条目 → 共 37 条目
-- 特效语言表：+9 条目 → 共 38 条目
-- 声音设计表：+12 条目 → 共 40 条目
-- 创意广告表：+13 条目 → 共 33 条目
-- 场景→案例表：sci-fi/studio-ad/product-demo 增强（+4 案例）
-- 风格/情绪表：+poetic 标签 + melancholic/surreal 案例增强 → 共 17 标签
-- 角色维度表：6 角色全部更新，每个角色必看案例增至 11-12 个
+- Registri utama: +4 baris (total 16 kasus)
+- Tabel teknik narasi: +17 entri → total 55 entri
+- Tabel bahasa kamera: +15 entri → total 54 entri
+- Tabel warna/desain artistik: +10 entri → total 37 entri
+- Tabel bahasa efek khusus: +9 entri → total 38 entri
+- Tabel desain suara: +12 entri → total 40 entri
+- Tabel iklan kreatif: +13 entri → total 33 entri
+- Tabel adegan→kasus: penguatan sci-fi/studio-ad/product-demo (+4 kasus)
+- Tabel gaya/emosi: +tag poetic + penguatan kasus melancholic/surreal → total 17 tag
+- Tabel dimensi peran: 6 peran semuanya diperbarui, kasus wajib tonton tiap peran bertambah menjadi 11-12
 
-### 4 案例盲区覆盖总览
+### Gambaran umum cakupan celah 4 kasus
 
-| 盲区 | 案例 | 独特性 |
+| Celah | Kasus | Keunikan |
 |------|------|--------|
-| 鲁布·戈德堡机械广告 | HONDA-COG | 零CGI 606次实拍 + 84零件连锁 |
-| 纯隐喻无产品广告 | GUINNESS-SURFER | 史上最佳广告 + 黑白冲浪史诗 |
-| 品牌宣言型广告 | APPLE-1984 | 超级碗一次性播出 + 定义Apple40年 |
-| 反广告/元广告 | IKEA-LAMP | 情感反转陷阱 + 第四面墙温和爆破 |
+| Iklan mesin Rube Goldberg | HONDA-COG | Tanpa CGI, 606 kali syuting nyata + rantai 84 komponen |
+| Iklan metafora murni tanpa produk | GUINNESS-SURFER | Iklan terbaik sepanjang masa + epik selancar hitam-putih |
+| Iklan tipe manifesto merek | APPLE-1984 | Penayangan sekali saja di Super Bowl + menentukan 40 tahun Apple |
+| Anti-iklan/meta-iklan | IKEA-LAMP | Jebakan pembalikan emosi + peledakan lembut dinding keempat |
 
-### 案例总数里程碑：8 → 12 → 16
+### Tonggak total kasus: 8 → 12 → 16
 
-Phase 6: 8 案例 → Phase 7-P1: 12 案例 → Phase 7-P2: 16 案例（翻倍完成）
+Phase 6: 8 kasus → Phase 7-P1: 12 kasus → Phase 7-P2: 16 kasus (pelipatgandaan selesai)
 
 ---
 
 ## [0.7.0] — 2026-06-12
 
-### 新增 — Phase 7: 国际标杆广告案例扩充（4 个案例文件，优先级 1）
+### Ditambahkan — Phase 7: Perluasan kasus iklan tolok ukur internasional (4 file kasus, prioritas 1)
 
-**Old Spice — `references/cases/OLDSPICE-MAN.md` (230+ 行)**
-- Tom Kuntz 执导，33 秒单镜头喜剧广告的病毒革命
-- 14+ 技法 × 5 角色维度：无缝口头转场 / 打破第四面墙 / 荒诞逻辑链 / 喜剧节奏公式(1笑点/3s) / 连续单镜头错觉 / 身体即产品载体 / 男中音旁白节奏 / 荒诞夸大策略 / 病毒一句话公式
-- 5 场景色调对照表(纯白浴室→金色海滩) + 帧匹配转场缝合技术 + 幽默推销3步模型
-- 填补盲区：🎯 喜剧/幽默广告（全库首个）
+**Old Spice — `references/cases/OLDSPICE-MAN.md` (230+ baris)**
+- Disutradarai Tom Kuntz, revolusi viral iklan komedi satu shot 33 detik
+- 14+ teknik × 5 dimensi peran: transisi verbal tanpa jahitan / mendobrak dinding keempat / rantai logika absurd / rumus ritme komedi (1 punchline/3s) / ilusi satu shot berkelanjutan / tubuh sebagai wadah produk / ritme narasi bariton / strategi pembesaran absurd / rumus viral satu kalimat
+- Tabel perbandingan nada warna 5 adegan (kamar mandi putih polos→pantai keemasan) + teknik penyambungan transisi frame matching + model penjualan humor 3 langkah
+- Mengisi celah: 🎯 Iklan komedi/humor (pertama di seluruh pustaka)
 
-**John Lewis — `references/cases/JOHNLEWIS-PENGUIN.md` (250+ 行)**
-- Dougal Wilson 执导，2 分钟圣诞情感叙事的标杆
-- 15+ 技法 × 5 角色维度：情感蓄力结构(90%积累→5%释放) / 儿童视角 / 反转结局3步释放 / 非人类情感代言 / CGI企鹅动画+实拍融合 / 翻唱编排策略 / 无对白音乐叙事 / 静默品牌登场
-- 5 场景色调对照表(深木色暖家→金色晨光释放) + 灯光匹配HDRI技术 + 品牌隐形策略
-- 填补盲区：🎯 长叙事情感广告（全库首个）
+**John Lewis — `references/cases/JOHNLEWIS-PENGUIN.md` (250+ baris)**
+- Disutradarai Dougal Wilson, tolok ukur narasi emosional Natal 2 menit
+- 15+ teknik × 5 dimensi peran: struktur akumulasi emosi (90% akumulasi→5% pelepasan) / sudut pandang anak / pelepasan 3 langkah akhir yang berbalik / juru bicara emosi nonmanusia / penggabungan animasi penguin CGI + syuting nyata / strategi aransemen lagu cover / narasi musik tanpa dialog / kemunculan merek dalam keheningan
+- Tabel perbandingan nada warna 5 adegan (rumah hangat cokelat kayu gelap→pelepasan cahaya pagi keemasan) + teknik pencocokan pencahayaan HDRI + strategi merek tak terlihat
+- Mengisi celah: 🎯 Iklan emosional narasi panjang (pertama di seluruh pustaka)
 
-**Sony Bravia — `references/cases/SONY-BALLS.md` (230+ 行)**
-- Nicolai Fuglsig 执导，25 万颗弹力球零 CGI 实拍的视觉革命
-- 14+ 技法 × 5 角色维度：无叙事纯视觉 / 产品隐喻4步递进 / Show-Don't-Tell极致 / 超高速摄影1000fps / 广角全景23机位 / 色彩光谱编排 / 零CGI实拍调度 / 音乐反差策略(Heartbeats) / 纯隐喻型广告
-- 6 场景色调对照表(灰色街景→光谱色带) + 歌曲去电子化改编公式
-- 填补盲区：🎯 视觉奇观型广告（全库首个）
+**Sony Bravia — `references/cases/SONY-BALLS.md` (230+ baris)**
+- Disutradarai Nicolai Fuglsig, revolusi visual syuting nyata tanpa CGI dengan 250 ribu bola pantul
+- 14+ teknik × 5 dimensi peran: visual murni tanpa narasi / progresi 4 langkah metafora produk / Show-Don't-Tell yang ekstrem / sinematografi kecepatan ultra-tinggi 1000fps / panorama sudut lebar 23 posisi kamera / aransemen spektrum warna / pengaturan syuting nyata tanpa CGI / strategi kontras musik (Heartbeats) / iklan tipe metafora murni
+- Tabel perbandingan nada warna 6 adegan (pemandangan jalan abu-abu→pita warna spektrum) + rumus adaptasi lagu menjadi nonelektronik
+- Mengisi celah: 🎯 Iklan tipe tontonan visual (pertama di seluruh pustaka)
 
-**Volvo Trucks — `references/cases/VOLVO-SPLIT.md` (240+ 行)**
-- Andreas Nilsson 执导，Van Damme 在两台倒行卡车间劈叉
-- 15+ 技法 × 5 角色维度：极简信息设计(3信息点) / 产品演示即叙事 / 一镜到底航拍 / 对称史诗构图 / 黎明金色时刻 / Enya音乐反差 / 极限信任证明 / 病毒一句话公式
-- 4 场景色调对照表(三色极简：金色/灰色/银色) + 信息层频谱分离音频 + 产品演示即表演模型
-- 填补盲区：产品演示型广告的「表演化」升级
+**Volvo Trucks — `references/cases/VOLVO-SPLIT.md` (240+ baris)**
+- Disutradarai Andreas Nilsson, Van Damme melakukan split di antara dua truk yang berjalan mundur
+- 15+ teknik × 5 dimensi peran: desain informasi minimalis (3 titik informasi) / demonstrasi produk sebagai narasi / pengambilan udara satu shot sampai akhir / komposisi epik simetris / momen keemasan fajar / kontras musik Enya / pembuktian kepercayaan ekstrem / rumus viral satu kalimat
+- Tabel perbandingan nada warna 4 adegan (minimalis tiga warna: emas/abu-abu/perak) + audio pemisahan spektrum lapisan informasi + model demonstrasi produk sebagai pertunjukan
+- Mengisi celah: Peningkatan "performativisasi" iklan tipe demonstrasi produk
 
-### 变更 — INDEX.md + registry 全表同步
+### Diubah — Sinkronisasi seluruh tabel INDEX.md + registry
 
-- 主注册表：+4 行（12 案例总计）
-- 叙事技法表：+15 条目 → 共 38 条目
-- 镜头语言表：+14 条目 → 共 39 条目
-- 色彩/美术表：+13 条目 → 共 27 条目
-- 特效语言表：+12 条目 → 共 29 条目
-- 声音设计表：+13 条目 → 共 28 条目
-- 创意广告表：+14 条目 → 共 20 条目
-- 场景→案例表：studio-ad/product-demo 增强（+4 案例）
-- 风格/情绪表：+humorous + absurd + heartwarming → 共 15 标签
-- 角色维度表：6 角色全部更新，每个角色必看案例增至 7-9 个
+- Registri utama: +4 baris (total 12 kasus)
+- Tabel teknik narasi: +15 entri → total 38 entri
+- Tabel bahasa kamera: +14 entri → total 39 entri
+- Tabel warna/desain artistik: +13 entri → total 27 entri
+- Tabel bahasa efek khusus: +12 entri → total 29 entri
+- Tabel desain suara: +13 entri → total 28 entri
+- Tabel iklan kreatif: +14 entri → total 20 entri
+- Tabel adegan→kasus: penguatan studio-ad/product-demo (+4 kasus)
+- Tabel gaya/emosi: +humorous + absurd + heartwarming → total 15 tag
+- Tabel dimensi peran: 6 peran semuanya diperbarui, kasus wajib tonton tiap peran bertambah menjadi 7-9
 
-### 盲区覆盖率
+### Tingkat cakupan celah
 
-| 盲区类型 | Phase 6 | Phase 7 | 状态 |
+| Jenis celah | Phase 6 | Phase 7 | Status |
 |---------|---------|---------|------|
-| 喜剧/幽默广告 | 0 | 1 (OLDSPICE-MAN) | ✅ 已覆盖 |
-| 长叙事情感广告(60-120s) | 0 | 1 (JOHNLEWIS-PENGUIN) | ✅ 已覆盖 |
-| 视觉奇观型广告(纯CG/特殊摄影) | 0 | 1 (SONY-BALLS) | ✅ 已覆盖 |
-| 品牌宣言型 | 1 (部分) | 1 (NIKE-YCS) | ⚠️ 部分覆盖 |
-| 病毒/社交传播型(≤30s) | 0 | 1 (OLDSPICE-MAN) | ✅ 已覆盖 |
+| Iklan komedi/humor | 0 | 1 (OLDSPICE-MAN) | ✅ Sudah tercakup |
+| Iklan emosional narasi panjang (60-120s) | 0 | 1 (JOHNLEWIS-PENGUIN) | ✅ Sudah tercakup |
+| Iklan tipe tontonan visual (CG murni/sinematografi khusus) | 0 | 1 (SONY-BALLS) | ✅ Sudah tercakup |
+| Tipe manifesto merek | 1 (sebagian) | 1 (NIKE-YCS) | ⚠️ Tercakup sebagian |
+| Tipe viral/penyebaran sosial (≤30s) | 0 | 1 (OLDSPICE-MAN) | ✅ Sudah tercakup |
 
-### 统计
+### Statistik
 
-| 指标 | Phase 6 | Phase 7 | 增量 |
+| Indikator | Phase 6 | Phase 7 | Kenaikan |
 |------|---------|---------|------|
-| 总案例数 | 8 | 12 | +4 |
-| 广告案例 | 3 | 7 | +4 |
-| 总文件数 | 46 | 50 | +4 |
-| 覆盖角色维度 | 5/5 | 5/5 | — |
-| 索引表数量 | 10 | 10 | — |
+| Total kasus | 8 | 12 | +4 |
+| Kasus iklan | 3 | 7 | +4 |
+| Total file | 46 | 50 | +4 |
+| Cakupan dimensi peran | 5/5 | 5/5 | — |
+| Jumlah tabel indeks | 10 | 10 | — |
 
-### 影响分析
+### Analisis dampak
 
-- 受影响的文件：`SKILL.md`, `metadata/registry.yaml`, `metadata/CHANGELOG.md`, `references/cases/INDEX.md`
-- 新增文件：4 个（OLDSPICE-MAN.md / JOHNLEWIS-PENGUIN.md / SONY-BALLS.md / VOLVO-SPLIT.md）
-- 下游影响：SKILL.md 路由表无需修改（INDEX.md 交叉引用自动生效）
+- File yang terdampak: `SKILL.md`, `metadata/registry.yaml`, `metadata/CHANGELOG.md`, `references/cases/INDEX.md`
+- File baru: 4 (OLDSPICE-MAN.md / JOHNLEWIS-PENGUIN.md / SONY-BALLS.md / VOLVO-SPLIT.md)
+- Dampak hilir: tabel routing SKILL.md tidak perlu diubah (referensi silang INDEX.md berlaku otomatis)
 
-### 迁移指南
+### Panduan migrasi
 
-- 无需迁移。所有 Phase 0-6 文件保持不变，Phase 7 为纯增量。
-- 4 个案例文件均按 `_TEMPLATE.md` 格式，≥200 行 / ≥12 技法 / 5 角色维度全覆盖。
+- Tidak perlu migrasi. Semua file Phase 0-6 tetap tidak berubah, Phase 7 bersifat penambahan murni.
+- Keempat file kasus semuanya mengikuti format `_TEMPLATE.md`, ≥200 baris / ≥12 teknik / cakupan penuh 5 dimensi peran.
 
 ---
 
 ## [0.6.0] — 2026-06-12
 
-### 新增 — Phase 6: 硬核电影案例扩充（3 个案例文件）
+### Ditambahkan — Phase 6: Perluasan kasus film hardcore (3 file kasus)
 
-**花样年华 — `references/cases/WKW-ML.md` (240+ 行)**
-- 王家卫美学终极标本，15+ 技法 × 5 角色维度
-- 核心技法：留白叙事 / 重复结构 / 框架构图(偷窥视角) / 慢快门步印 / 旗袍色彩叙事 / 音乐锚点
-- 7 场景色调对照表 + 23 套旗袍→情绪映射系统 + 墙纸视觉密度分析
-- 填补盲区：艺术电影类型首次纳入案例库
+**In the Mood for Love — `references/cases/WKW-ML.md` (240+ baris)**
+- Spesimen pamungkas estetika Wong Kar-wai, 15+ teknik × 5 dimensi peran
+- Teknik inti: narasi ruang kosong / struktur repetisi / komposisi bingkai (sudut pandang mengintip) / jejak langkah rana lambat / narasi warna cheongsam / jangkar musik
+- Tabel perbandingan nada warna 7 adegan + sistem pemetaan 23 set cheongsam→emosi + analisis kepadatan visual kertas dinding
+- Mengisi celah: genre film seni pertama kali dimasukkan ke pustaka kasus
 
-**流浪地球 — `references/cases/WANDERING-E.md` (250+ 行)**
-- 中国硬核科幻工程美学标杆，16+ 技法 × 5 角色维度
-- 核心技法：集体英雄主义 / 巨物尺度公式(人 1.8m→地球 12,742km) / 五域色调体系 / 行星发动机火焰 VFX / 低频嗡鸣次声波
-- 6 场景色调对照表 + 地下城烟火气设计哲学 + Boids 运载车集群
-- 填补盲区：中国科幻美学首次纳入案例库（区别于西方赛博朋克）
+**The Wandering Earth — `references/cases/WANDERING-E.md` (250+ baris)**
+- Tolok ukur estetika rekayasa fiksi ilmiah hardcore Tiongkok, 16+ teknik × 5 dimensi peran
+- Teknik inti: heroisme kolektif / rumus skala benda raksasa (manusia 1,8m→Bumi 12.742km) / sistem nada warna lima domain / VFX api mesin planet / infrasonik dengungan frekuensi rendah
+- Tabel perbandingan nada warna 6 adegan + filosofi desain nuansa kehidupan kota bawah tanah + kawanan kendaraan pengangkut Boids
+- Mengisi celah: estetika fiksi ilmiah Tiongkok pertama kali dimasukkan ke pustaka kasus (berbeda dari cyberpunk Barat)
 
-**环太平洋 — `references/cases/PACIFIC-RIM.md` (260+ 行)**
-- Guillermo del Toro 巨型机甲标杆，16+ 技法 × 5 角色维度
-- 核心技法：双人共驾 Drift 系统 / 重量感运动公式(2-3s 惯性缓冲) / 霓虹雨夜色调 / 机械物理模拟 / 关节专属声音设计
-- 5 场景色调对照表 + 「熟悉+陌生」怪兽设计原则 + 雨水粒子系统三层架构
-- 填补盲区：巨型机甲/物理重量感类型首次纳入案例库
+**Pacific Rim — `references/cases/PACIFIC-RIM.md` (260+ baris)**
+- Tolok ukur mecha raksasa Guillermo del Toro, 16+ teknik × 5 dimensi peran
+- Teknik inti: sistem Drift pilot ganda / rumus gerak rasa berat (buffer inersia 2-3s) / nada warna malam hujan neon / simulasi fisika mekanis / desain suara khusus sendi
+- Tabel perbandingan nada warna 5 adegan + prinsip desain monster "akrab+asing" + arsitektur tiga lapis sistem partikel air hujan
+- Mengisi celah: genre mecha raksasa/rasa berat fisik pertama kali dimasukkan ke pustaka kasus
 
-### 变更 — INDEX.md 全表同步
+### Diubah — Sinkronisasi seluruh tabel INDEX.md
 
-- 主注册表：+3 行 (8 案例 总计)
-- 叙事技法表：+12 条目 → 共 23 条目
-- 镜头语言表：+12 条目 → 共 25 条目
-- 色彩/美术表：+8 条目 → 共 14 条目
-- 特效语言表：+10 条目 → 共 17 条目
-- 声音设计表：+9 条目 → 共 15 条目
-- 场景→案例表：+custom (art-film) + sci-fi/logo-animation 增强
-- 风格/情绪表：+nostalgic + melancholic + cyberpunk-adjacent → 共 12 标签
-- 角色维度表：5 角色全部更新，每个角色必看案例增至 4-5 个
+- Registri utama: +3 baris (total 8 kasus)
+- Tabel teknik narasi: +12 entri → total 23 entri
+- Tabel bahasa kamera: +12 entri → total 25 entri
+- Tabel warna/desain artistik: +8 entri → total 14 entri
+- Tabel bahasa efek khusus: +10 entri → total 17 entri
+- Tabel desain suara: +9 entri → total 15 entri
+- Tabel adegan→kasus: +custom (art-film) + penguatan sci-fi/logo-animation
+- Tabel gaya/emosi: +nostalgic + melancholic + cyberpunk-adjacent → total 12 tag
+- Tabel dimensi peran: 5 peran semuanya diperbarui, kasus wajib tonton tiap peran bertambah menjadi 4-5
 
-### 统计
+### Statistik
 
-| 指标 | Phase 5 | Phase 6 | 增量 |
+| Indikator | Phase 5 | Phase 6 | Kenaikan |
 |------|---------|---------|------|
-| 总案例数 | 5 | 8 | +3 |
-| 电影案例 | 1 | 4 | +3 |
-| 总文件数 | 43 | 46 | +3 |
-| 覆盖角色维度 | 5/5 | 5/5 | — |
-| 索引表数量 | 8 | 10 | +2 |
+| Total kasus | 5 | 8 | +3 |
+| Kasus film | 1 | 4 | +3 |
+| Total file | 43 | 46 | +3 |
+| Cakupan dimensi peran | 5/5 | 5/5 | — |
+| Jumlah tabel indeks | 8 | 10 | +2 |
 
 ---
 
 ## [0.5.0] — 2026-06-12
 
-### 新增 — Phase 5: 案例库扩充（4 个案例文件）
+### Ditambahkan — Phase 5: Perluasan pustaka kasus (4 file kasus)
 
-**Apple Welcome Home — `references/cases/APPLE-WH.md` (219 行)**
-- Spike Jonze 为 Apple HomePod 执导的标杆级广告片
-- 14 项技法 × 5 角色维度：无对白叙事 / 身体驱动转场 / 单镜头错觉缝合 / 空间扭曲跟拍 / 360° 环绕运动 / 物理空间拉伸 VFX / 镜像无限反射 / 色彩渗入转场 / 音乐驱动节奏 / 环境音景空间定位 / 产品隐形植入 / 艺术家背书 / 感官替代功能
-- 6 场景色调对照表（灰→黄→蓝→粉→彩→灰）
+**Apple Welcome Home — `references/cases/APPLE-WH.md` (219 baris)**
+- Film iklan kelas tolok ukur yang disutradarai Spike Jonze untuk Apple HomePod
+- 14 teknik × 5 dimensi peran: narasi tanpa dialog / transisi yang digerakkan tubuh / penyambungan ilusi satu shot / tracking distorsi ruang / gerakan mengelilingi 360° / VFX peregangan ruang fisik / pantulan cermin tak berujung / transisi perembesan warna / ritme yang digerakkan musik / penempatan ruang soundscape lingkungan / penempatan produk tak terlihat / dukungan seniman / penggantian sensorik fungsi
+- Tabel perbandingan nada warna 6 adegan (abu-abu→kuning→biru→merah muda→warna-warni→abu-abu)
 
-**Nike You Can't Stop Us — `references/cases/NIKE-YCS.md` (217 行)**
-- Oscar Hudson 执导，24 名运动员 × 36 种运动 × 53 组分屏匹配
-- 14 项技法 × 5 角色维度：隐喻剪辑 / 无旁白累积 / 集体叙事 / 分屏匹配几何精度 / 档案素材统一化 / 动态节奏数学设计 / 分屏匹配隐藏艺术 / 动态节奏变速 / 声画对位 / 静默爆发 / 品牌精神替代产品展示 / 集体共鸣 / 蓄力结构
-- 5 场景色调对照表 + 详细时间轴节奏参数
+**Nike You Can't Stop Us — `references/cases/NIKE-YCS.md` (217 baris)**
+- Disutradarai Oscar Hudson, 24 atlet × 36 cabang olahraga × 53 set pencocokan split-screen
+- 14 teknik × 5 dimensi peran: penyuntingan metafora / akumulasi tanpa narasi / narasi kolektif / presisi geometris pencocokan split-screen / penyatuan materi arsip / desain matematis ritme dinamis / seni menyembunyikan pencocokan split-screen / perubahan kecepatan ritme dinamis / kontrapung suara-gambar / ledakan keheningan / semangat merek menggantikan penayangan produk / resonansi kolektif / struktur akumulasi tenaga
+- Tabel perbandingan nada warna 5 adegan + parameter ritme linimasa terperinci
 
-**Apple Don't Blink — `references/cases/APPLE-DB.md` (226 行)**
-- Apple 2019 年终产品回顾，107 秒展示 80+ 功能点
-- 13 项技法 × 5 角色维度：功能叙事 / 极简旁白子弹规则 / 密度递增 S 曲线 / 高速剪辑第一帧即最终帧 / 产品密度空间 / 微距功能视觉化 / UI 标注叠加 / 产品极速转场 / 节奏递增音频 / 产品声音符号化 / 产品密度=竞争力 / 节奏递增心理操控 / 证明-不解释
-- 5 场景色调对照表 + 功能→画面映射公式
+**Apple Don't Blink — `references/cases/APPLE-DB.md` (226 baris)**
+- Tinjauan produk akhir tahun Apple 2019, 107 detik menampilkan 80+ titik fitur
+- 13 teknik × 5 dimensi peran: narasi fitur / aturan peluru narasi minimalis / kurva S peningkatan kepadatan / penyuntingan kecepatan tinggi frame pertama adalah frame terakhir / ruang kepadatan produk / visualisasi fitur makro / overlay anotasi UI / transisi produk kecepatan ekstrem / audio peningkatan ritme / simbolisasi suara produk / kepadatan produk=daya saing / manipulasi psikologis peningkatan ritme / membuktikan-tidak menjelaskan
+- Tabel perbandingan nada warna 5 adegan + rumus pemetaan fitur→gambar
 
-**Cosmos Laundromat — `references/cases/COSMOS-L.md` (225 行)**
-- Blender Foundation 开源短片，暖色科幻的自然光革命
-- 14 项技法 × 5 角色维度：环境叙事 / 非人类主角情感 / 无对白情感渐进 / 自然光模拟 CG 革命 / 巨物尺度对比 / 微距材质凝视 / 虚拟摄影机物理感 / 材质渲染物理真实性 / 光传输模拟 / 体积光效情绪 / 异世界音景 / 音乐情感引导 / 材质声音地图
-- 7 场景色调对照表（从「绿色牢笼」到「蓝色自由」）
+**Cosmos Laundromat — `references/cases/COSMOS-L.md` (225 baris)**
+- Film pendek open source Blender Foundation, revolusi cahaya alami fiksi ilmiah bernada hangat
+- 14 teknik × 5 dimensi peran: narasi lingkungan / emosi protagonis nonmanusia / progresi emosi tanpa dialog / revolusi CG simulasi cahaya alami / kontras skala benda raksasa / tatapan material makro / rasa fisik kamera virtual / realitas fisik rendering material / simulasi transpor cahaya / emosi efek cahaya volumetrik / soundscape dunia lain / panduan emosi musik / peta suara material
+- Tabel perbandingan nada warna 7 adegan (dari "sangkar hijau" ke "kebebasan biru")
 
-### 修改
+### Diubah
 
-- `SKILL.md`：版本号 0.4.0 → 0.5.0
-- `metadata/registry.yaml`：4 个案例文件 status=complete，Phase 5 统计；总文件数 39→43
-- `references/cases/INDEX.md`：最后更新日期标注 Phase 5 完成状态
+- `SKILL.md`: nomor versi 0.4.0 → 0.5.0
+- `metadata/registry.yaml`: 4 file kasus status=complete, statistik Phase 5; total file 39→43
+- `references/cases/INDEX.md`: tanggal pembaruan terakhir menandai status penyelesaian Phase 5
 
-### 影响分析
+### Analisis dampak
 
-- 受影响的文件：`SKILL.md`, `metadata/registry.yaml`, `metadata/CHANGELOG.md`, `references/cases/INDEX.md`
-- 新增文件：4 个（APPLE-WH.md / NIKE-YCS.md / APPLE-DB.md / COSMOS-L.md）
-- 下游影响：SKILL.md 路由表无需修改（INDEX.md 交叉引用已在 Phase 1 完成）；场景文档中的案例引用表已预填这些案例 ID
+- File yang terdampak: `SKILL.md`, `metadata/registry.yaml`, `metadata/CHANGELOG.md`, `references/cases/INDEX.md`
+- File baru: 4 (APPLE-WH.md / NIKE-YCS.md / APPLE-DB.md / COSMOS-L.md)
+- Dampak hilir: tabel routing SKILL.md tidak perlu diubah (referensi silang INDEX.md sudah selesai pada Phase 1); tabel referensi kasus dalam dokumen adegan sudah diisi sebelumnya dengan ID kasus ini
 
-### 迁移指南
+### Panduan migrasi
 
-- 无需迁移。所有 Phase 0-4 文件保持不变，Phase 5 为纯增量。
-- 4 个案例文件均按 `_TEMPLATE.md` 格式，与 BR2049.md 同深度标准，可直接被 Agent 引用。
+- Tidak perlu migrasi. Semua file Phase 0-4 tetap tidak berubah, Phase 5 bersifat penambahan murni.
+- Keempat file kasus semuanya mengikuti format `_TEMPLATE.md`, dengan standar kedalaman yang sama seperti BR2049.md, dapat langsung dirujuk oleh Agent.
 
 ---
 
 ## [0.4.0] — 2026-06-12
 
-### 新增 — Phase 4: 示例项目（2 个示例，16+ 文件）
+### Ditambahkan — Phase 4: Proyek contoh (2 contoh, 16+ file)
 
-**完整棚拍广告案例 —「光影之间」**
-- `assets/examples/studio-ad-full/README.md`：创意 brief + 管线执行记录 + 产出清单 + 脚本再生指南
-- `assets/examples/studio-ad-full/project-state.json`：完整 Project State JSON（5 场景 + 7 分镜，27KB，所有 `_meta.director_approved=true`）
-- 脚本产出：`script.md` / `storyboard.md` / `creative-pack.json` + `.md` / `studio-ad-literary.html` + `-storyboard.html` / `tech-breakdown.xlsx`
-- 创意特征：减法灯光哲学（BR2049 单一光源）+ 材质叙事（8微距剪辑）+ 沉默对白（仅4字旁白）+ 光传递转场 + 金色粒子首尾呼应
+**Kasus lengkap iklan studio — "Di Antara Cahaya dan Bayangan"**
+- `assets/examples/studio-ad-full/README.md`: brief kreatif + catatan eksekusi pipeline + daftar hasil + panduan regenerasi skrip
+- `assets/examples/studio-ad-full/project-state.json`: Project State JSON lengkap (5 adegan + 7 storyboard, 27KB, semua `_meta.director_approved=true`)
+- Hasil skrip: `script.md` / `storyboard.md` / `creative-pack.json` + `.md` / `studio-ad-literary.html` + `-storyboard.html` / `tech-breakdown.xlsx`
+- Ciri kreatif: filosofi pencahayaan subtraktif (sumber cahaya tunggal BR2049) + narasi material (8 suntingan makro) + dialog keheningan (hanya narasi 4 karakter) + transisi penerusan cahaya + partikel keemasan yang saling menyahut di awal-akhir
 
-**完整科幻短片案例 —「最后的记忆贩」**
-- `assets/examples/sci-fi-short/README.md`：创意 brief + 管线执行记录 + BR2049 技法映射表 + 产出清单
-- `assets/examples/sci-fi-short/project-state.json`：完整 Project State JSON（8 场景 + 8 分镜 + 1 角色，53KB，所有 `_meta.director_approved=true`）
-- 脚本产出：`script.md` / `storyboard.md` / `creative-pack.json` + `.md` / `sci-fi-literary.html` + `-storyboard.html` / `tech-breakdown.xlsx`
-- 创意特征：BR2049 全景式致敬——12 项技法直接继承（沉默对白/信息释放节奏/巨物尺度对比/单一光源/环形构图/dolly克制/场景色调对照/粒子氛围/全息不完美/巨物缓动/工业环境音/爆发式巨响）
-- 角色设计：Kael（记忆贩）— 面部仅在 2 个镜头中完全展示（叙事手段）
+**Kasus lengkap film pendek fiksi ilmiah — "Penjual Kenangan Terakhir"**
+- `assets/examples/sci-fi-short/README.md`: brief kreatif + catatan eksekusi pipeline + tabel pemetaan teknik BR2049 + daftar hasil
+- `assets/examples/sci-fi-short/project-state.json`: Project State JSON lengkap (8 adegan + 8 storyboard + 1 karakter, 53KB, semua `_meta.director_approved=true`)
+- Hasil skrip: `script.md` / `storyboard.md` / `creative-pack.json` + `.md` / `sci-fi-literary.html` + `-storyboard.html` / `tech-breakdown.xlsx`
+- Ciri kreatif: penghormatan menyeluruh kepada BR2049 — 12 teknik diwarisi langsung (dialog keheningan/ritme pelepasan informasi/kontras skala benda raksasa/sumber cahaya tunggal/komposisi melingkar/pengekangan dolly/perbandingan nada warna adegan/atmosfer partikel/ketidaksempurnaan hologram/gerakan lambat benda raksasa/suara lingkungan industri/suara menggelegar yang meledak)
+- Desain karakter: Kael (penjual kenangan) — wajah hanya ditampilkan sepenuhnya dalam 2 shot (sarana narasi)
 
-### 修改
+### Diubah
 
-- `SKILL.md`：版本号 0.3.0 → 0.4.0
-- `metadata/registry.yaml`：2 个示例文件 status not_started→complete，BR2049 依赖补充；Phase 4 统计更新
+- `SKILL.md`: nomor versi 0.3.0 → 0.4.0
+- `metadata/registry.yaml`: 2 file contoh status not_started→complete, pelengkapan dependensi BR2049; pembaruan statistik Phase 4
 
-### 影响分析
+### Analisis dampak
 
-- 受影响的文件：`SKILL.md`, `metadata/registry.yaml`, `metadata/CHANGELOG.md`
-- 新增文件：10 个（2 个 README + 2 个 project-state.json + 6 个补充产出文件）
-- 下游影响：无（所有新文件均为新建，不修改已有 Phase 0-3 文件）
+- File yang terdampak: `SKILL.md`, `metadata/registry.yaml`, `metadata/CHANGELOG.md`
+- File baru: 10 (2 README + 2 project-state.json + 6 file hasil pelengkap)
+- Dampak hilir: tidak ada (semua file baru adalah file yang baru dibuat, tidak mengubah file Phase 0-3 yang sudah ada)
 
-### 迁移指南
+### Panduan migrasi
 
-- 无需迁移。Phase 0-3 的所有文件保持不变。
-- 两个示例项目均可独立运行：进入对应目录，按 README.md 中的「脚本再生」命令重新生成所有产出。
+- Tidak perlu migrasi. Semua file Phase 0-3 tetap tidak berubah.
+- Kedua proyek contoh dapat berjalan secara mandiri: masuk ke direktori terkait, jalankan perintah "regenerasi skrip" dalam README.md untuk membuat ulang semua hasil.
 
 ---
 
 ## [0.3.0] — 2026-06-12
 
-### 新增 — Phase 3: 脚本+模板+导出（12 个文件）
+### Ditambahkan — Phase 3: Skrip+template+ekspor (12 file)
 
-**Markdown 模板（3 个）**
-- `assets/templates/script.md`：剧本 Markdown 模板，含场景分解、技术备注、元信息节
-- `assets/templates/storyboard.md`：分镜 Markdown 模板，支持 2×3/3×3 网格，含 AI 提示词+审核状态
-- `assets/templates/creative-pack.md`：创作包 Markdown 模板，完整 10 节结构（项目概要→下游工具对接）
+**Template Markdown (3)**
+- `assets/templates/script.md`: template Markdown naskah, berisi penguraian adegan, catatan teknis, bagian metainformasi
+- `assets/templates/storyboard.md`: template Markdown storyboard, mendukung grid 2×3/3×3, berisi prompt AI+status peninjauan
+- `assets/templates/creative-pack.md`: template Markdown paket kreatif, struktur lengkap 10 bagian (gambaran umum proyek→koneksi alat hilir)
 
-**核心脚本（3 个）**
-- `scripts/format_script.py`：scene array → 好莱坞剧本格式。schema-driven，支持 {{#each}} 遍历和 {{#if}} 条件块，CLI 支持 --input/--output/--template
-- `scripts/storyboard_grid.py`：storyboard array → 2×3/3×3 网格 Markdown。自动选择网格布局（≤6→2×3，≤9→3×3），支持 --grid 强制覆盖
-- `scripts/prompt_assembler.py`：完整 Project State → Creative Pack JSON + Markdown。自动生成 ComfyUI/HyperFrames/Kling/Runway 下游工具配置
+**Skrip inti (3)**
+- `scripts/format_script.py`: scene array → format naskah Hollywood. schema-driven, mendukung perulangan {{#each}} dan blok kondisional {{#if}}, CLI mendukung --input/--output/--template
+- `scripts/storyboard_grid.py`: storyboard array → Markdown grid 2×3/3×3. Memilih tata letak grid secara otomatis (≤6→2×3, ≤9→3×3), mendukung penimpaan paksa --grid
+- `scripts/prompt_assembler.py`: Project State lengkap → Creative Pack JSON + Markdown. Membuat konfigurasi alat hilir ComfyUI/HyperFrames/Kling/Runway secara otomatis
 
-**导出脚本（3 个）**
-- `scripts/export_html.py`：Project State → 文学剧本 HTML（Courier 标准格式）+ 分镜展示 HTML（卡片网格，支持 dark mode）
-- `scripts/export_xlsx.py`：Project State → 分镜技术表 Excel（多 Sheet：分镜表/项目概要/色调方案/特效清单/声音方案），依赖 openpyxl
-- `scripts/moodboard_compare.py`：2+ 视觉方向 → 对比矩阵（色调对比/风格参考/相似度分析/推荐方向）
+**Skrip ekspor (3)**
+- `scripts/export_html.py`: Project State → HTML naskah sastra (format standar Courier) + HTML tampilan storyboard (grid kartu, mendukung dark mode)
+- `scripts/export_xlsx.py`: Project State → Excel tabel teknis storyboard (multi-Sheet: tabel storyboard/gambaran umum proyek/skema nada warna/daftar efek khusus/skema suara), bergantung pada openpyxl
+- `scripts/moodboard_compare.py`: 2+ arah visual → matriks perbandingan (perbandingan nada warna/referensi gaya/analisis kemiripan/arah yang direkomendasikan)
 
-**导出模板（3 个）**
-- `assets/templates/export/script-literary.html`：文学剧本 HTML 模板，Courier Prime 字体，标准剧本页边距，支持打印优化
-- `assets/templates/export/script-storyboard.html`：分镜展示 HTML 模板，响应式卡片网格，含图片占位、审核状态徽章
-- `assets/templates/export/script-tech.xlsx`：Excel 模板定义（JSON 驱动），5 个 Sheet 的列/行定义、条件格式、全局样式
+**Template ekspor (3)**
+- `assets/templates/export/script-literary.html`: template HTML naskah sastra, font Courier Prime, margin halaman naskah standar, mendukung optimasi cetak
+- `assets/templates/export/script-storyboard.html`: template HTML tampilan storyboard, grid kartu responsif, berisi placeholder gambar, lencana status peninjauan
+- `assets/templates/export/script-tech.xlsx`: definisi template Excel (digerakkan JSON), definisi kolom/baris 5 Sheet, pemformatan kondisional, gaya global
 
-### 修改
+### Diubah
 
-- `SKILL.md`：版本号 0.2.0 → 0.3.0
-- `metadata/registry.yaml`：12 个文件 status not_started→complete；Phase 3 统计更新
+- `SKILL.md`: nomor versi 0.2.0 → 0.3.0
+- `metadata/registry.yaml`: 12 file status not_started→complete; pembaruan statistik Phase 3
 
-### 影响分析
+### Analisis dampak
 
-- 受影响的文件：`SKILL.md`, `metadata/registry.yaml`, `metadata/CHANGELOG.md`
-- 新增依赖：format_script.py/storyboard_grid.py → templates/script.md/storyboard.md；prompt_assembler.py → templates/creative-pack.md
-- 下游影响：无（所有新文件均为新建，不修改已有文件）
+- File yang terdampak: `SKILL.md`, `metadata/registry.yaml`, `metadata/CHANGELOG.md`
+- Dependensi baru: format_script.py/storyboard_grid.py → templates/script.md/storyboard.md; prompt_assembler.py → templates/creative-pack.md
+- Dampak hilir: tidak ada (semua file baru adalah file yang baru dibuat, tidak mengubah file yang sudah ada)
 
-### 迁移指南
+### Panduan migrasi
 
-- 无需迁移。Phase 0-2 的所有文件保持不变。
-- export_xlsx.py 需要 `pip install openpyxl`（仅在使用 Excel 导出时需要）
+- Tidak perlu migrasi. Semua file Phase 0-2 tetap tidak berubah.
+- export_xlsx.py memerlukan `pip install openpyxl` (hanya diperlukan saat menggunakan ekspor Excel)
 
 ---
 
 ## [0.2.0] — 2026-06-12
 
-### 新增 — Phase 2: 角色+场景+管线+媒体（16 个文件）
+### Ditambahkan — Phase 2: Peran+adegan+pipeline+media (16 file)
 
-**管线文档（2 个）**
-- `references/pipelines/default.md`：标准 7 阶段管线。每阶段的角色激活表、输入/输出定义、Director 审核触发条件、loop 规则（≤2 轮）、角色激活矩阵
-- `references/pipelines/fast-track.md`：快速 3 阶段管线。阶段合并策略（2+3+4→一稿过）、并行执行规则、自动降级条件
+**Dokumen pipeline (2)**
+- `references/pipelines/default.md`: pipeline standar 7 tahap. Tabel aktivasi peran, definisi input/output, kondisi pemicu peninjauan Director, aturan loop (≤2 putaran), matriks aktivasi peran untuk setiap tahap
+- `references/pipelines/fast-track.md`: pipeline cepat 3 tahap. Strategi penggabungan tahap (2+3+4→sekali jadi), aturan eksekusi paralel, kondisi penurunan otomatis
 
-**角色文档（6 个）**
-- `references/roles/director.md`：Vision 模板（7 个确认项）、审核标准（APPROVE/REVISE/REJECT 判定条件）、迭代策略（≤2 轮 loop）、拍板话术（4 种场景）
-- `references/roles/writer.md`：叙事结构库（6 种：三段式/英雄之旅/蒙太奇/问题-解决/反转/情绪递进）、对白技巧、情绪节奏公式、logline 模板
-- `references/roles/dp.md`：镜头语言词汇表（8 种 shot types + 11 种 movements + 6 种 lens choices）、灯光方案模板、构图网格（9 种）、运镜决策树
-- `references/roles/art-director.md`：情绪→色调映射表（10 种情绪）、风格库（6 种：minimalist/cyberpunk/warm-cinematic/cold-dystopian/dreamy-surreal/gritty-realism）、人物造型 checklist、世界观构建模板
-- `references/roles/vfx.md`：材质库（固体/流体/粒子/发光 4 大类 25+ 材质，含 PBR 参数）、转场类型表（12 种+决策树）、合成层级模板、CG vs 实拍判断流程图
-- `references/roles/sound-designer.md`：配乐风格库（13 种，含 tempo+instrumentation）、音效分类体系（6 类）、旁白基调选择器、静默部署策略（BR2049 式声音层次）、参考曲目搜索关键词
+**Dokumen peran (6)**
+- `references/roles/director.md`: template Vision (7 item konfirmasi), standar peninjauan (kondisi penilaian APPROVE/REVISE/REJECT), strategi iterasi (loop ≤2 putaran), naskah ucapan pengambilan keputusan (4 skenario)
+- `references/roles/writer.md`: pustaka struktur narasi (6 jenis: tiga babak/perjalanan pahlawan/montase/masalah-solusi/pembalikan/progresi emosi), teknik dialog, rumus ritme emosi, template logline
+- `references/roles/dp.md`: glosarium bahasa kamera (8 jenis shot types + 11 jenis movements + 6 jenis lens choices), template skema pencahayaan, grid komposisi (9 jenis), pohon keputusan gerakan kamera
+- `references/roles/art-director.md`: tabel pemetaan emosi→nada warna (10 emosi), pustaka gaya (6 jenis: minimalist/cyberpunk/warm-cinematic/cold-dystopian/dreamy-surreal/gritty-realism), checklist penampilan karakter, template pembangunan dunia
+- `references/roles/vfx.md`: pustaka material (padat/cairan/partikel/bercahaya, 4 kategori besar 25+ material, berisi parameter PBR), tabel jenis transisi (12 jenis+pohon keputusan), template hierarki kompositing, diagram alir penilaian CG vs syuting nyata
+- `references/roles/sound-designer.md`: pustaka gaya musik latar (13 jenis, berisi tempo+instrumentation), sistem klasifikasi efek suara (6 kategori), pemilih nada narasi, strategi penempatan keheningan (lapisan suara ala BR2049), kata kunci pencarian trek referensi
 
-**场景文档（4 个）**
-- `references/scenes/studio-ad.md`：灯光方案（三点布光+减法灯光）、机位模板（5 机位）、道具清单、演员调度、提示词模板。引用 APPLE-WH/APPLE-DB/BR2049
-- `references/scenes/product-demo.md`：功能→镜头映射、B-roll 配比公式（按片长）、CTA 时机决策、3 种叙事模板。引用 APPLE-DB/NIKE-YCS/COSMOS-L
-- `references/scenes/sci-fi.md`：世界观规则模板、科技一致性检查清单（6 项）、异化美感参数（7 策略+3 强度）、提示词模板。引用 BR2049/COSMOS-L
-- `references/scenes/logo-animation.md`：材质-品牌关联表（8 种）、三阶段节奏模型、动态参数速查、品牌色精确匹配规则。引用 NIKE-YCS/APPLE-WH/BR2049
+**Dokumen adegan (4)**
+- `references/scenes/studio-ad.md`: skema pencahayaan (pencahayaan tiga titik+pencahayaan subtraktif), template posisi kamera (5 posisi kamera), daftar properti, penjadwalan aktor, template prompt. Merujuk APPLE-WH/APPLE-DB/BR2049
+- `references/scenes/product-demo.md`: pemetaan fitur→shot, rumus proporsi B-roll (berdasarkan durasi film), keputusan waktu CTA, 3 template narasi. Merujuk APPLE-DB/NIKE-YCS/COSMOS-L
+- `references/scenes/sci-fi.md`: template aturan dunia, checklist konsistensi teknologi (6 item), parameter keindahan alienasi (7 strategi+3 intensitas), template prompt. Merujuk BR2049/COSMOS-L
+- `references/scenes/logo-animation.md`: tabel asosiasi material-merek (8 jenis), model ritme tiga tahap, referensi cepat parameter dinamis, aturan pencocokan presisi warna merek. Merujuk NIKE-YCS/APPLE-WH/BR2049
 
-**媒体参考（3 个）**
-- `references/media/image-gen-guide.md`：ComfyUI/Flux/SDXL/SD1.5 的 prompt 模板（4 种场景）、参数速查、负面提示词策略、质量检查清单
-- `references/media/character-consistency.md`：6 种策略矩阵（种子固定/IP-Adapter/FaceID/LoRA/参考图重投/ControlNet）、诚实能力边界标注、推荐组合策略、用户诚实标注模板
-- `references/media/tool-matrix.md`：ComfyUI vs HyperFrames vs Kling vs Runway vs Pika vs Suno 的选择决策树、Creative Package→工具输入映射、成本-质量权衡
+**Referensi media (3)**
+- `references/media/image-gen-guide.md`: template prompt ComfyUI/Flux/SDXL/SD1.5 (4 skenario), referensi cepat parameter, strategi prompt negatif, checklist pemeriksaan kualitas
+- `references/media/character-consistency.md`: matriks 6 strategi (penguncian seed/IP-Adapter/FaceID/LoRA/pengiriman ulang gambar referensi/ControlNet), penandaan batas kemampuan yang jujur, strategi kombinasi yang direkomendasikan, template penandaan jujur untuk pengguna
+- `references/media/tool-matrix.md`: pohon keputusan pemilihan ComfyUI vs HyperFrames vs Kling vs Runway vs Pika vs Suno, pemetaan Creative Package→input alat, trade-off biaya-kualitas
 
-### 修改
+### Diubah
 
-- `metadata/registry.yaml`：16 个文件 status not_started→complete；修复 default.md↔director.md 的循环依赖（default.md 不再依赖 director.md）
+- `metadata/registry.yaml`: 16 file status not_started→complete; memperbaiki dependensi melingkar default.md↔director.md (default.md tidak lagi bergantung pada director.md)
 
-### 影响分析
+### Analisis dampak
 
-- 受影响的文件：`metadata/registry.yaml`, `metadata/CHANGELOG.md`
-- 受影响的依赖：`SKILL.md` 的 dependents 列表（pipeline + role + scene + media 文件均已就绪）
-- 下游影响：无（所有新文件均为新建，不修改已有文件）
+- File yang terdampak: `metadata/registry.yaml`, `metadata/CHANGELOG.md`
+- Dependensi yang terdampak: daftar dependents `SKILL.md` (file pipeline + role + scene + media semuanya sudah siap)
+- Dampak hilir: tidak ada (semua file baru adalah file yang baru dibuat, tidak mengubah file yang sudah ada)
 
-### 迁移指南
+### Panduan migrasi
 
-- 无需迁移。Phase 0-1 的所有文件保持不变。
+- Tidak perlu migrasi. Semua file Phase 0-1 tetap tidak berubah.
 
 ---
 
 ## [0.1.0] — 2026-06-12
 
-### 新增
+### Ditambahkan
 
-- **CONSTITUTION.md**：5 条设计宪法 + 完整目录布局 + 数据流图 + 禁止模式清单
-- **SKILL.md**：路由中枢（≤3500 chars 正文），包含意图检测、场景路由、管线激活、阶段触发
-- **assets/schemas/project-state.json**：项目状态 JSON Schema，所有 6 个角色的唯一共享接口。50 个字段，覆盖 project/director_notes/script/visual_dev/cinematography/sound/vfx/storyboard/creative_pack/tuning_notes
-- **references/cases/INDEX.md**：6 表交叉索引（主注册表 + 技法→案例 + 场景→案例 + 风格→案例 + 角色→案例 + 更新 SOP）
-- **references/cases/_TEMPLATE.md**：标准化案例拆解模板（按角色维度结构化）
-- **references/cases/BR2049.md**：银翼杀手 2049 完整拆解（12 技法 × 5 角色维度 × 6 场景色调对照）
-- **metadata/registry.yaml**：文件级注册表（39 个文件，含状态/依赖/归属/描述）
-- **metadata/fields.yaml**：字段级元数据（50 个字段，含类型/默认值/影响角色/影响阶段）
-- **metadata/dependencies.yaml**：上下游依赖图（22 对依赖关系，含影响等级）
-- **metadata/CHANGELOG.md**：本文件
-- **.gitignore**：排除产物/环境/IDE/OS 文件
+- **CONSTITUTION.md**: 5 konstitusi desain + tata letak direktori lengkap + diagram aliran data + daftar pola terlarang
+- **SKILL.md**: pusat routing (isi ≤3500 chars), berisi deteksi maksud, routing adegan, aktivasi pipeline, pemicu tahap
+- **assets/schemas/project-state.json**: JSON Schema status proyek, satu-satunya antarmuka bersama untuk semua 6 peran. 50 field, mencakup project/director_notes/script/visual_dev/cinematography/sound/vfx/storyboard/creative_pack/tuning_notes
+- **references/cases/INDEX.md**: indeks silang 6 tabel (registri utama + teknik→kasus + adegan→kasus + gaya→kasus + peran→kasus + SOP pembaruan)
+- **references/cases/_TEMPLATE.md**: template penguraian kasus terstandardisasi (terstruktur berdasarkan dimensi peran)
+- **references/cases/BR2049.md**: penguraian lengkap Blade Runner 2049 (12 teknik × 5 dimensi peran × perbandingan nada warna 6 adegan)
+- **metadata/registry.yaml**: registri tingkat file (39 file, berisi status/dependensi/kepemilikan/deskripsi)
+- **metadata/fields.yaml**: metadata tingkat field (50 field, berisi tipe/nilai default/peran yang terdampak/tahap yang terdampak)
+- **metadata/dependencies.yaml**: grafik dependensi hulu-hilir (22 pasang hubungan dependensi, berisi tingkat dampak)
+- **metadata/CHANGELOG.md**: file ini
+- **.gitignore**: mengecualikan file hasil/lingkungan/IDE/OS
 
-### 设计决策
+### Keputusan desain
 
-1. **美术定调 + 人物设定合并为「视觉开发」**（采纳评估阶段建议#2）
-2. **新增「声音指导」角色**（采纳评估阶段建议#3）
-3. **Creative Package JSON 标准化**（采纳评估阶段建议#4）
-4. **案例库采用 6 表交叉索引 + Agent 自检清单**（解决高效索引和更新问题）
-5. **导出格式：HTML（文学剧本 + 分镜展示）+ Excel（分镜技术表）**（采纳评估阶段建议）
-6. **元数据维护体系：三层结构（registry + fields + dependencies）**（本次新增）
+1. **Penentuan nada artistik + pengaturan karakter digabungkan menjadi "pengembangan visual"** (mengadopsi saran #2 tahap evaluasi)
+2. **Menambahkan peran "pengarah suara"** (mengadopsi saran #3 tahap evaluasi)
+3. **Standardisasi Creative Package JSON** (mengadopsi saran #4 tahap evaluasi)
+4. **Pustaka kasus menggunakan indeks silang 6 tabel + checklist pemeriksaan mandiri Agent** (menyelesaikan masalah pengindeksan dan pembaruan yang efisien)
+5. **Format ekspor: HTML (naskah sastra + tampilan storyboard) + Excel (tabel teknis storyboard)** (mengadopsi saran tahap evaluasi)
+6. **Sistem pemeliharaan metadata: struktur tiga lapis (registry + fields + dependencies)** (baru ditambahkan kali ini)
 
-### 依赖
+### Dependensi
 
-- 无外部运行时依赖
-- 下游关联 Skill：HyperFrames, ComfyUI, image_gen
+- Tidak ada dependensi runtime eksternal
+- Skill terkait hilir: HyperFrames, ComfyUI, image_gen
 
-### 迁移
+### Migrasi
 
-- 初始版本，无需迁移
+- Versi awal, tidak perlu migrasi
 
 ---
 
-## 模板：未来版本用的格式
+## Template: format untuk versi mendatang
 
 ```markdown
 ## [X.Y.Z] — YYYY-MM-DD
 
-### 新增
+### Ditambahkan
 - 
 
-### 修改
+### Diubah
 - 
 
-### 删除
+### Dihapus
 - 
 
-### 影响分析
-- 受影响的文件：...
-- 受影响的字段：...
-- 需要迁移的内容：...
+### Analisis dampak
+- File yang terdampak: ...
+- Field yang terdampak: ...
+- Konten yang perlu dimigrasi: ...
 
-### 迁移指南
+### Panduan migrasi
 1. ...
 2. ...
 ```

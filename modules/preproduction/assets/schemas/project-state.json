@@ -8,7 +8,7 @@
   "properties": {
     "project": {
       "type": "object",
-      "description": "Core project metadata — populated during Phase 1 (需求沟通).",
+      "description": "Core project metadata — populated during Phase 1 (komunikasi kebutuhan).",
       "required": ["title", "scene_type"],
       "properties": {
         "title": { "type": "string", "description": "Project working title." },
@@ -64,7 +64,7 @@
     },
     "script": {
       "type": "object",
-      "description": "Script output from Writer + DP — populated during Phase 4 (脚本).",
+      "description": "Script output from Writer + DP — populated during Phase 4 (naskah).",
       "properties": {
         "logline": { "type": "string", "description": "One-sentence story summary." },
         "synopsis": { "type": "string", "description": "Expanded story synopsis (one short paragraph) — Writer Phase 2." },
@@ -81,7 +81,7 @@
               "location": { "type": "string" },
               "time_of_day": { "type": "string" },
               "summary": { "type": "string", "description": "Scene summary — outline level (Phase 2; distinct from dialogue/action which are Phase 4)." },
-              "emotional_curve": { "type": "string", "description": "Emotional intensity marker for the scene (e.g., '3→5（好奇→期待）') — Writer annotation (optional)." },
+              "emotional_curve": { "type": "string", "description": "Emotional intensity marker for the scene (e.g., '3→5 (penasaran→penantian)') — Writer annotation (optional)." },
               "narrative_function": { "type": "string", "description": "The scene's narrative function (e.g., world-building / turning point / payoff) — Writer annotation (optional)." },
               "dialogue": { "type": "string" },
               "action": { "type": "string", "description": "Character actions and blocking." },
@@ -111,7 +111,7 @@
               "name": { "type": "string", "description": "Character name or label." },
               "identity": {
                 "type": "object",
-                "description": "Identity template per writer.md §角色身份定义.",
+                "description": "Identity template per writer.md §definisi identitas karakter.",
                 "properties": {
                   "archetype": { "type": "string" },
                   "personality": { "type": "string" },
@@ -146,7 +146,7 @@
     },
     "visual_dev": {
       "type": "object",
-      "description": "Visual development output from Art Director — populated during Phase 3 (美术定调+人物设定, now merged as '视觉开发'). Deprecated aliases (pre-v0.26, read-compat only): color_palette → palette, mood_references → style_refs, character_design → characters. New output must use the schema names.",
+      "description": "Visual development output from Art Director — populated during Phase 3 (penetapan nada art+pengaturan tokoh, kini digabung sebagai 'pengembangan visual'). Deprecated aliases (pre-v0.26, read-compat only): color_palette → palette, mood_references → style_refs, character_design → characters. New output must use the schema names.",
       "properties": {
         "palette": {
           "type": "array",
@@ -161,7 +161,7 @@
               "visual_cause": { "type": "string", "description": "Mood → visual-cause translation (light direction / color temperature / intensity / atmospheric effects). Written by Art Director (Step 3b); consumed by DP and the model compiler." },
               "scene_id": { "type": "integer", "description": "Scene number — for per-scene entries (matches script.scenes[].scene_id)." },
               "scene_title": { "type": "string", "description": "Scene title — for per-scene entries." },
-              "color_temp": { "type": "string", "description": "Color temperature note (e.g., '5000K 晨光漫射' / '3200K golden backlight')." },
+              "color_temp": { "type": "string", "description": "Color temperature note (e.g., '5000K difusi cahaya pagi' / '3200K golden backlight')." },
               "mood": { "type": "string", "description": "Scene mood keywords for this palette entry." },
               "palette": {
                 "type": "object",
@@ -349,7 +349,7 @@
         "silence_usage": { "type": "string", "description": "How and when to use silence." },
         "narration": {
           "type": "object",
-          "description": "旁白参数对象（批次 F3 / v0.35.0；optional）——sound-designer.md §旁白参数模板的对象落点，供配音生成（TTS）消费。",
+          "description": "Objek parameter narasi (batch F3 / v0.35.0; optional) — titik pendaratan objek template parameter narasi sound-designer.md, dikonsumsi generate voice-over (TTS).",
           "properties": {
             "enabled": { "type": "boolean" },
             "voice_gender": { "type": "string" },
@@ -427,14 +427,14 @@
         "properties": {
           "panel_id": { "type": "integer" },
           "scene_id": { "type": "integer" },
-          "layout": { "type": "string", "enum": ["wide", "close-up", "medium", "detail", "establishing", "extreme-wide", "extreme-close-up", "medium-close-up"], "description": "镜头景别标签 — v0.36.0 additive 扩展（extreme-wide / extreme-close-up / medium-close-up，按示例实测值；生成门禁仅依赖 wide / establishing）" },
+          "layout": { "type": "string", "enum": ["wide", "close-up", "medium", "detail", "establishing", "extreme-wide", "extreme-close-up", "medium-close-up"], "description": "Label ukuran shot — perluasan additive v0.36.0 (extreme-wide / extreme-close-up / medium-close-up, menurut nilai teruji contoh; gerbang generate hanya bergantung pada wide / establishing)" },
           "description": { "type": "string" },
           "prompt": { "type": "string", "description": "AI image generation prompt for this panel." },
           "character_ids": { "type": "array", "items": { "type": "integer" } },
           "camera_notes": { "type": "string" },
           "vfx_notes": { "type": "string" },
           "generated_url": { "type": "string" },
-          "refs_used": { "type": "array", "items": { "type": "string" }, "description": "本 panel 生成时注入的参考图（顶层 file_registry 逻辑名列表）— 批次 D / v0.32.0，optional，溯源用" },
+          "refs_used": { "type": "array", "items": { "type": "string" }, "description": "Gambar referensi yang disuntikkan saat panel ini digenerate (daftar nama logis file_registry tingkat atas) — batch D / v0.32.0, optional, untuk penelusuran asal" },
           "approved": { "type": "boolean", "default": false },
           "_meta": {
             "type": "object",
@@ -458,21 +458,21 @@
     },
     "subtitles": {
       "type": "array",
-      "description": "字幕层（批次 F2 / v0.34.0；optional）——与对白解耦的独立文本层：可单独迭代、可选择性存在；panel 为主挂载键（panel_id），scene_id 冗余兼容。编译产出字幕合成 spec（model_compilation.subtitles）；字幕不进 video prompt（模型文字渲染不可控，走后期烧录）。",
+      "description": "Lapisan subtitle (batch F2 / v0.34.0; optional) — lapisan teks mandiri terlepas dari dialog: dapat diiterasi sendiri, dapat ada secara selektif; panel kunci dudukan utama (panel_id), scene_id redundan kompatibel. Hasil kompilasi spec komposit subtitle (model_compilation.subtitles); subtitle tidak masuk video prompt (render teks model tidak terkendali, lewat burn-in pasca-produksi).",
       "items": {
         "type": "object",
         "properties": {
-          "subtitle_id": { "type": "string", "description": "字幕条目稳定 ID（如 sub_001）" },
-          "panel_id": { "type": "integer", "description": "挂载键——对应 storyboard panel 的 panel_id（一个 panel 可挂 0-N 条；Phase 6 绑定时填写；Phase 7 选项 B 重排时随 panel 移动）" },
-          "scene_id": { "type": "integer", "description": "冗余场景键（便于按场景过滤；可选）" },
-          "text_zh": { "type": "string", "description": "中文文本（language_mode 含 zh 时填写）" },
-          "text_en": { "type": "string", "description": "英文文本（language_mode 含 en 时填写）" },
-          "language_mode": { "type": "string", "enum": ["zh", "en", "bilingual"], "description": "语言模式（中 / 英 / 双语——双语时 text_zh + text_en 双填）" },
-          "font_family": { "type": "string", "enum": ["serif", "sans"], "description": "字体族（衬线 / 非衬线；预留扩展）" },
-          "position": { "type": "string", "enum": ["bottom", "top", "center"], "description": "视频出现位置（bottom 默认 / top / center）" },
-          "source": { "type": "string", "enum": ["dialogue", "narration", "design"], "description": "文案来源：dialogue 对白派生（默认；文本一致性纳入校验）/ narration 旁白同步 / design 手写设计性字幕" },
-          "timing_note": { "type": "string", "description": "时长备注（可选；最终时间轴为 panel 级颗粒度，下游按实际时长微调）" },
-          "speaker": { "type": "string", "description": "说话人/来源标注（可选，source=dialogue 时对应角色）" },
+          "subtitle_id": { "type": "string", "description": "ID stabil entri subtitle (mis. sub_001)" },
+          "panel_id": { "type": "integer", "description": "Kunci dudukan — panel_id panel storyboard terkait (satu panel dapat memuat 0-N entri; diisi saat pengikatan Phase 6; saat penataan ulang opsi B Phase 7 ikut berpindah bersama panel)" },
+          "scene_id": { "type": "integer", "description": "Kunci scene redundan (memudahkan filter per scene; opsional)" },
+          "text_zh": { "type": "string", "description": "Teks Mandarin (diisi bila language_mode memuat zh)" },
+          "text_en": { "type": "string", "description": "Teks Inggris (diisi bila language_mode memuat en)" },
+          "language_mode": { "type": "string", "enum": ["zh", "en", "bilingual"], "description": "Mode bahasa (Mandarin / Inggris / dwibahasa — dwibahasa mengisi text_zh + text_en keduanya)" },
+          "font_family": { "type": "string", "enum": ["serif", "sans"], "description": "Keluarga font (serif / sans-serif; cadangan perluasan)" },
+          "position": { "type": "string", "enum": ["bottom", "top", "center"], "description": "Posisi tampil di video (bottom default / top / center)" },
+          "source": { "type": "string", "enum": ["dialogue", "narration", "design"], "description": "Sumber teks: dialogue turunan dialog (default; konsistensi teks masuk validasi) / narration sinkron narasi / design subtitle desain tulisan tangan" },
+          "timing_note": { "type": "string", "description": "Catatan durasi (opsional; timeline akhir granularitas tingkat panel, hilir menyesuaikan halus menurut durasi nyata)" },
+          "speaker": { "type": "string", "description": "Anotasi pembicara/sumber (opsional, saat source=dialogue sesuai karakter)" },
           "_meta": {
             "type": "object",
             "properties": {
@@ -484,39 +484,39 @@
     },
     "file_registry": {
       "type": "object",
-      "description": "全管线参考图注册表（v0.31.0 从 model_compilation.file_registry 提升；optional）— Phase 1 起登记，全管线按逻辑名引用（file_id / local_path），不再重述参考图已有内容。批次 D（v0.32.0）起生图产物同登记：source: \"generated\"；panel 生成图 → role: \"first_frame\"，命名 first_frame_p<panel_id>；moodboard → role: \"reference_image\"。批次 F1（v0.33.0）起资产化：条目可选 asset 元数据（asset_type / asset_id / is_canonical）；无 asset 键时按既有命名约定解析（双轨兼容），协议见 references/reference-image-over-text.md §资产引用协议。",
+      "description": "Registri gambar referensi seluruh pipeline (v0.31.0 dinaikkan dari model_compilation.file_registry; optional) — didaftarkan sejak Phase 1, seluruh pipeline merujuk nama logis (file_id / local_path), tidak mengulang isi gambar referensi yang sudah ada. Sejak batch D (v0.32.0) hasil generate gambar ikut didaftarkan: source: \"generated\"; gambar generate panel → role: \"first_frame\", bernama first_frame_p<panel_id>; moodboard → role: \"reference_image\". Sejak batch F1 (v0.33.0) asetisasi: entri dapat memuat metadata asset opsional (asset_type / asset_id / is_canonical); tanpa kunci asset di-resolve menurut konvensi penamaan yang ada (kompatibel dua jalur), protokol lihat references/reference-image-over-text.md §protokol referensi aset.",
       "additionalProperties": {
         "type": "object",
         "properties": {
-          "file_id": { "type": "string", "description": "Volcengine Files API file_id（未上传时为 'PENDING'）" },
-          "local_path": { "type": "string", "description": "本地文件路径——缩略图渲染来源 + file_id 失效后重传备份" },
+          "file_id": { "type": "string", "description": "file_id Volcengine Files API (bila belum diunggah 'PENDING')" },
+          "local_path": { "type": "string", "description": "Path file lokal — sumber render thumbnail + cadangan unggah ulang setelah file_id kedaluwarsa" },
           "role": { "type": "string", "enum": ["reference_image", "first_frame", "last_frame"] },
-          "weight": { "type": "number", "minimum": 0, "maximum": 1, "description": "reference_image_weight（0.0-1.0）：角色锚点 0.8-1.0 / 场景 mood 0.5-0.7 / 风格 0.4-0.5" },
-          "source": { "type": "string", "enum": ["user", "generated", "search"], "description": "来源分类：用户提供 / 生图生成 / 网络搜索（含免版权与公开图库，2026-09-28 决策 1）" },
-          "credit": { "type": "string", "description": "来源署名（搜索源：作者/平台，溯源元数据）" },
-          "origin_url": { "type": "string", "description": "来源页 URL（搜索源可选）" },
+          "weight": { "type": "number", "minimum": 0, "maximum": 1, "description": "reference_image_weight (0.0-1.0): jangkar karakter 0.8-1.0 / mood scene 0.5-0.7 / gaya 0.4-0.5" },
+          "source": { "type": "string", "enum": ["user", "generated", "search"], "description": "Klasifikasi sumber: disediakan user / generate gambar / pencarian web (termasuk bebas hak cipta dan pustaka gambar publik, keputusan 1 2026-09-28)" },
+          "credit": { "type": "string", "description": "Atribusi sumber (sumber pencarian: penulis/platform, metadata penelusuran asal)" },
+          "origin_url": { "type": "string", "description": "URL halaman sumber (opsional untuk sumber pencarian)" },
           "remote_refs": {
             "type": "object",
-            "description": "多平台远程文件引用映射（v0.37.0 additive；与旧 file_id 双轨兼容）——同一本地素材可登记不同平台的上传凭证或公网 URL。",
+            "description": "Pemetaan referensi file jarak jauh multi-platform (v0.37.0 additive; kompatibel dua jalur dengan file_id lama) — aset lokal yang sama dapat mendaftarkan kredensial unggahan platform berbeda atau URL publik.",
             "properties": {
-              "volcengine_file_id": { "type": "string", "description": "火山方舟 Files API file_id" },
-              "sand_asset_id": { "type": "string", "description": "Sand.ai /v1/assets 返回的数字 assetId" },
-              "public_url": { "type": "string", "description": "公网可达图片/音视频 URL（DashScope / MiniMax / Kling 等）" },
-              "oss_url": { "type": "string", "description": "阿里云 OSS / 对象存储 URL" }
+              "volcengine_file_id": { "type": "string", "description": "file_id Volcengine Ark Files API" },
+              "sand_asset_id": { "type": "string", "description": "assetId numerik yang dikembalikan Sand.ai /v1/assets" },
+              "public_url": { "type": "string", "description": "URL gambar/audio-video yang terjangkau publik (DashScope / MiniMax / Kling dll.)" },
+              "oss_url": { "type": "string", "description": "URL Alibaba Cloud OSS / penyimpanan objek" }
             },
             "additionalProperties": true
           },
           "asset": {
             "type": "object",
-            "description": "资产化元数据（批次 F1 / v0.33.0；optional additive）——资产分类与代表图标记；无 asset 键的条目按既有命名约定解析（双轨兼容）。引用协议见 references/reference-image-over-text.md §资产引用协议。",
+            "description": "Metadata asetisasi (batch F1 / v0.33.0; optional additive) — klasifikasi aset dan penanda gambar representatif; entri tanpa kunci asset di-resolve menurut konvensi penamaan yang ada (kompatibel dua jalur). Protokol referensi lihat references/reference-image-over-text.md §protokol referensi aset.",
             "properties": {
               "asset_type": {
                 "type": "string",
                 "enum": ["character", "product", "key_shot", "prop", "audio"],
-                "description": "资产分类（分开枚举、不全部罗列、保持可扩展）：character 关键人物形象（三视图先行）/ product 产品主体（三视图、顶视图等）/ key_shot 关键分镜（含场景和道具）/ prop 关键道具（预留）"
+                "description": "Klasifikasi aset (enum terpisah, tidak didaftar semua, tetap dapat diperluas): character rupa tokoh kunci (tiga tampak lebih dulu) / product subjek produk (tiga tampak, tampak atas dll.) / key_shot storyboard kunci (termasuk scene dan prop) / prop prop kunci (cadangan)"
               },
-              "asset_id": { "type": "string", "description": "资产稳定 ID——前缀规范：char_ / prod_ / shot_ / prop_ / audio_（如 char_cat / prod_coffee_machine / shot_p3 / audio_music_main）" },
-              "is_canonical": { "type": "boolean", "description": "是否该资产的代表图（canonical）——每资产建议至多 1 张；角色资产优先级：用户原照 > 生成图（生成图不得顶替用户原照充当 image_ref）" }
+              "asset_id": { "type": "string", "description": "ID stabil aset — norma prefiks: char_ / prod_ / shot_ / prop_ / audio_ (mis. char_cat / prod_coffee_machine / shot_p3 / audio_music_main)" },
+              "is_canonical": { "type": "boolean", "description": "Apakah gambar representatif (canonical) aset ini — disarankan maks 1 per aset; prioritas aset karakter: foto asli user > gambar generate (gambar generate tidak boleh menggantikan foto asli user sebagai image_ref)" }
             }
           }
         }
@@ -524,44 +524,44 @@
     },
     "image_gen": {
       "type": "object",
-      "description": "生图模型选择与生成配置（批次 D / v0.32.0；optional）— Phase 3.5 步骤 0 选定，Phase 6/7 复用；路由与适配见 references/image-gen-routing.md。target_model 为自由字符串（不设 enum，解耦）。",
+      "description": "Pilihan model generate gambar dan konfigurasi generate (batch D / v0.32.0; optional) — dipilih Phase 3.5 langkah 0, dipakai ulang Phase 6/7; routing dan adaptasi lihat references/image-gen-routing.md. target_model string bebas (tanpa enum, terlepas).",
       "properties": {
-        "target_model": { "type": "string", "description": "选定生图模型/工具标识（如 'doubao-seedream-4-5-251128' / 'comfyui-flux-ipadapter'）" },
+        "target_model": { "type": "string", "description": "Identitas model/tool generate gambar terpilih (mis. 'doubao-seedream-4-5-251128' / 'comfyui-flux-ipadapter')" },
         "_meta": {
           "type": "object",
           "properties": {
-            "selected_phase": { "type": "string", "description": "选择发生的阶段（如 '3.5'）" },
-            "selection_note": { "type": "string", "description": "选择依据/来源（探测结果 / 用户指定 / 帮我推荐）" },
-            "adapter_status": { "type": "string", "description": "适配状态：measured（✅实测）/ doc-inferred（📄文档推断·未实测）" }
+            "selected_phase": { "type": "string", "description": "Fase saat pilihan terjadi (mis. '3.5')" },
+            "selection_note": { "type": "string", "description": "Dasar/sumber pilihan (hasil deteksi / ditentukan user / minta rekomendasi)" },
+            "adapter_status": { "type": "string", "description": "Status adaptasi: measured (✅ teruji nyata) / doc-inferred (📄 inferensi dokumen · belum teruji nyata)" }
           }
         }
       }
     },
     "audio_gen": {
       "type": "object",
-      "description": "音频生成配置与音轨清单（批次 F3 / v0.35.0；optional）——Phase 5 末尾选定音频路线（route），Phase 7.5 编译消费；音乐/配音模型路由与适配见 references/audio-gen-routing.md。执行边界＝仅编译指令（不代生成）。音轨文件登记顶层 file_registry（asset_type: \"audio\"）。",
+      "description": "Konfigurasi generate audio dan daftar trek audio (batch F3 / v0.35.0; optional) — rute audio (route) dipilih akhir Phase 5, dikonsumsi kompilasi Phase 7.5; routing dan adaptasi model musik/voice-over lihat references/audio-gen-routing.md. Batas eksekusi = hanya instruksi kompilasi (tidak menggenerate-kan). File trek didaftarkan di file_registry tingkat atas (asset_type: \"audio\").",
       "properties": {
-        "route": { "type": "string", "enum": ["native", "external", "mixed", "none"], "description": "音频路线：native 视频模型原生音画同步（Seedance --generate-audio）/ external 外部生成（音乐模型 + TTS）/ mixed 混合（分工见 _meta.selection_note）/ none 无音频" },
+        "route": { "type": "string", "enum": ["native", "external", "mixed", "none"], "description": "Rute audio: native sinkron audio-visual bawaan model video (Seedance --generate-audio) / external generate eksternal (model musik + TTS) / mixed campuran (pembagian tugas lihat _meta.selection_note) / none tanpa audio" },
         "music": {
           "type": "object",
           "properties": {
-            "target_model": { "type": "string", "description": "音乐生成模型标识（自由字符串，不设 enum；首批适配：MiniMax Music 3.0）" },
-            "brief": { "type": "string", "description": "音乐生成 brief（风格 / tempo / instrumentation——从 sound.music_style 提炼）" },
-            "segments": { "type": "array", "items": { "type": "object" }, "description": "段落级音乐清单（按 scene 段落生成；含 cue / scene_id / 状态）" }
+            "target_model": { "type": "string", "description": "Identitas model generate musik (string bebas, tanpa enum; adaptasi batch pertama: MiniMax Music 3.0)" },
+            "brief": { "type": "string", "description": "Brief generate musik (gaya / tempo / instrumentation — disuling dari sound.music_style)" },
+            "segments": { "type": "array", "items": { "type": "object" }, "description": "Daftar musik tingkat segmen (digenerate per segmen scene; memuat cue / scene_id / status)" }
           }
         },
         "voice": {
           "type": "object",
           "properties": {
-            "target_tool": { "type": "string", "description": "配音工具/模型标识（规划：火山方舟——专项待开）" },
-            "params": { "type": "object", "description": "配音参数（来源 sound.narration）" },
-            "lines": { "type": "array", "items": { "type": "object" }, "description": "逐句配音清单（text / speaker / 状态）" }
+            "target_tool": { "type": "string", "description": "Identitas tool/model voice-over (rencana: Volcengine Ark — proyek khusus belum dibuka)" },
+            "params": { "type": "object", "description": "Parameter voice-over (sumber sound.narration)" },
+            "lines": { "type": "array", "items": { "type": "object" }, "description": "Daftar voice-over per kalimat (text / speaker / status)" }
           }
         },
         "sfx": {
           "type": "object",
           "properties": {
-            "sources": { "type": "array", "items": { "type": "string" }, "description": "音效素材来源（素材库搜索关键词等）" }
+            "sources": { "type": "array", "items": { "type": "string" }, "description": "Sumber aset efek suara (kata kunci pencarian pustaka aset dll.)" }
           }
         },
         "_meta": {
@@ -569,7 +569,7 @@
           "properties": {
             "selected_phase": { "type": "string" },
             "selection_note": { "type": "string" },
-            "adapter_status": { "type": "string", "description": "适配状态：measured（✅实测）/ doc-inferred（📄 文档推断·未实测）" }
+            "adapter_status": { "type": "string", "description": "Status adaptasi: measured (✅ teruji nyata) / doc-inferred (📄 inferensi dokumen · belum teruji nyata)" }
           }
         }
       }
@@ -585,7 +585,7 @@
             "target_model": { "type": "string" },
             "provider": { "type": "string", "description": "Model family / provider identifier (e.g., 'volcengine', 'sand-ai', 'kling', 'alibaba-dashscope', 'minimax', 'google-flow', 'generic-agent')." },
             "delivery_channel": { "type": "string", "enum": ["api_bundle", "studio_runbook", "agent_handoff"] },
-            "adapter_status": { "type": "string", "enum": ["measured", "doc-inferred"], "description": "Adapter verification status: measured (✅实测) / doc-inferred (📄文档核实·未实测)." },
+            "adapter_status": { "type": "string", "enum": ["measured", "doc-inferred"], "description": "Adapter verification status: measured (✅ teruji nyata) / doc-inferred (📄 terverifikasi dokumen · belum teruji nyata)." },
             "source_phases": {
               "type": "array",
               "items": { "type": "string" },
@@ -614,7 +614,7 @@
         },
         "prompt_style_label": {
           "type": "string",
-          "description": "Human-readable label for the compiled prompt dialect (e.g., '六段式', '运动优先', 'MAGI-2 导演式', 'Wan R2V 位置标签', 'MiniMax 方括号运镜', 'Flow 导演提示词')."
+          "description": "Human-readable label for the compiled prompt dialect (e.g., 'enam bagian', 'gerak lebih dulu', 'gaya sutradara MAGI-2', 'label posisi Wan R2V', 'gerak kamera kurung siku MiniMax', 'prompt sutradara Flow')."
         },
         "project_root": {
           "type": "string",
@@ -646,7 +646,7 @@
             "properties": {
               "shot_id": { "type": "string", "description": "Shot identifier (e.g., S01)" },
               "scene_id": { "type": "integer", "description": "Corresponding scene in script.scenes[]" },
-              "panel_id": { "type": "integer", "description": "对应 storyboard panel 的 panel_id（编译器写入；批次 D / v0.32.0）— first_frame_ref 解析键：first_frame_p<panel_id>" },
+              "panel_id": { "type": "integer", "description": "panel_id panel storyboard terkait (ditulis compiler; batch D / v0.32.0) — kunci resolve first_frame_ref: first_frame_p<panel_id>" },
               "panel_ids": {
                 "type": "array",
                 "items": { "type": "integer" },
@@ -658,7 +658,7 @@
               "shot_intent": {
                 "type": "string",
                 "enum": ["first_frame_lock", "subject_fidelity", "multi_shot", "free_generation"],
-                "description": "Primary generation intent for this shot: first_frame_lock (首帧保真) | subject_fidelity (角色/产品还原) | multi_shot (多镜叙事) | free_generation (自由生成)."
+                "description": "Primary generation intent for this shot: first_frame_lock (fidelitas frame pertama) | subject_fidelity (pemulihan karakter/produk) | multi_shot (narasi multi-shot) | free_generation (generate bebas)."
               },
               "prompt_mode": {
                 "type": "string",
@@ -773,20 +773,20 @@
         },
         "subtitles": {
           "type": "array",
-          "description": "字幕合成 spec（批次 F2 / v0.34.0）——编译器将顶层 subtitles[] 编译为逐条时间轴+样式（不进 video prompt；下游后期烧录用）。时间轴按 shots 名义时长累计（panel 级颗粒度，nominal）。",
+          "description": "Spec komposit subtitle (batch F2 / v0.34.0) — compiler mengompilasi subtitles[] tingkat atas menjadi timeline+gaya per entri (tidak masuk video prompt; dipakai burn-in pasca-produksi hilir). Timeline akumulasi durasi nominal shots (granularitas tingkat panel, nominal).",
           "items": {
             "type": "object",
             "properties": {
               "subtitle_id": { "type": "string" },
-              "panel_id": { "type": "integer", "description": "对应 shots[].panel_id（挂载校验用）" },
-              "start_s": { "type": "number", "description": "名义开始时间（秒，按 shots[].duration 累计）" },
-              "end_s": { "type": "number", "description": "名义结束时间（秒）" },
+              "panel_id": { "type": "integer", "description": "panel_id shots[] terkait (untuk validasi dudukan)" },
+              "start_s": { "type": "number", "description": "Waktu mulai nominal (detik, akumulasi shots[].duration)" },
+              "end_s": { "type": "number", "description": "Waktu selesai nominal (detik)" },
               "text_zh": { "type": "string" },
               "text_en": { "type": "string" },
               "language_mode": { "type": "string", "enum": ["zh", "en", "bilingual"] },
               "font_family": { "type": "string", "enum": ["serif", "sans"] },
               "position": { "type": "string", "enum": ["bottom", "top", "center"] },
-              "style_note": { "type": "string", "description": "烧录样式建议（如双语排版：中文主/英文副，字号比 ≈ 100:80）" }
+              "style_note": { "type": "string", "description": "Saran gaya burn-in (mis. tata letak dwibahasa: Mandarin utama/Inggris pendamping, rasio ukuran font ≈ 100:80)" }
             }
           }
         },

@@ -5,7 +5,7 @@ Input:  2+ visual direction definitions (via Project State JSON or dedicated inp
 Output: Comparison matrix — side-by-side analysis of competing visual directions
 
 Role: One job — compare visual directions and produce a structured comparison matrix.
-      Used during Phase 3 (视觉开发) when Director wants to evaluate multiple
+      Used during Phase 3 (pengembangan visual) when Director wants to evaluate multiple
       Art Director proposals before committing to one.
 
 Schema-driven: reads visual_dev data from Project State JSON.
@@ -33,9 +33,9 @@ def compare_palettes(a: list, b: list) -> str:
     b_hex = [p.get("hex", "") for p in b]
     overlap = set(a_hex) & set(b_hex)
     if overlap:
-        return f"共享 {len(overlap)} 色（{', '.join(sorted(overlap))}）"
+        return f"Berbagi {len(overlap)} warna ({', '.join(sorted(overlap))})"
     else:
-        return "色调完全独立，无重叠"
+        return "Palet warna sepenuhnya independen, tanpa tumpang tindih"
 
 
 def similarity_assessment(a: dict, b: dict) -> str:
@@ -50,53 +50,53 @@ def similarity_assessment(a: dict, b: dict) -> str:
         b_words = set(b_mood.lower().split())
         common = a_words & b_words
         if len(common) >= 3:
-            reasons.append(f"情绪基调高度重叠（共同关键词：{', '.join(sorted(common))}）")
+            reasons.append(f"Nada emosi sangat tumpang tindih (kata kunci bersama: {', '.join(sorted(common))})")
         elif len(common) >= 1:
-            reasons.append(f"情绪基调部分重叠（共同关键词：{', '.join(sorted(common))}）")
+            reasons.append(f"Nada emosi sebagian tumpang tindih (kata kunci bersama: {', '.join(sorted(common))})")
         else:
-            reasons.append("情绪基调截然不同")
+            reasons.append("Nada emosi sangat berbeda")
 
     a_palette = a.get("palette", [])
     b_palette = b.get("palette", [])
     if a_palette and b_palette:
-        reasons.append(f"色调：{compare_palettes(a_palette, b_palette)}")
+        reasons.append(f"Palet warna: {compare_palettes(a_palette, b_palette)}")
 
     a_chars = len(a.get("characters", []))
     b_chars = len(b.get("characters", []))
     if a_chars or b_chars:
-        reasons.append(f"角色数量：{a_chars} vs {b_chars}")
+        reasons.append(f"Jumlah karakter: {a_chars} vs {b_chars}")
 
     if not reasons:
-        return "信息不足以判断"
-    return "；".join(reasons)
+        return "Informasi tidak cukup untuk menilai"
+    return "; ".join(reasons)
 
 
 def build_comparison_matrix(directions: list) -> str:
     """Build a Markdown comparison matrix for 2+ visual directions."""
     if len(directions) < 2:
-        return "⚠️ 需要至少 2 个视觉方向才能进行对比。"
+        return "⚠️ Dibutuhkan setidaknya 2 arah visual untuk melakukan perbandingan."
 
     lines = []
-    lines.append("# 美术方案对比矩阵\n")
-    lines.append(f"> 生成时间：{datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}")
-    lines.append(f"> 方案数量：{len(directions)}")
+    lines.append("# Matriks Perbandingan Skema Artistik\n")
+    lines.append(f"> Waktu pembuatan: {datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}")
+    lines.append(f"> Jumlah skema: {len(directions)}")
     lines.append("")
     lines.append("---")
     lines.append("")
 
     # ── Overview table ──
-    lines.append("## 方案概览\n")
-    headers = ["维度"] + [f"方案 {i+1}" for i in range(len(directions))]
+    lines.append("## Ringkasan Skema\n")
+    headers = ["Dimensi"] + [f"Skema {i+1}" for i in range(len(directions))]
     lines.append("| " + " | ".join(headers) + " |")
     lines.append("|" + "|".join(["------"] * len(headers)) + "|")
 
     compare_fields = [
-        ("情绪基调", "mood"),
-        ("角色数量", lambda d: str(len(d.get("characters", [])))),
-        ("色调数量", lambda d: str(len(d.get("palette", [])))),
-        ("风格参考数", lambda d: str(len(d.get("style_refs", [])))),
-        ("参考图数", lambda d: str(len(d.get("image_refs", [])))),
-        ("导演审核", lambda d: "✅" if d.get("_meta", {}).get("director_approved") else "⏳"),
+        ("Nada Emosi", "mood"),
+        ("Jumlah Karakter", lambda d: str(len(d.get("characters", [])))),
+        ("Jumlah Warna", lambda d: str(len(d.get("palette", [])))),
+        ("Jumlah Referensi Gaya", lambda d: str(len(d.get("style_refs", [])))),
+        ("Jumlah Gambar Referensi", lambda d: str(len(d.get("image_refs", [])))),
+        ("Persetujuan Sutradara", lambda d: "✅" if d.get("_meta", {}).get("director_approved") else "⏳"),
     ]
 
     for label, field in compare_fields:
@@ -112,58 +112,58 @@ def build_comparison_matrix(directions: list) -> str:
     lines.append("")
 
     # ── Palette comparison ──
-    lines.append("## 色调对比\n")
+    lines.append("## Perbandingan Palet Warna\n")
     all_palettes = []
     for i, d in enumerate(directions):
         for p in d.get("palette", []):
             all_palettes.append({
-                "方案": f"方案 {i+1}",
-                "名称": p.get("name", "—"),
-                "色值": p.get("hex", "—"),
-                "用途": p.get("usage", "—"),
+                "Skema": f"Skema {i+1}",
+                "Nama": p.get("name", "—"),
+                "Nilai Warna": p.get("hex", "—"),
+                "Kegunaan": p.get("usage", "—"),
             })
 
     if all_palettes:
-        lines.append("| 方案 | 名称 | 色值 | 用途 |")
+        lines.append("| Skema | Nama | Nilai Warna | Kegunaan |")
         lines.append("|------|------|------|------|")
         for p in all_palettes:
-            hex_val = p["色值"]
+            hex_val = p["Nilai Warna"]
             color_preview = f"![{hex_val}](https://singlecolorimage.com/{hex_val.lstrip('#')}/16x16)" if hex_val != "—" else ""
-            lines.append(f"| {p['方案']} | {p['名称']} | `{hex_val}` {color_preview} | {p['用途']} |")
+            lines.append(f"| {p['Skema']} | {p['Nama']} | `{hex_val}` {color_preview} | {p['Kegunaan']} |")
         lines.append("")
 
     # ── Style references comparison ──
-    lines.append("## 风格参考对比\n")
+    lines.append("## Perbandingan Referensi Gaya\n")
     for i, d in enumerate(directions):
         refs = d.get("style_refs", [])
-        lines.append(f"### 方案 {i+1}\n")
+        lines.append(f"### Skema {i+1}\n")
         if refs:
             for r in refs:
-                lines.append(f"- **{r.get('ref_type', '—')}** — *{r.get('name', '—')}*：{r.get('description', '—')}")
+                lines.append(f"- **{r.get('ref_type', '—')}** — *{r.get('name', '—')}*: {r.get('description', '—')}")
         else:
-            lines.append("- 无风格参考")
+            lines.append("- Tidak ada referensi gaya")
         lines.append("")
 
     # ── Pairwise similarity ──
-    lines.append("## 相似度分析\n")
+    lines.append("## Analisis Kesamaan\n")
     for i in range(len(directions)):
         for j in range(i + 1, len(directions)):
             assessment = similarity_assessment(directions[i], directions[j])
-            lines.append(f"**方案 {i+1} vs 方案 {j+1}**：{assessment}")
+            lines.append(f"**Skema {i+1} vs Skema {j+1}**: {assessment}")
     lines.append("")
 
     # ── Recommendation ──
-    lines.append("## 推荐方向\n")
-    lines.append("> 以下为客观对比数据，最终决策由 Director 根据 `director_notes.vision` 判断。")
+    lines.append("## Arah yang Direkomendasikan\n")
+    lines.append("> Berikut adalah data perbandingan objektif; keputusan akhir ditentukan oleh Director berdasarkan `director_notes.vision`.")
     lines.append("")
-    lines.append("| 评判维度 | 权重 | 方案选择建议 |")
+    lines.append("| Dimensi Penilaian | Bobot | Saran Pemilihan Skema |")
     lines.append("|----------|------|-------------|")
     criteria = [
-        ("品牌契合度", "高", "对比各方案色调是否符合品牌色规范"),
-        ("情绪传达", "高", "对比 mood 描述与 director_notes.tone 的对齐度"),
-        ("可行性", "中", "对比角色/场景复杂度与项目 constraints 的匹配度"),
-        ("独特性", "中", "对比风格参考的多样性"),
-        ("迭代成本", "低", "对比 _meta.revision 数"),
+        ("Kesesuaian Merek", "Tinggi", "Bandingkan apakah palet warna tiap skema sesuai dengan standar warna merek"),
+        ("Penyampaian Emosi", "Tinggi", "Bandingkan keselarasan deskripsi mood dengan director_notes.tone"),
+        ("Kelayakan", "Sedang", "Bandingkan kesesuaian kompleksitas karakter/adegan dengan constraints proyek"),
+        ("Keunikan", "Sedang", "Bandingkan keragaman referensi gaya"),
+        ("Biaya Iterasi", "Rendah", "Bandingkan jumlah _meta.revision"),
     ]
     for criterion, weight, note in criteria:
         lines.append(f"| {criterion} | {weight} | {note} |")

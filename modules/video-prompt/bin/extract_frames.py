@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""抽帧自查：从视频中按时间均匀抽 N 帧，用于验证提示词是否被吃进。
+"""Pemeriksaan mandiri lewat ekstraksi frame: ekstrak N frame secara merata berdasarkan waktu dari video, untuk memverifikasi apakah prompt benar-benar diterapkan.
 
-用法: extract_frames.py <video> [n=4] [out_prefix]
-输出: <out_prefix>-f1.png ... <out_prefix>-fN.png
+Penggunaan: extract_frames.py <video> [n=4] [out_prefix]
+Output: <out_prefix>-f1.png ... <out_prefix>-fN.png
 """
 import subprocess
 import sys

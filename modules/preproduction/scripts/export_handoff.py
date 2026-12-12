@@ -26,15 +26,15 @@ from typing import Optional
 VERSION = "0.1.0"
 
 INTENT_LABELS = {
-    "first_frame_lock": "首帧保真",
-    "subject_fidelity": "主体/产品还原",
-    "multi_shot": "多镜叙事",
-    "free_generation": "自由生成",
+    "first_frame_lock": "Fidelitas frame pertama",
+    "subject_fidelity": "Reproduksi subjek/produk",
+    "multi_shot": "Narasi multi-shot",
+    "free_generation": "Generasi bebas",
 }
 
 PROMPT_MODE_LABELS = {
-    "motion_first": "运动优先",
-    "full_visual": "全量视觉",
+    "motion_first": "Utamakan gerakan",
+    "full_visual": "Visual penuh",
 }
 
 
@@ -193,15 +193,15 @@ def derive_shot_assets(
     mr = shot.get("multimodal_refs") or {}
     entries_to_add: list[tuple[str, str, str]] = []
     if mr.get("first_frame_ref"):
-        entries_to_add.append(("first_frame", "首帧", str(mr["first_frame_ref"])))
+        entries_to_add.append(("first_frame", "Frame pertama", str(mr["first_frame_ref"])))
     if mr.get("last_frame_ref"):
-        entries_to_add.append(("last_frame", "尾帧", str(mr["last_frame_ref"])))
+        entries_to_add.append(("last_frame", "Frame terakhir", str(mr["last_frame_ref"])))
     for i, key in enumerate(mr.get("image_refs") or [], 1):
-        entries_to_add.append(("reference_image", f"参考图{i}", str(key)))
+        entries_to_add.append(("reference_image", f"Gambar referensi {i}", str(key)))
     if mr.get("video_ref"):
-        entries_to_add.append(("video_ref", "视频参考", str(mr["video_ref"])))
+        entries_to_add.append(("video_ref", "Referensi video", str(mr["video_ref"])))
     if mr.get("audio_ref"):
-        entries_to_add.append(("audio_ref", "音频参考", str(mr["audio_ref"])))
+        entries_to_add.append(("audio_ref", "Referensi audio", str(mr["audio_ref"])))
 
     for prio, (role, slot_label, key) in enumerate(entries_to_add, 1):
         entry = registry.get(key) or {}
@@ -270,17 +270,17 @@ def _scene_title_map(state: dict) -> dict:
     mapping = {}
     for sc in ((state.get("script") or {}).get("scenes") or []):
         if isinstance(sc, dict) and sc.get("scene_id") is not None:
-            mapping[sc["scene_id"]] = sc.get("scene_title") or f"场景 {sc['scene_id']}"
+            mapping[sc["scene_id"]] = sc.get("scene_title") or f"Adegan {sc['scene_id']}"
     return mapping
 
 
 def _audio_rule_line(state: dict) -> str:
     route = ((state.get("audio_gen") or {}).get("route")) or ""
     if route == "native":
-        return "开启原生音画同步，按提示词中的对白/音效要求生成同步音频"
+        return "Aktifkan sinkronisasi audio-visual bawaan; buat audio sinkron sesuai kebutuhan dialog/efek suara dalam prompt"
     if route == "mixed":
-        return "按镜头需要保留原生环境音（或静音），外部配乐/旁白由后期独立对轨"
-    return "不要生成音频（静音输出），音频/配乐由后期独立制作"
+        return "Pertahankan suara ambien bawaan sesuai kebutuhan shot (atau senyapkan); musik latar/narasi eksternal diselaraskan terpisah di pascaproduksi"
+    return "Jangan buat audio (output senyap); audio/musik latar dibuat terpisah di pascaproduksi"
 
 
 # ─── 1. Agent Handoff Builder (WorkBuddy / OpenClaw / Generic Agent) ──────────
@@ -329,7 +329,7 @@ def build_agent_handoff_groups(
     elif group_by == "all":
         grouped["all"] = {
             "group_id": "all",
-            "title": project.get("title") or "全片任务包",
+            "title": project.get("title") or "Paket tugas film penuh",
             "output_dir": str(output_root),
             "shots": [(i, s) for i, s in enumerate(shots, 1) if isinstance(s, dict)],
             "global_rules": [],
@@ -343,12 +343,12 @@ def build_agent_handoff_groups(
             by_scene.setdefault(sc_id, []).append((idx, s))
 
         for sc_id, sc_shots in by_scene.items():
-            sc_title = scene_titles.get(sc_id, f"场景 {sc_id}" if sc_id else "默认分组")
+            sc_title = scene_titles.get(sc_id, f"Adegan {sc_id}" if sc_id else "Grup default")
             if len(sc_shots) <= max_per_group:
                 gid = f"s{sc_id}" if sc_id else "batch"
                 grouped[gid] = {
                     "group_id": gid,
-                    "title": f"S{sc_id}（{sc_title}）" if sc_id else sc_title,
+                    "title": f"S{sc_id} ({sc_title})" if sc_id else sc_title,
                     "output_dir": str((output_root / gid).resolve()),
                     "shots": sc_shots,
                     "global_rules": [],
@@ -359,7 +359,7 @@ def build_agent_handoff_groups(
                     gid = f"s{sc_id}-{part}"
                     grouped[gid] = {
                         "group_id": gid,
-                        "title": f"S{sc_id}-{part.upper()}（{sc_title}）",
+                        "title": f"S{sc_id}-{part.upper()} ({sc_title})",
                         "output_dir": str((output_root / f"s{sc_id}").resolve()),
                         "shots": sc_shots[chunk_idx : chunk_idx + max_per_group],
                         "global_rules": [],
@@ -372,27 +372,27 @@ def build_agent_handoff_groups(
         res_str = " / ".join(res_set) if res_set else "1080p"
         out_dir = g["output_dir"]
         filenames = [shot_output_filename(s, idx) for idx, s in g_shots]
-        filenames_str = "、".join(f"`{fn}`" for fn in filenames)
+        filenames_str = ", ".join(f"`{fn}`" for fn in filenames)
 
         lines = [
-            f"# {agent_name} 任务包 · {g['title']}",
+            f"# Paket Tugas {agent_name} · {g['title']}",
             "",
-            f"> 用法：{agent_name} 切至「生成视频」模式 → **一键复制下方整段直接粘贴**即可。",
-            f"> 目标模型/策略：`{mc.get('target_model') or '自动选通道'}` ｜ 输出目录：`{out_dir}`",
+            f"> Cara pakai: alihkan {agent_name} ke mode \"Buat Video\" → **salin seluruh blok di bawah ini sekali klik lalu tempel langsung**.",
+            f"> Model/strategi target: `{mc.get('target_model') or 'Pilih kanal otomatis'}` | Direktori output: `{out_dir}`",
             "",
             "---",
             "",
-            f"请生成以下 {len(g_shots)} 条镜头视频（**一条一条单独生成，不要拼接成一条**）：",
+            f"Buat {len(g_shots)} video shot berikut (**buat satu per satu secara terpisah, jangan digabung menjadi satu**):",
             "",
-            "**通用要求（全部镜头适用）**：",
-            f"- 比例 {aspect_ratio} ｜ 分辨率 {res_str} ｜ 输出 MP4（H.264）｜ 无水印、画面上不要任何文字（字幕由后期烧录）",
+            "**Persyaratan umum (berlaku untuk semua shot)**:",
+            f"- Rasio {aspect_ratio} | Resolusi {res_str} | Output MP4 (H.264) | Tanpa watermark, jangan ada teks apa pun di gambar (subtitle dibakar di pascaproduksi)",
             f"- {audio_line}",
-            "- 不要剪辑、不要调色、不要加转场或音轨：保留原始输出",
-            "- 每条镜头已标注优先级：「首帧保真」→ 优先走首帧锁定通道；「主体/产品还原」→ 优先走多参考通道",
-            "- 参考图按优先级顺序传入：第 1 张影响最强（若支持权重则按括号建议值；不支持权重则以先后顺序表达优先级）",
-            f"- 输出文件请严格命名为 {filenames_str} 并放入目录：",
+            "- Jangan mengedit, jangan color grading, jangan menambah transisi atau trek audio: pertahankan output asli",
+            "- Setiap shot sudah ditandai prioritasnya: \"Fidelitas frame pertama\" → utamakan kanal penguncian frame pertama; \"Reproduksi subjek/produk\" → utamakan kanal multi-referensi",
+            "- Masukkan gambar referensi sesuai urutan prioritas: gambar ke-1 berpengaruh paling kuat (jika bobot didukung, gunakan nilai saran dalam kurung; jika tidak, urutan menunjukkan prioritas)",
+            f"- Beri nama file output persis {filenames_str} dan letakkan di direktori:",
             f"  `{out_dir}`",
-            "  （若无法自定义文件名，请集中放入该目录，并在回复中告知实际文件名对应关系）",
+            "  (Jika nama file tidak bisa disesuaikan, kumpulkan semuanya di direktori tersebut dan beri tahu pemetaan nama file sebenarnya dalam balasan)",
         ]
         for extra_rule in g.get("global_rules") or []:
             lines.append(f"- {extra_rule}")
@@ -407,12 +407,12 @@ def build_agent_handoff_groups(
             sid = s.get("shot_id") or f"S{idx:02d}"
             dur = s.get("duration") or 5
             sub_m = s.get("sub_model")
-            sub_badge = f" ｜ 通道：`{sub_m}`" if sub_m else ""
+            sub_badge = f" | Kanal: `{sub_m}`" if sub_m else ""
 
             lines.append("---")
             lines.append("")
             lines.append(
-                f"## {sid} → `{fn}`（时长 {dur} 秒）｜优先级：**{INTENT_LABELS.get(intent, intent)}**{sub_badge}"
+                f"## {sid} → `{fn}` (durasi {dur} detik) | Prioritas: **{INTENT_LABELS.get(intent, intent)}**{sub_badge}"
             )
             lines.append("")
 
@@ -422,34 +422,34 @@ def build_agent_handoff_groups(
 
             if ff_assets:
                 a = ff_assets[0]
-                miss = " ⚠️（磁盘未找到）" if not a["exists"] else ""
-                lines.append(f"- **首帧图**：`{a['abs_path']}`{miss}")
+                miss = " ⚠️ (tidak ditemukan di disk)" if not a["exists"] else ""
+                lines.append(f"- **Gambar frame pertama**: `{a['abs_path']}`{miss}")
             if lf_assets:
                 a = lf_assets[0]
-                miss = " ⚠️（磁盘未找到）" if not a["exists"] else ""
-                lines.append(f"- **尾帧图**：`{a['abs_path']}`{miss}")
+                miss = " ⚠️ (tidak ditemukan di disk)" if not a["exists"] else ""
+                lines.append(f"- **Gambar frame terakhir**: `{a['abs_path']}`{miss}")
 
             if assets:
-                lines.append("- **参考图（按优先级顺序传入）**：")
+                lines.append("- **Gambar referensi (masukkan sesuai urutan prioritas)**:")
                 for rank, a in enumerate(assets, 1):
-                    w = f"，建议权重 {a['weight_hint']}" if a.get("weight_hint") is not None else ""
-                    miss = " ⚠️（磁盘未找到）" if not a["exists"] else ""
-                    lines.append(f"  {rank}. `{a['abs_path']}`（{a['model_slot']} / `{a['registry_key']}`{w}）{miss}")
+                    w = f", bobot yang disarankan {a['weight_hint']}" if a.get("weight_hint") is not None else ""
+                    miss = " ⚠️ (tidak ditemukan di disk)" if not a["exists"] else ""
+                    lines.append(f"  {rank}. `{a['abs_path']}` ({a['model_slot']} / `{a['registry_key']}`{w}){miss}")
             else:
-                lines.append("- **参考图**：无（纯文生视频）")
+                lines.append("- **Gambar referensi**: tidak ada (text-to-video murni)")
 
             lines.append("")
-            lines.append(f"**视频提示词（{PROMPT_MODE_LABELS.get(pmode, pmode)}）**：")
+            lines.append(f"**Prompt video ({PROMPT_MODE_LABELS.get(pmode, pmode)})**:")
             lines.append("```")
             lines.append((s.get("compiled_prompt") or "").strip())
             lines.append("```")
             if s.get("negative_prompt"):
-                lines.append(f"- **负向提示词**：`{s['negative_prompt']}`")
+                lines.append(f"- **Prompt negatif**: `{s['negative_prompt']}`")
             lines.append("")
 
         lines.append("---")
         lines.append("")
-        lines.append(f"**完成后请回复**：全部 {len(g_shots)} 条视频的实际文件名、保存路径与生成状态（成功/失败）。")
+        lines.append(f"**Setelah selesai, balas dengan**: nama file sebenarnya, jalur penyimpanan, dan status pembuatan (berhasil/gagal) untuk seluruh {len(g_shots)} video.")
 
         results.append({
             "group_id": gid,
@@ -471,7 +471,7 @@ def build_flow_chat_prompt(
     raw = (shot.get("compiled_prompt") or "").strip()
     if not raw:
         return ""
-    if raw.startswith(("请使用", "请以附图", "请生成")):
+    if raw.startswith(("请使用", "请以附图", "请生成", "Gunakan mode image-to-video", "Pakai gambar terlampir")):
         return raw
 
     dur = shot.get("duration") or 4
@@ -480,18 +480,18 @@ def build_flow_chat_prompt(
 
     if ff and ing:
         header = (
-            f"请使用参考图生视频模式（Omni 1.2 Flash），严格保持第一张分镜图的构图、机位与光影，"
-            f"并结合附带的角色/产品参考图保持外观一致，生成 {dur} 秒 {aspect_ratio} 720p 视频（1 个）："
+            f"Gunakan mode image-to-video dengan gambar referensi (Omni 1.2 Flash), pertahankan secara ketat komposisi, sudut kamera, dan pencahayaan gambar storyboard pertama, "
+            f"serta jaga konsistensi penampilan dengan gambar referensi karakter/produk terlampir, lalu buat video {dur} detik {aspect_ratio} 720p (1 video):"
         )
     elif ff:
         header = (
-            f"请以附图作为首帧图（首帧图生视频模式，Omni 1.2 Flash），"
-            f"生成 {dur} 秒 {aspect_ratio} 720p 视频（1 个）："
+            f"Pakai gambar terlampir sebagai frame pertama (mode image-to-video frame pertama, Omni 1.2 Flash), "
+            f"lalu buat video {dur} detik {aspect_ratio} 720p (1 video):"
         )
     else:
         header = (
-            f"请使用参考图生视频模式（Omni 1.2 Flash），结合附带参考图，"
-            f"生成 {dur} 秒 {aspect_ratio} 720p 视频（1 个）："
+            f"Gunakan mode image-to-video dengan gambar referensi (Omni 1.2 Flash) beserta gambar referensi terlampir, "
+            f"lalu buat video {dur} detik {aspect_ratio} 720p (1 video):"
         )
     return f"{header}\n\n{raw}"
 
@@ -553,33 +553,33 @@ def build_studio_runbook_markdown(
     )
 
     lines = [
-        f"# Web 工作台操作卡 — {project.get('title') or 'Untitled'}",
+        f"# Kartu Operasional Web Studio — {project.get('title') or 'Untitled'}",
         "",
-        f"> **目标工作台/模型**：`{target_model}` ｜ **比例**：`{aspect_ratio}` ｜ **总镜数**：{len(shots)}",
-        f"> **引用素材统计**：共 {len(drawer)} 张唯一素材（{len(ingredients)} 张全局 Ingredients + {len(frames)} 张分镜首/尾帧 · 累计 {total_refs_calls} 镜次引用）",
-        f"> **视频输出根目录**：`{out_root}`",
-        "> **Web 沙盒实测动线（S01 10/10 验证）**：① 将主角三视图建入左侧「角色」，全选 `frames/` 其余图片批量拖入「库」；② 对话框附「分镜图 + 角色卡/产品图（总计 ≤3 项）」直接粘贴下方 **Flow 对话指令** 发送（Omni 1.2 Flash 720p 约 3 点/秒，首次可点「在项目中一律批准」）；③ 成片后右上角直接下载 **`1080p 已高清重塑`**。",
+        f"> **Studio/model target**: `{target_model}` | **Rasio**: `{aspect_ratio}` | **Total shot**: {len(shots)}",
+        f"> **Statistik aset yang dirujuk**: total {len(drawer)} aset unik ({len(ingredients)} Ingredients global + {len(frames)} frame pertama/terakhir storyboard · total {total_refs_calls} rujukan shot)",
+        f"> **Direktori akar output video**: `{out_root}`",
+        "> **Alur teruji di sandbox web (terverifikasi S01 10/10)**: ① Daftarkan turnaround tiga sisi tokoh utama ke \"Karakter\" di sisi kiri, pilih semua gambar lain di `frames/` lalu seret massal ke \"Pustaka\"; ② Lampirkan \"gambar storyboard + kartu karakter/gambar produk (total ≤3 item)\" di kotak chat, tempel langsung **Instruksi Chat Flow** di bawah ini lalu kirim (Omni 1.2 Flash 720p sekitar 3 kredit/detik; pertama kali bisa klik \"Setujui untuk semua di proyek ini\"); ③ Setelah jadi, unduh langsung dari pojok kanan atas **`1080p yang sudah di-upscale HD`**.",
         "",
         "---",
         "",
-        f"## Step 0 · 批量入库与全局参考清单（{len(ingredients)} 张全局 Ingredients）",
+        f"## Step 0 · Impor Massal dan Daftar Referensi Global ({len(ingredients)} Ingredients global)",
         "",
     ]
 
     if ingredients:
         for i, a in enumerate(ingredients, 1):
-            miss = " ⚠️ 磁盘未找到" if not a["exists"] else ""
+            miss = " ⚠️ tidak ditemukan di disk" if not a["exists"] else ""
             lines.append(
-                f"{i}. **`{a['registry_key']}`**（{a['role']} · 用于 {', '.join(a['used_in_shots'])}）{miss}"
+                f"{i}. **`{a['registry_key']}`** ({a['role']} · digunakan di {', '.join(a['used_in_shots'])}){miss}"
             )
-            lines.append(f"   - 本地路径：`{a['abs_path']}`")
+            lines.append(f"   - Jalur lokal: `{a['abs_path']}`")
     else:
-        lines.append("（本片无全局 Ingredients 参考图，直接进入下方逐镜首帧上传）")
+        lines.append("(Film ini tidak memiliki gambar referensi Ingredients global; lanjut langsung ke unggahan frame pertama per shot di bawah)")
 
     if frames:
-        lines.extend(["", f"> 另有 **{len(frames)} 张分镜首/尾帧**，在下方逐镜卡片中按镜上传。", ""])
+        lines.extend(["", f"> Ada **{len(frames)} frame pertama/terakhir storyboard** lainnya, diunggah per shot pada kartu shot di bawah.", ""])
 
-    lines.extend(["---", "", "## Step 1..N · 逐镜操作卡", ""])
+    lines.extend(["---", "", "## Step 1..N · Kartu Operasional per Shot", ""])
 
     for idx, s in enumerate(shots, 1):
         if not isinstance(s, dict):
@@ -598,30 +598,30 @@ def build_studio_runbook_markdown(
             out_dir_p = (output_root / f"s{s.get('scene_id') or 1}").resolve()
         out_dir = str(out_dir_p)
         out_file = str(out_dir_p / fn)
-        ref_summary = f"共 {len(assets)} 张（首帧 {len(ff)}" + (f" + 尾帧 {len(lf)}" if lf else "") + f" + 参考 {len(ing)}）"
+        ref_summary = f"total {len(assets)} gambar (frame pertama {len(ff)}" + (f" + frame terakhir {len(lf)}" if lf else "") + f" + referensi {len(ing)})"
 
-        lines.append(f"### [ ] {s.get('shot_id', f'S{idx:02d}')} · {s.get('duration', 6)}s · 模式：`{mode}` · 素材：{ref_summary}")
+        lines.append(f"### [ ] {s.get('shot_id', f'S{idx:02d}')} · {s.get('duration', 6)}s · Mode: `{mode}` · Aset: {ref_summary}")
         lines.append("")
         if ff:
-            lines.append(f"- **Start Frame 路径**：`{ff[0]['abs_path']}`")
+            lines.append(f"- **Jalur Start Frame**: `{ff[0]['abs_path']}`")
         if lf:
-            lines.append(f"- **End Frame 路径**：`{lf[0]['abs_path']}`")
+            lines.append(f"- **Jalur End Frame**: `{lf[0]['abs_path']}`")
         if ing:
             ing_cap = 2 if ff else 3
             ing_top = ing[:ing_cap]
             if ff:
-                lines.append(f"- **同传角色/产品参考（与分镜图合计 ≤3 项，本镜附 {len(ing_top)} 项）**：")
+                lines.append(f"- **Referensi karakter/produk yang ikut dikirim (total bersama gambar storyboard ≤3 item; shot ini melampirkan {len(ing_top)} item)**:")
             else:
-                lines.append(f"- **勾选 Ingredients（本镜 {len(ing)} 张，上限 3 张，按优先级）**：")
+                lines.append(f"- **Centang Ingredients (shot ini {len(ing)} gambar, batas 3 gambar, sesuai prioritas)**:")
             for k, a in enumerate(ing_top, 1):
                 lines.append(f"  {k}. `{a['registry_key']}` → `{a['abs_path']}`")
             if len(ing) > ing_cap:
                 overflow_keys = ", ".join(a["registry_key"] for a in ing[ing_cap:])
-                lines.append(f"  - ⚠️ 超出总 3 项上限（已省略）：{overflow_keys}")
-        lines.append(f"- **参数**：比例 `{aspect_ratio}` ｜ 时长 `{s.get('duration', 6)}s` ｜ 生成 `720p` → 下载 **`1080p 已高清重塑`** ｜ 音频：{_audio_rule_line(state)}")
-        lines.append(f"- **完整输出路径**：`{out_file}`（目录：`{out_dir}`）")
+                lines.append(f"  - ⚠️ Melebihi batas total 3 item (dihilangkan): {overflow_keys}")
+        lines.append(f"- **Parameter**: rasio `{aspect_ratio}` | durasi `{s.get('duration', 6)}s` | buat `720p` → unduh **`1080p yang sudah di-upscale HD`** | audio: {_audio_rule_line(state)}")
+        lines.append(f"- **Jalur output lengkap**: `{out_file}` (direktori: `{out_dir}`)")
         lines.append("")
-        lines.append("**一键复制 Flow 对话指令（直接粘贴发送，零反问）**：")
+        lines.append("**Instruksi Chat Flow sekali salin (tempel langsung dan kirim, tanpa pertanyaan balik)**:")
         lines.append("```")
         lines.append(build_flow_chat_prompt(s, assets, aspect_ratio))
         lines.append("```")
@@ -630,13 +630,13 @@ def build_studio_runbook_markdown(
     # Continuity / SceneBuilder section
     sc = mc.get("shot_chain") or {}
     chain = sc.get("chain") or []
-    lines.extend(["---", "", "## Step 末尾 · 时间轴拼装 / SceneBuilder 衔接", ""])
+    lines.extend(["---", "", "## Step Terakhir · Penyusunan Timeline / Penyambungan SceneBuilder", ""])
     if chain:
-        lines.append(f"- **衔接策略**：`{sc.get('strategy', 'independent_cuts')}`")
+        lines.append(f"- **Strategi penyambungan**: `{sc.get('strategy', 'independent_cuts')}`")
         for item in chain:
             lines.append(f"- {item}")
     else:
-        lines.append("- 各镜独立生成后按 `shot_p1.mp4 → shot_pN.mp4` 顺序拖入 SceneBuilder / HyperFrames / 剪映拼接，再叠字幕与音轨。")
+        lines.append("- Setelah setiap shot dibuat terpisah, seret ke SceneBuilder / HyperFrames / CapCut sesuai urutan `shot_p1.mp4 → shot_pN.mp4` untuk disambung, lalu tambahkan subtitle dan trek audio.")
 
     return "\n".join(lines)
 
@@ -657,10 +657,10 @@ def build_api_bundle_markdown(
     project = state.get("project") or {}
 
     lines = [
-        f"# API / CLI 编译工程包 — {project.get('title') or 'Untitled'}",
+        f"# Paket Rekayasa Kompilasi API / CLI — {project.get('title') or 'Untitled'}",
         "",
-        f"> **目标模型**：`{mc.get('target_model') or '—'}` ｜ **Provider**：`{mc.get('provider') or '—'}` ｜ **状态**：`{mc.get('adapter_status') or '—'}`",
-        "> **边界说明**：本文件仅含待执行的命令与 JSON 载荷文本，请审阅成本与路径后再手动执行。",
+        f"> **Model target**: `{mc.get('target_model') or '—'}` | **Provider**: `{mc.get('provider') or '—'}` | **Status**: `{mc.get('adapter_status') or '—'}`",
+        "> **Catatan batasan**: file ini hanya berisi teks perintah dan payload JSON yang akan dijalankan; tinjau biaya dan jalurnya terlebih dahulu, lalu jalankan secara manual.",
         "",
     ]
 
@@ -679,25 +679,25 @@ def build_api_bundle_markdown(
         lines.extend([
             "---",
             "",
-            f"## {sid}（{s.get('duration', '?')}s · {s.get('resolution', '?')} · 预估成本：{cost_str}）",
+            f"## {sid} ({s.get('duration', '?')}s · {s.get('resolution', '?')} · perkiraan biaya: {cost_str})",
             "",
         ])
         if exec_obj.get("endpoint"):
-            lines.append(f"- **Endpoint**：`{exec_obj['endpoint']}`")
+            lines.append(f"- **Endpoint**: `{exec_obj['endpoint']}`")
         if assets:
-            lines.append("- **关联本机素材**：")
+            lines.append("- **Aset lokal terkait**:")
             for a in assets:
                 lines.append(f"  - `{a['model_slot']}` (`{a['registry_key']}`) → `{a['abs_path']}`")
         if exec_obj.get("upload_steps"):
             lines.append("")
-            lines.append("**Step 1 · 资产上传前置命令**：")
+            lines.append("**Step 1 · Perintah prasyarat unggah aset**:")
             lines.append("```bash")
             lines.extend(exec_obj["upload_steps"])
             lines.append("```")
         lines.append("")
-        lines.append("**执行命令 / API 载荷**：")
+        lines.append("**Perintah eksekusi / payload API**:")
         lines.append(f"```{lang}")
-        lines.append(cmd or "# （未填写 execution.command_or_payload）")
+        lines.append(cmd or "# (execution.command_or_payload belum diisi)")
         lines.append("```")
         lines.append("")
 

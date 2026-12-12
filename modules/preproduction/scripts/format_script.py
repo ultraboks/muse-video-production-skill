@@ -25,55 +25,55 @@ def load_template(template_path: str | None = None) -> str:
         if p.exists():
             return p.read_text(encoding="utf-8")
     # Built-in fallback template (mirrors assets/templates/script.md)
-    return """# {{project.title}} — 剧本
+    return """# {{project.title}} — Naskah
 
-> **场景类型**：`{{project.scene_type}}` | **时长**：`{{project.duration_est}}` | **画幅**：`{{project.aspect_ratio}}`
-> **Logline**：{{script.logline}}
-> **叙事结构**：{{script.structure}}
+> **Jenis adegan**: `{{project.scene_type}}` | **Durasi**: `{{project.duration_est}}` | **Rasio aspek**: `{{project.aspect_ratio}}`
+> **Logline**: {{script.logline}}
+> **Struktur narasi**: {{script.structure}}
 
 ---
 
-## 场景分解
+## Rincian Adegan
 
 {{#each script.scenes}}
 
-### 第 {{scene_id}} 场 — {{scene_title}}
+### Adegan {{scene_id}} — {{scene_title}}
 
-| 项目 | 内容 |
+| Item | Isi |
 |------|------|
-| **时长** | {{duration}} |
-| **地点** | {{location}} |
-| **时间** | {{time_of_day}} |
+| **Durasi** | {{duration}} |
+| **Lokasi** | {{location}} |
+| **Waktu** | {{time_of_day}} |
 
-#### 动作描述
+#### Deskripsi Aksi
 {{action}}
 
-#### 对白
+#### Dialog
 {{dialogue}}
 
 {{#if camera}}
-#### 技术备注
-| 镜头 | 运镜 | 焦段 | 灯光 | 构图 |
+#### Catatan Teknis
+| Shot | Gerakan Kamera | Panjang Fokal | Pencahayaan | Komposisi |
 |------|------|------|------|------|
 | {{camera.shot_type}} | {{camera.movement}} | {{camera.lens}} | {{camera.lighting}} | {{camera.composition_notes}} |
 {{/if}}
 
-{{#if vfx_notes}}> 🎬 **特效**：{{vfx_notes}}{{/if}}
-{{#if sound_notes}}> 🔊 **声音**：{{sound_notes}}{{/if}}
+{{#if vfx_notes}}> 🎬 **Efek visual**: {{vfx_notes}}{{/if}}
+{{#if sound_notes}}> 🔊 **Suara**: {{sound_notes}}{{/if}}
 
 ---
 
 {{/each}}
 
-## 元信息
+## Meta Informasi
 
-| 字段 | 值 |
+| Kolom | Nilai |
 |------|-----|
-| **编剧版本** | {{script._meta.writer_revision}} |
-| **DP 版本** | {{script._meta.dp_revision}} |
-| **导演审核** | {{script._meta.director_approved}} |
-| **生成时间** | {{_generated_at}} |
-| **生成工具** | Muse Video Skill — format_script.py v{{_version}} |
+| **Revisi penulis** | {{script._meta.writer_revision}} |
+| **Revisi DP** | {{script._meta.dp_revision}} |
+| **Persetujuan sutradara** | {{script._meta.director_approved}} |
+| **Waktu dibuat** | {{_generated_at}} |
+| **Alat pembuat** | Muse Video Skill — format_script.py v{{_version}} |
 """
 
 

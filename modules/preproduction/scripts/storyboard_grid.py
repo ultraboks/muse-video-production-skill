@@ -66,43 +66,43 @@ def format_panel_text(panel: dict, idx: int) -> str:
     scene_id = panel.get("scene_id", "—")
 
     total_panels = idx + 1  # will be replaced by caller
-    lines.append(f"### 【Panel {panel_id}】— 第 {scene_id} 场\n")
-    lines.append("| 项目 | 内容 |")
+    lines.append(f"### [Panel {panel_id}] — Adegan {scene_id}\n")
+    lines.append("| Item | Isi |")
     lines.append("|------|------|")
-    lines.append(f"| **景别** | {safe_str(panel.get('layout'))} |")
-    lines.append(f"| **画面描述** | {safe_str(panel.get('description'))} |")
+    lines.append(f"| **Ukuran Shot** | {safe_str(panel.get('layout'))} |")
+    lines.append(f"| **Deskripsi Visual** | {safe_str(panel.get('description'))} |")
     lines.append("")
 
     # AI prompt
     prompt = safe_str(panel.get("prompt"), "")
     if prompt:
-        lines.append("#### AI 生成提示词")
+        lines.append("#### Prompt Generasi AI")
         lines.append("```")
         lines.append(prompt)
         lines.append("```")
         lines.append("")
 
     # Technical notes
-    lines.append("| 项目 | 内容 |")
+    lines.append("| Item | Isi |")
     lines.append("|------|------|")
-    lines.append(f"| **镜头备注** | {safe_str(panel.get('camera_notes'))} |")
-    lines.append(f"| **特效备注** | {safe_str(panel.get('vfx_notes'))} |")
+    lines.append(f"| **Catatan Kamera** | {safe_str(panel.get('camera_notes'))} |")
+    lines.append(f"| **Catatan Efek Khusus** | {safe_str(panel.get('vfx_notes'))} |")
 
     char_ids = panel.get("character_ids", [])
     char_str = ", ".join(str(c) for c in char_ids) if char_ids else "—"
-    lines.append(f"| **关联角色** | {char_str} |")
+    lines.append(f"| **Karakter Terkait** | {char_str} |")
 
     gen_url = safe_str(panel.get("generated_url"), "—")
-    lines.append(f"| **参考图** | {gen_url} |")
+    lines.append(f"| **Gambar Referensi** | {gen_url} |")
 
     approved = panel.get("approved", False)
-    status_icon = "✅ 已审核" if approved else "⏳ 待审核"
-    lines.append(f"| **状态** | {status_icon} |")
+    status_icon = "✅ Sudah Ditinjau" if approved else "⏳ Menunggu Peninjauan"
+    lines.append(f"| **Status** | {status_icon} |")
     lines.append("")
 
     meta = panel.get("_meta", {})
-    lines.append(f"| **审核版本** | {safe_str(meta.get('revision'), '1')} |")
-    lines.append(f"| **导演审核** | {safe_str(meta.get('director_approved'), 'false')} |")
+    lines.append(f"| **Versi Peninjauan** | {safe_str(meta.get('revision'), '1')} |")
+    lines.append(f"| **Persetujuan Sutradara** | {safe_str(meta.get('director_approved'), 'false')} |")
     lines.append("")
 
     return "\n".join(lines)
@@ -120,26 +120,26 @@ def build_output(project_state: dict) -> str:
     grid = determine_grid(panel_count)
 
     lines = []
-    lines.append(f"# {safe_str(project.get('title'))} — 分镜\n")
+    lines.append(f"# {safe_str(project.get('title'))} — Storyboard\n")
     lines.append(
-        f"> **场景类型**：`{safe_str(project.get('scene_type'))}` | "
-        f"**时长**：`{safe_str(project.get('duration_est'))}` | "
-        f"**画幅**：`{safe_str(project.get('aspect_ratio'), '16:9')}`"
+        f"> **Jenis Adegan**: `{safe_str(project.get('scene_type'))}` | "
+        f"**Durasi**: `{safe_str(project.get('duration_est'))}` | "
+        f"**Rasio Aspek**: `{safe_str(project.get('aspect_ratio'), '16:9')}`"
     )
-    lines.append(f"> **网格布局**：{grid['name']}（{panel_count} 格）")
+    lines.append(f"> **Tata Letak Grid**: {grid['name']} ({panel_count} panel)")
     lines.append("")
     lines.append("---")
     lines.append("")
-    lines.append("## 画面网格")
+    lines.append("## Grid Visual")
     lines.append("")
 
     if panel_count == 0:
-        lines.append("> ⚠️ 分镜数据为空，请确认 Project State JSON 中 storyboard[] 已填充。")
+        lines.append("> ⚠️ Data storyboard kosong; pastikan storyboard[] dalam Project State JSON sudah diisi.")
     else:
         if panel_count > grid["max_panels"]:
             lines.append(
-                f"> ⚠️ 当前 {panel_count} 格超出 {grid['name']} 网格上限（{grid['max_panels']} 格），"
-                f"仅展示前 {grid['max_panels']} 格。建议拆分为多个网格。"
+                f"> ⚠️ {panel_count} panel saat ini melebihi batas grid {grid['name']} ({grid['max_panels']} panel); "
+                f"hanya {grid['max_panels']} panel pertama yang ditampilkan. Disarankan membaginya menjadi beberapa grid."
             )
             lines.append("")
 
@@ -149,16 +149,16 @@ def build_output(project_state: dict) -> str:
     # Metadata footer
     lines.append("---")
     lines.append("")
-    lines.append("## 元信息")
+    lines.append("## Meta Informasi")
     lines.append("")
-    lines.append("| 字段 | 值 |")
+    lines.append("| Bidang | Nilai |")
     lines.append("|------|-----|")
-    lines.append(f"| **总镜数** | {panel_count} |")
-    lines.append(f"| **网格布局** | {grid['name']} |")
+    lines.append(f"| **Total Shot** | {panel_count} |")
+    lines.append(f"| **Tata Letak Grid** | {grid['name']} |")
     lines.append(
-        f"| **生成时间** | {datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')} |"
+        f"| **Waktu Pembuatan** | {datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')} |"
     )
-    lines.append(f"| **生成工具** | Muse Video Skill — storyboard_grid.py v{VERSION} |")
+    lines.append(f"| **Alat Pembuatan** | Muse Video Skill — storyboard_grid.py v{VERSION} |")
 
     return "\n".join(lines) + "\n"
 
