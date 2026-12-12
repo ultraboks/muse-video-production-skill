@@ -22,6 +22,17 @@ scene table dengan kolom HIDUP, dan QC tiga lapis.
 - **Tontonan/HIDUP:** tidak ada rentang mati di luar still-lock horor yang
   disengaja; ambient berhenti tepat pada beat hening; prop tidak reset.
 
+## Bukti scaffold render (Issue 14)
+
+Scaffold di `modules/local-production/scaffold/` dibuktikan dengan
+menyalinnya ke folder proyek terpisah dan merender
+`scene-spec.example.json` apa adanya: estimator mencetak 14,0 detik ·
+336 frame · ±9 detik render; mode preview menghasilkan MP4 360×640
+dalam 4,6 detik; render penuh menghasilkan MP4 720×1280, 14,0 detik,
+stream audio ada, dalam 10,5 detik — dekat dengan estimasi. Contact
+sheet QC dari ketiga scene (stickman, motion, horor) diperiksa visual
+dan bersih dari tumpang tindih.
+
 ## Batas jujur uji ini
 
 - Uji ini membuktikan jalur render dan gate-nya, bukan kualitas produksi

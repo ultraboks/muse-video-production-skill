@@ -1,0 +1,25 @@
+{
+  "title": "contoh-scaffold",
+  "output_dir": "output",
+  "scenes": [
+    {
+      "type": "stickman",
+      "duration": 4,
+      "headline": "Pagi, jalan dulu.",
+      "caption": "Tokoh bernapas, berkedip, dunia bergerak."
+    },
+    {
+      "type": "motion",
+      "duration": 5,
+      "headline": "Pipeline-nya rapi",
+      "steps": ["Pra-produksi", "Animasi", "Prompt", "QC tiga lapis"],
+      "caption": "Kartu masuk berurutan, centang menyusul."
+    },
+    {
+      "type": "horror",
+      "duration": 5,
+      "headline": "TOK. TOK. TOK.",
+      "caption": "Jangan dijawab."
+    }
+  ]
+}

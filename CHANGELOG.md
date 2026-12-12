@@ -4,6 +4,15 @@ Semua perubahan penting skill ini dicatat di sini. Format mengikuti
 [Keep a Changelog](https://keepachangelog.com/id/1.1.0/); versi mengikuti
 Semantic Versioning.
 
+## [Belum dirilis]
+
+### Ditambahkan
+
+- Scaffold kode render lokal di `modules/local-production/scaffold/`:
+  scene spec JSON (stickman/motion/horror) menjadi MP4 vertikal
+  terverifikasi, dengan estimator waktu render, mode preview
+  360×640 ≤20 detik, dan contact sheet QC otomatis.
+
 ## [0.2.0] - 2026-12-13
 
 ### Ditambahkan

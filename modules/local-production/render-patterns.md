@@ -27,5 +27,11 @@ PIL/Canvas + ffmpeg adalah default tanpa instalasi berat.
   Satu ide per adegan; elemen muncul berurutan lalu ditahan terbaca.
 - Simpan script render, aset, dan file segmen di folder proyek agar
   revisi hanya merender ulang shot yang berubah.
-- Asset Gate tetap berlaku: semua aset wajib ada dan terverifikasi
+- Scaffold siap jalan ada di `scaffold/`: salin foldernya ke proyek,
+tulis scene spec JSON (stickman/motion/horror), lalu
+`python3 render.py scene-spec.json --preview` sebagai gate sebelum
+render penuh. Estimator waktu, mode preview ≤20 detik, verifikasi
+ffprobe, dan contact sheet QC sudah termasuk.
+
+Asset Gate tetap berlaku: semua aset wajib ada dan terverifikasi
   still-nya sebelum render dimulai.
