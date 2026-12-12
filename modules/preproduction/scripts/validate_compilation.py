@@ -33,7 +33,10 @@ import sys
 from pathlib import Path
 from typing import Optional
 
-import yaml
+try:
+    import yaml
+except ImportError:
+    raise SystemExit("PyYAML belum terpasang. Jalankan: pip install -r requirements.txt")
 
 VERSION = "0.1.0"
 

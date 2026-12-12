@@ -96,13 +96,41 @@ promo stick figure, dan serial horor vertikal yang tayang publik — ada
 di [`examples/`](examples/README.md), lengkap dengan poster contoh dan
 catatan produksinya. Repo tetap ramping: MP4 besar tidak disimpan di git.
 
-## Cara pakai
+## Cara install
 
-Salin folder ini ke direktori skills agent kamu, misalnya:
+**Jalur tercepat:** minta Muse memasangnya dari URL repo ini:
+
+> "Install skill dari https://github.com/ultraboks/muse-video-production-skill"
+
+**Jalur manual:** clone lalu salin ke direktori skills agent kamu:
 
 ```bash
+git clone https://github.com/ultraboks/muse-video-production-skill.git
 cp -R muse-video-production-skill ~/workspace/custom-skills/muse-video-production
+python3 ~/workspace/custom-skills/muse-video-production/scripts/validate_skill.py \
+  ~/workspace/custom-skills/muse-video-production
 ```
+
+Validasi harus mencetak `validasi lolos`. Verifikasi terdeteksi: tanya
+Muse skill video apa yang tersedia, atau beri contoh permintaan di bawah
+dan pastikan intake berjalan.
+
+**Update:** pull/clone ulang lalu salin lagi, atau minta Muse
+meng-update skill ini dari repo. Kustomisasi lokal di folder skill bisa
+tertima saat update; simpan penyesuaian pribadi di luar folder skill.
+
+### Prasyarat
+
+| Kebutuhan | Untuk jalur | Wajib? |
+| --- | --- | --- |
+| Python 3 | Scaffold, validator, script modul | Ya |
+| PyYAML (`pip install -r requirements.txt`) | Script indeks/validasi pra-produksi | Hanya pipeline pra-produksi |
+| ffmpeg + ffprobe | Assembly, QC teknis, render lokal | Hanya produksi sampai MP4 |
+| Pillow | Render lokal stickman/motion graphics | Hanya cabang lokal |
+
+Fast-track berupa rencana/prompt tidak membutuhkan ffmpeg maupun Pillow.
+
+## Cara pakai
 
 Lalu minta seperti biasa, contoh:
 
@@ -123,6 +151,8 @@ atau brand film agent memakai pipeline pra-produksi lengkap.
 ```text
 muse-video-production-skill/
 ├── SKILL.md                  # Router gabungan (entry point)
+├── CHANGELOG.md              # Riwayat versi
+├── requirements.txt          # Dependensi Python opsional
 ├── references/
 │   ├── production-sequence.md # Urutan tahap 0–10 + gate
 │   ├── fast-track.md         # Jalur ringan episode/video pendek

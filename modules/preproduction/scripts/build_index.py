@@ -27,7 +27,10 @@ from difflib import unified_diff
 from pathlib import Path
 from typing import Optional
 
-import yaml
+try:
+    import yaml
+except ImportError:
+    raise SystemExit("PyYAML belum terpasang. Jalankan: pip install -r requirements.txt")
 
 VERSION = "0.2.0"
 

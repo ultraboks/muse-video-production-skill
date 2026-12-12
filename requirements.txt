@@ -1,0 +1,4 @@
+# Hanya untuk script modul pra-produksi (indeks & validasi kompilasi).
+PyYAML>=6.0
+# Render lokal (stickman/motion graphics) juga memakai Pillow:
+# Pillow>=10.0

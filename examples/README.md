@@ -10,7 +10,7 @@ release, bukan di dalam git.
 | --- | --- | --- | --- |
 | Promo repo versi motion graphic | Lokal: motion graphics | 27,8 dtk · 1080×1920 | Kinetic typography, kartu storyboard animasi, diagram pipeline, jendela kode `git clone`, CTA browser bar |
 | Promo repo versi stick figure | Lokal: stickman + overlay hidup | 27,8 dtk · 1080×1920 | Karakter stick figure terkunci, satu ide per adegan, zona teks/karakter terpisah, subtitle |
-| "Jangan Dijawab" Episode 1 — Ketukan Ketiga | Fast-track serial horor lokal | 81 dtk · 1080×1920 | Serial misteri vertikal: satu aturan aneh, petunjuk visual, narasi, subtitle besar, cliffhanger; tayang publik di Facebook |
+| "Jangan Dijawab" Episode 1 — Ketukan Ketiga | Fast-track serial horor lokal | 81 dtk · 1080×1920 | Serial misteri vertikal: satu aturan aneh, petunjuk visual, narasi, subtitle besar, cliffhanger; [tayang publik di Facebook](https://facebook.com/reel/1889182378752360/) |
 
 ![Promo motion graphic](promo-motion-graphic.svg)
 ![Promo stick figure](promo-stick-figure.svg)

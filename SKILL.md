@@ -1,6 +1,7 @@
 ---
 name: "muse_video_production"
-description: "Unified AI video production skill: pre-production (idea, script, storyboard, art direction, virtual film crew), animated short film pipeline, and video prompt engineering (generate, multi-segment stitching, frame verification). Gunakan untuk urutan produksi film animasi, pra-produksi video, naskah, storyboard, character sheet, keyframe, film animasi pendek, serial horor/misteri, iklan video, prompt video AI, generate video, menyambung klip, konsistensi karakter, verifikasi frame, gate persetujuan, asset gate, QC video tiga lapis, video stickman/stick figure lokal, dan motion graphics/kinetic typography lokal, dan overlay hidup/living world tanpa generate AI."
+version: "0.2.0"
+description: "Unified AI video production skill: pre-production (idea, script, storyboard, art direction, virtual film crew), animated short film pipeline, and video prompt engineering (generate, multi-segment stitching, frame verification). Gunakan untuk urutan produksi film animasi, pra-produksi video, naskah, storyboard, character sheet, keyframe, film animasi pendek, serial horor/misteri, iklan video, prompt video AI, generate video, menyambung klip, konsistensi karakter, verifikasi frame, gate persetujuan, asset gate, QC video tiga lapis, video stickman/stick figure lokal, motion graphics/kinetic typography lokal, dan overlay hidup/living world tanpa generate AI."
 ---
 
 # Muse Video Production
@@ -60,6 +61,20 @@ itu, bukan root skill ini.
 
 Jangan memuat semua references sekaligus. Baca modul yang dipilih, lalu buka
 reference tahap yang sedang dikerjakan.
+
+Perintah pintas yang dikenali router:
+
+- `/stickman <judul>` → `modules/local-production/stickman.md`
+- `/motion <judul>` → `modules/local-production/motion-graphics.md`
+- `/hidup` → `modules/local-production/hidup-overlay.md` bersama format host
+
+## Skill terkait (opsional)
+
+Modul video-prompt menyebut dua skill eksternal dari upstream:
+`cinematic-shot-design` (desain shot sebelum generate) dan
+`ai-director-video-review` (review sesudah generate). Keduanya **opsional
+dan tidak disertakan di repo ini**; skill ini berjalan penuh tanpanya.
+Gunakan hanya bila memang terpasang di lingkungan user.
 
 ## Jalur fast-track (default untuk proyek sederhana)
 

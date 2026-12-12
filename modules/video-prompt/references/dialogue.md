@@ -1,6 +1,6 @@
 # 对白规范
 
-## Default bahasa dialog (adaptasi lokal untuk Baba, 2026-12-12)
+## Default bahasa dialog (edisi gabungan)
 - Bahasa dan aksen dialog mengikuti permintaan user pada proyek tersebut. Jangan memakai default dialog Mandarin aksen Taiwan dari penulis skill.
 - Bila user belum menentukan bahasa dialog dan hal itu memengaruhi hasil, tanyakan atau nyatakan asumsi bahasa yang dipakai sebelum generate.
 - Tulis bahasa/aksen dialog secara eksplisit sebagai bagian terpisah di prompt.

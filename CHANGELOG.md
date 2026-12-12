@@ -1,0 +1,44 @@
+# Changelog
+
+Semua perubahan penting skill ini dicatat di sini. Format mengikuti
+[Keep a Changelog](https://keepachangelog.com/id/1.1.0/); versi mengikuti
+Semantic Versioning.
+
+## [0.2.0] - 2026-12-13
+
+### Ditambahkan
+
+- Fondasi kualitas: lima gate persetujuan, gate terkompresi fast-track,
+  Asset Gate, dan QC tiga lapis (`references/quality-gates.md`,
+  `templates/ASSET_CHECKLIST.md`, `templates/SCENE_TABLE.md`).
+- Cabang render lokal `modules/local-production/`: stickman line art,
+  motion graphics/kinetic typography, overlay hidup (living world), dan
+  pola render PIL/ffmpeg — adaptasi MIT dari bungrahman/muse-video-skills.
+- Showcase produksi nyata di `examples/` dengan poster SVG, panduan
+  Bahasa Indonesia `docs/PANDUAN.md`, dan hasil validasi tiga produksi
+  uji di `docs/VALIDASI.md`.
+- Perintah pintas router `/stickman`, `/motion`, `/hidup`.
+- `requirements.txt` dan tabel prasyarat per jalur di README.
+- Jalur install satu perintah (minta Muse install dari URL repo),
+  langkah verifikasi, dan cara update di README.
+
+### Diubah
+
+- Deskripsi skill dan routing mencakup cabang lokal dan overlay hidup.
+- Validator mewajibkan file gate/modul lokal/docs/examples dan memeriksa
+  tautan di `docs/` serta `examples/`.
+
+### Diperbaiki
+
+- Sisa nama personal dari adaptasi awal dibersihkan; skill eksternal
+  opsional dinyatakan eksplisit di root `SKILL.md`.
+
+## [0.1.0] - 2026-12-12
+
+### Ditambahkan
+
+- Rilis awal: router Bahasa Indonesia satu pintu dengan fast-track dan
+  pipeline tahap 0–10, menggabungkan modul pra-produksi, film animasi
+  pendek, dan prompt video dari tiga proyek MIT.
+- Template brief/storyboard/prompt/QC/case card dan script
+  `scaffold_project.py` + `validate_skill.py`.

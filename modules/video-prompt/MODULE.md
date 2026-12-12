@@ -36,7 +36,7 @@ Muse 内置视频（Muse Video）从提示词到成片的完整闭环：写提�
 - 明确列出需用户终验的项（音频、口型、动态细节），不含糊。
 
 ## Operating Rules
-1. Balas dalam bahasa yang dipakai user. Untuk Baba, gunakan Bahasa Indonesia santai kecuali ia meminta bahasa lain. (Adaptasi lokal 2026-12-12: aturan asli skill yang mewajibkan Bahasa Mandarin sederhana tidak diterapkan.)
+1. Balas dalam bahasa yang dipakai user. Bila user berbahasa Indonesia, gunakan Bahasa Indonesia santai kecuali diminta lain. (Aturan asli skill upstream yang mewajibkan Bahasa Mandarin sederhana tidak diterapkan di edisi gabungan ini.)
 2. 提示词以用户定稿为准；我写的版本先给用户看，确认后再跑。
 3. 不承诺人物锁脸、不保证参考图一定像——这是模型能力边界（见 `references/consistency.md`），动手前先说。
 4. 单条 10 秒是硬上限；用户要更长，主动给分段拼接方案，不只丢一条 10 秒。
