@@ -8,6 +8,10 @@ Semantic Versioning.
 
 ### Ditambahkan
 
+- Validator diperluas: tautan lokal seluruh repo, frontmatter modul,
+  kata terlarang nama personal, peringatan progres terjemahan Mandarin,
+  dan CI GitHub Actions (`.github/workflows/validate.yml`) dengan smoke
+  test scaffold. Dua tautan dokumen rusak warisan upstream diperbaiki.
 - Scaffold kode render lokal di `modules/local-production/scaffold/`:
   scene spec JSON (stickman/motion/horror) menjadi MP4 vertikal
   terverifikasi, dengan estimator waktu render, mode preview

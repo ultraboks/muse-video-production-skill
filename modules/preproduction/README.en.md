@@ -1,4 +1,4 @@
-[简体中文](README.md) ｜ **English**
+**English** (edisi gabungan ramping: galeri dan README bahasa asal tidak disertakan)
 
 # Muse Video — Virtual Film-Crew Engine for Video Creation
 

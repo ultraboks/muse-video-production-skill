@@ -1,6 +1,6 @@
 # FLOW — "The Last Lantern" đi qua 8 giai đoạn như thế nào
 
-> Bản đồ thực tế của dự án mẫu theo pipeline trong [`SKILL.md`](../../SKILL.md): mỗi giai đoạn làm gì, ra file nào, chốt với người xem ở đâu.
+> Bản đồ thực tế của dự án mẫu theo pipeline trong [MODULE.md](../../MODULE.md): mỗi giai đoạn làm gì, ra file nào, chốt với người xem ở đâu.
 
 ![Quy trình 8 bước](../../docs/assets/pipeline.svg)
 
