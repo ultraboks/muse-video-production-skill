@@ -2,13 +2,12 @@
 name: muse-video
 description: "When the user asks to 策划/构思/设计/写脚本/画分镜 for a video project — e.g. '帮我策划一个广告创意' '这个产品演示视频怎么拍' '帮我写科幻短片的分镜脚本' '给我这个品牌TVC的美术方向'。Not for actual video rendering/compositing or AI image/video generation."
 version: 0.37.0
-author: Hermes Agent + 钱多多
+author: Hermes Agent (upstream; lihat THIRD_PARTY_NOTICES.md)
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
     tags: [video, creative, pre-production, storyboard, script, art-direction, filmmaking]
-    related_skills: [hyperframes, comfyui, infographic-carousel]
 ---
 
 # Muse Video — AI 视频前期策划引擎

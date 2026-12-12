@@ -8,6 +8,8 @@ Semantic Versioning.
 
 ### Ditambahkan
 
+- Jejak personal penulis upstream (nama dan path lokal) dibersihkan dari
+  modul pra-produksi; validator kini juga melarangnya.
 - Eval routing `evals/routing-cases.md`: 10 prompt uji emas fast-track,
   pipeline lengkap, handoff eksternal, retake, dan cabang lokal.
 - Validator diperluas: tautan lokal seluruh repo, frontmatter modul,

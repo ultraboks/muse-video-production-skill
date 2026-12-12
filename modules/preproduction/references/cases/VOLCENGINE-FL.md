@@ -67,7 +67,7 @@ scene_relations:
 | 关键词 | POV过山车, 赛博国潮, 武汉地标, AI隐喻, 时空穿梭 |
 | 主场景 | sci-fi |
 | 辅场景 | studio-ad |
-| 观看链接 | 本地视频文件: `C:\Users\钱多多\Desktop\超现实主义手法视频.mp4` |
+| 观看链接 | 本地视频文件: `<folder-lokal>/超现实主义手法视频.mp4` |
 | 国内备选 | 视频号/抖音搜索「火山引擎 Force Link 武汉 过山车」 |
 
 ---

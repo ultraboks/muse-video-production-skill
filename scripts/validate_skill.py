@@ -53,7 +53,7 @@ REQUIRED = [
 ]
 
 # Nama personal dari adaptasi awal tidak boleh bocor ke repo publik.
-FORBIDDEN = ["Baba"]
+FORBIDDEN = ["Baba", "钱多多", "C:\\Users\\"]
 FORBIDDEN_EXEMPT = {"THIRD_PARTY_NOTICES.md", "CHANGELOG.md"}
 # Dokumen kerja internal yang tidak ikut ter-push.
 SKIP_FILES = {"RENCANA-INTEGRASI-BUNGRAHMAN.md"}
@@ -114,7 +114,12 @@ def main() -> int:
             cjk_files.append(rel)
         if doc.name not in FORBIDDEN_EXEMPT:
             for word in FORBIDDEN:
-                if re.search(rf"\b{re.escape(word)}\b", text):
+                # Kata ASCII dicek per kata utuh; pola lain (nama CJK,
+                # path personal) dicek sebagai substring.
+                found = (re.search(rf"\b{re.escape(word)}\b", text)
+                         if word.isascii() and word.isalpha()
+                         else word in text)
+                if found:
                     errors.append(f"kata terlarang '{word}' di {rel}")
         for target in LINK_RE.findall(text):
             target = target.strip().split("#", 1)[0].strip("<>")
