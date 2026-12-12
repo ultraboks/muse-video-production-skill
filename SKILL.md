@@ -1,7 +1,7 @@
 ---
 name: "muse_video_production"
 version: "0.2.0"
-description: "Unified AI video production skill: pre-production (idea, script, storyboard, art direction, virtual film crew), animated short film pipeline, and video prompt engineering (generate, multi-segment stitching, frame verification). Gunakan untuk urutan produksi film animasi, pra-produksi video, naskah, storyboard, character sheet, keyframe, film animasi pendek, serial horor/misteri, iklan video, prompt video AI, generate video, menyambung klip, konsistensi karakter, verifikasi frame, gate persetujuan, asset gate, QC video tiga lapis, video stickman/stick figure lokal, motion graphics/kinetic typography lokal, dan overlay hidup/living world tanpa generate AI."
+description: "Unified AI video production skill: pre-production (idea, script, storyboard, art direction, virtual film crew), animated short film pipeline, and video prompt engineering (generate, multi-segment stitching, frame verification). Gunakan untuk urutan produksi film animasi, pra-produksi video, naskah, storyboard, character sheet, keyframe, film animasi pendek, serial horor/misteri, episode horor vertikal cliffhanger, iklan video, handoff storyboard model eksternal (Google Flow, Kling, Veo), prompt video AI, generate video, menyambung klip, konsistensi karakter, verifikasi frame, gate persetujuan, asset gate, QC video tiga lapis, video stickman/stick figure lokal, motion graphics/kinetic typography lokal, dan overlay hidup/living world tanpa generate AI."
 ---
 
 # Muse Video Production

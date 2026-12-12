@@ -8,6 +8,8 @@ Semantic Versioning.
 
 ### Ditambahkan
 
+- Eval routing `evals/routing-cases.md`: 10 prompt uji emas fast-track,
+  pipeline lengkap, handoff eksternal, retake, dan cabang lokal.
 - Validator diperluas: tautan lokal seluruh repo, frontmatter modul,
   kata terlarang nama personal, peringatan progres terjemahan Mandarin,
   dan CI GitHub Actions (`.github/workflows/validate.yml`) dengan smoke

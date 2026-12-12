@@ -49,6 +49,7 @@ REQUIRED = [
     "docs/PANDUAN.md",
     "docs/VALIDASI.md",
     "examples/README.md",
+    "evals/routing-cases.md",
 ]
 
 # Nama personal dari adaptasi awal tidak boleh bocor ke repo publik.
