@@ -1,0 +1,24 @@
+name: Validate skill
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validator struktur, tautan, kata terlarang
+        run: python3 scripts/validate_skill.py .
+      - name: Smoke test scaffold proyek
+        run: |
+          python3 scripts/scaffold_project.py /tmp/scaffold-smoke
+          test -f /tmp/scaffold-smoke/ASSET_CHECKLIST.md
+          test -f /tmp/scaffold-smoke/SCENE_TABLE.md
+          test -f /tmp/scaffold-smoke/QC_CHECKLIST.md
+      - name: Sintaks script Python
+        run: python3 -m compileall -q scripts modules/local-production/scaffold
