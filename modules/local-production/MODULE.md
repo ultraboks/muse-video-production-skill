@@ -22,6 +22,7 @@
 | Stickman line art | `stickman.md` | Cerita, edukasi, komedi, horor ringan vertikal |
 | Motion graphics | `motion-graphics.md` | Explainer, promo, diagram animasi |
 | Overlay hidup | `hidup-overlay.md` | Lapisan kehidupan untuk semua format |
+| Animasi karakter 2D berbasis aset | `character-rig.md` | Animasi 2D rapi/halus: sprite sheet aset + rig gerak |
 | Scaffold kode render | `scaffold/` | Mesin starter PIL/ffmpeg: spec JSON → MP4 + contact sheet QC |
 
 ## Pola render bersama

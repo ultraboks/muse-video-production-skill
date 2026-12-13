@@ -1,7 +1,7 @@
 ---
 name: "muse_video_production"
 version: "0.2.0"
-description: "Unified AI video production skill: pre-production (idea, script, storyboard, art direction, virtual film crew), animated short film pipeline, and video prompt engineering (generate, multi-segment stitching, frame verification). Gunakan untuk urutan produksi film animasi, pra-produksi video, naskah, storyboard, character sheet, keyframe, film animasi pendek, serial horor/misteri, episode horor vertikal cliffhanger, iklan video, handoff storyboard model eksternal (Google Flow, Kling, Veo), prompt video AI, generate video, menyambung klip, konsistensi karakter, verifikasi frame, gate persetujuan, mode gated, intake berkode, asset gate, QC video tiga lapis, paket posting siap tayang, matriks model dan estimasi biaya generate, video stickman/stick figure lokal, motion graphics/kinetic typography lokal, dan overlay hidup/living world tanpa generate AI."
+description: "Unified AI video production skill: pre-production (idea, script, storyboard, art direction, virtual film crew), animated short film pipeline, and video prompt engineering (generate, multi-segment stitching, frame verification). Gunakan untuk urutan produksi film animasi, pra-produksi video, naskah, storyboard, character sheet, keyframe, film animasi pendek, serial horor/misteri, episode horor vertikal cliffhanger, iklan video, handoff storyboard model eksternal (Google Flow, Kling, Veo), prompt video AI, generate video, menyambung klip, konsistensi karakter, verifikasi frame, gate persetujuan, mode gated, intake berkode, asset gate, QC video tiga lapis, paket posting siap tayang, matriks model dan estimasi biaya generate, video stickman/stick figure lokal, motion graphics/kinetic typography lokal, animasi karakter 2D rapi/halus berbasis aset sprite sheet dan rig, dan overlay hidup/living world tanpa generate AI."
 ---
 
 # Muse Video Production
@@ -108,6 +108,7 @@ itu, bukan root skill ini.
 | Pilihan model eksternal, kemampuan, harga, estimasi biaya | Matriks model | `references/model-matrix.md` |
 | Video stickman/stick figure dirakit lokal dengan kode | `modules/local-production/` | `MODULE.md`, lalu `stickman.md` dan `render-patterns.md` |
 | Motion graphics, kinetic typography, explainer/promo lokal | `modules/local-production/` | `MODULE.md`, lalu `motion-graphics.md` dan `render-patterns.md` |
+| Animasi karakter 2D rapi/halus berbasis aset dan rig | `modules/local-production/` | `MODULE.md`, lalu `character-rig.md` dan `render-patterns.md` |
 | Video terasa hidup, overlay living world, ambient, foley | `modules/local-production/` | `hidup-overlay.md` bersama format host-nya |
 
 Jangan memuat semua references sekaligus. Baca modul yang dipilih, lalu buka
@@ -117,6 +118,7 @@ Perintah pintas yang dikenali router:
 
 - `/stickman <judul>` → `modules/local-production/stickman.md`
 - `/motion <judul>` → `modules/local-production/motion-graphics.md`
+- `/rig <judul>` → `modules/local-production/character-rig.md`
 - `/hidup` → `modules/local-production/hidup-overlay.md` bersama format host
 
 ## Skill terkait (opsional)
