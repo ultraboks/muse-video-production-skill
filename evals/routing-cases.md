@@ -81,3 +81,4 @@ yang dilarang tidak terjadi.
 | Tanggal | Versi | Metode | Hasil |
 | --- | --- | --- | --- |
 | 2026-12-13 | 0.2.0+ | Pencarian skill untuk prompt kasus 1, 2, 3, 4, 6 + peninjauan router | Kasus 1 dan 6: skill ini hasil teratas. Kasus 2, 3, 4: skill ini belum teratas pada pencarian kata kunci persis prompt-nya → deskripsi frontmatter ditambah frasa "episode horor vertikal cliffhanger" dan "handoff storyboard model eksternal". Jalur router untuk kesepuluh kasus terverifikasi terhadap tabel routing root. |
+| 2026-12-13 | 0.2.0+ | Run ulang pencarian skill kasus 1, 2, 3, 4, 6 setelah `skill.yaml` ditambahkan | Akar masalahnya bukan frontmatter: indeks skill custom membaca deskripsi dari `skill.yaml` di samping `SKILL.md`, dan file itu belum ada sehingga deskripsi tampil hanya judul. Setelah `skill.yaml` dipasang, kelima kasus (1, 2, 3, 4, 6) menjadi hasil pencarian teratas. |

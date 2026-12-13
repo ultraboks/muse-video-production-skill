@@ -8,6 +8,10 @@ Semantic Versioning.
 
 ### Ditambahkan
 
+- `skill.yaml` deskriptor skill custom (nama, judul, deskripsi, kategori)
+  di samping `SKILL.md`; tanpa file ini indeks pencarian skill hanya
+  menampilkan judul. Eval routing run ulang: kasus 1, 2, 3, 4, 6 kini
+  hasil pencarian teratas.
 - Issue 10 tuntas: metadata, skema, dan seluruh script diterjemahkan;
   validator lolos mode `--strict-cjk` (sisa aksara Mandarin hanya pola
   deteksi prompt lama dan kata terlarang di validator).
