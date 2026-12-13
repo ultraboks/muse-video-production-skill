@@ -1,7 +1,7 @@
 ---
 name: "muse_video_production"
 version: "0.2.0"
-description: "Unified AI video production skill: pre-production (idea, script, storyboard, art direction, virtual film crew), animated short film pipeline, and video prompt engineering (generate, multi-segment stitching, frame verification). Gunakan untuk urutan produksi film animasi, pra-produksi video, naskah, storyboard, character sheet, keyframe, film animasi pendek, serial horor/misteri, episode horor vertikal cliffhanger, iklan video, handoff storyboard model eksternal (Google Flow, Kling, Veo), prompt video AI, generate video, menyambung klip, konsistensi karakter, verifikasi frame, gate persetujuan, mode gated, intake berkode, asset gate, QC video tiga lapis, paket posting siap tayang, video stickman/stick figure lokal, motion graphics/kinetic typography lokal, dan overlay hidup/living world tanpa generate AI."
+description: "Unified AI video production skill: pre-production (idea, script, storyboard, art direction, virtual film crew), animated short film pipeline, and video prompt engineering (generate, multi-segment stitching, frame verification). Gunakan untuk urutan produksi film animasi, pra-produksi video, naskah, storyboard, character sheet, keyframe, film animasi pendek, serial horor/misteri, episode horor vertikal cliffhanger, iklan video, handoff storyboard model eksternal (Google Flow, Kling, Veo), prompt video AI, generate video, menyambung klip, konsistensi karakter, verifikasi frame, gate persetujuan, mode gated, intake berkode, asset gate, QC video tiga lapis, paket posting siap tayang, matriks model dan estimasi biaya generate, video stickman/stick figure lokal, motion graphics/kinetic typography lokal, dan overlay hidup/living world tanpa generate AI."
 ---
 
 # Muse Video Production
@@ -68,8 +68,11 @@ mengulang gate yang sama.
 | G5 QC final & delivery | MP4 final, QC tiga lapis, paket posting | 7–10 |
 
 Aturan keras mode gated: **generate berbayar tidak pernah dimulai
-sebelum G4 disetujui**, termasuk estimasi biayanya. Detail gate ada di
-`references/quality-gates.md`.
+sebelum G4 disetujui**, termasuk estimasi biayanya (jumlah klip × biaya
+per klip + anggaran retake 30%, dari `references/model-matrix.md`).
+Setiap rekomendasi model eksternal menyebut tanggal verifikasi baris
+matriksnya; baris lebih tua dari 90 hari diverifikasi ulang dulu.
+Detail gate ada di `references/quality-gates.md`.
 
 ### Intake berkode
 
@@ -102,6 +105,7 @@ itu, bukan root skill ini.
 | Prompt video, generate klip, stitching multi-segmen, konsistensi, verifikasi frame | `modules/video-prompt/` | `MODULE.md`, lalu references yang relevan saja |
 | Episode serial sederhana/harian, iklan pendek, atau revisi cepat | Jalur fast-track di bawah | `references/fast-track.md` |
 | Gate persetujuan, asset gate, QC tiga lapis | Fondasi kualitas | `references/quality-gates.md` |
+| Pilihan model eksternal, kemampuan, harga, estimasi biaya | Matriks model | `references/model-matrix.md` |
 | Video stickman/stick figure dirakit lokal dengan kode | `modules/local-production/` | `MODULE.md`, lalu `stickman.md` dan `render-patterns.md` |
 | Motion graphics, kinetic typography, explainer/promo lokal | `modules/local-production/` | `MODULE.md`, lalu `motion-graphics.md` dan `render-patterns.md` |
 | Video terasa hidup, overlay living world, ambient, foley | `modules/local-production/` | `hidup-overlay.md` bersama format host-nya |

@@ -8,6 +8,13 @@ Semantic Versioning.
 
 ### Ditambahkan
 
+- Issue 12: `references/model-matrix.md` — matriks kemampuan dan kisaran
+  biaya per klip untuk Muse Video, Google Flow/Veo 3.1, Kling, Seedance,
+  Wan, Hailuo, dan render lokal, diverifikasi 2026-12-13 dengan sumber;
+  aturan verifikasi ulang 90 hari dan rumus estimasi biaya (klip ×
+  biaya/klip + retake 30%) yang wajib disetujui di gate G4 sebelum
+  eksekusi berbayar.
+
 - Issue 5 dan 7 tuntas: mode gated didefinisikan eksplisit di root
   (pemicu naik mode, lima gate terpetakan ke tahap 0–10, generate
   berbayar tidak sebelum gate prompt & biaya disetujui) dengan format

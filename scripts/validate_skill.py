@@ -45,6 +45,7 @@ REQUIRED = [
     "templates/PROMPTS.md",
     "templates/QC_CHECKLIST.md",
     "templates/POSTING_PACKAGE.md",
+    "references/model-matrix.md",
     "CHANGELOG.md",
     "requirements.txt",
     "docs/PANDUAN.md",

@@ -11,5 +11,7 @@
 - Konflik/aturan utama:
 - Payoff/cliffhanger:
 - Output akhir: rencana / prompt / klip / MP4 final
-- Batasan (budget, model, deadline, hal yang harus dihindari):
+- Model/rute yang dipilih (lihat `references/model-matrix.md`):
+- Estimasi biaya (klip × biaya/klip + retake 30%, tanggal verifikasi):
+- Batasan (budget, deadline, hal yang harus dihindari):
 - Asumsi yang dipakai:

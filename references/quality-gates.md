@@ -20,7 +20,7 @@ gate tahap ini lolos. User menjawab dengan salah satu status:
 | G1 Brief & konsep | Brief: tujuan, penonton, durasi, rasio, bahasa, gaya, output akhir; logline/konsep | Kunci produksi tidak ada yang ambigu |
 | G2 Naskah & storyboard | Naskah/beat, shot list atau scene table, art direction | Setiap beat punya visual, kamera, audio, durasi |
 | G3 Karakter & keyframe | Character sheet, keyframe per adegan, **gambar storyboard** (bukan hanya tabel), `ASSET_CHECKLIST.md` | Semua aset wajib ada dan terverifikasi still-nya |
-| G4 Prompt final & estimasi biaya | Prompt final atau spesifikasi render lokal per segmen + estimasi biaya | Aksi masuk akal, referensi terurut, biaya disetujui bila berbayar |
+| G4 Prompt final & estimasi biaya | Prompt final atau spesifikasi render lokal per segmen + estimasi biaya dari `model-matrix.md` (klip × biaya/klip + retake 30%, dengan tanggal verifikasi) | Aksi masuk akal, referensi terurut, biaya disetujui bila berbayar |
 | G5 QC final & delivery | MP4 final, frame cek, catatan QC tiga lapis, paket posting | Kekurangan dinyatakan dan diterima atau dijadwalkan retake |
 
 Aturan keras: **generate berbayar tidak pernah dimulai sebelum G4
