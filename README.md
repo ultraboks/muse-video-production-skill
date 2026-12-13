@@ -71,7 +71,7 @@ urutannya.
 - **Bahasa mengikuti user** untuk balasan dan dialog, menggantikan default
   bahasa penulis modul asal.
 - **Template siap pakai** di `templates/`: brief, storyboard, prompt final,
-  QC checklist, dan case card.
+  QC checklist, case card, dan paket posting siap tayang.
 - **Tooling sendiri** di `scripts/`: `scaffold_project.py` membuat struktur
   folder proyek tanpa menimpa file, dan `validate_skill.py` memeriksa
   struktur skill, frontmatter, dan tautan lokal.

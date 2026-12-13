@@ -44,6 +44,7 @@ REQUIRED = [
     "templates/STORYBOARD.md",
     "templates/PROMPTS.md",
     "templates/QC_CHECKLIST.md",
+    "templates/POSTING_PACKAGE.md",
     "CHANGELOG.md",
     "requirements.txt",
     "docs/PANDUAN.md",

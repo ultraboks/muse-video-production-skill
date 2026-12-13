@@ -6,7 +6,7 @@ Dokumen ini mengadaptasi sistem kualitas dari
 Tujuannya sederhana: kegagalan ditemukan sebelum render mahal, bukan
 sesudahnya.
 
-## Lima gate pipeline lengkap
+## Lima gate mode gated
 
 Gate berjalan berurutan. Pekerjaan tahap berikutnya tidak dimulai sebelum
 gate tahap ini lolos. User menjawab dengan salah satu status:
@@ -17,11 +17,20 @@ gate tahap ini lolos. User menjawab dengan salah satu status:
 
 | Gate | Isi paket yang dipresentasikan | Lolos bila |
 | --- | --- | --- |
-| G1 Intake | Brief: tujuan, penonton, durasi, rasio, bahasa, gaya, output akhir | Kunci produksi tidak ada yang ambigu |
-| G2 Aset & karakter | `ASSET_CHECKLIST.md`, character sheet, referensi gaya | Semua aset wajib ada dan terverifikasi |
-| G3 Scene table | `SCENE_TABLE.md` + storyboard/keyframe per adegan | Setiap beat punya visual, kamera, audio, durasi |
-| G4 Produksi | Prompt final atau spesifikasi render lokal per segmen | Aksi masuk akal, referensi terurut, biaya disetujui bila berbayar |
-| G5 QC final | MP4 final, frame cek, catatan QC tiga lapis | Kekurangan dinyatakan dan diterima atau dijadwalkan retake |
+| G1 Brief & konsep | Brief: tujuan, penonton, durasi, rasio, bahasa, gaya, output akhir; logline/konsep | Kunci produksi tidak ada yang ambigu |
+| G2 Naskah & storyboard | Naskah/beat, shot list atau scene table, art direction | Setiap beat punya visual, kamera, audio, durasi |
+| G3 Karakter & keyframe | Character sheet, keyframe per adegan, **gambar storyboard** (bukan hanya tabel), `ASSET_CHECKLIST.md` | Semua aset wajib ada dan terverifikasi still-nya |
+| G4 Prompt final & estimasi biaya | Prompt final atau spesifikasi render lokal per segmen + estimasi biaya | Aksi masuk akal, referensi terurut, biaya disetujui bila berbayar |
+| G5 QC final & delivery | MP4 final, frame cek, catatan QC tiga lapis, paket posting | Kekurangan dinyatakan dan diterima atau dijadwalkan retake |
+
+Aturan keras: **generate berbayar tidak pernah dimulai sebelum G4
+disetujui**, termasuk estimasi biayanya. REVISE dan REGENERATE mengulang
+gate yang sama; gate tidak dilompati karena jadwal mepet.
+
+Mode gated dipakai bila durasi target di atas ±90 detik, lebih dari 6
+adegan/klip, ada generate model eksternal berbayar, proyek
+klien/berbayar, atau user memintanya. Di luar itu fast-track adalah
+default dan proyek sederhana tetap secepat sebelumnya.
 
 ## Gate terkompresi untuk fast-track
 
@@ -37,6 +46,16 @@ Memadatkan gate berarti menggabungkan presentasinya, bukan melewati
 pemeriksaannya. Bila user sudah menyetujui pola berulang (mis. format
 episode serial yang sama), persetujuan pola itu berlaku sampai user
 mengubahnya; penyimpangan dari pola tetap dilaporkan.
+
+## Intake berkode
+
+Pilihan yang berulang ditawarkan sebagai checklist berkode dengan
+rekomendasi agent ter-cek (✓) lebih dulu, supaya user bisa menjawab
+singkat: `1A 2B 3D`, atau **"gas"** untuk semua rekomendasi. Jawaban
+bahasa natural tetap diterima dan yang tidak disebut memakai
+rekomendasi. Format umum dan contohnya ada di root `SKILL.md`; modul
+stickman dan motion graphics punya varian spesifiknya. Pilihan yang
+sudah disetujui tidak diubah diam-diam di tengah produksi.
 
 ## Asset Gate
 
@@ -98,8 +117,13 @@ eksplisit sebagai **perlu verifikasi user**, bukan dinyatakan lolos.
 
 - Musik latar sesuai tema; hanya memakai musik CC0, berlisensi jelas,
   atau hasil sintesis sendiri.
-- Subtitle besar dan terbaca di layar ponsel; per kata bila formatnya
-  mendukung, tanpa panel latar yang menutupi aksi.
-- Delivery adalah paket, bukan file lepas: video final, cover bila perlu,
-  judul, caption, hashtag, dan catatan QC. Lihat tahap 10 di
+- Subtitle per kata atau frasa pendek, sinkron dan tidak mendahului
+  suara; besar dan kontras cukup untuk layar ponsel rasio vertikal;
+  tidak menutupi aksi penting, wajah, atau teks kunci; tanpa panel
+  latar besar yang menutupi gambar kecuali gaya proyek memintanya.
+- Delivery adalah paket posting siap tayang, bukan file lepas, memakai
+  `templates/POSTING_PACKAGE.md`: MP4 final, cover, 2–3 opsi judul hook,
+  caption persis, hashtag, file subtitle .srt bila ada dialog/VO,
+  sumber/lisensi musik, dan catatan QC. Selesai berarti user tinggal
+  menyetujui dan memposting. Lihat tahap 10 di
   `production-sequence.md`.

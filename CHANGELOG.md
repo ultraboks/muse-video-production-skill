@@ -8,6 +8,14 @@ Semantic Versioning.
 
 ### Ditambahkan
 
+- Issue 5 dan 7 tuntas: mode gated didefinisikan eksplisit di root
+  (pemicu naik mode, lima gate terpetakan ke tahap 0–10, generate
+  berbayar tidak sebelum gate prompt & biaya disetujui) dengan format
+  intake berkode umum (rekomendasi ter-cek, jawaban kode atau "gas");
+  template `templates/POSTING_PACKAGE.md` untuk delivery paket posting
+  siap tayang (judul hook, caption persis, hashtag, subtitle .srt,
+  lisensi musik, catatan QC, persetujuan jadwal).
+
 - `skill.yaml` deskriptor skill custom (nama, judul, deskripsi, kategori)
   di samping `SKILL.md`; tanpa file ini indeks pencarian skill hanya
   menampilkan judul. Eval routing run ulang: kasus 1, 2, 3, 4, 6 kini

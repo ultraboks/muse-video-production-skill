@@ -25,7 +25,8 @@ python3 ~/workspace/custom-skills/muse-video-production/scripts/scaffold_project
 ```
 
 Scaffold membuat template brief, storyboard, scene table, asset
-checklist, prompt, QC, dan case card tanpa menimpa file yang ada.
+checklist, prompt, QC, case card, dan paket posting tanpa menimpa
+file yang ada.
 
 ## 2. Memilih jalur
 

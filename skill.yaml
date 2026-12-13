@@ -1,5 +1,5 @@
 name: muse_video_production
 title: Muse Video Production
-description: "Produce AI or locally rendered videos end to end: pre-production, script, storyboard, animated short film, film animasi pendek, episode horor vertikal cliffhanger, serial horor, handoff storyboard model eksternal (Google Flow, Kling, Veo), prompt video AI, stitching klip, stickman dan motion graphics lokal, overlay hidup, asset gate and QC. Use for any video creation, animated film, horror episode, or external-model handoff request."
+description: "Produce AI or locally rendered videos end to end: pre-production, script, storyboard, animated short film, film animasi pendek, episode horor vertikal cliffhanger, serial horor, handoff storyboard model eksternal (Google Flow, Kling, Veo), prompt video AI, stitching klip, stickman dan motion graphics lokal, overlay hidup, mode gated, intake berkode, asset gate, QC and posting package. Use for any video creation, animated film, horror episode, or external-model handoff request."
 category: Creation
 include_in_prompt: true

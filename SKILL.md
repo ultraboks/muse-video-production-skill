@@ -1,7 +1,7 @@
 ---
 name: "muse_video_production"
 version: "0.2.0"
-description: "Unified AI video production skill: pre-production (idea, script, storyboard, art direction, virtual film crew), animated short film pipeline, and video prompt engineering (generate, multi-segment stitching, frame verification). Gunakan untuk urutan produksi film animasi, pra-produksi video, naskah, storyboard, character sheet, keyframe, film animasi pendek, serial horor/misteri, episode horor vertikal cliffhanger, iklan video, handoff storyboard model eksternal (Google Flow, Kling, Veo), prompt video AI, generate video, menyambung klip, konsistensi karakter, verifikasi frame, gate persetujuan, asset gate, QC video tiga lapis, video stickman/stick figure lokal, motion graphics/kinetic typography lokal, dan overlay hidup/living world tanpa generate AI."
+description: "Unified AI video production skill: pre-production (idea, script, storyboard, art direction, virtual film crew), animated short film pipeline, and video prompt engineering (generate, multi-segment stitching, frame verification). Gunakan untuk urutan produksi film animasi, pra-produksi video, naskah, storyboard, character sheet, keyframe, film animasi pendek, serial horor/misteri, episode horor vertikal cliffhanger, iklan video, handoff storyboard model eksternal (Google Flow, Kling, Veo), prompt video AI, generate video, menyambung klip, konsistensi karakter, verifikasi frame, gate persetujuan, mode gated, intake berkode, asset gate, QC video tiga lapis, paket posting siap tayang, video stickman/stick figure lokal, motion graphics/kinetic typography lokal, dan overlay hidup/living world tanpa generate AI."
 ---
 
 # Muse Video Production
@@ -42,6 +42,53 @@ memengaruhi hasil:
 Untuk proyek sederhana, nyatakan asumsi yang masuk akal dan lanjut. Untuk
 film animasi dari nol, durasi + bahasa + rasio aspek wajib dikunci sebelum
 produksi; bila user sudah menyebutkannya, jangan tanyakan ulang.
+
+## Dua mode: fast-track dan gated
+
+- **Fast-track (default)** untuk proyek sederhana: episode serial, video
+  pendek satu ide, revisi cepat. Gate dipadatkan jadi dua titik
+  persetujuan; Asset Gate dan QC final tetap tidak boleh dilewati.
+- **Gated** untuk proyek yang butuh titik kontrol formal sebelum biaya
+  atau waktu besar dikeluarkan. Naik ke mode gated bila salah satu
+  terpenuhi: durasi target di atas ±90 detik, lebih dari 6 adegan/klip,
+  ada generate model eksternal berbayar, proyek klien/berbayar, atau user
+  memintanya secara eksplisit. Proyek sederhana tidak dipaksa gated.
+
+Mode gated memakai lima gate berurutan, terpetakan ke tahap 0–10. User
+menjawab **APPROVE**, **REVISE**, atau **REGENERATE**; pekerjaan tahap
+berikutnya tidak dimulai sebelum gate lolos, dan REVISE/REGENERATE
+mengulang gate yang sama.
+
+| Gate | Isi paket | Tahap |
+| --- | --- | --- |
+| G1 Brief & konsep | Brief, logline, durasi/rasio/bahasa/gaya terkunci | 0–1 |
+| G2 Naskah & storyboard | Naskah, beat, shot list, art direction | 1–2 |
+| G3 Karakter & keyframe | Character sheet, keyframe, **gambar storyboard** (bukan hanya tabel), `ASSET_CHECKLIST.md` bersih | 3–4 |
+| G4 Prompt final & estimasi biaya | Prompt/spesifikasi render per segmen + estimasi biaya | 5 |
+| G5 QC final & delivery | MP4 final, QC tiga lapis, paket posting | 7–10 |
+
+Aturan keras mode gated: **generate berbayar tidak pernah dimulai
+sebelum G4 disetujui**, termasuk estimasi biayanya. Detail gate ada di
+`references/quality-gates.md`.
+
+### Intake berkode
+
+Untuk pilihan yang berulang, tawarkan checklist berkode dengan
+rekomendasi agent ter-cek (✓) lebih dulu. User cukup menjawab kode
+singkat seperti `1A 2B 3D`, atau **"gas"** untuk menerima semua
+rekomendasi. Jawaban bahasa natural tetap diterima; kode hanya jalan
+pintas, dan yang tidak disebut memakai rekomendasi.
+
+```text
+1) FORMAT   — 1A ✓ Vertikal 9:16   1B Horizontal 16:9   1C Kotak 1:1
+2) DURASI   — 2A ±30 detik   2B ✓ ±60 detik   2C ±90 detik
+3) GAYA     — 3A ✓ <rekomendasi>   3B <alternatif>
+4) SUARA    — 4A ✓ Narasi   4B Dialog   4C Tanpa VO
+5) OUTPUT   — 5A Rencana/prompt saja   5B ✓ Sampai MP4 + paket posting
+```
+
+Modul lokal punya varian intake berkode yang lebih spesifik (stickman,
+motion graphics); format umumnya sama.
 
 ## Routing modul
 
@@ -129,8 +176,11 @@ terpisah. Detail input/output/gate tiap tahap ada di
    ditambahkan di sini.
 9. **Assembly** (animasi + prompt video) — normalisasi, stitching, mix,
    subtitle, verifikasi ffprobe.
-10. **Delivery & pelajaran** (router) — file final, caption, catatan QC,
-    dan case card untuk proyek berikutnya.
+10. **Delivery & pelajaran** (router) — paket posting siap tayang
+    (`templates/POSTING_PACKAGE.md`: MP4 final, cover, 2–3 opsi judul
+    hook, caption persis, hashtag, subtitle .srt bila ada dialog/VO,
+    lisensi musik, catatan QC), lalu case card untuk proyek berikutnya.
+    Delivery bukan file lepas; user tinggal menyetujui dan memposting.
 
 Untuk video non-animasi, tahap 3–4 diganti kunci subjek/produk dan
 referensi visual, urutan lainnya sama. Untuk proyek sederhana, tahap 1–2
@@ -151,16 +201,18 @@ menebak ulang:
   final. Pertahankan file segmen walau versi sambungan sudah jadi.
 
 Template siap pakai ada di `templates/` (brief, storyboard, prompt, QC,
-case card). Untuk membuat struktur folder proyek baru tanpa menimpa file
+case card, paket posting). Untuk membuat struktur folder proyek baru tanpa menimpa file
 yang sudah ada, jalankan `scripts/scaffold_project.py <folder-proyek>`.
 
 ## Quality gates
 
 Detail lengkap ada di `references/quality-gates.md`.
 
-- **Lima gate pipeline lengkap:** intake, aset & karakter, scene table,
-  produksi, QC final. User menjawab APPROVE, REVISE, atau REGENERATE;
-  pekerjaan tahap berikutnya tidak dimulai sebelum gate lolos.
+- **Mode gated memakai lima gate:** brief & konsep, naskah & storyboard,
+  karakter & keyframe, prompt final & estimasi biaya, QC final &
+  delivery. User menjawab APPROVE, REVISE, atau REGENERATE; pekerjaan
+  tahap berikutnya tidak dimulai sebelum gate lolos, dan generate
+  berbayar tidak dimulai sebelum gate prompt & biaya disetujui.
 - **Fast-track memakai gate terkompresi** dalam dua titik persetujuan,
   tetapi Asset Gate dan QC final tidak boleh dilewati.
 - **Asset Gate:** sebelum render, semua aset wajib terdaftar di
