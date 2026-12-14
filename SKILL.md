@@ -43,6 +43,52 @@ Untuk proyek sederhana, nyatakan asumsi yang masuk akal dan lanjut. Untuk
 film animasi dari nol, durasi + bahasa + rasio aspek wajib dikunci sebelum
 produksi; bila user sudah menyebutkannya, jangan tanyakan ulang.
 
+## Kontrak output dan cabang eksekusi (wajib)
+
+Skill ini **bukan mesin render**. Ia sutradara/pipeline: output intinya
+adalah keputusan produksi yang bisa dieksekusi siapa pun. Setiap proyek
+wajib menghasilkan, sebelum eksekusi apa pun:
+
+1. **Naskah** — logline, beat per adegan, dialog/VO persis.
+2. **Storyboard** — shot list per adegan/klip: visual, kamera, lighting,
+   audio, durasi, plus gambar storyboard/keyframe bila formatnya visual.
+3. **Keyframe** — K1..K(N+1) satu rasio terkunci; frame akhir adegan N
+   menjadi frame awal adegan N+1.
+
+Setelah naskah + storyboard + keyframe selesai (gate G3 pada mode gated;
+titik persetujuan pertama pada fast-track), **wajib tanyakan cabang
+eksekusinya sebelum memberikan hasil akhir** — kecuali user sudah
+memilihnya di permintaan awal:
+
+> "Mau dibuatkan prompt untuk generate eksternal, atau generate langsung
+> oleh Muse?"
+
+- **Cabang A — Prompt eksternal.** Output akhir adalah paket produksi
+  lengkap siap eksekusi di model/platform eksternal (Google Flow/Veo,
+  Kling, Seedance, Wan, Hailuo, agent lain): `PROJECT_BRIEF.md`,
+  naskah, `STORYBOARD.md`, keyframe/referensi visual, `PROMPTS.md`
+  (prompt final per klip dalam format model tujuan, urutan referensi,
+  negative prompt, parameter), estimasi biaya dari
+  `references/model-matrix.md`, instruksi stitching dan verifikasi
+  frame, serta checklist QC. Agent tidak mengeksekusi generate berbayar
+  di cabang ini; user yang menjalankan paketnya, atau menyetujui
+  eksekusi terpisah.
+- **Cabang B — Generate langsung oleh Muse.** Agent langsung membuat
+  videonya berdasarkan naskah, storyboard, dan keyframe yang sama,
+  memakai skill pendukung yang terpasang di lingkungan user (mis.
+  video-motion-craft untuk eksekusi motion/editing, motion-design untuk
+  prinsip timing/easing, nb3-live2d-studio untuk rig Live2D,
+  video-podcast-maker untuk format podcast, local render
+  stickman/motion/rig dari modul `local-production`). Bila generate
+  video native tidak tersedia di akun/region user, katakan terus terang
+  dan eksekusi lewat jalur lokal/skill pendukung — jangan mengklaim
+  hasil lokal sebagai generate native. Output cabang ini: MP4 final +
+  preview + cover + paket posting, dengan QC tiga lapis.
+
+Jangan melompat ke eksekusi sebelum cabang dipilih, dan jangan
+menyerahkan prompt lepas tanpa paketnya di cabang A, atau storyboard
+tanpa video di cabang B.
+
 ## Dua mode: fast-track dan gated
 
 - **Fast-track (default)** untuk proyek sederhana: episode serial, video
@@ -129,6 +175,14 @@ Modul video-prompt menyebut dua skill eksternal dari upstream:
 dan tidak disertakan di repo ini**; skill ini berjalan penuh tanpanya.
 Gunakan hanya bila memang terpasang di lingkungan user.
 
+Pada cabang generate langsung, skill pendukung yang terpasang dipakai
+sebagai kru eksekusi di bawah arahan skill ini — contohnya
+`video-motion-craft` (motion/editing), `motion-design` (prinsip
+timing/easing), `nb3-live2d-studio` (rig Live2D), dan
+`video-podcast-maker` (format podcast). Skill ini tetap memegang
+naskah, storyboard, keyframe, gate, dan QC; skill pendukung tidak
+mengambil alih keputusan produksi.
+
 ## Jalur fast-track (default untuk proyek sederhana)
 
 Gunakan untuk episode serial, video pendek satu ide, atau kebutuhan cepat:
@@ -142,7 +196,9 @@ Gunakan untuk episode serial, video pendek satu ide, atau kebutuhan cepat:
    palet, pencahayaan, dan **aspect ratio lock** untuk semua referensi.
 4. Tulis prompt per klip dengan struktur modul video-prompt: durasi/rasio,
    karakter, setting, beat bertimestamp, kamera, audio/dialog, batasan.
-5. Generate atau siapkan handoff. Jaga kontinuitas: frame akhir klip N
+5. Tanyakan cabang eksekusi (prompt eksternal atau generate langsung
+   oleh Muse; lihat Kontrak output), lalu generate atau siapkan paket
+   handoff lengkap sesuai pilihan. Jaga kontinuitas: frame akhir klip N
    menjadi acuan frame awal klip N+1 bila formatnya bersambung.
 6. Verifikasi frame tiap klip sebelum assembly. Catat yang sesuai prompt,
    yang meleset, dan yang harus dicek user (audio, lip-sync, detail gerak).
@@ -167,7 +223,9 @@ terpisah. Detail input/output/gate tiap tahap ada di
    adegan N menjadi frame awal adegan N+1.
 5. **Prompt final** (animasi + prompt video) — mega prompt per klip ditulis
    dalam format enam bagian modul prompt video.
-6. **Eksekusi klip** (prompt video / produksi lokal) — ada dua cabang.
+6. **Eksekusi klip** (prompt video / produksi lokal) — cabang dipilih
+   user setelah keyframe (lihat Kontrak output): prompt eksternal atau
+   generate langsung oleh Muse.
    Cabang model AI: generate per segmen, atau kompilasi paket handoff
    untuk model eksternal (Seedance/Kling/Wan/Hailuo/Google Flow/agent
    lain) memakai compiler modul pra-produksi; eksekusi berbayar hanya

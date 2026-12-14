@@ -8,6 +8,13 @@ Semantic Versioning.
 
 ### Ditambahkan
 
+- Kontrak output dan cabang eksekusi di root `SKILL.md`: output inti
+  skill adalah naskah, storyboard, dan keyframe; setelah ketiganya
+  selesai agent wajib menanyakan cabang eksekusi — prompt eksternal
+  (paket produksi lengkap + prompt per klip + estimasi biaya) atau
+  generate langsung oleh Muse (video dibuat memakai skill pendukung
+  terpasang di bawah arahan skill ini).
+
 - Issue 12: `references/model-matrix.md` — matriks kemampuan dan kisaran
   biaya per klip untuk Muse Video, Google Flow/Veo 3.1, Kling, Seedance,
   Wan, Hailuo, dan render lokal, diverifikasi 2026-12-13 dengan sumber;
